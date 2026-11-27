@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
@@ -8,20 +8,26 @@ import {
   ArrowUpRight,
   AudioLines,
   Check,
-  CheckCircle2,
-  ChevronDown,
   Clock3,
+  Eye,
   Focus,
+  Gauge,
   LoaderCircle,
+  Minus,
+  Play,
   RotateCcw,
   ShieldCheck,
   Sparkles,
+  Target,
   Trash2,
+  WandSparkles,
+  X,
 } from 'lucide-react';
-import type { Report } from '@/lib/schemas';
 import type { Exercise } from '@/lib/exercises';
+import { isReportV2, type Coach, type Moment, type ReportV2 } from '@/lib/report';
 import { comparison } from '@/lib/progress';
 import { formatDuration } from './ui';
+
 type SessionData = {
   id: string;
   status: string;
@@ -32,23 +38,35 @@ type SessionData = {
   createdAt: string;
   expiresAt: string;
 };
+
+const STAGES = ['Checking your recording', 'Measuring your voice', 'Transcribing your response', 'Building your coaching feedback'];
+const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
+const MOMENT_ICON: Record<Moment['kind'], typeof AudioLines> = {
+  filler_cluster: AudioLines,
+  hesitation_pause: Clock3,
+  rushing: Gauge,
+  flat_voice: AudioLines,
+  looked_away: Eye,
+  reading_notes: Eye,
+};
+
 export function SessionFeedback({
   initial,
   exercise,
   previous,
-  pro,
 }: {
   initial: SessionData;
   exercise: Exercise;
-  previous: Report | null;
+  previous: unknown;
   pro: boolean;
 }) {
   const [session, setSession] = useState(initial);
-  const [tab, setTab] = useState('Overview');
+  const [tab, setTab] = useState('Feedback');
   const [error, setError] = useState('');
   const [confirm, setConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [waited, setWaited] = useState(0);
+  const media = useRef<HTMLVideoElement & HTMLAudioElement>(null);
   const router = useRouter();
   const pending = ['queued', 'uploading', 'processing'].includes(session.status);
   useEffect(() => {
@@ -58,15 +76,13 @@ export function SessionFeedback({
     const poll = async () => {
       try {
         const response = await fetch('/api/sessions/' + initial.id, { cache: 'no-store' });
-        if (!response.ok)
-          throw new Error('We couldn’t check the analysis status. Refresh the page to try again.');
+        if (!response.ok) throw new Error('We couldn’t check the analysis status. Refresh the page to try again.');
         const next = await response.json();
         if (!stopped) {
           setSession(next);
           setError('');
           setWaited((n) => n + 3);
-          if (['queued', 'uploading', 'processing'].includes(next.status))
-            timer = setTimeout(poll, 3000);
+          if (['queued', 'uploading', 'processing'].includes(next.status)) timer = setTimeout(poll, 3000);
           else router.refresh();
         }
       } catch (e) {
@@ -96,8 +112,17 @@ export function SessionFeedback({
       setDeleting(false);
     }
   }
-  const report = session.report as Report | null;
-  const delta = report && pro ? comparison(report, previous) : null;
+  const seek = (t: number) => {
+    const el = media.current;
+    if (!el) return;
+    el.currentTime = Math.max(0, t);
+    void el.play().catch(() => {});
+    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
+  const report = isReportV2(session.report) ? session.report : null;
+  const legacy = !report && session.report ? (session.report as { transcript?: string }) : null;
+  const delta = report ? comparison(report, previous) : null;
+  const mediaAvailable = new Date(session.expiresAt) > new Date();
   return (
     <>
       <div className="practice-breadcrumb">
@@ -113,13 +138,8 @@ export function SessionFeedback({
           <span className="eyebrow">{exercise.category.toUpperCase()} · YOUR FEEDBACK</span>
           <h1>{exercise.title}.</h1>
           <p>
-            {new Date(session.createdAt).toLocaleDateString('en-US', {
-              month: 'long',
-              day: 'numeric',
-              year: 'numeric',
-            })}
-            {report && ' · ' + formatDuration(report.audio.duration)} ·{' '}
-            {pro ? 'Full feedback' : 'Basic feedback'}
+            {new Date(session.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+            {report && ' · ' + formatDuration(report.delivery.duration)}
           </p>
         </div>
         <Link href={'/practice/' + exercise.id} className="button primary small">
@@ -135,41 +155,24 @@ export function SessionFeedback({
           <span className="eyebrow">A CLEARER PICTURE IS ON ITS WAY</span>
           <h2>{session.stage}</h2>
           <p>
-            We’re processing your recording and gathering observations.
+            We’re listening to your recording word by word. This usually takes under a minute.
             <br />
             You can leave this page and return from your session history.
           </p>
           <div className="analysis-stages">
-            {[
-              'Checking your recording',
-              'Measuring your audio',
-              'Transcribing your response',
-              'Building your coaching feedback',
-            ].map((s, i) => {
-              const current = [
-                'Checking your recording',
-                'Measuring your audio',
-                'Transcribing your response',
-                'Building your coaching feedback',
-              ].indexOf(session.stage);
+            {STAGES.map((s, i) => {
+              const current = STAGES.indexOf(session.stage);
               return (
                 <div key={s} className={i < current ? 'complete' : i === current ? 'active' : ''}>
-                  {i < current ? (
-                    <Check size={15} />
-                  ) : i === current ? (
-                    <LoaderCircle className="spin" size={15} />
-                  ) : (
-                    <span className="stage-dot" />
-                  )}
+                  {i < current ? <Check size={15} /> : i === current ? <LoaderCircle className="spin" size={15} /> : <span className="stage-dot" />}
                   {s}
                 </div>
               );
             })}
           </div>
-          {waited > 60 && (
+          {waited > 90 && (
             <div className="notice">
-              This is taking a little longer. Your session is saved. Analysis will continue when the
-              processing worker is available.
+              This is taking a little longer. Your session is saved. Analysis will continue when the processing worker is available.
             </div>
           )}
         </div>
@@ -191,272 +194,113 @@ export function SessionFeedback({
               <p>{report.contentError}</p>
             </div>
           )}
+          <FocusCard report={report} exercise={exercise} />
+          {delta && (
+            <section className="panel attempt-compare">
+              <div className="attempt-compare-head">
+                <span className="eyebrow">COMPARED WITH YOUR PREVIOUS ATTEMPT</span>
+                <p>
+                  Last time’s focus: <strong>{delta.previousFocus.title}</strong>
+                  {delta.resolved === true && <span className="resolved yes"><Check size={13} /> Improved</span>}
+                  {delta.resolved === false && <span className="resolved no">Not yet</span>}
+                </p>
+              </div>
+              <div className="attempt-metrics">
+                {delta.metrics.map((m) => {
+                  const diff = Math.round((m.current - m.previous) * 10) / 10;
+                  const good = m.better && diff !== 0 ? (m.better === 'lower' ? diff < 0 : diff > 0) : null;
+                  return (
+                    <div key={m.label}>
+                      <span>{m.label}</span>
+                      <strong>
+                        {m.previous} → {m.current}
+                        <small> {m.unit}</small>
+                      </strong>
+                      {good !== null && <em className={good ? 'better' : 'worse'}>{good ? 'better' : 'worse'}</em>}
+                    </div>
+                  );
+                })}
+                {delta.checksPassed && (
+                  <div>
+                    <span>Content checks passed</span>
+                    <strong>
+                      {delta.checksPassed.previous} → {delta.checksPassed.current}
+                      <small> of {delta.checksPassed.total}</small>
+                    </strong>
+                  </div>
+                )}
+              </div>
+            </section>
+          )}
           <div className="report-tabs" role="tablist">
-            {['Overview', 'Transcript', 'Recording', 'Method & limitations'].map((t) => (
-              <button
-                role="tab"
-                aria-selected={tab === t}
-                className={tab === t ? 'active' : ''}
-                key={t}
-                onClick={() => setTab(t)}
-              >
+            {['Feedback', 'Transcript', 'Method & limitations'].map((t) => (
+              <button role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} key={t} onClick={() => setTab(t)}>
                 {t}
               </button>
             ))}
           </div>
-          {tab === 'Overview' ? (
+          <div className="report-player-row">
+            <section className="panel report-player">
+              {mediaAvailable ? (
+                session.audioOnly ? (
+                  <div className="report-audio-player">
+                    <AudioLines size={34} strokeWidth={1.2} />
+                    <audio ref={media} controls preload="metadata" src={'/api/sessions/' + session.id + '/media'} />
+                  </div>
+                ) : (
+                  <video ref={media} className="playback-video" controls playsInline preload="metadata" src={'/api/sessions/' + session.id + '/media'} />
+                )
+              ) : (
+                <div className="empty-state">
+                  <ShieldCheck size={24} />
+                  <h3>Your recording has expired.</h3>
+                  <p>Your transcript and feedback remain available. Recordings expire within 24 hours.</p>
+                </div>
+              )}
+            </section>
+            <section className="panel moments-panel">
+              <div className="panel-heading">
+                <h2>Moments to listen to</h2>
+                <Play size={16} />
+              </div>
+              {report.moments.length ? (
+                <ol className="moment-list">
+                  {report.moments.map((m) => {
+                    const Icon = MOMENT_ICON[m.kind];
+                    return (
+                      <li key={m.kind + m.start}>
+                        <button onClick={() => seek(m.start)} disabled={!mediaAvailable} aria-label={'Play from ' + clock(m.start)}>
+                          <span className="moment-time">{clock(m.start)}</span>
+                          <Icon size={15} />
+                          <span className="moment-text">
+                            <strong>{m.title}</strong>
+                            <span>{m.detail}</span>
+                          </span>
+                        </button>
+                      </li>
+                    );
+                  })}
+                </ol>
+              ) : (
+                <p className="quiet-note">No moment stood out. Nice and steady.</p>
+              )}
+            </section>
+          </div>
+          {tab === 'Feedback' ? (
             <>
-              <section className="summary-panel">
-                <div className="summary-icon">
-                  <Sparkles size={22} />
-                </div>
-                <div>
-                  <span className="eyebrow">YOUR SESSION, IN PERSPECTIVE</span>
-                  <h2>
-                    {report.content?.summary || 'Your transcript and audio measurements are ready.'}
-                  </h2>
-                  <span className="quiet-note">
-                    {report.content
-                      ? 'AI coaching assessment · Review the evidence and use your judgment.'
-                      : 'Content feedback was unavailable for this attempt.'}
-                  </span>
-                </div>
-              </section>
-              <div className="report-metrics">
-                {[
-                  {
-                    label: 'Speaking pace',
-                    value: report.audio.wordsPerMinute,
-                    unit: 'wpm',
-                    note: 'Words ÷ recording duration',
-                    delta: delta
-                      ? `${delta.pace > 0 ? '+' : ''}${delta.pace} wpm vs. previous`
-                      : null,
-                  },
-                  {
-                    label: 'Filler candidates',
-                    value: report.audio.fillerCount,
-                    unit: 'in transcript',
-                    note: `${report.audio.fillersPer100Words} per 100 words`,
-                    delta: delta
-                      ? `${delta.fillers > 0 ? '+' : ''}${delta.fillers} per 100 words vs. previous`
-                      : null,
-                  },
-                  {
-                    label: 'Low-energy intervals',
-                    value: report.audio.lowEnergyIntervals.length,
-                    unit: 'intervals',
-                    note: `${report.audio.lowEnergySeconds}s below threshold`,
-                    delta: null,
-                  },
-                  {
-                    label: 'Words spoken',
-                    value: report.audio.wordCount,
-                    unit: 'words',
-                    note: 'Estimated from the transcript',
-                    delta: null,
-                  },
-                ].map((m) => (
-                  <div className="stat-card" key={m.label}>
-                    <div>
-                      <span>{m.label}</span>
-                      <AudioLines size={14} />
-                    </div>
-                    <strong>
-                      {m.value}
-                      <small>{m.unit}</small>
-                    </strong>
-                    <p>{m.note}</p>
-                    {m.delta && <span className="metric-comparison">{m.delta}</span>}
-                  </div>
-                ))}
-              </div>
-              <div className="report-columns">
-                <section className="panel recommendations">
-                  <div className="panel-heading">
-                    <h2>Your next practice priorities</h2>
-                    <span className="tag">{pro ? 'UP TO 3' : 'BASIC'}</span>
-                  </div>
-                  {report.content?.recommendations.length ? (
-                    <div>
-                      {report.content.recommendations.map((r, i) => (
-                        <article className="recommendation" key={i}>
-                          <div className="recommendation-heading">
-                            <span>0{i + 1}</span>
-                            <h3>{r.title}</h3>
-                          </div>
-                          <p>{r.observation}</p>
-                          <blockquote>“{r.evidence}”</blockquote>
-                          <p className="why">
-                            <strong>Why it matters</strong>
-                            {r.why}
-                          </p>
-                          <div className="practice-action">
-                            <span>
-                              <Focus size={13} />
-                              TRY THIS NEXT
-                            </span>
-                            <p>{r.practice}</p>
-                          </div>
-                          {r.alternative && (
-                            <details className="alternative">
-                              <summary>
-                                A stronger way to phrase it
-                                <ChevronDown size={13} />
-                              </summary>
-                              <p>“{r.alternative}”</p>
-                            </details>
-                          )}
-                        </article>
-                      ))}
-                    </div>
-                  ) : (
-                    <div className="panel-body">
-                      <p>
-                        No evidence-backed content recommendations were available for this response.
-                        Review your transcript and try the same prompt again.
-                      </p>
-                    </div>
-                  )}
-                  {!pro && (
-                    <div className="report-upsell">
-                      <Sparkles size={16} />
-                      <p>
-                        Build a fuller practice routine with detailed feedback and attempt
-                        comparisons.
-                      </p>
-                      <Link href="/settings">
-                        Explore Pro
-                        <ArrowUpRight size={14} />
-                      </Link>
-                    </div>
-                  )}
+              <DeliveryCards report={report} />
+              {report.content ? (
+                <ContentSection sessionId={session.id} coach={report.content} />
+              ) : (
+                <section className="panel">
+                  <p className="quiet-note">Content feedback was unavailable for this attempt.</p>
                 </section>
-                <div className="report-aside">
-                  <section className="panel">
-                    <div className="panel-heading">
-                      <h2>Keep building on this</h2>
-                      <CheckCircle2 size={17} />
-                    </div>
-                    <div className="strengths">
-                      {report.content?.strengths.length ? (
-                        report.content.strengths.map((s, i) => (
-                          <div key={i}>
-                            <span>
-                              <Check size={14} />
-                              {s.title}
-                            </span>
-                            <p>{s.detail}</p>
-                            <blockquote>“{s.evidence}”</blockquote>
-                          </div>
-                        ))
-                      ) : (
-                        <p>
-                          Strengths will appear when the content assessment has enough transcript
-                          evidence.
-                        </p>
-                      )}
-                    </div>
-                  </section>
-                  <section className="panel">
-                    <div className="panel-heading">
-                      <h2>Content rubric</h2>
-                      <span className="tag">1–5</span>
-                    </div>
-                    <div className="rubric">
-                      {report.content?.rubric.map((r) => (
-                        <details key={r.dimension}>
-                          <summary>
-                            <span>{r.dimension}</span>
-                            <div className="rubric-dots">
-                              {Array.from({ length: 5 }, (_, i) => (
-                                <i key={i} className={i < r.score ? 'filled' : ''} />
-                              ))}
-                            </div>
-                            <span>{r.score}/5</span>
-                          </summary>
-                          <p>{r.reason}</p>
-                          <blockquote>“{r.evidence}”</blockquote>
-                        </details>
-                      ))}
-                      <p className="quiet-note">
-                        Ordinal coaching indicators. 1 = not yet demonstrated; 3 = clear with a
-                        specific gap; 5 = consistently clear and well supported. Ratings are
-                        subjective.
-                      </p>
-                    </div>
-                  </section>
-                </div>
-              </div>
-              <section className="panel visual-panel">
-                <div className="panel-heading">
-                  <h2>
-                    <Focus size={17} />
-                    Observable movement
-                  </h2>
-                  <span className="tag">EXPERIMENTAL</span>
-                </div>
-                <div className="panel-body">
-                  {report.visual && !report.visual.reason ? (
-                    <>
-                      <div className="visual-stats">
-                        <div>
-                          <span>Shoulder line, relative to camera</span>
-                          <strong>{report.visual.shoulderTiltDegrees}°</strong>
-                        </div>
-                        <div>
-                          <span>Mean lateral nose displacement</span>
-                          <strong>
-                            {report.visual.noseDisplacement}
-                            <small>shoulder widths</small>
-                          </strong>
-                        </div>
-                        <div>
-                          <span>Cumulative wrist travel</span>
-                          <strong>
-                            {report.visual.wristTravel ?? 'Unavailable'}
-                            {report.visual.wristTravel !== null && <small>shoulder widths</small>}
-                          </strong>
-                        </div>
-                      </div>
-                      <p>
-                        {report.visual.validSamples} valid samples out of{' '}
-                        {report.visual.sampleCount}. Wrist travel depends on sample duration and is
-                        not compared across attempts. Camera-relative values do not indicate good or
-                        bad posture.
-                      </p>
-                    </>
-                  ) : (
-                    <p>
-                      {report.visual?.reason ||
-                        'Visual observations were not available for this session. Audio-only mode, disabled visual analysis, or limited camera framing can cause this.'}
-                    </p>
-                  )}
-                  <span className="quiet-note">
-                    These observations describe movement. They do not reveal confidence, emotion,
-                    personality, honesty, or employability.
-                  </span>
-                </div>
-              </section>
-              {delta && (
-                <div className="comparison-note">
-                  <RotateCcw size={16} />
-                  <p>
-                    Compared with your previous attempt of this exercise using analysis version{' '}
-                    {report.version}.{' '}
-                    {delta.structure !== null && delta.previousStructure !== null
-                      ? `Structure rubric: ${delta.previousStructure}/5 → ${delta.structure}/5. `
-                      : ''}
-                    A change in pace or filler frequency is not automatically an improvement;
-                    consider your context and message.
-                  </p>
-                </div>
               )}
               <div className="retry-banner">
                 <div>
-                  <span className="eyebrow">TAKE ONE INSIGHT INTO YOUR NEXT ATTEMPT</span>
-                  <h2>Progress begins with the next try.</h2>
-                  <p>Repeat the same prompt and put one practice priority to work.</p>
+                  <span className="eyebrow">ONE FOCUS, ONE MORE TRY</span>
+                  <h2>Answer the same question again.</h2>
+                  <p>Work only on “{report.focus.title.toLowerCase()}”. Your next report will show whether it changed.</p>
                 </div>
                 <Link className="button primary" href={'/practice/' + exercise.id}>
                   Practice again
@@ -474,110 +318,77 @@ export function SessionFeedback({
           ) : tab === 'Transcript' ? (
             <section className="panel">
               <div className="panel-heading">
-                <h2>Your words, in writing</h2>
-                <span className="tag">AUTOMATIC TRANSCRIPTION</span>
+                <h2>Your words, exactly as spoken</h2>
+                <span className="tag">VERBATIM</span>
               </div>
               <div className="transcript-content">
-                <p>{report.transcript}</p>
+                <p className="verbatim">
+                  {report.words.map((w, i) => (
+                    <span key={i}>
+                      <button className={w.filler ? 'word filler' : 'word'} onClick={() => seek(w.t0)} disabled={!mediaAvailable} title={clock(w.t0)}>
+                        {w.w}
+                      </button>{' '}
+                    </span>
+                  ))}
+                </p>
                 <div className="notice">
                   <ShieldCheck size={16} />
                   <span>
-                    Speech recognition can make mistakes and omit filler words. Review this
-                    transcript before interpreting feedback. Word-level timestamps are unavailable
-                    for this transcription model.
+                    Filled pauses like “um” and “uh” are kept and highlighted. Click any word to hear it. Speech recognition can still mishear a few words.
                   </span>
                 </div>
-                {!!report.audio.fillers.length && (
-                  <p className="quiet-note">
-                    Filler candidates:{' '}
-                    {report.audio.fillers.map((f) => `${f.word} (${f.count})`).join(', ')}
-                  </p>
-                )}
-                {!!report.audio.repetitions.length && (
-                  <p className="quiet-note">
-                    Immediate repeated words:{' '}
-                    {report.audio.repetitions.map((r) => `${r.phrase} (${r.count})`).join(', ')}
-                  </p>
+                {!!report.delivery.fillerWords.length && (
+                  <p className="quiet-note">Filler words: {report.delivery.fillerWords.map((f) => `${f.word} (${f.count})`).join(', ')}</p>
                 )}
               </div>
-            </section>
-          ) : tab === 'Recording' ? (
-            <section className="panel recording-report">
-              <div className="panel-heading">
-                <h2>Listen with a fresh perspective.</h2>
-                <Clock3 size={17} />
-              </div>
-              {new Date(session.expiresAt) > new Date() ? (
-                <>
-                  {session.audioOnly ? (
-                    <div className="report-audio-player">
-                      <AudioLines size={40} strokeWidth={1.2} />
-                      <audio controls src={'/api/sessions/' + session.id + '/media'} />
-                    </div>
-                  ) : (
-                    <video controls playsInline src={'/api/sessions/' + session.id + '/media'} />
-                  )}
-                  <p>
-                    Private recording. Expires {new Date(session.expiresAt).toLocaleString('en-US')}
-                    . Your report stays available until you delete it.
-                  </p>
-                </>
-              ) : (
-                <div className="empty-state">
-                  <ShieldCheck size={27} />
-                  <h3>Your recording has expired.</h3>
-                  <p>
-                    Your transcript and feedback remain available. Uploaded recordings expire within
-                    24 hours.
-                  </p>
-                </div>
-              )}
             </section>
           ) : (
             <section className="panel method-panel">
               <div className="panel-heading">
-                <h2>Understand the observations.</h2>
+                <h2>How these observations are made.</h2>
                 <ShieldCheck size={18} />
               </div>
               <div className="panel-body">
-                <h3>Audio measurements</h3>
-                <p>{report.audio.method}</p>
-                <p>
-                  Mean recording amplitude: {report.audio.meanVolumeDb ?? 'Unavailable'} dBFS. Peak:{' '}
-                  {report.audio.peakVolumeDb ?? 'Unavailable'} dBFS. These depend on microphone gain
-                  and are not calibrated sound-pressure levels.
-                </p>
-                <h3>Low-energy intervals</h3>
-                <p>
-                  Below -35 dB for at least 0.5 seconds. These may be pauses, quiet speech, or
-                  microphone behavior.
-                </p>
-                {report.audio.lowEnergyIntervals.length ? (
+                <h3>Voice and pace</h3>
+                <p>{report.delivery.method}</p>
+                <h3>Pauses of half a second or longer</h3>
+                {report.delivery.pauses.length ? (
                   <ul>
-                    {report.audio.lowEnergyIntervals.map((i, index) => (
-                      <li key={index}>
-                        {formatDuration(i.start)}–{formatDuration(i.end)} · {i.duration.toFixed(1)}{' '}
-                        seconds
+                    {report.delivery.pauses.map((p) => (
+                      <li key={p.start}>
+                        {clock(p.start)} · {p.duration.toFixed(1)} s{p.hesitation ? ' · inside a sentence' : ''}
                       </li>
                     ))}
                   </ul>
                 ) : (
-                  <p>No intervals met this threshold.</p>
+                  <p>No pauses of half a second or longer.</p>
                 )}
+                <h3>Eye contact</h3>
+                <p>
+                  {report.gaze
+                    ? report.gaze.reason ||
+                      `Estimated on your device from ${report.gaze.validSamples} video frames${report.gaze.calibrated ? ', calibrated while you looked at the camera before recording' : ''}. Only the summary leaves your device; no face measurements are stored.`
+                    : 'Not measured for this recording.'}
+                </p>
                 <h3>Interpretation and limitations</h3>
                 <ul>
                   {report.limitations.map((l) => (
                     <li key={l}>{l}</li>
                   ))}
                 </ul>
-                <p>
-                  Analysis version {report.version}. Reports with different analysis versions are
-                  not compared. No overall communication score is calculated.
-                </p>
+                <p>Analysis version {report.version}. No overall communication score is calculated.</p>
               </div>
             </section>
           )}
         </>
+      ) : legacy ? (
+        <section className="panel">
+          <div className="notice">
+            <ShieldCheck size={16} />
+            <span>This report was created with an earlier version of the analysis. Record a new attempt to get the current feedback.</span>
+          </div>
+          {legacy.transcript && <p className="transcript-content">{legacy.transcript}</p>}
+        </section>
       ) : null}
       {error && (
         <div className="error-message" role="alert">
@@ -605,5 +416,198 @@ export function SessionFeedback({
         </div>
       )}
     </>
+  );
+}
+
+function FocusCard({ report, exercise }: { report: ReportV2; exercise: Exercise }) {
+  const f = report.focus;
+  return (
+    <section className="focus-card">
+      <div className="focus-card-icon">
+        <Target size={24} />
+      </div>
+      <div className="focus-card-body">
+        <span className="eyebrow">YOUR FOCUS FOR THE NEXT ATTEMPT</span>
+        <h2>{f.title}</h2>
+        <p>{f.why}</p>
+        <div className="focus-drill">
+          <strong>Try this:</strong> {f.drill}
+        </div>
+        {report.content?.summary && <p className="quiet-note">{report.content.summary}</p>}
+      </div>
+      <div className="focus-card-side">
+        {f.metric && (
+          <div className="focus-metric">
+            <strong>{f.metric.value}</strong>
+            <span>{f.metric.unit}</span>
+          </div>
+        )}
+        <Link className="button primary small" href={'/practice/' + exercise.id}>
+          Try it now
+          <ArrowRight size={15} />
+        </Link>
+      </div>
+    </section>
+  );
+}
+
+function DeliveryCards({ report }: { report: ReportV2 }) {
+  const d = report.delivery;
+  const b = d.baseline;
+  const gaze = report.gaze && !report.gaze.reason ? report.gaze : null;
+  const cards = [
+    {
+      label: 'Pace',
+      value: d.wpm,
+      unit: 'wpm',
+      note: b?.wpm ? `Your usual: about ${Math.round(b.wpm)} wpm` : `${d.wpmSpeaking ?? '—'} wpm while speaking (pauses excluded)`,
+    },
+    {
+      label: 'Filler words',
+      value: d.fillerCount,
+      unit: d.fillerCount === 1 ? 'filler' : 'fillers',
+      note: `${d.fillersPerMin} per minute${b?.fillersPerMin != null ? ` · your usual ${b.fillersPerMin}` : ''}`,
+    },
+    {
+      label: 'Pitch variation',
+      value: d.pitchSd ?? '—',
+      unit: 'semitones',
+      note: b?.pitchSd ? `Your usual: ${b.pitchSd.toFixed(1)} semitones` : 'Compared with your own voice from your next recordings on',
+    },
+    gaze
+      ? { label: 'Eye contact', value: Math.round((1 - gaze.awayShare - gaze.downShare) * 100), unit: '%', note: `Looking down ${Math.round(gaze.downShare * 100)}% · away ${Math.round(gaze.awayShare * 100)}%` }
+      : { label: 'Pauses', value: d.pauses.length, unit: d.pauses.length === 1 ? 'pause' : 'pauses', note: `${d.hesitationCount} inside a sentence · longest ${d.longestPause.toFixed(1)} s` },
+  ];
+  return (
+    <div className="report-metrics">
+      {cards.map((m) => (
+        <div className="stat-card" key={m.label}>
+          <div>
+            <span>{m.label}</span>
+            <AudioLines size={14} />
+          </div>
+          <strong>
+            {m.value}
+            <small>{m.unit}</small>
+          </strong>
+          <p>{m.note}</p>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function ContentSection({ sessionId, coach }: { sessionId: string; coach: Coach }) {
+  const fix = coach.topFix;
+  const [answers, setAnswers] = useState<string[]>(coach.factQuestions.map(() => ''));
+  const [personal, setPersonal] = useState(coach.personalRewrite);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  async function rewrite() {
+    setBusy(true);
+    setErr('');
+    try {
+      const r = await fetch('/api/sessions/' + sessionId + '/rewrite', {
+        method: 'POST',
+        headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ answers }),
+      });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error);
+      setPersonal(data.personalRewrite);
+    } catch (e) {
+      setErr(e instanceof Error ? e.message : 'The rewrite failed.');
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <div className="report-columns">
+      <section className="panel recommendations">
+        <div className="panel-heading">
+          <h2>{fix.check === 'polish' ? 'A refinement' : 'The most important content fix'}</h2>
+          <WandSparkles size={17} />
+        </div>
+        <div className="top-fix">
+          <h3>{fix.title}</h3>
+          <p>{fix.whatToChange}</p>
+          <p className="quiet-note">{fix.whyItMatters}</p>
+          <div className="focus-drill">
+            <strong>30-second drill:</strong> {fix.drill}
+          </div>
+          {personal ? (
+            <div className="rewrite-box personal">
+              <span className="eyebrow">YOUR ANSWER, IMPROVED WITH YOUR FACTS</span>
+              <p>{personal.rewrite}</p>
+            </div>
+          ) : (
+            fix.rewrite && (
+              <div className={'rewrite-box ' + (fix.rewriteKind === 'your_answer_improved' ? 'personal' : 'example')}>
+                <span className="eyebrow">
+                  {fix.rewriteKind === 'your_answer_improved' ? 'YOUR ANSWER, IMPROVED' : 'EXAMPLE STRUCTURE · FILL IT WITH YOUR REAL STORY'}
+                </span>
+                <p>{fix.rewrite}</p>
+                {fix.rewriteKind === 'example_structure' && (
+                  <p className="quiet-note">This version includes details you didn’t say, so treat it as a template. Never claim something you didn’t do.</p>
+                )}
+              </div>
+            )
+          )}
+          {!personal && coach.factQuestions.length > 0 && (
+            <div className="fact-questions">
+              <span className="eyebrow">TELL US THE MISSING FACTS AND WE’LL REWRITE IT WITH THEM</span>
+              {coach.factQuestions.map((q, i) => (
+                <label key={q}>
+                  {q}
+                  <input
+                    value={answers[i]}
+                    maxLength={400}
+                    onChange={(e) => setAnswers((a) => a.map((v, k) => (k === i ? e.target.value : v)))}
+                  />
+                </label>
+              ))}
+              <button className="button small" onClick={rewrite} disabled={busy || !answers.some((a) => a.trim())}>
+                {busy ? 'Rewriting…' : 'Rewrite with my facts'}
+              </button>
+              {err && <p className="error-message">{err}</p>}
+            </div>
+          )}
+        </div>
+      </section>
+      <div className="report-aside">
+        <section className="panel">
+          <div className="panel-heading">
+            <h2>Content checklist</h2>
+            <Sparkles size={16} />
+          </div>
+          <ul className="check-list">
+            {coach.checks.map((c) => (
+              <li key={c.check} className={c.status}>
+                {c.status === 'pass' ? <Check size={14} /> : c.status === 'fail' ? <X size={14} /> : <Minus size={14} />}
+                <details>
+                  <summary>{c.label}</summary>
+                  <p>{c.note}</p>
+                  {c.evidence && <blockquote>“{c.evidence}”</blockquote>}
+                </details>
+              </li>
+            ))}
+          </ul>
+        </section>
+        {!!coach.strengths.length && (
+          <section className="panel">
+            <div className="panel-heading">
+              <h2>Keep doing this</h2>
+              <Check size={16} />
+            </div>
+            {coach.strengths.map((s) => (
+              <div className="strength" key={s.title}>
+                <strong>{s.title}</strong>
+                <blockquote>“{s.evidence}”</blockquote>
+              </div>
+            ))}
+          </section>
+        )}
+      </div>
+    </div>
   );
 }

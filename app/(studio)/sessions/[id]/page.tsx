@@ -4,7 +4,6 @@ import { db } from '@/lib/db';
 import { getExercise } from '@/lib/exercises';
 import { isPro } from '@/lib/entitlement';
 import { reportForPlan } from '@/lib/report-access';
-import type { Report } from '@/lib/schemas';
 import { SessionFeedback } from '@/components/session-feedback';
 export const metadata = { title: 'Your feedback' };
 export default async function SessionPage({ params }: { params: Promise<{ id: string }> }) {
@@ -15,18 +14,18 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
   const exercise = getExercise(session.exerciseId);
   if (!exercise) notFound();
   const pro = isPro(user);
-  const previous = pro
-    ? await db.session.findFirst({
-        where: {
-          userId: user.id,
-          exerciseId: session.exerciseId,
-          status: 'completed',
-          analysisVersion: session.analysisVersion,
-          createdAt: { lt: session.createdAt },
-        },
-        orderBy: { createdAt: 'desc' },
-      })
-    : null;
+  // the previous attempt at the same exercise drives the "did you fix last time's focus?" comparison (all plans)
+  const previous = await db.session.findFirst({
+    where: {
+      userId: user.id,
+      exerciseId: session.exerciseId,
+      status: { in: ['completed', 'partial'] },
+      analysisVersion: session.analysisVersion,
+      createdAt: { lt: session.createdAt },
+    },
+    orderBy: { createdAt: 'desc' },
+    select: { report: true },
+  });
   return (
     <SessionFeedback
       pro={pro}
@@ -37,11 +36,11 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
         stage: session.stage,
         audioOnly: session.audioOnly,
         error: session.error,
-        report: session.report ? reportForPlan(session.report as Report, pro) : null,
+        report: session.report ? reportForPlan(session.report, pro) : null,
         createdAt: session.createdAt.toISOString(),
         expiresAt: session.expiresAt.toISOString(),
       }}
-      previous={previous?.report as Report | null}
+      previous={previous?.report ?? null}
     />
   );
 }

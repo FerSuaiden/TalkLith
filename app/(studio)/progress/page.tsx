@@ -4,7 +4,7 @@ import { requirePageUser } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { isPro } from '@/lib/entitlement';
 import { practiceStats } from '@/lib/progress';
-import type { Report } from '@/lib/schemas';
+import { isReportV2 } from '@/lib/report';
 import { PageHeading } from '@/components/ui';
 import { ProgressCharts } from '@/components/progress-charts';
 export const metadata = { title: 'Your progress' };
@@ -40,21 +40,25 @@ export default async function ProgressPage() {
       </div>
       {pro ? (
         <ProgressCharts
-          points={sessions
-            .filter((s) => s.report)
-            .map((s) => {
-              const r = s.report as Report;
-              return {
+          points={sessions.flatMap((s) => {
+            const r = s.report;
+            if (!isReportV2(r)) return [];
+            const applicable = r.content?.checks.filter((c) => c.status !== 'not_applicable') ?? [];
+            return [
+              {
                 id: s.id,
                 exerciseId: s.exerciseId,
                 date: s.createdAt.toISOString(),
-                pace: r.audio.wordsPerMinute,
-                fillers: r.audio.fillersPer100Words,
-                structure:
-                  r.content?.rubric.find((x) => x.dimension === 'Structure')?.score ?? null,
-                version: s.analysisVersion,
-              };
-            })}
+                pace: r.delivery.wpm,
+                fillers: r.delivery.fillersPerMin,
+                pitch: r.delivery.pitchSd,
+                checks: applicable.length
+                  ? Math.round((applicable.filter((c) => c.status === 'pass').length / applicable.length) * 100)
+                  : null,
+                version: r.version,
+              },
+            ];
+          })}
         />
       ) : (
         <section className="pro-feature-panel">
@@ -62,7 +66,7 @@ export default async function ProgressPage() {
           <span className="eyebrow">SEE YOUR PRACTICE IN PERSPECTIVE</span>
           <h2>Make progress easier to follow.</h2>
           <p>
-            Pro adds comparable speaking metrics, structure rubric trends, and attempt comparisons.
+            Pro adds trends for filler words, pace, pitch variation and content checks across your attempts.
             Your completed practice activity is shown above.
           </p>
           <Link href="/settings" className="button primary small">

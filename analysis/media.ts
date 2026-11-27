@@ -73,12 +73,27 @@ export async function extractAudio(file: string, target: string) {
       '-af',
       'silencedetect=noise=-35dB:d=0.5,volumedetect',
       '-c:a',
-      'libmp3lame',
-      '-b:a',
-      '64k',
+      'pcm_s16le',
       target,
     ],
     { timeout: 60000, maxBuffer: 4 * 1024 * 1024 },
   );
   return stderr;
+}
+
+/**
+ * MediaRecorder WebM files usually have no duration or cue index, so browsers cannot seek them.
+ * A stream copy writes both, which lets the report jump to timestamped moments. Returns false if remuxing fails.
+ */
+export async function remuxForPlayback(file: string, target: string) {
+  try {
+    await execFileAsync(
+      'ffmpeg',
+      ['-nostdin', '-y', '-v', 'error', '-i', file, '-map', '0', '-c', 'copy', ...(target.endsWith('.mp4') || target.endsWith('.m4a') ? ['-movflags', '+faststart'] : []), target],
+      { timeout: 60000, maxBuffer: 1024 * 1024 },
+    );
+    return true;
+  } catch {
+    return false;
+  }
 }

@@ -4,7 +4,7 @@ import { Prisma } from '@prisma/client';
 import { requireUser } from '@/lib/auth';
 import { MAX_BYTES, analysisReady, retentionHours } from '@/lib/config';
 import { sameOrigin, apiError, ApiError } from '@/lib/http';
-import { visualSchema } from '@/lib/schemas';
+import { gazeSchema } from '@/lib/report';
 import { reserveSession, failSession } from '@/lib/entitlement';
 import { storeRecording, deleteRecording } from '@/lib/storage';
 import { rateLimit } from '@/lib/rate-limit';
@@ -44,7 +44,7 @@ export async function POST(request: Request) {
     if (!formats[mime]) throw new ApiError(415, 'Use a WebM, MP4, WAV, OGG, or MP3 recording.');
     let visual: Prisma.InputJsonValue | undefined;
     if (form.get('visual'))
-      visual = visualSchema.parse(JSON.parse(String(form.get('visual')))) as Prisma.InputJsonValue;
+      visual = gazeSchema.parse(JSON.parse(String(form.get('visual')))) as Prisma.InputJsonValue;
     key = randomUUID() + '.' + formats[mime];
     const session = await reserveSession(user.id, {
       exerciseId: String(form.get('exerciseId')),

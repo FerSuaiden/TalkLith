@@ -153,8 +153,9 @@ export function Settings({
               the session or your account.
             </p>
             <p>
-              AI analysis sends audio and transcripts to OpenAI only after you agree. Provider-side
-              retention is governed by the provider’s terms.
+              Audio is transcribed and measured on Talklith’s server. Only transcripts are sent to the
+              AI provider for content feedback, and only after you agree. Provider-side retention is
+              governed by the provider’s terms.
             </p>
             <Link className="text-link" href="/privacy">
               Read the privacy notice

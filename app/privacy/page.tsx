@@ -21,25 +21,29 @@ export default function Privacy() {
         private storage and external AI processing.
       </p>
       <p>
-        Submitted audio is sent to OpenAI for transcription. Your transcript and exercise context
-        are sent to OpenAI for content feedback. The application requests that content responses are
-        not stored through the Responses API. This does not override provider retention, safety
-        monitoring, or contractual terms. Review{' '}
-        <a
-          href="https://developers.openai.com/api/docs/guides/your-data"
-          target="_blank"
-          rel="noreferrer"
-        >
+        Your audio is transcribed and measured on Talklith’s own server: speech recognition, voice
+        activity and pitch are computed by open-source models running in our processing worker, and
+        your audio is not sent to an AI provider. Only the transcript and the exercise context are sent
+        to the configured AI provider (Google Gemini or OpenAI) for content feedback. Provider-side
+        retention, safety monitoring and contractual terms are governed by that provider. Review{' '}
+        <a href="https://ai.google.dev/gemini-api/terms" target="_blank" rel="noreferrer">
+          the Gemini API terms
+        </a>{' '}
+        or{' '}
+        <a href="https://developers.openai.com/api/docs/guides/your-data" target="_blank" rel="noreferrer">
           OpenAI’s data documentation
         </a>{' '}
         before submitting sensitive information.
       </p>
-      <h2>Optional visual observations</h2>
+      <h2>Optional eye-contact estimate</h2>
       <p>
-        MediaPipe runs locally in your browser. It computes limited summaries of landmark visibility
-        and camera-relative movement. Summaries and the recording are uploaded only when you submit
-        your session. These observations do not infer emotion, honesty, personality, confidence,
-        intelligence, or employability.
+        When you choose to measure eye contact, MediaPipe Face Landmarker runs locally in your
+        browser. It compares your eye and head position with a short calibration taken while you look
+        at the camera, and produces only a summary: the share of time and the time ranges in which you
+        looked away or down. No face measurements, face geometry or images are sent for this purpose
+        or stored, and the estimate is never used to identify you. The summary and the recording are
+        uploaded only when you submit your session. These observations do not infer emotion, honesty,
+        personality, confidence, intelligence, or employability.
       </p>
       <h2>Retention and deletion</h2>
       <p>

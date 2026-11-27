@@ -5,7 +5,6 @@ import { sameOrigin, apiError, ApiError } from '@/lib/http';
 import { deleteRecording } from '@/lib/storage';
 import { isPro } from '@/lib/entitlement';
 import { reportForPlan } from '@/lib/report-access';
-import type { Report } from '@/lib/schemas';
 export async function GET(_: Request, { params }: { params: Promise<{ id: string }> }) {
   try {
     const user = await requireUser();
@@ -29,7 +28,7 @@ export async function GET(_: Request, { params }: { params: Promise<{ id: string
     return NextResponse.json(
       {
         ...session,
-        report: session.report ? reportForPlan(session.report as Report, isPro(user)) : null,
+        report: session.report ? reportForPlan(session.report, isPro(user)) : null,
       },
       { headers: { 'Cache-Control': 'private, no-store' } },
     );

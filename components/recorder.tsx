@@ -2,7 +2,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import type { PoseLandmarker } from '@mediapipe/tasks-vision';
+import type { FaceLandmarker } from '@mediapipe/tasks-vision';
 import {
   ArrowLeft,
   ArrowRight,
@@ -21,7 +21,7 @@ import {
 } from 'lucide-react';
 import type { Exercise } from '@/lib/exercises';
 import { MAX_BYTES, MAX_SECONDS } from '@/lib/config';
-import { summarizePose, type PoseFrame } from '@/analysis/visual';
+import { faceFeatures, summarizeGaze, type FaceSample } from '@/analysis/gaze';
 import { formatDuration } from './ui';
 type Stage = 'learn' | 'prepare' | 'ready' | 'countdown' | 'recording' | 'review' | 'uploading';
 export function Recorder({
@@ -38,7 +38,7 @@ export function Recorder({
   const [audioOnly, setAudioOnly] = useState(false);
   const [recordConsent, setRecordConsent] = useState(false);
   const [processConsent, setProcessConsent] = useState(false);
-  const [visualEnabled, setVisualEnabled] = useState(false);
+  const [visualEnabled, setVisualEnabled] = useState(true);
   const [visualStatus, setVisualStatus] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -55,8 +55,10 @@ export function Recorder({
   const chunks = useRef<Blob[]>([]);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const poseTimer = useRef<ReturnType<typeof setInterval> | null>(null);
-  const pose = useRef<PoseLandmarker | null>(null);
-  const frames = useRef<(PoseFrame | null)[]>([]);
+  const calibrationTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const pose = useRef<FaceLandmarker | null>(null);
+  const frames = useRef<FaceSample[]>([]);
+  const calibration = useRef<FaceSample[]>([]);
   const xhr = useRef<XMLHttpRequest | null>(null);
   const alive = useRef(true);
   const startTime = useRef(0);
@@ -68,6 +70,7 @@ export function Recorder({
       if (recorder.current?.state === 'recording') recorder.current.stop();
       if (timer.current) clearInterval(timer.current);
       if (poseTimer.current) clearInterval(poseTimer.current);
+      if (calibrationTimer.current) clearInterval(calibrationTimer.current);
       pose.current?.close();
       xhr.current?.abort();
     };
@@ -154,29 +157,29 @@ export function Recorder({
       }
       stream.current = media;
       if (visualEnabled && !audioOnly) {
-        setVisualStatus('Preparing visual observations…');
+        setVisualStatus('Preparing eye contact…');
         try {
-          const { FilesetResolver, PoseLandmarker } = await import('@mediapipe/tasks-vision');
+          const { FilesetResolver, FaceLandmarker } = await import('@mediapipe/tasks-vision');
           const vision = await FilesetResolver.forVisionTasks('/mediapipe/wasm');
-          const landmarker = await PoseLandmarker.createFromOptions(vision, {
+          const landmarker = await FaceLandmarker.createFromOptions(vision, {
             baseOptions: {
-              modelAssetPath: '/mediapipe/pose_landmarker_lite.task',
+              modelAssetPath: '/mediapipe/face_landmarker.task',
               delegate: 'CPU',
             },
             runningMode: 'VIDEO',
-            numPoses: 1,
-            minPoseDetectionConfidence: 0.7,
-            minTrackingConfidence: 0.7,
+            numFaces: 1,
+            minFaceDetectionConfidence: 0.6,
+            minTrackingConfidence: 0.6,
           });
           if (!alive.current) {
             landmarker.close();
             return;
           }
           pose.current = landmarker;
-          setVisualStatus('Visual observations ready');
+          setVisualStatus('Eye contact ready. Look at the camera during the countdown.');
         } catch {
           setVisualStatus(
-            'Visual observations unavailable. Audio and content analysis are still supported.',
+            'Eye contact unavailable in this browser. Voice and content feedback still work.',
           );
         }
       }
@@ -260,31 +263,9 @@ export function Recorder({
         setSeconds(Math.min(MAX_SECONDS, elapsed));
         if (elapsed >= MAX_SECONDS) stop();
       }, 200);
-      if (pose.current && preview.current) {
-        let lastTime = -1;
-        poseTimer.current = setInterval(() => {
-          const video = preview.current;
-          if (!video || video.readyState < 2 || video.currentTime === lastTime) return;
-          lastTime = video.currentTime;
-          try {
-            const result = pose.current!.detectForVideo(video, performance.now());
-            const p = result.landmarks[0];
-            frames.current.push(
-              p
-                ? {
-                    nose: p[0],
-                    leftShoulder: p[11],
-                    rightShoulder: p[12],
-                    leftWrist: p[15],
-                    rightWrist: p[16],
-                  }
-                : null,
-            );
-          } catch {
-            frames.current.push(null);
-          }
-        }, 500);
-      }
+      if (calibrationTimer.current) clearInterval(calibrationTimer.current);
+      if (pose.current && preview.current)
+        poseTimer.current = sampleFace((s) => frames.current.push(s), () => (Date.now() - startTime.current) / 1000);
     } catch {
       setStage('ready');
       setError(
@@ -292,10 +273,33 @@ export function Recorder({
       );
     }
   }
+  /** Samples face features every 250 ms from the live preview (eye contact; nothing leaves the device but a summary). */
+  function sampleFace(push: (s: FaceSample) => void, now: () => number) {
+    let lastTime = -1;
+    return setInterval(() => {
+      const video = preview.current;
+      if (!pose.current || !video || video.readyState < 2 || video.currentTime === lastTime) return;
+      lastTime = video.currentTime;
+      const t = now();
+      try {
+        const lm = pose.current.detectForVideo(video, performance.now()).faceLandmarks[0];
+        const f = lm ? faceFeatures(lm) : null;
+        push(f ? { t, detected: true, ...f } : { t, detected: false });
+      } catch {
+        push({ t, detected: false });
+      }
+    }, 250);
+  }
   useEffect(() => {
     if (stage !== 'countdown') return;
     const id = setInterval(() => setCount((c) => c - 1), 1000);
-    return () => clearInterval(id);
+    // calibration: the speaker looks at the camera during the countdown
+    calibration.current = [];
+    if (pose.current) calibrationTimer.current = sampleFace((s) => calibration.current.push(s), () => 0);
+    return () => {
+      clearInterval(id);
+      if (calibrationTimer.current) clearInterval(calibrationTimer.current);
+    };
   }, [stage]);
   useEffect(() => {
     if (stage === 'countdown' && count <= 0)
@@ -321,7 +325,8 @@ export function Recorder({
     form.append('exerciseId', exercise.id);
     form.append('audioOnly', String(audioOnly));
     form.append('consent', 'true');
-    if (frames.current.length) form.append('visual', JSON.stringify(summarizePose(frames.current)));
+    if (frames.current.length)
+      form.append('visual', JSON.stringify(summarizeGaze(calibration.current, frames.current)));
     const request = new XMLHttpRequest();
     xhr.current = request;
     request.open('POST', '/api/sessions');
@@ -426,8 +431,8 @@ export function Recorder({
                 </div>
                 {audioOnly && (
                   <p className="form-note">
-                    Audio-only practice includes speech and content feedback. Visual observations
-                    will be unavailable.
+                    Audio-only practice includes voice and content feedback. Eye contact
+                    will not be measured.
                   </p>
                 )}
                 {!audioOnly && (
@@ -438,10 +443,10 @@ export function Recorder({
                       onChange={(e) => setVisualEnabled(e.target.checked)}
                     />
                     <span>
-                      Add experimental visual observations
+                      Measure eye contact
                       <small>
-                        Landmark analysis runs locally on your device. It describes visible
-                        movement, without inferring emotion or personality.
+                        Runs on your device. Only a summary of when you looked away or down is
+                        sent; no face measurements are stored. No emotion or personality is inferred.
                       </small>
                     </span>
                   </label>
@@ -530,6 +535,7 @@ export function Recorder({
                 {stage === 'countdown' && (
                   <div className="countdown-overlay" role="status" aria-live="assertive">
                     {Math.max(1, count)}
+                    {pose.current && <small className="countdown-hint">Look at the camera</small>}
                   </div>
                 )}
                 {(stage === 'review' || stage === 'uploading') &&
@@ -670,9 +676,10 @@ export function Recorder({
                         <span>
                           I agree to private recording storage and external AI processing.
                           <small>
-                            Talklith will send my audio and transcript to OpenAI for analysis.
-                            Uploaded recordings expire within 24 hours. Feedback stays until I
-                            delete it. <Link href="/privacy">Read the privacy notice.</Link>
+                            Talklith transcribes and measures my audio on its own server and sends
+                            only the transcript to its AI provider (Google Gemini or OpenAI) for
+                            content feedback. Uploaded recordings expire within 24 hours. Feedback
+                            stays until I delete it. <Link href="/privacy">Read the privacy notice.</Link>
                           </small>
                         </span>
                       </label>

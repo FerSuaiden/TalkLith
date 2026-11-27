@@ -1,4 +1,4 @@
-import type { Report } from './schemas';
+import { isReportV2, type ReportV2 } from './report';
 export function practiceStats(
   sessions: { createdAt: Date; duration: number | null; report: unknown; exerciseId: string }[],
   now = new Date(),
@@ -23,14 +23,64 @@ export function practiceStats(
     days: days.size,
   };
 }
-export function comparison(current: Report, previous: Report | null) {
-  if (!previous || previous.version !== current.version) return null;
+export type AttemptMetric = { label: string; previous: number; current: number; unit: string; better: 'lower' | 'higher' | null };
+export type AttemptComparison = {
+  previousFocus: { key: string; title: string; source: 'content' | 'delivery' };
+  /** Did this attempt fix what the previous attempt's report asked you to work on? null when it cannot be judged. */
+  resolved: boolean | null;
+  metrics: AttemptMetric[];
+  checksPassed: { previous: number; current: number; total: number } | null;
+};
+
+const offCamera = (r: ReportV2) => (r.gaze && !r.gaze.reason ? r.gaze.awayShare + r.gaze.downShare : null);
+
+/** Compares a report with the previous attempt at the same exercise (both report 2.0). */
+export function comparison(current: ReportV2, previous: unknown): AttemptComparison | null {
+  if (!isReportV2(previous)) return null;
+  const c = current.delivery;
+  const p = previous.delivery;
+  const metrics: AttemptMetric[] = [
+    { label: 'Filler words', previous: p.fillersPerMin, current: c.fillersPerMin, unit: 'per min', better: 'lower' },
+    { label: 'Pace', previous: p.wpm, current: c.wpm, unit: 'wpm', better: null },
+  ];
+  if (p.pitchSd != null && c.pitchSd != null)
+    metrics.push({ label: 'Pitch variation', previous: p.pitchSd, current: c.pitchSd, unit: 'st', better: 'higher' });
+  const po = offCamera(previous);
+  const co = offCamera(current);
+  if (po != null && co != null)
+    metrics.push({ label: 'Eye contact', previous: Math.round((1 - po) * 100), current: Math.round((1 - co) * 100), unit: '%', better: 'higher' });
+  metrics.push({ label: 'Mid-sentence pauses', previous: p.hesitationCount, current: c.hesitationCount, unit: '', better: 'lower' });
+
+  const f = previous.focus;
+  let resolved: boolean | null = null;
+  if (f.source === 'content' && f.key !== 'polish') {
+    const check = current.content?.checks.find((k) => k.check === f.key);
+    resolved = check ? check.status !== 'fail' : null;
+  } else if (f.source === 'delivery' && f.metric) {
+    const now: Record<string, number | null> = {
+      fillersPerMin: c.fillersPerMin,
+      eyeContactShare: co == null ? null : Math.round((1 - co) * 100),
+      wpm: c.wpm,
+      pitchSd: c.pitchSd,
+      hesitationCount: c.hesitationCount,
+    };
+    const v = now[f.metric.name];
+    const was = f.metric.value;
+    if (v != null)
+      resolved =
+        f.metric.name === 'eyeContactShare' || f.metric.name === 'pitchSd'
+          ? v >= was * 1.15 || (f.metric.name === 'eyeContactShare' && v >= 80)
+          : f.metric.name === 'wpm'
+            ? v <= was * 0.92
+            : v <= was * 0.7 || (f.metric.name === 'fillersPerMin' && v < 3) || (f.metric.name === 'hesitationCount' && v <= 1);
+  }
+  const passed = (r: ReportV2) => r.content?.checks.filter((k) => k.status === 'pass').length ?? 0;
+  const applicable = (r: ReportV2) => r.content?.checks.filter((k) => k.status !== 'not_applicable').length ?? 0;
   return {
-    pace: current.audio.wordsPerMinute - previous.audio.wordsPerMinute,
-    fillers:
-      Math.round((current.audio.fillersPer100Words - previous.audio.fillersPer100Words) * 10) / 10,
-    structure: current.content?.rubric.find((r) => r.dimension === 'Structure')?.score ?? null,
-    previousStructure:
-      previous.content?.rubric.find((r) => r.dimension === 'Structure')?.score ?? null,
+    previousFocus: { key: f.key, title: f.title, source: f.source },
+    resolved,
+    metrics,
+    checksPassed:
+      current.content && previous.content ? { previous: passed(previous), current: passed(current), total: Math.max(applicable(current), 1) } : null,
   };
 }

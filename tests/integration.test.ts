@@ -5,13 +5,14 @@ import { mkdtemp, readFile, rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import path from 'node:path';
 import { PrismaClient } from '@prisma/client';
-const provider = vi.hoisted(() => ({ transcribe: vi.fn(), content: vi.fn() }));
-vi.mock('openai', () => ({
-  default: class {
-    audio = { transcriptions: { create: provider.transcribe } };
-    responses = { parse: provider.content };
-  },
-}));
+// provider boundaries: the Python audio extractor and the language model are mocked; ffmpeg and Postgres are real
+const provider = vi.hoisted(() => ({ features: vi.fn(), llm: vi.fn() }));
+vi.mock('@/analysis/audio-features', () => ({ extractAudioFeatures: provider.features }));
+vi.mock('@/lib/llm', () => ({ generateStructured: provider.llm }));
+function featuresFor(text: string, duration = 5) {
+  const words = text.split(' ').map((w, i) => ({ w, t0: 0.2 + i * 0.3, t1: 0.45 + i * 0.3, p: 0.9, filler: /^u[hm]+,?$/i.test(w) }));
+  return { version: 1, duration, words, speech: [[0.1, duration - 0.1]], pitch: null, timing: {}, engine: {} };
+}
 let db: PrismaClient;
 let userId: string;
 let secondUserId: string;
@@ -28,7 +29,7 @@ beforeAll(async () => {
   if (!url || !new URL(url).pathname.endsWith('_test'))
     throw new Error('Set TEST_DATABASE_URL to a dedicated database ending in _test.');
   process.env.DATABASE_URL = url;
-  process.env.OPENAI_API_KEY = 'test-only-mocked-provider';
+  process.env.GEMINI_API_KEY = 'test-only-mocked-provider';
   process.env.NEXTAUTH_URL = 'http://localhost:3000';
   db = (await import('@/lib/db')).db;
   const a = await db.user.create({
@@ -65,8 +66,8 @@ beforeEach(async () => {
   await db.session.deleteMany({ where: { userId: { in: [userId, secondUserId] } } });
   await db.usageBucket.deleteMany({ where: { userId: { in: [userId, secondUserId] } } });
   auth.id = userId;
-  provider.transcribe.mockReset();
-  provider.content.mockReset();
+  provider.features.mockReset();
+  provider.llm.mockReset();
 });
 afterAll(async () => {
   if (db) {
@@ -170,69 +171,57 @@ describe('pipeline using real media and a test-only mocked provider', () => {
     });
     return session;
   }
-  it('persists actual media metrics and validates provider evidence', async () => {
+  it('persists measured delivery, verified content evidence and the report version', async () => {
     const session = await queued();
-    const transcript =
-      'I led a product project and wrote the proposal. Our team delivered it on time.';
-    provider.transcribe.mockResolvedValue({ text: transcript });
-    provider.content.mockResolvedValue({
-      status: 'completed',
-      output_parsed: {
+    const transcript = 'I led a product project and wrote the proposal. Our team delivered it on time.';
+    provider.features.mockResolvedValue(featuresFor(transcript));
+    provider.llm
+      .mockResolvedValueOnce({
         summary: 'A clear example.',
-        rubric: [
-          {
-            dimension: 'Structure',
-            score: 3,
-            reason: 'A sequence is present.',
-            evidence: 'I led a product project',
-          },
+        checks: [
+          { check: 'personal_ownership', status: 'pass', evidence: 'I led a product project', note: 'Clear role.' },
+          { check: 'result_specific', status: 'fail', evidence: 'This never happened', note: 'Vague result.' },
         ],
+        top_fix: { check: 'result_specific', title: 'Quantify the result', what_to_change: 'Add a number.', why_it_matters: 'Proof.', drill: 'Say it again with a number.', rewrite: 'We delivered it on time, [number] days early.' },
+        fact_questions: ['How early did you deliver?'],
         strengths: [],
-        recommendations: [
-          {
-            title: 'Add context',
-            observation: 'You named a project.',
-            why: 'Context helps listeners.',
-            practice: 'Describe the project in one sentence.',
-            evidence: 'I led a product project',
-            alternative: null,
-          },
-          {
-            title: 'Invented',
-            observation: 'Ignored',
-            why: 'Ignored',
-            practice: 'Ignored',
-            evidence: 'This never happened',
-            alternative: null,
-          },
-        ],
-      },
-    });
+      })
+      .mockResolvedValueOnce({ unsupported_claims: [] });
     const { processSession } = await import('@/analysis/pipeline');
     await processSession(session.id);
     const saved = await db.session.findUniqueOrThrow({ where: { id: session.id } });
     expect(saved.status).toBe('completed');
+    expect(saved.analysisVersion).toBe('2.0');
     expect(saved.duration).toBeCloseTo(5, 1);
     const report = saved.report as unknown as {
-      audio: { wordCount: number };
-      content: { recommendations: unknown[] };
+      version: string;
+      delivery: { wordCount: number };
+      content: { checks: { check: string; evidence: string }[]; topFix: { rewriteKind: string } };
+      focus: { key: string };
     };
-    expect(report.audio.wordCount).toBe(15);
-    expect(report.content.recommendations).toHaveLength(1);
-    expect(provider.transcribe).toHaveBeenCalledOnce();
+    expect(report.version).toBe('2.0');
+    expect(report.delivery.wordCount).toBe(15);
+    expect(report.content.checks.find((c) => c.check === 'result_specific')?.evidence).toBe('');
+    expect(report.content.topFix.rewriteKind).toBe('your_answer_improved');
+    expect(report.focus.key).toBe('result_specific');
+    expect(provider.features).toHaveBeenCalledOnce();
   });
   it('returns the credit for partial content-provider failure without inventing feedback', async () => {
     const session = await queued();
-    provider.transcribe.mockResolvedValue({
-      text: 'This is a short practice response with an example.',
-    });
-    provider.content.mockRejectedValue(new Error('Provider unavailable'));
+    provider.features.mockResolvedValue(featuresFor('This is a short practice response with an example.'));
+    provider.llm.mockRejectedValue(new Error('Provider unavailable'));
     const { processSession } = await import('@/analysis/pipeline');
     await processSession(session.id);
     const saved = await db.session.findUniqueOrThrow({ where: { id: session.id } });
     expect(saved.status).toBe('partial');
     expect((saved.report as { content: unknown }).content).toBeNull();
     expect((await db.usageBucket.findFirstOrThrow({ where: { userId } })).used).toBe(0);
+  });
+  it('rejects a recording without enough recognizable speech', async () => {
+    const session = await queued();
+    provider.features.mockResolvedValue(featuresFor('Um, uh.'));
+    const { processSession } = await import('@/analysis/pipeline');
+    await expect(processSession(session.id)).rejects.toThrow('enough speech');
   });
 });
 
@@ -326,7 +315,7 @@ describe('independent worker and media retention', () => {
     const session = await reserveSession(userId, data);
     await db.session.update({ where: { id: session.id }, data: { status: 'queued' } });
     execFileSync('node_modules/.bin/tsx', ['scripts/worker.ts', '--once'], {
-      env: { ...process.env, OPENAI_API_KEY: '' },
+      env: { ...process.env, OPENAI_API_KEY: '', GEMINI_API_KEY: '' },
       timeout: 25000,
     });
     const saved = await db.session.findUniqueOrThrow({ where: { id: session.id } });
@@ -347,7 +336,7 @@ describe('independent worker and media retention', () => {
       data: { status: 'completed', report: { testOnly: true } },
     });
     execFileSync('node_modules/.bin/tsx', ['scripts/worker.ts', '--once'], {
-      env: { ...process.env, OPENAI_API_KEY: '' },
+      env: { ...process.env, OPENAI_API_KEY: '', GEMINI_API_KEY: '' },
       timeout: 25000,
     });
     const saved = await db.session.findUniqueOrThrow({ where: { id: session.id } });

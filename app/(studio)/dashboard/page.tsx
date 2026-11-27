@@ -17,8 +17,7 @@ import { db } from '@/lib/db';
 import { exercises, getExercise } from '@/lib/exercises';
 import { getUsage } from '@/lib/entitlement';
 import { practiceStats } from '@/lib/progress';
-import type { Report } from '@/lib/schemas';
-import { reportForPlan } from '@/lib/report-access';
+import { isReportV2 } from '@/lib/report';
 import { PageHeading, EmptyState, categoryIcons, formatDuration } from '@/components/ui';
 export const metadata = { title: 'Your practice' };
 export default async function Dashboard() {
@@ -31,10 +30,9 @@ export default async function Dashboard() {
   const stats = practiceStats(completed);
   const recommendation =
     exercises.find((e) => e.category === user.focus && (e.free || usage.pro)) || exercises[0];
-  const recentReport = completed[0]?.report as Report | null;
-  const focuses = recentReport
-    ? reportForPlan(recentReport, usage.pro).content?.recommendations || []
-    : [];
+  const recentReport = completed[0]?.report;
+  // the single focus from the latest report: what to work on in the next attempt
+  const focuses = isReportV2(recentReport) ? [{ title: recentReport.focus.title, practice: recentReport.focus.drill }] : [];
   return (
     <>
       <PageHeading

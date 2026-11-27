@@ -20,13 +20,14 @@ type Point = {
   date: string;
   pace: number;
   fillers: number;
-  structure: number | null;
+  pitch: number | null;
+  checks: number | null;
   version: string;
 };
 export function ProgressCharts({ points }: { points: Point[] }) {
   const [exerciseId, setExerciseId] = useState(points.at(-1)?.exerciseId || exercises[0].id);
   const [metric, setMetric] = useState('pace');
-  const filtered = points.filter((p) => p.exerciseId === exerciseId && p.version === '1.0');
+  const filtered = points.filter((p) => p.exerciseId === exerciseId && p.version === '2.0');
   const chartData = filtered.map((p, i) => ({
     ...p,
     attempt: 'Attempt ' + (i + 1),
@@ -46,7 +47,7 @@ export function ProgressCharts({ points }: { points: Point[] }) {
           </select>
         </label>
         <p>
-          Version 1.0 · Each point is a completed analysis.
+          Analysis 2.0 · Each point is a completed analysis.
           <br />
           Activity and performance are measured separately.
         </p>
@@ -59,8 +60,9 @@ export function ProgressCharts({ points }: { points: Point[] }) {
         <div className="chart-tabs">
           {[
             { id: 'pace', label: 'Speaking pace' },
-            { id: 'fillers', label: 'Fillers per 100 words' },
-            { id: 'structure', label: 'Structure rubric' },
+            { id: 'fillers', label: 'Filler words per minute' },
+            { id: 'pitch', label: 'Pitch variation' },
+            { id: 'checks', label: 'Content checks passed' },
           ].map((m) => (
             <button
               key={m.id}
@@ -90,8 +92,8 @@ export function ProgressCharts({ points }: { points: Point[] }) {
                     axisLine={false}
                     tickLine={false}
                     fontSize={11}
-                    domain={metric === 'structure' ? [1, 5] : ['auto', 'auto']}
-                    allowDecimals={metric !== 'structure'}
+                    domain={metric === 'checks' ? [0, 100] : ['auto', 'auto']}
+                    allowDecimals={metric !== 'checks'}
                     width={45}
                   />
                   <Tooltip
@@ -110,8 +112,10 @@ export function ProgressCharts({ points }: { points: Point[] }) {
                       metric === 'pace'
                         ? 'Words per minute'
                         : metric === 'fillers'
-                          ? 'Fillers per 100 words'
-                          : 'Structure (1–5)'
+                          ? 'Filler words per minute'
+                          : metric === 'pitch'
+                            ? 'Pitch variation (semitones)'
+                            : 'Checks passed (%)'
                     }
                     stroke="#a4c3b2"
                     strokeWidth={2}
@@ -125,8 +129,10 @@ export function ProgressCharts({ points }: { points: Point[] }) {
               {metric === 'pace'
                 ? 'There is no universal ideal speaking rate. Consider your audience, context, and whether your ideas were easy to follow.'
                 : metric === 'fillers'
-                  ? 'Counts depend on speech recognition and may miss fillers. Fewer fillers do not automatically mean clearer communication.'
-                  : 'Rubric scores are subjective coaching indicators on a 1–5 ordinal scale. Missing evidence appears as a gap, not a zero.'}
+                  ? 'Counted from a verbatim transcript that keeps "um" and "uh". A few may still be missed or misheard.'
+                  : metric === 'pitch'
+                    ? 'How much your voice moves around its own middle, in semitones. Compare it with your own attempts, not with other people.'
+                    : 'Share of applicable content checks that passed. Checks are coaching indicators with quoted evidence, not scores of you.'}
             </p>
           </>
         ) : (

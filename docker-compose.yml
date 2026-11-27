@@ -1,0 +1,40 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: talklith
+      POSTGRES_PASSWORD: talklith_local
+      POSTGRES_DB: talklith
+    ports: ['127.0.0.1:54329:5432']
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U talklith']
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  app:
+    build: .
+    profiles: [full]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://talklith:talklith_local@db:5432/talklith?schema=public
+      STORAGE_PATH: /app/.data/recordings
+    command: sh -c 'npx prisma migrate deploy && npx next start --hostname 0.0.0.0'
+    ports: ['127.0.0.1:3000:3000']
+    volumes: [recordings:/app/.data]
+    depends_on:
+      db: { condition: service_healthy }
+  worker:
+    build: .
+    profiles: [full]
+    env_file: .env
+    environment:
+      DATABASE_URL: postgresql://talklith:talklith_local@db:5432/talklith?schema=public
+      STORAGE_PATH: /app/.data/recordings
+    command: sh -c 'npx prisma migrate deploy && npm run worker'
+    volumes: [recordings:/app/.data]
+    depends_on:
+      db: { condition: service_healthy }
+volumes:
+  postgres_data:
+  recordings:

@@ -1,0 +1,208 @@
+'use client';
+import { useState } from 'react';
+import {
+  Area,
+  AreaChart,
+  CartesianGrid,
+  Line,
+  LineChart,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import { ChartNoAxesCombined } from 'lucide-react';
+import { exercises, getExercise } from '@/lib/exercises';
+import { EmptyState } from './ui';
+type Point = {
+  id: string;
+  exerciseId: string;
+  date: string;
+  pace: number;
+  fillers: number;
+  structure: number | null;
+  version: string;
+};
+export function ProgressCharts({ points }: { points: Point[] }) {
+  const [exerciseId, setExerciseId] = useState(points.at(-1)?.exerciseId || exercises[0].id);
+  const [metric, setMetric] = useState('pace');
+  const filtered = points.filter((p) => p.exerciseId === exerciseId && p.version === '1.0');
+  const chartData = filtered.map((p, i) => ({
+    ...p,
+    attempt: 'Attempt ' + (i + 1),
+    dateLabel: new Date(p.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric' }),
+  }));
+  return (
+    <>
+      <div className="progress-filters">
+        <label>
+          Compare the same exercise
+          <select value={exerciseId} onChange={(e) => setExerciseId(e.target.value)}>
+            {exercises.map((e) => (
+              <option key={e.id} value={e.id}>
+                {e.title}
+              </option>
+            ))}
+          </select>
+        </label>
+        <p>
+          Version 1.0 · Each point is a completed analysis.
+          <br />
+          Activity and performance are measured separately.
+        </p>
+      </div>
+      <section className="panel trend-panel">
+        <div className="panel-heading">
+          <h2>{getExercise(exerciseId)?.title}</h2>
+          <span className="tag">{filtered.length} ATTEMPTS</span>
+        </div>
+        <div className="chart-tabs">
+          {[
+            { id: 'pace', label: 'Speaking pace' },
+            { id: 'fillers', label: 'Fillers per 100 words' },
+            { id: 'structure', label: 'Structure rubric' },
+          ].map((m) => (
+            <button
+              key={m.id}
+              onClick={() => setMetric(m.id)}
+              className={metric === m.id ? 'active' : ''}
+            >
+              {m.label}
+            </button>
+          ))}
+        </div>
+        {filtered.length >= 2 ? (
+          <>
+            <div className="chart-container">
+              <ResponsiveContainer width="100%" height={280}>
+                <LineChart data={chartData} margin={{ left: 0, right: 24, top: 15, bottom: 10 }}>
+                  <CartesianGrid stroke="#252c33" strokeDasharray="3 5" vertical={false} />
+                  <XAxis
+                    dataKey="attempt"
+                    stroke="#7e8894"
+                    axisLine={false}
+                    tickLine={false}
+                    fontSize={11}
+                    dy={10}
+                  />
+                  <YAxis
+                    stroke="#7e8894"
+                    axisLine={false}
+                    tickLine={false}
+                    fontSize={11}
+                    domain={metric === 'structure' ? [1, 5] : ['auto', 'auto']}
+                    allowDecimals={metric !== 'structure'}
+                    width={45}
+                  />
+                  <Tooltip
+                    contentStyle={{
+                      background: '#181d23',
+                      border: '1px solid #343d46',
+                      borderRadius: 6,
+                      fontSize: 12,
+                    }}
+                    labelStyle={{ color: '#f2f3f5' }}
+                  />
+                  <Line
+                    type="linear"
+                    dataKey={metric}
+                    name={
+                      metric === 'pace'
+                        ? 'Words per minute'
+                        : metric === 'fillers'
+                          ? 'Fillers per 100 words'
+                          : 'Structure (1–5)'
+                    }
+                    stroke="#a4c3b2"
+                    strokeWidth={2}
+                    dot={{ r: 4, fill: '#a4c3b2', stroke: '#11151a', strokeWidth: 2 }}
+                    connectNulls={false}
+                  />
+                </LineChart>
+              </ResponsiveContainer>
+            </div>
+            <p className="chart-note">
+              {metric === 'pace'
+                ? 'There is no universal ideal speaking rate. Consider your audience, context, and whether your ideas were easy to follow.'
+                : metric === 'fillers'
+                  ? 'Counts depend on speech recognition and may miss fillers. Fewer fillers do not automatically mean clearer communication.'
+                  : 'Rubric scores are subjective coaching indicators on a 1–5 ordinal scale. Missing evidence appears as a gap, not a zero.'}
+            </p>
+          </>
+        ) : (
+          <EmptyState
+            title="Give your progress a second point."
+            description="Complete at least two analyses of the same exercise to compare consistent measurements. Your practice activity is already counted above."
+            href={'/practice/' + exerciseId}
+            label="Practice this exercise"
+            icon={ChartNoAxesCombined}
+          />
+        )}
+      </section>
+      <section className="panel activity-chart">
+        <div className="panel-heading">
+          <h2>Practice activity</h2>
+          <span className="quiet-note">Completed analyses by day (UTC)</span>
+        </div>
+        {points.length ? (
+          <Activity points={points} />
+        ) : (
+          <EmptyState
+            title="A habit starts with one session."
+            description="This chart will show how often you practice. Frequency alone does not demonstrate improved performance."
+          />
+        )}
+      </section>
+    </>
+  );
+}
+function Activity({ points }: { points: Point[] }) {
+  const counts = new Map<string, number>();
+  for (const p of points) {
+    const date = p.date.slice(0, 10);
+    counts.set(date, (counts.get(date) || 0) + 1);
+  }
+  const data = Array.from({ length: 14 }, (_, i) => {
+    const d = new Date();
+    d.setUTCDate(d.getUTCDate() - (13 - i));
+    const date = d.toISOString().slice(0, 10);
+    return {
+      date: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' }),
+      sessions: counts.get(date) || 0,
+    };
+  });
+  return (
+    <div className="chart-container">
+      <ResponsiveContainer width="100%" height={220}>
+        <AreaChart data={data} margin={{ right: 24, top: 20 }}>
+          <CartesianGrid stroke="#252c33" strokeDasharray="3 5" vertical={false} />
+          <XAxis dataKey="date" stroke="#7e8894" fontSize={11} tickLine={false} axisLine={false} />
+          <YAxis
+            allowDecimals={false}
+            stroke="#7e8894"
+            fontSize={11}
+            tickLine={false}
+            axisLine={false}
+            width={35}
+          />
+          <Tooltip
+            contentStyle={{
+              background: '#181d23',
+              border: '1px solid #343d46',
+              borderRadius: 6,
+              fontSize: 12,
+            }}
+          />
+          <Area
+            type="linear"
+            dataKey="sessions"
+            stroke="#a4c3b2"
+            fill="#a4c3b2"
+            fillOpacity={0.08}
+            strokeWidth={2}
+          />
+        </AreaChart>
+      </ResponsiveContainer>
+    </div>
+  );
+}

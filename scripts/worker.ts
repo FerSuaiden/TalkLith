@@ -1,0 +1,101 @@
+import { RecordingError } from '../analysis/errors';
+import 'dotenv/config';
+import { db } from '../lib/db';
+import { failSession } from '../lib/entitlement';
+import { deleteRecording } from '../lib/storage';
+import { processSession } from '../analysis/pipeline';
+let stopping = false;
+const once = process.argv.includes('--once');
+process.on('SIGINT', () => {
+  stopping = true;
+});
+process.on('SIGTERM', () => {
+  stopping = true;
+});
+async function cleanup() {
+  const stale = await db.session.findMany({
+    where: {
+      OR: [
+        { status: 'processing', leaseAt: { lt: new Date(Date.now() - 15 * 60000) } },
+        { status: 'uploading', createdAt: { lt: new Date(Date.now() - 15 * 60000) } },
+      ],
+    },
+  });
+  for (const session of stale)
+    await failSession(
+      session.id,
+      'Processing was interrupted. Your analysis credit was returned. Please try again.',
+    );
+  const expired = await db.session.findMany({
+    where: {
+      expiresAt: { lt: new Date() },
+      storageKey: { not: null },
+      status: { notIn: ['processing', 'uploading'] },
+    },
+  });
+  for (const session of expired) {
+    try {
+      await deleteRecording(session.storageKey!);
+      await db.session.update({ where: { id: session.id }, data: { storageKey: null } });
+    } catch {
+      console.error('Recording retention cleanup failed:', session.id);
+    }
+  }
+  await db.rateLimit.deleteMany({ where: { resetAt: { lt: new Date(Date.now() - 3600000) } } });
+}
+async function main() {
+  console.log('Talklith worker started.');
+  let cleaned = 0;
+  while (!stopping) {
+    try {
+      if (Date.now() - cleaned > 60000) {
+        await cleanup();
+        cleaned = Date.now();
+      }
+      const next = await db.session.findFirst({
+        where: { status: 'queued' },
+        orderBy: { createdAt: 'asc' },
+      });
+      if (!next) {
+        if (once) break;
+        await new Promise((r) => setTimeout(r, 1500));
+        continue;
+      }
+      const claim = await db.session.updateMany({
+        where: { id: next.id, status: 'queued' },
+        data: { status: 'processing', stage: 'Starting analysis', leaseAt: new Date() },
+      });
+      if (!claim.count) continue;
+      try {
+        await processSession(next.id);
+      } catch (error) {
+        const message =
+          error instanceof RecordingError
+            ? error.message
+            : 'We couldn’t finish this analysis. Your credit was returned. Please check your recording or try again later.';
+        await failSession(next.id, message);
+        if (next.storageKey) {
+          await deleteRecording(next.storageKey);
+          await db.session.updateMany({
+            where: { id: next.id, status: 'failed' },
+            data: { storageKey: null },
+          });
+        }
+        console.error(
+          'Analysis failed:',
+          next.id,
+          error instanceof Error ? error.name : 'UnknownError',
+        );
+      }
+      if (once) break;
+    } catch {
+      console.error('Worker connection failed. Retrying shortly.');
+      await new Promise((r) => setTimeout(r, 5000));
+    }
+  }
+  await db.$disconnect();
+}
+main().catch(() => {
+  console.error('Worker stopped unexpectedly.');
+  process.exitCode = 1;
+});

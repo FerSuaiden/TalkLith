@@ -1,0 +1,70 @@
+generator client {
+  provider = "prisma-client-js"
+}
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+model User {
+  id                 String   @id @default(cuid())
+  email              String   @unique
+  name               String
+  passwordHash       String
+  weeklyGoal         Int      @default(3)
+  focus              String   @default("Job Interviews")
+  stripeCustomerId   String?  @unique
+  subscriptionId     String?  @unique
+  subscriptionStatus String   @default("free")
+  periodStart        DateTime?
+  periodEnd          DateTime?
+  cancelAtPeriodEnd  Boolean  @default(false)
+  createdAt          DateTime @default(now())
+  sessions           Session[]
+  usage              UsageBucket[]
+}
+model Session {
+  id              String    @id @default(cuid())
+  userId          String
+  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exerciseId      String
+  status          String    @default("uploading")
+  stage           String    @default("Waiting for upload")
+  storageKey      String?
+  mimeType        String
+  audioOnly       Boolean   @default(false)
+  duration        Float?
+  visual          Json?
+  report          Json?
+  error           String?
+  analysisVersion String    @default("1.0")
+  usageBucketId   String
+  usageBucket     UsageBucket @relation(fields: [usageBucketId], references: [id])
+  reserved        Boolean   @default(true)
+  consentAt       DateTime  @default(now())
+  expiresAt       DateTime
+  createdAt       DateTime  @default(now())
+  completedAt     DateTime?
+  leaseAt         DateTime?
+  @@index([userId, createdAt])
+  @@index([status, createdAt])
+  @@index([expiresAt])
+}
+model UsageBucket {
+  id        String @id @default(cuid())
+  userId    String
+  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  period    String
+  used      Int @default(0)
+  sessions  Session[]
+  @@unique([userId, period])
+}
+model RateLimit {
+  key       String @id
+  count     Int @default(1)
+  resetAt   DateTime
+  @@index([resetAt])
+}
+model BillingEvent {
+  id        String @id
+  createdAt DateTime @default(now())
+}

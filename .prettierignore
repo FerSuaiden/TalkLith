@@ -1,0 +1,13 @@
+node_modules
+.next
+public/mediapipe
+package-lock.json
+prisma/migrations
+playwright-report
+test-results
+.env
+.data
+
+public/licenses
+
+next-env.d.ts

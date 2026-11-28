@@ -97,8 +97,23 @@ export type Coach = {
   personalRewrite: { answers: string[]; rewrite: string; createdAt: string } | null;
 };
 
+/** Read & explain feedback: comprehension checked against the known source. */
+export type ExplainFeedback = {
+  summary: string;
+  mainIdea: { status: 'captured' | 'partial' | 'missed'; evidence: string; note: string };
+  keyPoints: { id: string; point: string; status: 'covered' | 'partial' | 'missed'; evidence: string }[];
+  inaccuracies: { said: string; issue: string; sourceQuote: string }[];
+  checks: { check: string; label: string; status: 'pass' | 'fail'; evidence: string; note: string }[];
+  topFix: { check: string; title: string; whatToChange: string; whyItMatters: string; drill: string };
+  strengths: { title: string; evidence: string }[];
+};
+
 export type ReportV2 = {
   version: '2.0';
+  /** 'explanation' for Read & explain sessions (optional for reports written before the mode existed). */
+  kind?: 'response' | 'explanation';
+  briefing?: { id: string; title: string; audience: string; sourceUrl: string; license: string } | null;
+  explain?: ExplainFeedback | null;
   transcript: string;
   words: Word[];
   delivery: Delivery;

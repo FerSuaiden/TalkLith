@@ -53,7 +53,20 @@ export function comparison(current: ReportV2, previous: unknown): AttemptCompari
 
   const f = previous.focus;
   let resolved: boolean | null = null;
-  if (f.source === 'content' && f.key !== 'polish') {
+  const covered = (r: ReportV2) => (r.explain ? r.explain.keyPoints.filter((k) => k.status === 'covered').length : 0);
+  if (f.source === 'content' && f.key.startsWith('explain_')) {
+    const e = current.explain;
+    const check = f.key.slice('explain_'.length);
+    if (e)
+      resolved =
+        check === 'accuracy'
+          ? e.inaccuracies.length === 0
+          : check === 'main_idea'
+            ? e.mainIdea.status === 'captured'
+            : check === 'coverage'
+              ? covered(current) * 2 >= e.keyPoints.length
+              : (e.checks.find((k) => k.check === check)?.status ?? null) === 'pass';
+  } else if (f.source === 'content' && f.key !== 'polish') {
     const check = current.content?.checks.find((k) => k.check === f.key);
     resolved = check ? check.status !== 'fail' : null;
   } else if (f.source === 'delivery' && f.metric) {
@@ -74,6 +87,8 @@ export function comparison(current: ReportV2, previous: unknown): AttemptCompari
             ? v <= was * 0.92
             : v <= was * 0.7 || (f.metric.name === 'fillersPerMin' && v < 3) || (f.metric.name === 'hesitationCount' && v <= 1);
   }
+  if (current.explain && previous.explain)
+    metrics.push({ label: 'Key ideas covered', previous: covered(previous), current: covered(current), unit: 'of ' + current.explain.keyPoints.length, better: 'higher' });
   const passed = (r: ReportV2) => r.content?.checks.filter((k) => k.status === 'pass').length ?? 0;
   const applicable = (r: ReportV2) => r.content?.checks.filter((k) => k.status !== 'not_applicable').length ?? 0;
   return {

@@ -6,11 +6,13 @@ import { analysisReady } from '@/lib/config';
 import { Recorder } from '@/components/recorder';
 import { db } from '@/lib/db';
 import { isReportV2 } from '@/lib/report';
+import { EXPLAIN_EXERCISE_ID } from '@/lib/briefings';
 export const metadata = { title: 'Your practice session' };
 export default async function ExercisePage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
   const exercise = getExercise(id);
   if (!exercise) notFound();
+  if (exercise.id === EXPLAIN_EXERCISE_ID) redirect('/explain');
   const user = await requirePageUser();
   const usage = await getUsage(user);
   if (!exercise.free && !usage.pro) redirect('/settings');

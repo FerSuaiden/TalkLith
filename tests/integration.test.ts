@@ -217,6 +217,31 @@ describe('pipeline using real media and a test-only mocked provider', () => {
     expect((saved.report as { content: unknown }).content).toBeNull();
     expect((await db.usageBucket.findFirstOrThrow({ where: { userId } })).used).toBe(0);
   });
+  it('checks a Read & explain session against its source and focuses on the inaccuracy', async () => {
+    const session = await queued();
+    await db.session.update({ where: { id: session.id }, data: { exerciseId: 'read-and-explain', briefing: { id: 'base-rate-fallacy', audience: 'kid' } } });
+    const transcript = 'The base rate fallacy was discovered by Einstein. People ignore how common something is when they judge a test.';
+    provider.features.mockResolvedValue(featuresFor(transcript, 8));
+    provider.llm.mockResolvedValueOnce({
+      summary: 'One invented fact.',
+      main_idea: { status: 'captured', evidence: 'People ignore how common something is', note: 'Clear.' },
+      key_points: [],
+      inaccuracies: [{ said: 'The base rate fallacy was discovered by Einstein.', issue: 'Not in the article.', source_quote: '' }],
+      checks: [],
+      top_fix: { check: 'accuracy', title: 'Stick to the article', what_to_change: 'Drop claims the article does not make.', why_it_matters: 'Accuracy first.', drill: 'Explain it again using only the article.' },
+      strengths: [],
+    });
+    const { processSession } = await import('@/analysis/pipeline');
+    await processSession(session.id);
+    const saved = await db.session.findUniqueOrThrow({ where: { id: session.id } });
+    const report = saved.report as unknown as { kind: string; briefing: { id: string; audience: string }; explain: { inaccuracies: unknown[] }; content: unknown; focus: { key: string } };
+    expect(saved.status).toBe('completed');
+    expect(report.kind).toBe('explanation');
+    expect(report.briefing).toMatchObject({ id: 'base-rate-fallacy', audience: 'kid' });
+    expect(report.explain.inaccuracies).toHaveLength(1);
+    expect(report.content).toBeNull();
+    expect(report.focus.key).toBe('explain_accuracy');
+  });
   it('rejects a recording without enough recognizable speech', async () => {
     const session = await queued();
     provider.features.mockResolvedValue(featuresFor('Um, uh.'));
@@ -247,6 +272,24 @@ describe('upload consent and durable queue', () => {
     expect((await POST(await uploadRequest(false))).status).toBe(400);
     expect(await db.session.count({ where: { userId } })).toBe(0);
     expect(await db.usageBucket.count({ where: { userId } })).toBe(0);
+  });
+  it('requires a valid reading and listener for Read & explain uploads', async () => {
+    const { POST } = await import('@/app/api/sessions/route');
+    const make = async (fields: Record<string, string>) => {
+      const recording = await readFile(path.join(dir, 'input.wav'));
+      const form = new FormData();
+      form.append('recording', new File([recording], 'recording.wav', { type: 'audio/wav' }));
+      form.append('exerciseId', 'read-and-explain');
+      form.append('audioOnly', 'true');
+      form.append('consent', 'true');
+      for (const [k, v] of Object.entries(fields)) form.append(k, v);
+      return new Request('http://localhost:3000/api/sessions', { method: 'POST', headers: { origin: 'http://localhost:3000', 'content-length': String(recording.length + 2048) }, body: form });
+    };
+    expect((await POST(await make({ briefingId: 'not-a-topic', audience: 'kid' }))).status).toBe(400);
+    const ok = await POST(await make({ briefingId: 'network-effect', audience: 'manager' }));
+    expect(ok.status).toBe(202);
+    const { id } = await ok.json();
+    expect((await db.session.findUniqueOrThrow({ where: { id } })).briefing).toEqual({ id: 'network-effect', audience: 'manager' });
   });
   it('stores a real file before making its job available to the worker', async () => {
     const { POST } = await import('@/app/api/sessions/route');

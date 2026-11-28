@@ -3,6 +3,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
 import {
+  Shuffle,
   AudioLines,
   BookOpen,
   ChartNoAxesCombined,
@@ -20,6 +21,7 @@ import { Brand } from './brand';
 const links = [
   { href: '/dashboard', label: 'Overview', icon: LayoutGrid },
   { href: '/practice', label: 'Practice studio', icon: AudioLines },
+  { href: '/explain', label: 'Read & explain', icon: Shuffle },
   { href: '/programs', label: 'Training programs', icon: BookOpen },
   { href: '/history', label: 'Session history', icon: History },
   { href: '/progress', label: 'Your progress', icon: ChartNoAxesCombined },

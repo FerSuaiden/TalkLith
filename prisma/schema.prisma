@@ -34,6 +34,8 @@ model Session {
   audioOnly       Boolean   @default(false)
   duration        Float?
   visual          Json?
+  /// Read & explain: { id, audience } of the reading the speaker explained
+  briefing        Json?
   report          Json?
   error           String?
   analysisVersion String    @default("1.0")

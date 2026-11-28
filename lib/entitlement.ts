@@ -37,6 +37,7 @@ export async function reserveSession(
     mimeType: string;
     audioOnly: boolean;
     visual?: Prisma.InputJsonValue;
+    briefing?: Prisma.InputJsonValue;
     expiresAt: Date;
     storageKey: string;
   },

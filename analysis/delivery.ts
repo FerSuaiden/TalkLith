@@ -1,5 +1,5 @@
 import type { AudioFeatures } from './audio-features';
-import type { Baseline, Coach, Delivery, Focus, GazeSummary, Moment, Pause, Word } from '@/lib/report';
+import type { Baseline, Coach, Delivery, ExplainFeedback, Focus, GazeSummary, Moment, Pause, Word } from '@/lib/report';
 
 /**
  * Delivery measurements and feedback rules. Every threshold is relative to the speaker (their own recording or
@@ -187,18 +187,30 @@ export const DELIVERY_FOCUS: Record<string, { title: string; why: string; drill:
   },
 };
 
-/** One focus for the next attempt: important content gaps first, then the clearest delivery issue, then polish. */
-export function chooseFocus(content: Coach | null, d: Delivery, gaze: GazeSummary | null): Focus {
-  const contentFocus = (): Focus | null =>
-    content && content.topFix.check !== 'polish'
-      ? { source: 'content', key: content.topFix.check, title: content.topFix.title, why: content.topFix.whyItMatters, drill: content.topFix.drill, metric: null }
-      : null;
-  const c = contentFocus();
-  if (c && HIGH_PRIORITY_CHECKS.has(c.key)) return c;
+/** The content side of the focus decision, from either feedback type. `high` marks gaps that outrank delivery. */
+export type ContentFix = { key: string; title: string; why: string; drill: string; high: boolean };
+
+export function coachFix(content: Coach | null): ContentFix | null {
+  if (!content) return null;
+  const t = content.topFix;
+  if (t.check !== 'polish' && HIGH_PRIORITY_CHECKS.has(t.check)) return { key: t.check, title: t.title, why: t.whyItMatters, drill: t.drill, high: true };
   // the model's fix did not target a failed high-priority check: build the focus from that check instead
-  const missed = content?.checks.find((k) => k.status === 'fail' && HIGH_PRIORITY_CHECKS.has(k.check) && k.check !== content.topFix.check);
-  if (missed)
-    return { source: 'content', key: missed.check, title: missed.label, why: missed.note, drill: `Answer again and focus only on this: ${missed.label.toLowerCase()}.`, metric: null };
+  const missed = content.checks.find((k) => k.status === 'fail' && HIGH_PRIORITY_CHECKS.has(k.check) && k.check !== t.check);
+  if (missed) return { key: missed.check, title: missed.label, why: missed.note, drill: `Answer again and focus only on this: ${missed.label.toLowerCase()}.`, high: true };
+  return { key: t.check, title: t.title, why: t.whyItMatters, drill: t.drill, high: false };
+}
+
+const EXPLAIN_HIGH = new Set(['accuracy', 'main_idea', 'coverage']);
+export function explainFix(e: ExplainFeedback | null): ContentFix | null {
+  if (!e) return null;
+  const t = e.topFix;
+  return { key: 'explain_' + t.check, title: t.title, why: t.whyItMatters, drill: t.drill, high: EXPLAIN_HIGH.has(t.check) };
+}
+
+/** One focus for the next attempt: important content gaps first, then the clearest delivery issue, then polish. */
+export function chooseFocus(fix: ContentFix | null, d: Delivery, gaze: GazeSummary | null): Focus {
+  const asFocus = (f: ContentFix): Focus => ({ source: 'content', key: f.key, title: f.title, why: f.why, drill: f.drill, metric: null });
+  if (fix?.high) return asFocus(fix);
   const offCamera = gaze && !gaze.reason ? gaze.awayShare + gaze.downShare : 0;
   const pausesPerMin = d.pauses.length / (d.duration / 60);
   const candidates: { key: keyof typeof DELIVERY_FOCUS; metric: Focus['metric']; hit: boolean }[] = [
@@ -210,7 +222,6 @@ export function chooseFocus(content: Coach | null, d: Delivery, gaze: GazeSummar
   ];
   const hit = candidates.find((x) => x.hit);
   if (hit) return { source: 'delivery', key: hit.key, ...DELIVERY_FOCUS[hit.key], metric: hit.metric };
-  if (c) return c;
-  if (content) return { source: 'content', key: 'polish', title: content.topFix.title, why: content.topFix.whyItMatters, drill: content.topFix.drill, metric: null };
+  if (fix) return { ...asFocus(fix), key: fix.key.endsWith('polish') ? 'polish' : fix.key };
   return { source: 'delivery', key: 'polish', title: 'Keep this delivery and practice again', why: 'No clear delivery issue stood out in this recording.', drill: 'Try a harder exercise or answer the same question in 20% less time.', metric: null };
 }

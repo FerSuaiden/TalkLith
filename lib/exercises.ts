@@ -210,5 +210,26 @@ export const exercises: Exercise[] = [
     framework: 'Context → Request → Timing',
     nextId: 'tell-your-story',
   },
+  {
+    // Read & explain: the prompt is built from a real reading (lib/briefings.ts); practiced at /explain
+    id: 'read-and-explain',
+    title: 'Read & explain',
+    category: 'Explaining Complex Topics',
+    level: 'Intermediate',
+    seconds: 120,
+    free: true,
+    prompt: 'Explain the topic you just read, without notes, to the listener you were given.',
+    intro:
+      'Read a real article for five minutes, then explain it from memory. It trains you to understand fast, find the main idea, and make it clear under time pressure.',
+    concepts: [
+      'Open with what it is, in one sentence.',
+      'Give the two or three ideas that matter most, in a logical order.',
+      'Use one example or analogy, and end with why it matters.',
+    ],
+    example:
+      '“Survivorship bias is when we only look at the winners and forget the ones that failed. For example…”',
+    framework: 'What it is → How it works → Why it matters',
+    nextId: 'read-and-explain',
+  },
 ];
 export const getExercise = (id: string) => exercises.find((e) => e.id === id);

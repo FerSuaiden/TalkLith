@@ -6682,3 +6682,242 @@ button {
   font-size: 0.88rem;
   line-height: 1.5;
 }
+
+/* ---------- Read & explain ---------- */
+.explain-hero {
+  max-width: 860px;
+  margin: 24px auto 0;
+  text-align: center;
+}
+.explain-heading {
+  margin: 10px 0 12px;
+  font-size: clamp(1.9rem, 3.4vw, 2.7rem);
+  line-height: 1.15;
+}
+.explain-lede {
+  max-width: 640px;
+  margin: 0 auto 26px;
+  color: #b8c0c8;
+  line-height: 1.6;
+}
+.explain-tracks {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  padding: 5px;
+  border: 1px solid #2b333b;
+  border-radius: 999px;
+  background: rgba(17, 21, 26, 0.6);
+}
+.explain-tracks button {
+  padding: 8px 15px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: #aab3bc;
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.explain-tracks button.active {
+  background: #a4c3b2;
+  color: #0e1512;
+}
+.explain-topic {
+  margin: 54px 0 18px;
+  min-height: 170px;
+}
+.explain-topic-label {
+  display: block;
+  margin-bottom: 12px;
+  color: #a4c3b2;
+  font-size: 0.72rem;
+  letter-spacing: 0.22em;
+}
+.explain-topic h2 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-size: clamp(2.4rem, 6vw, 4.6rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+}
+.explain-topic.spinning h2 {
+  opacity: 0.55;
+  filter: blur(0.6px);
+}
+.explain-topic.landed h2 {
+  animation: explain-land 380ms ease-out;
+}
+@keyframes explain-land {
+  from {
+    transform: translateY(10px);
+    opacity: 0.3;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+.explain-kicker {
+  margin: 14px 0 0;
+  color: #c7ced6;
+  font-size: 1.05rem;
+}
+.explain-audience {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 26px;
+  color: #aab3bc;
+}
+.explain-audience select {
+  padding: 6px 10px;
+  border: 1px solid #343d46;
+  border-radius: 6px;
+  background: #11151a;
+  color: inherit;
+  font: inherit;
+}
+.explain-actions {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.explain-footnote {
+  margin-top: 40px;
+}
+.reading-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 40px;
+  align-items: start;
+}
+.reading-article {
+  max-width: 720px;
+}
+.reading-article h1 {
+  margin: 8px 0 22px;
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+}
+.reading-article h2 {
+  margin: 28px 0 10px;
+  font-size: 1.2rem;
+}
+.reading-article p {
+  margin: 0 0 16px;
+  color: #dfe4e8;
+  font-size: 1.06rem;
+  line-height: 1.78;
+}
+.reading-source {
+  display: flex;
+  gap: 8px;
+  margin-top: 30px;
+  padding-top: 16px;
+  border-top: 1px solid #2b333b;
+  color: #8c96a0;
+  font-size: 0.8rem;
+  line-height: 1.5;
+}
+.reading-source a {
+  color: #a4c3b2;
+}
+.reading-aside {
+  position: sticky;
+  top: 24px;
+  display: grid;
+  gap: 14px;
+}
+.reading-timer,
+.reading-tip {
+  padding: 20px;
+  border: 1px solid #2b333b;
+  border-radius: 10px;
+  background: #101419;
+}
+.reading-timer strong {
+  display: block;
+  margin: 8px 0 12px;
+  font-family: var(--font-mono, monospace);
+  font-size: 2.6rem;
+  font-weight: 400;
+}
+.reading-progress {
+  height: 4px;
+  margin-bottom: 14px;
+  border-radius: 4px;
+  background: #222a31;
+  overflow: hidden;
+}
+.reading-progress i {
+  display: block;
+  height: 100%;
+  background: #a4c3b2;
+  transition: width 1s linear;
+}
+.reading-timer p,
+.reading-tip p {
+  margin: 0 0 14px;
+  color: #aab3bc;
+  font-size: 0.88rem;
+  line-height: 1.5;
+}
+.reading-timer .button {
+  width: 100%;
+  justify-content: center;
+}
+.main-idea {
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border-radius: 8px;
+  border: 1px solid #2b333b;
+}
+.main-idea.captured {
+  border-color: rgba(124, 200, 150, 0.4);
+}
+.main-idea.missed {
+  border-color: rgba(230, 160, 138, 0.45);
+}
+.main-idea p {
+  margin: 6px 0;
+}
+.key-points li > div > span {
+  display: block;
+}
+.inaccuracies {
+  margin: 18px 0;
+}
+.inaccuracy {
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  border-left: 3px solid #e6a08a;
+  border-radius: 4px;
+  background: rgba(230, 160, 138, 0.07);
+}
+.inaccuracy p {
+  margin: 4px 0;
+  line-height: 1.5;
+}
+.retry-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+@media (max-width: 960px) {
+  .reading-layout {
+    grid-template-columns: 1fr;
+  }
+  .reading-aside {
+    position: static;
+    order: -1;
+  }
+}
+.explain-audience span {
+  white-space: nowrap;
+}
+.reread-link {
+  margin: 14px 0 0;
+}

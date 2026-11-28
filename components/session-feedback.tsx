@@ -24,7 +24,13 @@ import {
   X,
 } from 'lucide-react';
 import type { Exercise } from '@/lib/exercises';
-import { isReportV2, type Coach, type Moment, type ReportV2 } from '@/lib/report';
+import {
+  isReportV2,
+  type Coach,
+  type ExplainFeedback,
+  type Moment,
+  type ReportV2,
+} from '@/lib/report';
 import { comparison } from '@/lib/progress';
 import { formatDuration } from './ui';
 
@@ -39,7 +45,12 @@ type SessionData = {
   expiresAt: string;
 };
 
-const STAGES = ['Checking your recording', 'Measuring your voice', 'Transcribing your response', 'Building your coaching feedback'];
+const STAGES = [
+  'Checking your recording',
+  'Measuring your voice',
+  'Transcribing your response',
+  'Building your coaching feedback',
+];
 const clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 const MOMENT_ICON: Record<Moment['kind'], typeof AudioLines> = {
   filler_cluster: AudioLines,
@@ -76,13 +87,15 @@ export function SessionFeedback({
     const poll = async () => {
       try {
         const response = await fetch('/api/sessions/' + initial.id, { cache: 'no-store' });
-        if (!response.ok) throw new Error('We couldn’t check the analysis status. Refresh the page to try again.');
+        if (!response.ok)
+          throw new Error('We couldn’t check the analysis status. Refresh the page to try again.');
         const next = await response.json();
         if (!stopped) {
           setSession(next);
           setError('');
           setWaited((n) => n + 3);
-          if (['queued', 'uploading', 'processing'].includes(next.status)) timer = setTimeout(poll, 3000);
+          if (['queued', 'uploading', 'processing'].includes(next.status))
+            timer = setTimeout(poll, 3000);
           else router.refresh();
         }
       } catch (e) {
@@ -136,9 +149,13 @@ export function SessionFeedback({
       <div className="page-heading">
         <div>
           <span className="eyebrow">{exercise.category.toUpperCase()} · YOUR FEEDBACK</span>
-          <h1>{exercise.title}.</h1>
+          <h1>{report?.briefing ? report.briefing.title : exercise.title}.</h1>
           <p>
-            {new Date(session.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+            {new Date(session.createdAt).toLocaleDateString('en-US', {
+              month: 'long',
+              day: 'numeric',
+              year: 'numeric',
+            })}
             {report && ' · ' + formatDuration(report.delivery.duration)}
           </p>
         </div>
@@ -164,7 +181,13 @@ export function SessionFeedback({
               const current = STAGES.indexOf(session.stage);
               return (
                 <div key={s} className={i < current ? 'complete' : i === current ? 'active' : ''}>
-                  {i < current ? <Check size={15} /> : i === current ? <LoaderCircle className="spin" size={15} /> : <span className="stage-dot" />}
+                  {i < current ? (
+                    <Check size={15} />
+                  ) : i === current ? (
+                    <LoaderCircle className="spin" size={15} />
+                  ) : (
+                    <span className="stage-dot" />
+                  )}
                   {s}
                 </div>
               );
@@ -172,7 +195,8 @@ export function SessionFeedback({
           </div>
           {waited > 90 && (
             <div className="notice">
-              This is taking a little longer. Your session is saved. Analysis will continue when the processing worker is available.
+              This is taking a little longer. Your session is saved. Analysis will continue when the
+              processing worker is available.
             </div>
           )}
         </div>
@@ -201,14 +225,19 @@ export function SessionFeedback({
                 <span className="eyebrow">COMPARED WITH YOUR PREVIOUS ATTEMPT</span>
                 <p>
                   Last time’s focus: <strong>{delta.previousFocus.title}</strong>
-                  {delta.resolved === true && <span className="resolved yes"><Check size={13} /> Improved</span>}
+                  {delta.resolved === true && (
+                    <span className="resolved yes">
+                      <Check size={13} /> Improved
+                    </span>
+                  )}
                   {delta.resolved === false && <span className="resolved no">Not yet</span>}
                 </p>
               </div>
               <div className="attempt-metrics">
                 {delta.metrics.map((m) => {
                   const diff = Math.round((m.current - m.previous) * 10) / 10;
-                  const good = m.better && diff !== 0 ? (m.better === 'lower' ? diff < 0 : diff > 0) : null;
+                  const good =
+                    m.better && diff !== 0 ? (m.better === 'lower' ? diff < 0 : diff > 0) : null;
                   return (
                     <div key={m.label}>
                       <span>{m.label}</span>
@@ -216,7 +245,9 @@ export function SessionFeedback({
                         {m.previous} <ArrowRight size={13} className="inline-arrow" /> {m.current}
                         <small> {m.unit}</small>
                       </strong>
-                      {good !== null && <em className={good ? 'better' : 'worse'}>{good ? 'better' : 'worse'}</em>}
+                      {good !== null && (
+                        <em className={good ? 'better' : 'worse'}>{good ? 'better' : 'worse'}</em>
+                      )}
                     </div>
                   );
                 })}
@@ -224,7 +255,8 @@ export function SessionFeedback({
                   <div>
                     <span>Content checks passed</span>
                     <strong>
-                      {delta.checksPassed.previous} <ArrowRight size={13} className="inline-arrow" /> {delta.checksPassed.current}
+                      {delta.checksPassed.previous}{' '}
+                      <ArrowRight size={13} className="inline-arrow" /> {delta.checksPassed.current}
                       <small> of {delta.checksPassed.total}</small>
                     </strong>
                   </div>
@@ -234,7 +266,13 @@ export function SessionFeedback({
           )}
           <div className="report-tabs" role="tablist">
             {['Feedback', 'Transcript', 'Method & limitations'].map((t) => (
-              <button role="tab" aria-selected={tab === t} className={tab === t ? 'active' : ''} key={t} onClick={() => setTab(t)}>
+              <button
+                role="tab"
+                aria-selected={tab === t}
+                className={tab === t ? 'active' : ''}
+                key={t}
+                onClick={() => setTab(t)}
+              >
                 {t}
               </button>
             ))}
@@ -245,16 +283,31 @@ export function SessionFeedback({
                 session.audioOnly ? (
                   <div className="report-audio-player">
                     <AudioLines size={34} strokeWidth={1.2} />
-                    <audio ref={media} controls preload="metadata" src={'/api/sessions/' + session.id + '/media'} />
+                    <audio
+                      ref={media}
+                      controls
+                      preload="metadata"
+                      src={'/api/sessions/' + session.id + '/media'}
+                    />
                   </div>
                 ) : (
-                  <video ref={media} className="playback-video" controls playsInline preload="metadata" src={'/api/sessions/' + session.id + '/media'} />
+                  <video
+                    ref={media}
+                    className="playback-video"
+                    controls
+                    playsInline
+                    preload="metadata"
+                    src={'/api/sessions/' + session.id + '/media'}
+                  />
                 )
               ) : (
                 <div className="empty-state">
                   <ShieldCheck size={24} />
                   <h3>Your recording has expired.</h3>
-                  <p>Your transcript and feedback remain available. Recordings expire within 24 hours.</p>
+                  <p>
+                    Your transcript and feedback remain available. Recordings expire within 24
+                    hours.
+                  </p>
                 </div>
               )}
             </section>
@@ -269,7 +322,11 @@ export function SessionFeedback({
                     const Icon = MOMENT_ICON[m.kind];
                     return (
                       <li key={m.kind + m.start}>
-                        <button onClick={() => seek(m.start)} disabled={!mediaAvailable} aria-label={'Play from ' + clock(m.start)}>
+                        <button
+                          onClick={() => seek(m.start)}
+                          disabled={!mediaAvailable}
+                          aria-label={'Play from ' + clock(m.start)}
+                        >
                           <span className="moment-time">{clock(m.start)}</span>
                           <Icon size={15} />
                           <span className="moment-text">
@@ -289,11 +346,16 @@ export function SessionFeedback({
           {tab === 'Feedback' ? (
             <>
               <DeliveryCards report={report} />
-              {report.content ? (
+              {report.explain && report.briefing ? (
+                <ExplainSection feedback={report.explain} briefing={report.briefing} />
+              ) : report.content ? (
                 <ContentSection
                   sessionId={session.id}
                   coach={report.content}
-                  isFocus={report.focus.source === 'content' && report.focus.key === report.content.topFix.check}
+                  isFocus={
+                    report.focus.source === 'content' &&
+                    report.focus.key === report.content.topFix.check
+                  }
                 />
               ) : (
                 <section className="panel">
@@ -303,21 +365,41 @@ export function SessionFeedback({
               <div className="retry-banner">
                 <div>
                   <span className="eyebrow">ONE FOCUS, ONE MORE TRY</span>
-                  <h2>Answer the same question again.</h2>
-                  <p>Work only on “{report.focus.title.toLowerCase()}”. Your next report will show whether it changed.</p>
+                  <h2>
+                    {report.briefing ? 'Spin a new topic.' : 'Answer the same question again.'}
+                  </h2>
+                  <p>
+                    Work only on “{report.focus.title.toLowerCase()}”. Your next report will show
+                    whether it changed.
+                  </p>
                 </div>
-                <Link className="button primary" href={'/practice/' + exercise.id}>
-                  Practice again
-                  <ArrowRight size={16} />
-                </Link>
+                <div className="retry-actions">
+                  {report.briefing && (
+                    <Link
+                      className="button"
+                      href={`/explain?topic=${report.briefing.id}&audience=${report.briefing.audience}`}
+                    >
+                      Same topic again
+                    </Link>
+                  )}
+                  <Link
+                    className="button primary"
+                    href={report.briefing ? '/explain' : '/practice/' + exercise.id}
+                  >
+                    {report.briefing ? 'New topic' : 'Practice again'}
+                    <ArrowRight size={16} />
+                  </Link>
+                </div>
               </div>
-              <div className="next-exercise-link">
-                <span>Ready for a new prompt?</span>
-                <Link href={'/practice/' + report.nextExerciseId}>
-                  Explore your next exercise
-                  <ArrowUpRight size={14} />
-                </Link>
-              </div>
+              {!report.briefing && (
+                <div className="next-exercise-link">
+                  <span>Ready for a new prompt?</span>
+                  <Link href={'/practice/' + report.nextExerciseId}>
+                    Explore your next exercise
+                    <ArrowUpRight size={14} />
+                  </Link>
+                </div>
+              )}
             </>
           ) : tab === 'Transcript' ? (
             <section className="panel">
@@ -329,7 +411,12 @@ export function SessionFeedback({
                 <p className="verbatim">
                   {report.words.map((w, i) => (
                     <span key={i}>
-                      <button className={w.filler ? 'word filler' : 'word'} onClick={() => seek(w.t0)} disabled={!mediaAvailable} title={clock(w.t0)}>
+                      <button
+                        className={w.filler ? 'word filler' : 'word'}
+                        onClick={() => seek(w.t0)}
+                        disabled={!mediaAvailable}
+                        title={clock(w.t0)}
+                      >
                         {w.w}
                       </button>{' '}
                     </span>
@@ -338,11 +425,15 @@ export function SessionFeedback({
                 <div className="notice">
                   <ShieldCheck size={16} />
                   <span>
-                    Filled pauses like “um” and “uh” are kept and highlighted. Click any word to hear it. Speech recognition can still mishear a few words.
+                    Filled pauses like “um” and “uh” are kept and highlighted. Click any word to
+                    hear it. Speech recognition can still mishear a few words.
                   </span>
                 </div>
                 {!!report.delivery.fillerWords.length && (
-                  <p className="quiet-note">Filler words: {report.delivery.fillerWords.map((f) => `${f.word} (${f.count})`).join(', ')}</p>
+                  <p className="quiet-note">
+                    Filler words:{' '}
+                    {report.delivery.fillerWords.map((f) => `${f.word} (${f.count})`).join(', ')}
+                  </p>
                 )}
               </div>
             </section>
@@ -360,7 +451,8 @@ export function SessionFeedback({
                   <ul>
                     {report.delivery.pauses.map((p) => (
                       <li key={p.start}>
-                        {clock(p.start)} · {p.duration.toFixed(1)} s{p.hesitation ? ' · inside a sentence' : ''}
+                        {clock(p.start)} · {p.duration.toFixed(1)} s
+                        {p.hesitation ? ' · inside a sentence' : ''}
                       </li>
                     ))}
                   </ul>
@@ -380,7 +472,9 @@ export function SessionFeedback({
                     <li key={l}>{l}</li>
                   ))}
                 </ul>
-                <p>Analysis version {report.version}. No overall communication score is calculated.</p>
+                <p>
+                  Analysis version {report.version}. No overall communication score is calculated.
+                </p>
               </div>
             </section>
           )}
@@ -389,7 +483,10 @@ export function SessionFeedback({
         <section className="panel">
           <div className="notice">
             <ShieldCheck size={16} />
-            <span>This report was created with an earlier version of the analysis. Record a new attempt to get the current feedback.</span>
+            <span>
+              This report was created with an earlier version of the analysis. Record a new attempt
+              to get the current feedback.
+            </span>
           </div>
           {legacy.transcript && <p className="transcript-content">{legacy.transcript}</p>}
         </section>
@@ -464,7 +561,9 @@ function DeliveryCards({ report }: { report: ReportV2 }) {
       label: 'Pace',
       value: d.wpm,
       unit: 'wpm',
-      note: b?.wpm ? `Your usual: about ${Math.round(b.wpm)} wpm` : `${d.wpmSpeaking ?? '—'} wpm while speaking (pauses excluded)`,
+      note: b?.wpm
+        ? `Your usual: about ${Math.round(b.wpm)} wpm`
+        : `${d.wpmSpeaking ?? '—'} wpm while speaking (pauses excluded)`,
     },
     {
       label: 'Filler words',
@@ -476,11 +575,23 @@ function DeliveryCards({ report }: { report: ReportV2 }) {
       label: 'Pitch variation',
       value: d.pitchSd ?? '—',
       unit: 'semitones',
-      note: b?.pitchSd ? `Your usual: ${b.pitchSd.toFixed(1)} semitones` : 'Compared with your own voice from your next recordings on',
+      note: b?.pitchSd
+        ? `Your usual: ${b.pitchSd.toFixed(1)} semitones`
+        : 'Compared with your own voice from your next recordings on',
     },
     gaze
-      ? { label: 'Eye contact', value: Math.round((1 - gaze.awayShare - gaze.downShare) * 100), unit: '%', note: `Looking down ${Math.round(gaze.downShare * 100)}% · away ${Math.round(gaze.awayShare * 100)}%` }
-      : { label: 'Pauses', value: d.pauses.length, unit: d.pauses.length === 1 ? 'pause' : 'pauses', note: `${d.hesitationCount} inside a sentence · longest ${d.longestPause.toFixed(1)} s` },
+      ? {
+          label: 'Eye contact',
+          value: Math.round((1 - gaze.awayShare - gaze.downShare) * 100),
+          unit: '%',
+          note: `Looking down ${Math.round(gaze.downShare * 100)}% · away ${Math.round(gaze.awayShare * 100)}%`,
+        }
+      : {
+          label: 'Pauses',
+          value: d.pauses.length,
+          unit: d.pauses.length === 1 ? 'pause' : 'pauses',
+          note: `${d.hesitationCount} inside a sentence · longest ${d.longestPause.toFixed(1)} s`,
+        },
   ];
   return (
     <div className="report-metrics">
@@ -501,7 +612,15 @@ function DeliveryCards({ report }: { report: ReportV2 }) {
   );
 }
 
-function ContentSection({ sessionId, coach, isFocus }: { sessionId: string; coach: Coach; isFocus: boolean }) {
+function ContentSection({
+  sessionId,
+  coach,
+  isFocus,
+}: {
+  sessionId: string;
+  coach: Coach;
+  isFocus: boolean;
+}) {
   const fix = coach.topFix;
   const [answers, setAnswers] = useState<string[]>(coach.factQuestions.map(() => ''));
   const [personal, setPersonal] = useState(coach.personalRewrite);
@@ -529,7 +648,13 @@ function ContentSection({ sessionId, coach, isFocus }: { sessionId: string; coac
     <div className="report-columns">
       <section className="panel recommendations">
         <div className="panel-heading">
-          <h2>{isFocus ? 'Your focus, in detail' : fix.check === 'polish' ? 'A content refinement' : 'The most important content fix'}</h2>
+          <h2>
+            {isFocus
+              ? 'Your focus, in detail'
+              : fix.check === 'polish'
+                ? 'A content refinement'
+                : 'The most important content fix'}
+          </h2>
           <WandSparkles size={17} />
         </div>
         <div className="top-fix">
@@ -550,31 +675,49 @@ function ContentSection({ sessionId, coach, isFocus }: { sessionId: string; coac
             </div>
           ) : (
             fix.rewrite && (
-              <div className={'rewrite-box ' + (fix.rewriteKind === 'your_answer_improved' ? 'personal' : 'example')}>
+              <div
+                className={
+                  'rewrite-box ' +
+                  (fix.rewriteKind === 'your_answer_improved' ? 'personal' : 'example')
+                }
+              >
                 <span className="eyebrow">
-                  {fix.rewriteKind === 'your_answer_improved' ? 'YOUR ANSWER, IMPROVED' : 'EXAMPLE STRUCTURE · FILL IT WITH YOUR REAL STORY'}
+                  {fix.rewriteKind === 'your_answer_improved'
+                    ? 'YOUR ANSWER, IMPROVED'
+                    : 'EXAMPLE STRUCTURE · FILL IT WITH YOUR REAL STORY'}
                 </span>
                 <p>{fix.rewrite}</p>
                 {fix.rewriteKind === 'example_structure' && (
-                  <p className="quiet-note">This version includes details you didn’t say, so treat it as a template. Never claim something you didn’t do.</p>
+                  <p className="quiet-note">
+                    This version includes details you didn’t say, so treat it as a template. Never
+                    claim something you didn’t do.
+                  </p>
                 )}
               </div>
             )
           )}
           {!personal && coach.factQuestions.length > 0 && (
             <div className="fact-questions">
-              <span className="eyebrow">TELL US THE MISSING FACTS AND WE’LL REWRITE IT WITH THEM</span>
+              <span className="eyebrow">
+                TELL US THE MISSING FACTS AND WE’LL REWRITE IT WITH THEM
+              </span>
               {coach.factQuestions.map((q, i) => (
                 <label key={q}>
                   {q}
                   <input
                     value={answers[i]}
                     maxLength={400}
-                    onChange={(e) => setAnswers((a) => a.map((v, k) => (k === i ? e.target.value : v)))}
+                    onChange={(e) =>
+                      setAnswers((a) => a.map((v, k) => (k === i ? e.target.value : v)))
+                    }
                   />
                 </label>
               ))}
-              <button className="button small" onClick={rewrite} disabled={busy || !answers.some((a) => a.trim())}>
+              <button
+                className="button small"
+                onClick={rewrite}
+                disabled={busy || !answers.some((a) => a.trim())}
+              >
                 {busy ? 'Rewriting…' : 'Rewrite with my facts'}
               </button>
               {err && <p className="error-message">{err}</p>}
@@ -591,7 +734,13 @@ function ContentSection({ sessionId, coach, isFocus }: { sessionId: string; coac
           <ul className="check-list">
             {coach.checks.map((c) => (
               <li key={c.check} className={c.status}>
-                {c.status === 'pass' ? <Check size={14} /> : c.status === 'fail' ? <X size={14} /> : <Minus size={14} />}
+                {c.status === 'pass' ? (
+                  <Check size={14} />
+                ) : c.status === 'fail' ? (
+                  <X size={14} />
+                ) : (
+                  <Minus size={14} />
+                )}
                 <details>
                   <summary>{c.label}</summary>
                   <p>{c.note}</p>
@@ -608,6 +757,120 @@ function ContentSection({ sessionId, coach, isFocus }: { sessionId: string; coac
               <Check size={16} />
             </div>
             {coach.strengths.map((s) => (
+              <div className="strength" key={s.title}>
+                <strong>{s.title}</strong>
+                <blockquote>“{s.evidence}”</blockquote>
+              </div>
+            ))}
+          </section>
+        )}
+      </div>
+    </div>
+  );
+}
+
+const KP_ICON = { covered: Check, partial: Minus, missed: X } as const;
+
+function ExplainSection({
+  feedback: f,
+  briefing,
+}: {
+  feedback: ExplainFeedback;
+  briefing: NonNullable<ReportV2['briefing']>;
+}) {
+  const covered = f.keyPoints.filter((k) => k.status === 'covered').length;
+  return (
+    <div className="report-columns">
+      <section className="panel recommendations">
+        <div className="panel-heading">
+          <h2>What you got from the reading</h2>
+          <Sparkles size={17} />
+        </div>
+        <div className="top-fix">
+          <div className={'main-idea ' + f.mainIdea.status}>
+            <span className="eyebrow">MAIN IDEA · {f.mainIdea.status.toUpperCase()}</span>
+            <p>{f.mainIdea.note}</p>
+            {f.mainIdea.evidence && <blockquote>“{f.mainIdea.evidence}”</blockquote>}
+          </div>
+          <h3>
+            Key ideas covered: {covered} of {f.keyPoints.length}
+          </h3>
+          <ul className="check-list key-points">
+            {f.keyPoints.map((k) => {
+              const Icon = KP_ICON[k.status];
+              return (
+                <li
+                  key={k.id}
+                  className={
+                    k.status === 'covered'
+                      ? 'pass'
+                      : k.status === 'missed'
+                        ? 'fail'
+                        : 'not_applicable'
+                  }
+                >
+                  <Icon size={14} />
+                  <div>
+                    <span>{k.point}</span>
+                    {k.evidence && <blockquote>“{k.evidence}”</blockquote>}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+          {f.inaccuracies.length > 0 ? (
+            <div className="inaccuracies">
+              <h3>Check these against the article</h3>
+              {f.inaccuracies.map((i) => (
+                <div className="inaccuracy" key={i.said}>
+                  <p>
+                    <strong>You said:</strong> “{i.said}”
+                  </p>
+                  <p>{i.issue}</p>
+                  {i.sourceQuote && (
+                    <p className="quiet-note">
+                      <strong>The article says:</strong> “{i.sourceQuote}”
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          ) : (
+            <p className="quiet-note">Nothing you said contradicted the article.</p>
+          )}
+          <p className="reread-link">
+            <a className="text-link" href={briefing.sourceUrl} target="_blank" rel="noreferrer">
+              Reread the article on Wikipedia <ArrowUpRight size={13} />
+            </a>
+          </p>
+        </div>
+      </section>
+      <div className="report-aside">
+        <section className="panel">
+          <div className="panel-heading">
+            <h2>Your explanation</h2>
+            <WandSparkles size={16} />
+          </div>
+          <ul className="check-list">
+            {f.checks.map((c) => (
+              <li key={c.check} className={c.status}>
+                {c.status === 'pass' ? <Check size={14} /> : <X size={14} />}
+                <details>
+                  <summary>{c.label}</summary>
+                  <p>{c.note}</p>
+                  {c.evidence && <blockquote>“{c.evidence}”</blockquote>}
+                </details>
+              </li>
+            ))}
+          </ul>
+        </section>
+        {!!f.strengths.length && (
+          <section className="panel">
+            <div className="panel-heading">
+              <h2>Keep doing this</h2>
+              <Check size={16} />
+            </div>
+            {f.strengths.map((s) => (
               <div className="strength" key={s.title}>
                 <strong>{s.title}</strong>
                 <blockquote>“{s.evidence}”</blockquote>

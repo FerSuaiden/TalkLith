@@ -10,8 +10,10 @@ import { REPORT_VERSION, gazeSchema, isReportV2, type Delivery, type ReportV2 } 
 import { probeMedia, extractAudio, remuxForPlayback } from './media';
 import { parseAcoustics } from './metrics';
 import { extractAudioFeatures } from './audio-features';
-import { chooseFocus, computeBaseline, findMoments, measureDelivery } from './delivery';
+import { chooseFocus, coachFix, computeBaseline, explainFix, findMoments, measureDelivery } from './delivery';
 import { coachResponse } from './coach';
+import { coachExplanation } from './explain-coach';
+import { getBriefing, type BriefingAudience } from '@/lib/briefings';
 
 const LIMITATIONS = [
   'Filler words come from a verbatim transcript. Speech recognition can still miss or mishear a few; check the transcript before acting on a count.',
@@ -67,17 +69,27 @@ export async function processSession(id: string) {
 
     await stage('Building your coaching feedback');
     let content: ReportV2['content'] = null;
+    let explain: ReportV2['explain'] = null;
     let contentError: string | null = null;
+    const ref = session.briefing as { id?: string; audience?: BriefingAudience } | null;
+    const briefing = ref ? getBriefing(ref.id) : undefined;
     try {
-      content = await coachResponse(transcript, exercise);
+      if (briefing) explain = await coachExplanation(transcript, briefing, ref?.audience ?? 'friend');
+      else content = await coachResponse(transcript, exercise);
     } catch {
       contentError =
         'Your voice measurements and transcript are ready. The content feedback could not be completed, so this attempt was returned to your allowance.';
     }
     const parsedGaze = hasVideo && session.visual ? gazeSchema.safeParse(session.visual) : null;
     const gaze = parsedGaze?.success ? parsedGaze.data : null;
+    const analyzed = !!(content || explain);
     const report: ReportV2 = {
       version: REPORT_VERSION,
+      kind: briefing ? 'explanation' : 'response',
+      briefing: briefing
+        ? { id: briefing.id, title: briefing.title, audience: ref?.audience ?? 'friend', sourceUrl: briefing.source.url, license: briefing.source.license }
+        : null,
+      explain,
       transcript,
       words,
       delivery,
@@ -85,7 +97,7 @@ export async function processSession(id: string) {
       content,
       contentError,
       moments: findMoments(delivery, words, gaze),
-      focus: chooseFocus(content, delivery, gaze),
+      focus: chooseFocus(briefing ? explainFix(explain) : coachFix(content), delivery, gaze),
       nextExerciseId: exercise.nextId,
       limitations: LIMITATIONS,
     };
@@ -93,15 +105,15 @@ export async function processSession(id: string) {
       const updated = await tx.session.updateMany({
         where: { id, status: 'processing' },
         data: {
-          status: content ? 'completed' : 'partial',
+          status: analyzed ? 'completed' : 'partial',
           stage: 'Feedback ready',
           report: report as unknown as Prisma.InputJsonValue,
           analysisVersion: REPORT_VERSION,
           completedAt: new Date(),
-          reserved: !!content,
+          reserved: analyzed,
         },
       });
-      if (updated.count && !content && session.reserved)
+      if (updated.count && !analyzed && session.reserved)
         await tx.usageBucket.update({ where: { id: session.usageBucketId }, data: { used: { decrement: 1 } } });
     });
   } finally {

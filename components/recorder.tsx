@@ -29,12 +29,18 @@ export function Recorder({
   analysisAvailable,
   remaining,
   focus = null,
+  extraForm,
+  prepSeconds = 30,
 }: {
   exercise: Exercise;
   analysisAvailable: boolean;
   remaining: number;
   /** The focus from the last report for this exercise, shown while preparing the next attempt. */
   focus?: { title: string; drill: string } | null;
+  /** Extra multipart fields sent with the upload (Read & explain: briefingId, audience). */
+  extraForm?: Record<string, string>;
+  /** Preparation time before recording; 0 goes straight to "ready" (used after the reading step). */
+  prepSeconds?: number;
 }) {
   const router = useRouter();
   const [stage, setStage] = useState<Stage>('learn');
@@ -186,8 +192,8 @@ export function Recorder({
           );
         }
       }
-      setPrep(30);
-      setStage('prepare');
+      setPrep(prepSeconds);
+      setStage(prepSeconds > 0 ? 'prepare' : 'ready');
     } catch (e) {
       stream.current?.getTracks().forEach((t) => t.stop());
       stream.current = null;
@@ -328,6 +334,7 @@ export function Recorder({
     form.append('exerciseId', exercise.id);
     form.append('audioOnly', String(audioOnly));
     form.append('consent', 'true');
+    for (const [k, v] of Object.entries(extraForm ?? {})) form.append(k, v);
     if (frames.current.length)
       form.append('visual', JSON.stringify(summarizeGaze(calibration.current, frames.current)));
     const request = new XMLHttpRequest();
@@ -530,7 +537,7 @@ export function Recorder({
                       </div>
                       <span className="mono">
                         {stage === 'prepare' ? formatDuration(prep) : formatDuration(seconds)}
-                        <span> / {stage === 'prepare' ? '0:30' : formatDuration(MAX_SECONDS)}</span>
+                        <span> / {stage === 'prepare' ? formatDuration(prepSeconds) : formatDuration(MAX_SECONDS)}</span>
                       </span>
                     </div>
                   </>

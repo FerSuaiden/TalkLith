@@ -5,6 +5,7 @@ import { requireUser } from '@/lib/auth';
 import { MAX_BYTES, analysisReady, retentionHours } from '@/lib/config';
 import { sameOrigin, apiError, ApiError } from '@/lib/http';
 import { gazeSchema } from '@/lib/report';
+import { AUDIENCES, EXPLAIN_EXERCISE_ID, getBriefing } from '@/lib/briefings';
 import { reserveSession, failSession } from '@/lib/entitlement';
 import { storeRecording, deleteRecording } from '@/lib/storage';
 import { rateLimit } from '@/lib/rate-limit';
@@ -45,12 +46,20 @@ export async function POST(request: Request) {
     let visual: Prisma.InputJsonValue | undefined;
     if (form.get('visual'))
       visual = gazeSchema.parse(JSON.parse(String(form.get('visual')))) as Prisma.InputJsonValue;
+    let briefing: Prisma.InputJsonValue | undefined;
+    if (form.get('exerciseId') === EXPLAIN_EXERCISE_ID) {
+      const b = getBriefing(String(form.get('briefingId') ?? ''));
+      const audience = String(form.get('audience') ?? '');
+      if (!b || !AUDIENCES.some((x) => x.id === audience)) throw new ApiError(400, 'Choose a topic to explain.');
+      briefing = { id: b.id, audience };
+    }
     key = randomUUID() + '.' + formats[mime];
     const session = await reserveSession(user.id, {
       exerciseId: String(form.get('exerciseId')),
       mimeType: mime,
       audioOnly: form.get('audioOnly') === 'true',
       visual,
+      briefing,
       expiresAt: new Date(Date.now() + retentionHours() * 3600000),
       storageKey: key,
     });

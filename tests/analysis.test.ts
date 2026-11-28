@@ -1,6 +1,6 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { parseAcoustics } from '@/analysis/metrics';
-import { chooseFocus, computeBaseline, findMoments, isHesitation, measureDelivery } from '@/analysis/delivery';
+import { chooseFocus, coachFix, computeBaseline, explainFix, findMoments, isHesitation, measureDelivery } from '@/analysis/delivery';
 import { faceFeatures, summarizeGaze, type FaceSample } from '@/analysis/gaze';
 import type { AudioFeatures } from '@/analysis/audio-features';
 import { isPro } from '@/lib/entitlement';
@@ -99,16 +99,16 @@ describe('moments and focus', () => {
   });
   it('puts an important content gap before delivery, and delivery before content polish', () => {
     const { delivery } = measureDelivery(features({ words: fillersAt([1, 5, 9, 14, 18, 22, 30, 40]) }), null);
-    expect(chooseFocus(coach({ check: 'genuine_reflection', title: 'Own a real failure' }), delivery, null)).toMatchObject({ source: 'content', key: 'genuine_reflection' });
-    expect(chooseFocus(coach({ check: 'concise_setup' }), delivery, null)).toMatchObject({ source: 'delivery', key: 'fillers', metric: { value: 8 } });
+    expect(chooseFocus(coachFix(coach({ check: 'genuine_reflection', title: 'Own a real failure' })), delivery, null)).toMatchObject({ source: 'content', key: 'genuine_reflection' });
+    expect(chooseFocus(coachFix(coach({ check: 'concise_setup' })), delivery, null)).toMatchObject({ source: 'delivery', key: 'fillers', metric: { value: 8 } });
     const calm = measureDelivery(features(), null).delivery;
-    expect(chooseFocus(coach({ check: 'concise_setup', title: 'Shorter setup' }), calm, null)).toMatchObject({ source: 'content', key: 'concise_setup' });
-    expect(chooseFocus(coach(), calm, null)).toMatchObject({ key: 'polish' });
+    expect(chooseFocus(coachFix(coach({ check: 'concise_setup', title: 'Shorter setup' })), calm, null)).toMatchObject({ source: 'content', key: 'concise_setup' });
+    expect(chooseFocus(coachFix(coach()), calm, null)).toMatchObject({ key: 'polish' });
   });
   it('does not let a polish suggestion hide a failed high-priority check', () => {
     const calm = measureDelivery(features(), null).delivery;
     const c = coach({}, [{ check: 'answers_question', label: 'Answers the question', status: 'fail', evidence: '', note: 'You described your hobbies.' }]);
-    expect(chooseFocus(c, calm, null)).toMatchObject({ source: 'content', key: 'answers_question', why: 'You described your hobbies.' });
+    expect(chooseFocus(coachFix(c), calm, null)).toMatchObject({ source: 'content', key: 'answers_question', why: 'You described your hobbies.' });
   });
 });
 
@@ -219,5 +219,52 @@ describe('accounts and activity', () => {
   it('keeps streak and weekly practice separate from performance', () => {
     const sessions = ['2026-11-06', '2026-11-07', '2026-11-08'].map((date) => ({ createdAt: new Date(date + 'T12:00:00Z'), duration: 60, report: null, exerciseId: 'tell-your-story' }));
     expect(practiceStats(sessions, new Date('2026-11-08T18:00:00Z'))).toMatchObject({ streak: 3, weekly: 3, minutes: 3, completed: 3 });
+  });
+});
+
+describe('read & explain', () => {
+  beforeEach(() => llm.generateStructured.mockReset());
+  it('ships only real, attributed excerpts whose key points quote the excerpt exactly', async () => {
+    const { briefings, briefingText } = await import('@/lib/briefings');
+    expect(briefings.length).toBeGreaterThanOrEqual(40);
+    expect(new Set(briefings.map((b) => b.id)).size).toBe(briefings.length);
+    for (const b of briefings) {
+      const text = briefingText(b);
+      expect(b.source.license).toBe('CC BY-SA 4.0');
+      expect(b.source.url).toMatch(/^https:\/\/en\.wikipedia\.org\/wiki\//);
+      expect(b.words).toBeGreaterThanOrEqual(350);
+      expect(b.words).toBeLessThanOrEqual(900);
+      expect(b.keyPoints.length).toBeGreaterThanOrEqual(3);
+      for (const k of b.keyPoints) expect(text.includes(k.quote)).toBe(true);
+    }
+  });
+  it('keeps only inaccuracies the speaker verifiably said and marks unreported key points as missed', async () => {
+    const { coachExplanation } = await import('@/analysis/explain-coach');
+    const { getBriefing } = await import('@/lib/briefings');
+    const b = getBriefing('base-rate-fallacy')!;
+    const transcript = 'The base rate fallacy was discovered by Einstein. People ignore how common something is.';
+    llm.generateStructured.mockResolvedValueOnce({
+      summary: 'Mostly right, one invented fact.',
+      main_idea: { status: 'captured', evidence: 'People ignore how common something is', note: 'ok' },
+      key_points: [{ id: b.keyPoints[0].id, status: 'covered', evidence: 'People ignore how common something is' }],
+      inaccuracies: [
+        { said: 'The base rate fallacy was discovered by Einstein', issue: 'Not in the article.', source_quote: 'not a real source quote' },
+        { said: 'words the speaker never said', issue: 'x', source_quote: '' },
+      ],
+      checks: [{ check: 'own_example', status: 'fail', evidence: '', note: 'No example.' }],
+      top_fix: { check: 'accuracy', title: 'Stick to the article', what_to_change: 'x', why_it_matters: 'y', drill: 'z' },
+      strengths: [],
+    });
+    const f = await coachExplanation(transcript, b, 'friend');
+    expect(f.inaccuracies).toEqual([{ said: 'The base rate fallacy was discovered by Einstein', issue: 'Not in the article.', sourceQuote: '' }]);
+    expect(f.keyPoints[0].status).toBe('covered');
+    expect(f.keyPoints.slice(1).every((k) => k.status === 'missed')).toBe(true);
+    const calm = measureDelivery(features(), null).delivery;
+    expect(chooseFocus(explainFix(f), calm, null)).toMatchObject({ source: 'content', key: 'explain_accuracy' });
+  });
+  it('treats explanation polish as lower priority than a clear delivery issue', () => {
+    const fix = explainFix({ topFix: { check: 'clear_close', title: 'Land the point', whatToChange: '', whyItMatters: '', drill: '' } } as never);
+    const { delivery } = measureDelivery(features({ words: [1, 5, 9, 14, 18, 22, 30, 40].map((t) => word('um', t, true)) }), null);
+    expect(chooseFocus(fix, delivery, null)).toMatchObject({ source: 'delivery', key: 'fillers' });
   });
 });

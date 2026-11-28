@@ -28,10 +28,13 @@ export function Recorder({
   exercise,
   analysisAvailable,
   remaining,
+  focus = null,
 }: {
   exercise: Exercise;
   analysisAvailable: boolean;
   remaining: number;
+  /** The focus from the last report for this exercise, shown while preparing the next attempt. */
+  focus?: { title: string; drill: string } | null;
 }) {
   const router = useRouter();
   const [stage, setStage] = useState<Stage>('learn');
@@ -706,6 +709,13 @@ export function Recorder({
           )}
         </div>
         <aside className="prompt-sidebar">
+          {focus && (
+            <div className="prompt-card focus-reminder">
+              <span className="label">YOUR FOCUS THIS TIME</span>
+              <h3>{focus.title}</h3>
+              <p>{focus.drill}</p>
+            </div>
+          )}
           <div className="prompt-card">
             <span className="label">YOUR PROMPT</span>
             <h2>“{exercise.prompt}”</h2>

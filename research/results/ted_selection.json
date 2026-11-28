@@ -1,0 +1,122 @@
+[
+ {
+  "group": "good",
+  "title": "A guerilla gardener in South Central LA",
+  "speaker": "Ron Finley",
+  "url": "https://www.ted.com/talks/ron_finley_a_guerilla_gardener_in_south_central_la",
+  "year": 2013,
+  "tot": 6355,
+  "comm_neg": 0.002,
+  "pos": 0.577
+ },
+ {
+  "group": "good",
+  "title": "Can you really tell if a kid is lying?",
+  "speaker": "Kang Lee",
+  "url": "https://www.ted.com/talks/kang_lee_can_you_really_tell_if_a_kid_is_lying",
+  "year": 2016,
+  "tot": 3999,
+  "comm_neg": 0.002,
+  "pos": 0.57
+ },
+ {
+  "group": "good",
+  "title": "A girl who demanded school",
+  "speaker": "Kakenya Ntaiya",
+  "url": "https://www.ted.com/talks/kakenya_ntaiya_a_girl_who_demanded_school",
+  "year": 2012,
+  "tot": 2347,
+  "comm_neg": 0.002,
+  "pos": 0.506
+ },
+ {
+  "group": "good",
+  "title": "I got 99 problems ... palsy is just one",
+  "speaker": "Maysoon Zayid",
+  "url": "https://www.ted.com/talks/maysoon_zayid_i_got_99_problems_palsy_is_just_one",
+  "year": 2013,
+  "tot": 10818,
+  "comm_neg": 0.002,
+  "pos": 0.403
+ },
+ {
+  "group": "good",
+  "title": "Why gun violence can't be our new normal",
+  "speaker": "Dan Gross",
+  "url": "https://www.ted.com/talks/dan_gross_why_gun_violence_can_t_be_our_new_normal",
+  "year": 2016,
+  "tot": 10251,
+  "comm_neg": 0.003,
+  "pos": 0.789
+ },
+ {
+  "group": "good",
+  "title": "Let's teach for mastery -- not test scores",
+  "speaker": "Sal Khan",
+  "url": "https://www.ted.com/talks/sal_khan_let_s_teach_for_mastery_not_test_scores",
+  "year": 2015,
+  "tot": 4660,
+  "comm_neg": 0.003,
+  "pos": 0.781
+ },
+ {
+  "group": "bad",
+  "title": "What our language habits reveal",
+  "speaker": "Steven Pinker",
+  "url": "https://www.ted.com/talks/steven_pinker_on_language_and_thought",
+  "year": 2005,
+  "tot": 2959,
+  "comm_neg": 0.189,
+  "pos": 0.585
+ },
+ {
+  "group": "bad",
+  "title": "17 words of architectural inspiration",
+  "speaker": "Daniel Libeskind",
+  "url": "https://www.ted.com/talks/daniel_libeskind_s_17_words_of_architectural_inspiration",
+  "year": 2009,
+  "tot": 3779,
+  "comm_neg": 0.183,
+  "pos": 0.134
+ },
+ {
+  "group": "bad",
+  "title": "Ways of seeing",
+  "speaker": "Rob Forbes",
+  "url": "https://www.ted.com/talks/rob_forbes_on_ways_of_seeing",
+  "year": 2006,
+  "tot": 512,
+  "comm_neg": 0.182,
+  "pos": 0.385
+ },
+ {
+  "group": "bad",
+  "title": "Victims of the city",
+  "speaker": "Mark Raymond",
+  "url": "https://www.ted.com/talks/mark_raymond_victims_of_the_city",
+  "year": 2011,
+  "tot": 585,
+  "comm_neg": 0.181,
+  "pos": 0.559
+ },
+ {
+  "group": "bad",
+  "title": "Why we need strangeness",
+  "speaker": "Maria Bezaitis",
+  "url": "https://www.ted.com/talks/maria_bezaitis_the_surprising_need_for_strangeness",
+  "year": 2013,
+  "tot": 830,
+  "comm_neg": 0.175,
+  "pos": 0.342
+ },
+ {
+  "group": "bad",
+  "title": "The anthropology of mobile phones",
+  "speaker": "Jan Chipchase",
+  "url": "https://www.ted.com/talks/jan_chipchase_on_our_mobile_phones",
+  "year": 2007,
+  "tot": 1823,
+  "comm_neg": 0.174,
+  "pos": 0.528
+ }
+]

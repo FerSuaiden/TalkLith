@@ -404,3 +404,60 @@ Escrevi 8 explicações sobre "Base rate fallacy" e "Network effect", com defeit
 O resultado foi 7 de 8, e o oitavo é discutível. Como o exercício é explicar o que se leu, apontar o que ficou de fora faz sentido. Nas explicações boas (e1 e e6), nenhuma imprecisão foi inventada.
 
 **Teste no navegador:** fiz o fluxo completo (spin, leitura, explicação, envio e relatório) com câmera e microfone falsos. Usei de propósito a sua gravação sobre outro assunto, e o relatório marcou corretamente "ideia principal perdida, 0 de 3 pontos". Uma explicação real ainda não foi testada.
+
+## Teste com palestras reconhecidamente boas e ruins (TED, 28/11/2026)
+
+**Critério de "boa" e "ruim":** o dataset público de avaliações do TED.com (`ted_main.csv`, 2.550 palestras), em que o público vota em adjetivos.
+- **"Ruins":** as palestras com maior proporção de votos "Longwinded" (prolixa) e "Confusing" (confusa), entre 17% e 26% dos votos. A mediana do TED é 2%.
+- **"Boas":** as com menor proporção desses votos (0,1% a 0,3%) e muitos votos positivos (Inspiring, Persuasive, Informative), todas com 2.000 votos ou mais.
+- **Filtros:** só palestras com um orador, de 8 a 21 minutos, sem música ou performance.
+- **O que foi analisado:** os 3 primeiros minutos de cada uma (a abertura), com o pipeline do app (Whisper com hesitações, VAD, pitch e checklist geral), como se fosse o exercício "abrir uma palestra".
+- **Licença:** as palestras TED são CC BY-NC-ND 4.0. O áudio foi usado só nesta avaliação interna e não está no repositório.
+
+### Rodada 1: 10 boas contra 10 ruins (`results/ted_results_v1.json`)
+
+| Medida | Boas (mediana) | Ruins (mediana) | Separa os grupos? |
+|---|---|---|---|
+| Itens do checklist reprovados | 1 | 3 | sim, AUC 0,82, p = 0,01 |
+| Hesitações por minuto | 0,3 | 3,3 | sim, AUC 0,77, p = 0,048 |
+| Pausas por minuto | **10,7** | **5,8** | os bons pausam mais (AUC 0,72) |
+| Pausas no meio da frase | 1 | 2,5 | fraco (AUC 0,68) |
+| Variação de pitch | 3,5 st | 3,3 st | não |
+| Palavras por minuto | 156 | 163 | não |
+
+**Problema de calibração encontrado:** os itens "ponto principal claro" e "segue a estrutura" reprovaram 7 das 10 aberturas mais bem avaliadas. As palestras boas costumam abrir com uma história, e o app as punia por não declarar a ideia logo de cara nem seguir a estrutura sugerida ao pé da letra. Ajustei as duas definições:
+- uma abertura com história ou pergunta passa se o ponto ou o que está em jogo fica claro;
+- a estrutura sugerida é um guia, não uma regra.
+
+### Rodada 2: mesmas 20 palestras, checklist ajustado (`results/ted_results_v2.json`)
+
+- **Itens reprovados:** 0,9 nas boas contra 2,1 nas ruins (AUC 0,89, p = 0,002).
+- **"Ponto principal claro":** agora reprova 2 de 10 boas e 8 de 10 ruins.
+- **"Conciso":** reprova 2 de 10 boas e 8 de 10 ruins. Isso bate com os votos de "prolixa".
+- **Escore combinado** (itens reprovados + hesitações + pausas no meio da frase): AUC 0,92.
+
+Como o ajuste foi feito olhando esses mesmos dados, os números da rodada 2 são otimistas.
+
+### Rodada 3 de confirmação: 6 boas e 6 ruins que nunca tinham sido vistas, sem nenhum ajuste (`results/ted_results_holdout.json`)
+
+| Medida | Boas | Ruins | AUC |
+|---|---|---|---|
+| Itens reprovados | 0,5 | 1,0 | 0,83 (p = 0,04) |
+| Hesitações por minuto | 0,3 | 2,7 | 0,78 |
+| Pausas por minuto | 9,2 | 2,3 | 0,81 (bons pausam mais) |
+| Escore combinado | 1,5 | 3,6 | 0,69 (Sal Khan, bem avaliado, tem 4 hesitações/min) |
+
+**Bug corrigido com este teste:** em aberturas fortes, o modelo às vezes escolhia como correção principal um item que tinha **passado**, e isso virava o foco à frente da entrega. Agora uma correção só passa à frente da entrega quando o item realmente reprovou; caso contrário, vira "polimento".
+
+### O que isto diz
+
+- **Detectam o que o público pune:** o checklist de conteúdo, as hesitações e a quantidade de pausas apontam na direção certa em dados novos.
+- **Variação de pitch não separa palestrantes profissionais.** Continua útil para comparar a pessoa com ela mesma (detectou a leitura monótona), mas não deve virar nota.
+- **Ideia de melhoria:** "poucas pausas" (menos de 4 por minuto) separou os grupos melhor que a velocidade e pode virar uma observação de entrega.
+
+### Limitações
+
+- **Amostras pequenas:** 20 palestras mais 12 de confirmação.
+- **Todas as "ruins" são de palestrantes profissionais.** O teste mostra a capacidade de separar o bom do mediano, não do amador.
+- **Época das gravações:** as "ruins" são mais antigas (2002–2014), e a qualidade do áudio pode influenciar.
+- **Avaliação do público:** os votos valem para a palestra inteira; o app analisou só os 3 primeiros minutos.

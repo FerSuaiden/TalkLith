@@ -1,0 +1,969 @@
+{
+  "gemini-3.5-flash-lite": {
+    "121|orig": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 75,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 5,
+      "feedback": "Try to increase your speaking pace slightly to maintain a more engaging and natural flow.",
+      "prompt_tokens": 1440
+    },
+    "121|pitch_x0.25": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 49,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 5,
+      "feedback": "Try to increase your pace and read with a bit more energy to make the delivery more engaging.",
+      "prompt_tokens": 1440
+    },
+    "121|pitch_x0.0": {
+      "pitch_variation": 3,
+      "pace": 1,
+      "estimated_wpm": 41,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 4,
+      "feedback": "Try to increase your speaking pace and reduce pauses between words to make the delivery sound more natural and fluid.",
+      "prompt_tokens": 1440
+    },
+    "121|tempo_0.8": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 77,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 5,
+      "feedback": "Try to maintain a more consistent and natural pace without over-emphasizing individual vocabulary words.",
+      "prompt_tokens": 1183
+    },
+    "121|tempo_1.25": {
+      "pitch_variation": 4,
+      "pace": 2,
+      "estimated_wpm": 47,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 5,
+      "feedback": "Try to increase your reading pace slightly to sound more conversational and engaging.",
+      "prompt_tokens": 1762
+    },
+    "121|pauses_mid": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 65,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 3,
+      "feedback": "Try to pick up the pace and read a bit more smoothly to keep the listener engaged.",
+      "prompt_tokens": 1530
+    },
+    "121|noise_snr10": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 77,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 3,
+      "feedback": "Try to maintain a more consistent and even pacing throughout your delivery to sound more polished and engaging.",
+      "prompt_tokens": 1440
+    },
+    "1221|orig": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 96,
+      "mid_sentence_pauses": 2,
+      "audio_quality": 5,
+      "feedback": "Consider smoothing out your mid-sentence pacing to maintain a more consistent and engaging flow.",
+      "prompt_tokens": 1577
+    },
+    "1221|pitch_x0.25": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 128,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 5,
+      "feedback": "Work on reducing mid-sentence pauses to maintain a smoother and more connected flow.",
+      "prompt_tokens": 1577
+    },
+    "1221|pitch_x0.0": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 84,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 3,
+      "feedback": "Try to increase your reading pace slightly to make the delivery sound more engaging and less hesitant.",
+      "prompt_tokens": 1577
+    },
+    "1221|tempo_0.8": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 128,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 4,
+      "feedback": "You have a natural and expressive reading style, but varying your pacing slightly could help emphasize key moments in the text.",
+      "prompt_tokens": 1292
+    },
+    "1221|tempo_1.25": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 90,
+      "mid_sentence_pauses": 1,
+      "audio_quality": 4,
+      "feedback": "Try to maintain a more consistent, flowing rhythm and reduce pauses within sentences to improve your overall pacing.",
+      "prompt_tokens": 1932
+    },
+    "1221|pauses_mid": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 84,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 3,
+      "feedback": "Maintain a more consistent and natural pace to prevent halting the flow of the sentences.",
+      "prompt_tokens": 1712
+    },
+    "1221|noise_snr10": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 122,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 5,
+      "feedback": "Your pacing and intonation are generally steady, but incorporating more dynamic pauses and varied pitch would add emotional depth and better engagement.",
+      "prompt_tokens": 1577
+    },
+    "1284|orig": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 133,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 4,
+      "feedback": "Try to incorporate more natural pausing to help give the listener time to process the narrative.",
+      "prompt_tokens": 1533
+    },
+    "1284|pitch_x0.25": {
+      "pitch_variation": 4,
+      "pace": 3,
+      "estimated_wpm": 105,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 3,
+      "feedback": "Your reading flows smoothly with engaging expression, though slightly better articulation on ending consonants would enhance clarity.",
+      "prompt_tokens": 1533
+    },
+    "1284|pitch_x0.0": {
+      "pitch_variation": 2,
+      "pace": 2,
+      "estimated_wpm": 84,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 3,
+      "feedback": "Try to pick up the pace and maintain a more even rhythm to keep the listener engaged.",
+      "prompt_tokens": 1533
+    },
+    "1284|tempo_0.8": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 133,
+      "mid_sentence_pauses": 1,
+      "audio_quality": 4,
+      "feedback": "Try to smooth out the transition between clauses to avoid unnecessary mid-sentence pauses and maintain a steady reading flow.",
+      "prompt_tokens": 1258
+    },
+    "1284|tempo_1.25": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 72,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 5,
+      "feedback": "Work on reducing mid-sentence pauses and smoothing your overall pace for a more fluid reading style.",
+      "prompt_tokens": 1878
+    },
+    "1284|pauses_mid": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 133,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 3,
+      "feedback": "Maintain your steady pace and clear articulation, but add a bit more pitch variation to bring the narrative to life.",
+      "prompt_tokens": 1668
+    },
+    "1284|noise_snr10": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 124,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 3,
+      "feedback": "Try to smooth out your pacing by minimizing mid-sentence pauses to maintain a more consistent narrative flow.",
+      "prompt_tokens": 1533
+    },
+    "1580|orig": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 121,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 5,
+      "feedback": "Work on minimizing mid-sentence pauses to maintain a smoother, more fluid reading flow.",
+      "prompt_tokens": 1465
+    },
+    "1580|pitch_x0.25": {
+      "pitch_variation": 2,
+      "pace": 3,
+      "estimated_wpm": 121,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 4,
+      "feedback": "Try reading with a bit more dynamic pitch variation to keep the listener engaged and sound more natural.",
+      "prompt_tokens": 1465
+    },
+    "1580|pitch_x0.0": {
+      "pitch_variation": 2,
+      "pace": 3,
+      "estimated_wpm": 128,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 3,
+      "feedback": "To enhance your delivery, try introducing more varied pitch changes to make the reading feel more dynamic and engaging.",
+      "prompt_tokens": 1465
+    },
+    "1580|tempo_0.8": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 128,
+      "mid_sentence_pauses": 2,
+      "audio_quality": 5,
+      "feedback": "Try to incorporate more natural intonation and vary your pitch to make the reading sound more engaging and less monotonous.",
+      "prompt_tokens": 1203
+    },
+    "1580|tempo_1.25": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 105,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 5,
+      "feedback": "Try to incorporate more natural pausing to allow listeners time to absorb your message.",
+      "prompt_tokens": 1793
+    },
+    "1580|pauses_mid": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 133,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 4,
+      "feedback": "Try to smooth out your pacing by minimizing mid-sentence pauses to enhance the overall flow of your delivery.",
+      "prompt_tokens": 1600
+    },
+    "1580|noise_snr10": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 105,
+      "mid_sentence_pauses": 2,
+      "audio_quality": 4,
+      "feedback": "Work on minimizing mid-sentence pauses to maintain a smoother and more natural reading flow.",
+      "prompt_tokens": 1465
+    },
+    "1995|orig": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 122,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 4,
+      "feedback": "Work on reducing mid-sentence pauses to maintain a smoother and more natural flow.",
+      "prompt_tokens": 1431
+    },
+    "1995|pitch_x0.25": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 111,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 5,
+      "feedback": "Try to maintain a more consistent and engaging pace to keep the listener's attention throughout the reading.",
+      "prompt_tokens": 1431
+    },
+    "1995|pitch_x0.0": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 133,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 3,
+      "feedback": "Try to smooth out your pacing by minimizing mid-sentence pauses to keep the listener engaged.",
+      "prompt_tokens": 1431
+    },
+    "1995|tempo_0.8": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 122,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 4,
+      "feedback": "Work on reducing mid-sentence pauses to maintain a smoother and more continuous flow.",
+      "prompt_tokens": 1176
+    },
+    "1995|tempo_1.25": {
+      "pitch_variation": 4,
+      "pace": 2,
+      "estimated_wpm": 77,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 5,
+      "feedback": "Work on maintaining a steadier pace and reducing unnecessary mid-sentence pauses to improve the flow of your reading.",
+      "prompt_tokens": 1750
+    },
+    "1995|pauses_mid": {
+      "pitch_variation": 4,
+      "pace": 3,
+      "estimated_wpm": 128,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 3,
+      "feedback": "Vary your pacing to create a more natural and engaging narrative flow.",
+      "prompt_tokens": 1566
+    },
+    "1995|noise_snr10": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 115,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 4,
+      "feedback": "Try to maintain a steadier and more consistent pace to avoid dragging out mid-sentence pauses.",
+      "prompt_tokens": 1431
+    },
+    "2094|orig": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 72,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 5,
+      "feedback": "Try to maintain a more consistent reading pace to improve the overall flow.",
+      "prompt_tokens": 1709
+    },
+    "2094|pitch_x0.25": {
+      "pitch_variation": 2,
+      "pace": 2,
+      "estimated_wpm": 84,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 4,
+      "feedback": "Try to maintain a more consistent, flowing pace with fewer pauses in the middle of sentences to keep the listener engaged.",
+      "prompt_tokens": 1709
+    },
+    "2094|pitch_x0.0": {
+      "pitch_variation": 2,
+      "pace": 2,
+      "estimated_wpm": 74,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 3,
+      "feedback": "Try reading with a more conversational pace and slightly more pitch variation to keep the listener engaged.",
+      "prompt_tokens": 1709
+    },
+    "2094|tempo_0.8": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 133,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 4,
+      "feedback": "Try to smooth out your pacing by minimizing mid-sentence pauses for a more fluid delivery.",
+      "prompt_tokens": 1398
+    },
+    "2094|tempo_1.25": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 72,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 5,
+      "feedback": "Try to reduce mid-sentence pauses to maintain a smoother and more engaging flow.",
+      "prompt_tokens": 2098
+    },
+    "2094|pauses_mid": {
+      "pitch_variation": 2,
+      "pace": 2,
+      "estimated_wpm": 77,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 3,
+      "feedback": "Try to reduce the frequent mid-sentence pauses to create a smoother, more flowing reading pace.",
+      "prompt_tokens": 1844
+    },
+    "2094|noise_snr10": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 77,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 4,
+      "feedback": "Work on maintaining a steady and continuous flow of speech by minimizing mid-sentence pauses.",
+      "prompt_tokens": 1709
+    },
+    "1089|orig": {
+      "pitch_variation": 4,
+      "pace": 3,
+      "estimated_wpm": 130,
+      "mid_sentence_pauses": 2,
+      "audio_quality": 4,
+      "feedback": "Try to incorporate more natural pauses between thoughts to help the narrative flow more smoothly.",
+      "prompt_tokens": 1426
+    },
+    "1089|pitch_x0.25": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 84,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 5,
+      "feedback": "Try to increase your reading pace slightly to enhance engagement and maintain a steady, natural flow.",
+      "prompt_tokens": 1426
+    },
+    "1089|pitch_x0.0": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 84,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 4,
+      "feedback": "Try to maintain a steadier rhythm and reduce unnecessary pauses within your sentences.",
+      "prompt_tokens": 1426
+    },
+    "1089|tempo_0.8": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 128,
+      "mid_sentence_pauses": 2,
+      "audio_quality": 5,
+      "feedback": "Improve the flow by minimizing mid-sentence pauses to maintain a more consistent and engaging reading rhythm.",
+      "prompt_tokens": 1172
+    },
+    "1089|tempo_1.25": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 74,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 3,
+      "feedback": "Vary your pitch more to bring out the descriptive imagery in the narrative and keep the listener engaged.",
+      "prompt_tokens": 1744
+    },
+    "1089|pauses_mid": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 72,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 5,
+      "feedback": "Try to reduce unnecessary mid-sentence pauses to maintain a smoother and more natural reading flow.",
+      "prompt_tokens": 1561
+    },
+    "1089|noise_snr10": {
+      "pitch_variation": 4,
+      "pace": 3,
+      "estimated_wpm": 133,
+      "mid_sentence_pauses": 1,
+      "audio_quality": 4,
+      "feedback": "Try to smooth out the phrasing to reduce mid-sentence hesitation and maintain a steady reading rhythm.",
+      "prompt_tokens": 1426
+    },
+    "1188|orig": {
+      "pitch_variation": 2,
+      "pace": 2,
+      "estimated_wpm": 84,
+      "mid_sentence_pauses": 2,
+      "audio_quality": 3,
+      "feedback": "Try to reduce the frequent mid-sentence pauses to maintain a more natural, engaging flow.",
+      "prompt_tokens": 1448
+    },
+    "1188|pitch_x0.25": {
+      "pitch_variation": 2,
+      "pace": 3,
+      "estimated_wpm": 103,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 4,
+      "feedback": "Try to smooth out your pacing by minimizing mid-sentence pauses to maintain a more consistent flow.",
+      "prompt_tokens": 1448
+    },
+    "1188|pitch_x0.0": {
+      "pitch_variation": 2,
+      "pace": 2,
+      "estimated_wpm": 74,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 3,
+      "feedback": "Try reading with a more natural, conversational rhythm to avoid overly halting pacing.",
+      "prompt_tokens": 1448
+    },
+    "1188|tempo_0.8": {
+      "pitch_variation": 2,
+      "pace": 3,
+      "estimated_wpm": 105,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 4,
+      "feedback": "Try to reduce mid-sentence pauses to maintain a smoother, more natural flow.",
+      "prompt_tokens": 1189
+    },
+    "1188|tempo_1.25": {
+      "pitch_variation": 2,
+      "pace": 2,
+      "estimated_wpm": 81,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 3,
+      "feedback": "Try to increase your speaking pace slightly and vary your pitch more to make the delivery sound more engaging.",
+      "prompt_tokens": 1771
+    },
+    "1188|pauses_mid": {
+      "pitch_variation": 2,
+      "pace": 2,
+      "estimated_wpm": 75,
+      "mid_sentence_pauses": 7,
+      "audio_quality": 3,
+      "feedback": "Work on reducing mid-sentence hesitations and smoothing out your overall pace to maintain listener engagement.",
+      "prompt_tokens": 1583
+    },
+    "1188|noise_snr10": {
+      "pitch_variation": 2,
+      "pace": 3,
+      "estimated_wpm": 121,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 3,
+      "feedback": "Try to incorporate more pitch variation and dynamic expression to keep the listener engaged.",
+      "prompt_tokens": 1448
+    },
+    "1320|orig": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 122,
+      "mid_sentence_pauses": 2,
+      "audio_quality": 5,
+      "feedback": "Try to smooth out the slight mid-sentence pauses to maintain a more consistent and engaging rhythm throughout your reading.",
+      "prompt_tokens": 1524
+    },
+    "1320|pitch_x0.25": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 84,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 5,
+      "feedback": "Your pace is a bit too slow, so try increasing your speaking speed to keep the listener engaged.",
+      "prompt_tokens": 1524
+    },
+    "1320|pitch_x0.0": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 83,
+      "mid_sentence_pauses": 2,
+      "audio_quality": 3,
+      "feedback": "Try to maintain a steadier rhythm and reduce unnecessary mid-sentence pauses to improve the flow of your reading.",
+      "prompt_tokens": 1524
+    },
+    "1320|tempo_0.8": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 122,
+      "mid_sentence_pauses": 1,
+      "audio_quality": 5,
+      "feedback": "To enhance your storytelling, try introducing more dynamic pitch variation to highlight key moments and descriptions.",
+      "prompt_tokens": 1250
+    },
+    "1320|tempo_1.25": {
+      "pitch_variation": 4,
+      "pace": 2,
+      "estimated_wpm": 76,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 5,
+      "feedback": "Your reading pace is a bit slow and deliberate, so try speaking with a slightly faster and more fluid tempo to keep the listener engaged.",
+      "prompt_tokens": 1866
+    },
+    "1320|pauses_mid": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 133,
+      "mid_sentence_pauses": 2,
+      "audio_quality": 5,
+      "feedback": "Try to smooth out your mid-sentence pauses to maintain a more consistent and engaging reading rhythm.",
+      "prompt_tokens": 1659
+    },
+    "1320|noise_snr10": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 128,
+      "mid_sentence_pauses": 2,
+      "audio_quality": 4,
+      "feedback": "Try to smooth out mid-sentence hesitations to maintain a more consistent and engaging storytelling flow.",
+      "prompt_tokens": 1524
+    },
+    "2300|orig": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 133,
+      "mid_sentence_pauses": 2,
+      "audio_quality": 3,
+      "feedback": "Maintain a steady, consistent rhythm to avoid abrupt mid-sentence pauses that disrupt the flow.",
+      "prompt_tokens": 1429
+    },
+    "2300|pitch_x0.25": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 133,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 3,
+      "feedback": "Try to smooth out the mid-sentence pauses to maintain a more consistent flow.",
+      "prompt_tokens": 1429
+    },
+    "2300|pitch_x0.0": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 133,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 3,
+      "feedback": "Try to smooth out the mid-sentence pauses to improve the overall flow of your delivery.",
+      "prompt_tokens": 1429
+    },
+    "2300|tempo_0.8": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 120,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 5,
+      "feedback": "Try to smooth out the phrasing by reducing unnecessary mid-sentence pauses to maintain a more engaging and consistent flow.",
+      "prompt_tokens": 1174
+    },
+    "2300|tempo_1.25": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 96,
+      "mid_sentence_pauses": 1,
+      "audio_quality": 5,
+      "feedback": "Try to maintain a slightly faster and more consistent pace to improve the overall flow.",
+      "prompt_tokens": 1748
+    },
+    "2300|pauses_mid": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 133,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 3,
+      "feedback": "Try to smooth out your pacing by reducing mid-sentence pauses to maintain a more natural flow.",
+      "prompt_tokens": 1564
+    },
+    "2300|noise_snr10": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 116,
+      "mid_sentence_pauses": 2,
+      "audio_quality": 3,
+      "feedback": "Work on smoothing out your phrasing to reduce unnecessary mid-sentence pauses and maintain a more fluid delivery.",
+      "prompt_tokens": 1429
+    },
+    "260|orig": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 84,
+      "mid_sentence_pauses": 2,
+      "audio_quality": 4,
+      "feedback": "Try to maintain a more consistent and engaging pace to keep the listener's interest.",
+      "prompt_tokens": 1417
+    },
+    "260|pitch_x0.25": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 105,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 4,
+      "feedback": "Try to smooth out your pacing by eliminating unnecessary pauses within sentences to maintain a more consistent flow.",
+      "prompt_tokens": 1417
+    },
+    "260|pitch_x0.0": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 90,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 4,
+      "feedback": "Try to maintain a more consistent and engaging pace to keep the listener's interest.",
+      "prompt_tokens": 1417
+    },
+    "260|tempo_0.8": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 105,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 4,
+      "feedback": "Work on maintaining a steadier pace and smoother phrasing to reduce unnecessary hesitation.",
+      "prompt_tokens": 1164
+    },
+    "260|tempo_1.25": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 72,
+      "mid_sentence_pauses": 4,
+      "audio_quality": 3,
+      "feedback": "Try to reduce the frequent mid-sentence pauses to maintain a smoother and more natural narrative flow.",
+      "prompt_tokens": 1732
+    },
+    "260|pauses_mid": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 74,
+      "mid_sentence_pauses": 1,
+      "audio_quality": 5,
+      "feedback": "Try to pick up the pace a little bit to maintain listener engagement and reduce unnatural pauses.",
+      "prompt_tokens": 1552
+    },
+    "260|noise_snr10": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 77,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 5,
+      "feedback": "Try to smooth out your pacing by minimizing mid-sentence pauses to maintain a more engaging flow.",
+      "prompt_tokens": 1417
+    },
+    "2830|orig": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 121,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 5,
+      "feedback": "Work on minimizing mid-sentence pauses to maintain a smoother and more natural flow.",
+      "prompt_tokens": 1673
+    },
+    "2830|pitch_x0.25": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 130,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 5,
+      "feedback": "Try to incorporate more vocal variety and expression to keep the listener engaged.",
+      "prompt_tokens": 1673
+    },
+    "2830|pitch_x0.0": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 115,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 5,
+      "feedback": "Try to reduce mid-sentence pauses and read with a slightly more fluid, natural cadence.",
+      "prompt_tokens": 1673
+    },
+    "2830|tempo_0.8": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 128,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 4,
+      "feedback": "To improve, work on smoothing out mid-sentence pauses to maintain a more consistent and engaging rhythm throughout the reading.",
+      "prompt_tokens": 1369
+    },
+    "2830|tempo_1.25": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 110,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 5,
+      "feedback": "Try to reduce mid-sentence pauses to maintain a smoother and more engaging flow.",
+      "prompt_tokens": 2052
+    },
+    "2830|pauses_mid": {
+      "pitch_variation": 2,
+      "pace": 3,
+      "estimated_wpm": 130,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 5,
+      "feedback": "Try to smooth out your phrasing by reducing pauses in the middle of sentences to create a more natural and fluid flow.",
+      "prompt_tokens": 1808
+    },
+    "2830|noise_snr10": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 128,
+      "mid_sentence_pauses": 2,
+      "audio_quality": 3,
+      "feedback": "Try to maintain a more consistent pace by reducing mid-sentence hesitations.",
+      "prompt_tokens": 1673
+    },
+    "121|orig_repeat": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 75,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 5,
+      "feedback": "Try to increase your speaking pace slightly to maintain a more engaging rhythm throughout the recording.",
+      "prompt_tokens": 1440
+    },
+    "1221|orig_repeat": {
+      "pitch_variation": 4,
+      "pace": 3,
+      "estimated_wpm": 133,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 4,
+      "feedback": "Try to smooth out the phrasing to reduce mid-sentence pauses and maintain a more consistent flow.",
+      "prompt_tokens": 1577
+    },
+    "1284|orig_repeat": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 110,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 5,
+      "feedback": "Try to reduce unnecessary mid-sentence pauses to maintain a more fluid and engaging reading flow.",
+      "prompt_tokens": 1533
+    },
+    "1580|orig_repeat": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 120,
+      "mid_sentence_pauses": 2,
+      "audio_quality": 3,
+      "feedback": "Try to smooth out the mid-sentence pauses to maintain a more consistent flow and engaging rhythm.",
+      "prompt_tokens": 1465
+    },
+    "1995|orig_repeat": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 122,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 3,
+      "feedback": "Try to maintain a steadier speaking pace by smoothing out uneven word spacing within your sentences.",
+      "prompt_tokens": 1431
+    },
+    "2094|orig_repeat": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 76,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 3,
+      "feedback": "Work on maintaining a more consistent pace to improve the overall flow of your reading.",
+      "prompt_tokens": 1709
+    },
+    "1089|orig_repeat": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 120,
+      "mid_sentence_pauses": 2,
+      "audio_quality": 4,
+      "feedback": "Consider increasing your reading speed slightly to maintain listener engagement and smooth out the pacing.",
+      "prompt_tokens": 1426
+    },
+    "1188|orig_repeat": {
+      "pitch_variation": 2,
+      "pace": 2,
+      "estimated_wpm": 84,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 3,
+      "feedback": "Try to maintain a more consistent speaking pace and reduce hesitation pauses.",
+      "prompt_tokens": 1448
+    },
+    "1320|orig_repeat": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 122,
+      "mid_sentence_pauses": 3,
+      "audio_quality": 4,
+      "feedback": "Work on eliminating hesitation pauses to maintain a more consistent and engaging flow.",
+      "prompt_tokens": 1524
+    },
+    "2300|orig_repeat": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 110,
+      "mid_sentence_pauses": 2,
+      "audio_quality": 5,
+      "feedback": "Maintain a more consistent and steady pace by reducing the length of mid-sentence pauses to improve flow.",
+      "prompt_tokens": 1429
+    },
+    "260|orig_repeat": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 105,
+      "mid_sentence_pauses": 2,
+      "audio_quality": 4,
+      "feedback": "Try to smooth out your mid-sentence pauses to maintain a more consistent and engaging rhythm throughout your reading.",
+      "prompt_tokens": 1417
+    },
+    "2830|orig_repeat": {
+      "pitch_variation": 2,
+      "pace": 2,
+      "estimated_wpm": 84,
+      "mid_sentence_pauses": 4,
+      "audio_quality": 5,
+      "feedback": "Try reading with a slightly faster pace and more dynamic pitch variation to keep the listener engaged.",
+      "prompt_tokens": 1673
+    }
+  },
+  "gemini-3.5-flash": {
+    "121|orig": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 105,
+      "mid_sentence_pauses": 1,
+      "audio_quality": 5,
+      "feedback": "Try connecting your words more fluidly across punctuation to create a smoother, more natural flow.",
+      "prompt_tokens": 1440
+    },
+    "121|pitch_x0.0": {
+      "pitch_variation": 1,
+      "pace": 2,
+      "estimated_wpm": 75,
+      "mid_sentence_pauses": 6,
+      "audio_quality": 5,
+      "feedback": "Try to incorporate natural pitch inflection and smoother phrasing to prevent your voice from sounding overly robotic and monotone.",
+      "prompt_tokens": 1440
+    },
+    "121|tempo_0.8": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 118,
+      "mid_sentence_pauses": 0,
+      "audio_quality": 5,
+      "feedback": "Try adopting a more natural, conversational rhythm to sound less like a dictionary listing.",
+      "prompt_tokens": 1183
+    },
+    "121|tempo_1.25": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 65,
+      "mid_sentence_pauses": 4,
+      "audio_quality": 4,
+      "feedback": "Try connecting your words more smoothly within each phrase to maintain a more natural, fluid rhythm.",
+      "prompt_tokens": 1762
+    },
+    "121|pauses_mid": {
+      "pitch_variation": 3,
+      "pace": 2,
+      "estimated_wpm": 96,
+      "mid_sentence_pauses": 1,
+      "audio_quality": 5,
+      "feedback": "Try to adopt a more natural, conversational cadence rather than pausing so deliberately between entry titles and their definitions.",
+      "prompt_tokens": 1530
+    },
+    "1221|orig": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 158,
+      "mid_sentence_pauses": 2,
+      "audio_quality": 5,
+      "feedback": "Your clear articulation and steady pace make the reading easy to follow, though connecting longer clauses more smoothly will enhance your overall expressiveness.",
+      "prompt_tokens": 1577
+    },
+    "1221|pitch_x0.0": {
+      "pitch_variation": 1,
+      "pace": 3,
+      "estimated_wpm": 153,
+      "mid_sentence_pauses": 5,
+      "audio_quality": 5,
+      "feedback": "Vary your pitch and connect your words more fluidly to avoid sounding repetitive and robotic.",
+      "prompt_tokens": 1577
+    },
+    "1221|tempo_0.8": {
+      "pitch_variation": 3,
+      "pace": 4,
+      "estimated_wpm": 185,
+      "mid_sentence_pauses": 7,
+      "audio_quality": 5,
+      "feedback": "Try to smooth out your phrasing by connecting words through commas more naturally rather than making brief, abrupt stops.",
+      "prompt_tokens": 1292
+    },
+    "1221|tempo_1.25": {
+      "pitch_variation": 3,
+      "pace": 3,
+      "estimated_wpm": 130,
+      "mid_sentence_pauses": 1,
+      "audio_quality": 4,
+      "feedback": "Try bringing more emotional contrast into your voice to fully capture the dramatic shifts in the narrative.",
+      "prompt_tokens": 1932
+    },
+    "1221|pauses_mid": {
+      "pitch_variation": 4,
+      "pace": 3,
+      "estimated_wpm": 130,
+      "mid_sentence_pauses": 1,
+      "audio_quality": 5,
+      "feedback": "Your clear articulation and expressive intonation are engaging, so focus on maintaining a smooth, natural flow across longer sentences.",
+      "prompt_tokens": 1712
+    },
+    "1580|orig": {
+      "pitch_variation": 4,
+      "pace": 3,
+      "estimated_wpm": 155,
+      "mid_sentence_pauses": 1,
+      "audio_quality": 5,
+      "feedback": "Maintain your engaging, expressive intonation while slightly smoothing out minor pauses between clause boundaries to enhance sentence flow.",
+      "prompt_tokens": 1465
+    }
+  }
+}

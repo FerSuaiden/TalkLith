@@ -1,0 +1,123 @@
+{
+  "pitch_x0.5": {
+    "f0_sd_st": "-44% (min -49%, max -34%)",
+    "f0_range_st": "-47% (min -51%, max -37%)",
+    "wpm_total": "+0% (min +0%, max +0%)",
+    "wpm_articulation": "-0% (min -1%, max +0%)",
+    "vad_pauses_ge0.5s": "8.8 -> 8.8",
+    "vad_pause_total_s": "-2% (min -16%, max +0%)",
+    "ffmpeg_lowenergy_count": "10.6 -> 10.8",
+    "ffmpeg_lowenergy_total_s": "+1% (min -0%, max +15%)",
+    "intensity_sd_db": "-1% (min -2%, max +1%)"
+  },
+  "pitch_x0.25": {
+    "f0_sd_st": "-68% (min -73%, max -62%)",
+    "f0_range_st": "-73% (min -75%, max -67%)",
+    "wpm_total": "+0% (min +0%, max +0%)",
+    "wpm_articulation": "-0% (min -1%, max +0%)",
+    "vad_pauses_ge0.5s": "8.8 -> 8.8",
+    "vad_pause_total_s": "-2% (min -16%, max +0%)",
+    "ffmpeg_lowenergy_count": "10.6 -> 10.8",
+    "ffmpeg_lowenergy_total_s": "+1% (min -0%, max +15%)",
+    "intensity_sd_db": "-1% (min -3%, max +1%)"
+  },
+  "pitch_x0.0": {
+    "f0_sd_st": "-89% (min -95%, max -80%)",
+    "f0_range_st": "-98% (min -99%, max -95%)",
+    "wpm_total": "+0% (min +0%, max +0%)",
+    "wpm_articulation": "-0% (min -1%, max +0%)",
+    "vad_pauses_ge0.5s": "8.8 -> 8.8",
+    "vad_pause_total_s": "-2% (min -16%, max +0%)",
+    "ffmpeg_lowenergy_count": "10.6 -> 10.8",
+    "ffmpeg_lowenergy_total_s": "+1% (min -0%, max +15%)",
+    "intensity_sd_db": "-2% (min -4%, max +1%)"
+  },
+  "tempo_0.8": {
+    "f0_sd_st": "-1% (min -3%, max +0%)",
+    "f0_range_st": "-2% (min -5%, max -1%)",
+    "wpm_total": "+25% (min +25%, max +25%)",
+    "wpm_articulation": "+23% (min +20%, max +24%)",
+    "vad_pauses_ge0.5s": "8.8 -> 7.4",
+    "vad_pause_total_s": "-29% (min -40%, max -19%)",
+    "ffmpeg_lowenergy_count": "10.6 -> 9.3",
+    "ffmpeg_lowenergy_total_s": "-25% (min -35%, max -16%)",
+    "intensity_sd_db": "-3% (min -30%, max +5%)"
+  },
+  "tempo_1.25": {
+    "f0_sd_st": "-1% (min -3%, max +2%)",
+    "f0_range_st": "-2% (min -6%, max -0%)",
+    "wpm_total": "-20% (min -20%, max -20%)",
+    "wpm_articulation": "-19% (min -20%, max -17%)",
+    "vad_pauses_ge0.5s": "8.8 -> 9.7",
+    "vad_pause_total_s": "+35% (min +11%, max +54%)",
+    "ffmpeg_lowenergy_count": "10.6 -> 12.8",
+    "ffmpeg_lowenergy_total_s": "+38% (min +25%, max +59%)",
+    "intensity_sd_db": "-5% (min -32%, max +5%)"
+  },
+  "pauses_mid": {
+    "f0_sd_st": "-0% (min -0%, max +0%)",
+    "f0_range_st": "-0% (min -0%, max +0%)",
+    "wpm_total": "-9% (min -10%, max -7%)",
+    "wpm_articulation": "-0% (min -2%, max +1%)",
+    "vad_pauses_ge0.5s": "8.8 -> 13.8",
+    "vad_pause_total_s": "+78% (min +26%, max +121%)",
+    "ffmpeg_lowenergy_count": "10.6 -> 16.1",
+    "ffmpeg_lowenergy_total_s": "+65% (min +22%, max +111%)",
+    "intensity_sd_db": "+96% (min -2%, max +153%)"
+  },
+  "gain_-15dB": {
+    "f0_sd_st": "-0% (min -0%, max +0%)",
+    "f0_range_st": "-0% (min -0%, max +0%)",
+    "wpm_total": "+0% (min +0%, max +0%)",
+    "wpm_articulation": "+0% (min -1%, max +1%)",
+    "vad_pauses_ge0.5s": "8.8 -> 8.8",
+    "vad_pause_total_s": "-0% (min -11%, max +7%)",
+    "ffmpeg_lowenergy_count": "10.6 -> 17.8",
+    "ffmpeg_lowenergy_total_s": "+94% (min +26%, max +432%)",
+    "intensity_sd_db": "-2% (min -12%, max +1%)"
+  },
+  "noise_snr20": {
+    "f0_sd_st": "+0% (min -0%, max +1%)",
+    "f0_range_st": "+0% (min -0%, max +1%)",
+    "wpm_total": "+0% (min +0%, max +0%)",
+    "wpm_articulation": "+1% (min -3%, max +3%)",
+    "vad_pauses_ge0.5s": "8.8 -> 9.0",
+    "vad_pause_total_s": "+2% (min -29%, max +12%)",
+    "ffmpeg_lowenergy_count": "10.6 -> 5.8",
+    "ffmpeg_lowenergy_total_s": "-51% (min -100%, max -0%)",
+    "intensity_sd_db": "-24% (min -39%, max -10%)"
+  },
+  "noise_snr10": {
+    "f0_sd_st": "-1% (min -2%, max -0%)",
+    "f0_range_st": "-1% (min -3%, max -0%)",
+    "wpm_total": "+0% (min +0%, max +0%)",
+    "wpm_articulation": "+2% (min -0%, max +4%)",
+    "vad_pauses_ge0.5s": "8.8 -> 9.1",
+    "vad_pause_total_s": "+8% (min +0%, max +24%)",
+    "ffmpeg_lowenergy_count": "10.6 -> 0.0",
+    "ffmpeg_lowenergy_total_s": "-100% (min -100%, max -100%)",
+    "intensity_sd_db": "-44% (min -56%, max -28%)"
+  },
+  "phone": {
+    "f0_sd_st": "+1% (min -4%, max +7%)",
+    "f0_range_st": "+0% (min -5%, max +4%)",
+    "wpm_total": "-0% (min -0%, max +0%)",
+    "wpm_articulation": "+0% (min -1%, max +1%)",
+    "vad_pauses_ge0.5s": "8.8 -> 8.8",
+    "vad_pause_total_s": "+1% (min -11%, max +11%)",
+    "ffmpeg_lowenergy_count": "10.6 -> 12.5",
+    "ffmpeg_lowenergy_total_s": "+20% (min +4%, max +47%)",
+    "intensity_sd_db": "+22% (min +6%, max +51%)"
+  },
+  "opus16k": {
+    "f0_sd_st": "-0% (min -2%, max +1%)",
+    "f0_range_st": "-0% (min -1%, max +0%)",
+    "wpm_total": "+0% (min +0%, max +0%)",
+    "wpm_articulation": "-0% (min -1%, max +1%)",
+    "vad_pauses_ge0.5s": "8.8 -> 8.8",
+    "vad_pause_total_s": "-1% (min -11%, max +2%)",
+    "ffmpeg_lowenergy_count": "10.6 -> 10.8",
+    "ffmpeg_lowenergy_total_s": "+3% (min +0%, max +17%)",
+    "intensity_sd_db": "-3% (min -31%, max +4%)"
+  }
+}

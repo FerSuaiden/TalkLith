@@ -1,0 +1,239 @@
+{
+  "summary": {
+    "current": {
+      "evidence_valid_rate": 0.936,
+      "n_quotes": 202,
+      "rewrites_with_new_numbers": "0/38"
+    },
+    "proposed": {
+      "evidence_valid_rate": 0.936,
+      "n_quotes": 203,
+      "rewrites_with_new_numbers": "4/24"
+    },
+    "current_r1_mean_score_strong": 4.87,
+    "current_r1_mean_score_flawed": 2.84,
+    "current_r2_mean_score_strong": 4.93,
+    "current_r2_mean_score_flawed": 2.71,
+    "proposed_top_fix_same_across_runs": 10
+  },
+  "items": {
+    "a01": {
+      "flaw": "none",
+      "cur_r1_mean_score": 5.0,
+      "cur_r1_top": "Reduce Filler Words :: The speaker starts the response with conversational filler phrases like 'Sure. So, um'.",
+      "pro_r1_failed": [],
+      "pro_r1_top": "polish :: Enhance Professional Polish",
+      "pro_r1_rewrite": "Last year at Brightline, I was the analyst on a pricing project where the sales lead, Dana, wanted to launch a discount in two weeks. My numbers showed it would cut margin by about four points, and we clashed in the meeting when it got tense.",
+      "cur_r2_mean_score": 5.0,
+      "cur_r2_top": "Minimize Conversational Fillers :: The speaker uses introductory filler phrases at the beginning of the response.",
+      "pro_r2_failed": [],
+      "pro_r2_top": "polish :: Sharpen opening phrasing",
+      "pro_r2_rewrite": "Last year at Brightline I was the analyst on a pricing project, and the sales lead, Dana, wanted to launch a discount in two weeks."
+    },
+    "a02": {
+      "flaw": "missing_result",
+      "cur_r1_mean_score": 3.8,
+      "cur_r1_top": "Include the Final Result :: The transcript ends abruptly after describing the test plan without stating the outcome of the split test.",
+      "pro_r1_failed": [
+        "result_stated",
+        "result_specific"
+      ],
+      "pro_r1_top": "result_stated :: State the Final Result",
+      "pro_r1_rewrite": "I wrote the test plan and set up the tracking with engineering. [Result: The shorter version with one animation won by fifteen percent on conversion, so we shipped that version while keeping his brand animation on the landing page instead.]",
+      "cur_r2_mean_score": 3.8,
+      "cur_r2_top": "Complete the Result Section :: The transcript ends abruptly after describing the action, omitting the outcome of the test.",
+      "pro_r2_failed": [
+        "result_stated",
+        "result_specific"
+      ],
+      "pro_r2_top": "result_stated :: State the Final Result",
+      "pro_r2_rewrite": "and I wrote the test plan and set up the tracking with engineering. As a result, [winning version] won by [percentage] conversion points, and Marco and I used those findings to launch a final onboarding flow that balanced retention and brand goals."
+    },
+    "a03": {
+      "flaw": "no_specific_example",
+      "cur_r1_mean_score": 2.0,
+      "cur_r1_top": "Use a Specific Situation :: You discussed general habits instead of a specific event.",
+      "pro_r1_failed": [
+        "answers_question",
+        "specific_example",
+        "result_stated"
+      ],
+      "pro_r1_top": "specific_example :: Provide a Specific Behavioral Example",
+      "pro_r1_rewrite": "At my last job on the [project name] project, a coworker and I disagreed on [specific disagreement about approach or timeline]. To resolve it, I set up a quick 1-on-1 meeting where I listened to their timeline concerns and shared my technical constraints. We agreed to [specific compromise], which al",
+      "cur_r2_mean_score": 2.0,
+      "cur_r2_top": "Provide a specific example :: You discussed conflict management in general terms rather than telling a story about a specific time.",
+      "pro_r2_failed": [
+        "answers_question",
+        "specific_example"
+      ],
+      "pro_r2_top": "specific_example :: Provide a Specific Behavioral Example",
+      "pro_r2_rewrite": "At my previous job on the [project name] team, a coworker and I disagreed on [specific issue, e.g., the architecture design for our API]. Instead of arguing over email, I asked them to grab a quick coffee so we could align. I listened to their concerns about [colleague's concern], and then I shared "
+    },
+    "a04": {
+      "flaw": "we_not_i",
+      "cur_r1_mean_score": 4.6,
+      "cur_r1_top": "Reduce Conversational Fillers :: The speaker uses minor filler words like 'um' during the transition to the result.",
+      "pro_r1_failed": [
+        "personal_ownership"
+      ],
+      "pro_r1_top": "personal_ownership :: Clarify Personal Ownership",
+      "pro_r1_rewrite": "I led the user interviews and analyzed the drop-off data, which revealed that the address form was the main pain point. I designed the new simplified flow wireframes, partnered with engineering to add address autocomplete, and personally owned the setup and analysis of the three-week A/B test.",
+      "cur_r2_mean_score": 4.4,
+      "cur_r2_top": "Minimize Filler Words :: The speaker uses minor verbal fillers like 'um' when transitioning to the results section.",
+      "pro_r2_failed": [
+        "personal_ownership"
+      ],
+      "pro_r2_top": "personal_ownership :: Clarify Individual Ownership",
+      "pro_r2_rewrite": "I led the user interviews where we found that the address form was a big pain point. I personally owned the redesign of the flow, adding address autocomplete and cutting the number of fields from eleven to six, before we ran an A/B test for three weeks."
+    },
+    "a05": {
+      "flaw": "rambling_setup",
+      "cur_r1_mean_score": 2.4,
+      "cur_r1_top": "Limit Introductory Details :: The speaker spends the majority of the response on company background and founding dates rather than their own contributions.",
+      "pro_r1_failed": [
+        "specific_example",
+        "result_specific",
+        "concise_setup"
+      ],
+      "pro_r1_top": "concise_setup :: Shrink the Setup and Expand on Actions and Results",
+      "pro_r1_rewrite": "At my previous logistics company, we had three different warehouse systems following multiple acquisitions. As part of a five-person IT team, I took ownership of building a unified dashboard to merge the data streams. I gathered requirements from operations, designed the schema in [Tool], and deploy",
+      "cur_r2_mean_score": 2.0,
+      "cur_r2_top": "Structure responses using the STAR framework :: You spent the entire response detailing the situation and omitted your specific actions and the final results.",
+      "pro_r2_failed": [
+        "result_specific",
+        "concise_setup"
+      ],
+      "pro_r2_top": "result_specific :: Quantify the Result and Condense Setup",
+      "pro_r2_rewrite": "At my previous logistics company, we had three different warehouse systems from recent acquisitions and a small IT team. To solve this, I built a unified dashboard that merged all three systems. As a result, it reduced manual reporting time by [number] hours per week and allowed operations to track "
+    },
+    "a06": {
+      "flaw": "humblebrag_no_failure",
+      "cur_r1_mean_score": 2.2,
+      "cur_r1_top": "Structure with STAR :: You started with a generalization instead of following the Situation, Task, Action, Result framework.",
+      "pro_r1_failed": [
+        "answers_question",
+        "specific_example",
+        "result_stated",
+        "result_specific",
+        "genuine_reflection"
+      ],
+      "pro_r1_top": "genuine_reflection :: Share a Real Professional Failure",
+      "pro_r1_rewrite": "At [Company], I misjudged the timeline for [Project Name] and agreed to a launch date that was too aggressive. Because I didn't flag the capacity constraints early enough, our team had to rush the final testing phase, which led to [specific issue, e.g., a bug slipping into production]. To fix this, ",
+      "cur_r2_mean_score": 2.2,
+      "cur_r2_top": "Use a specific scenario :: The speaker used a general generalization rather than a real event when stating, \"Honestly, I'd say my biggest failure is that I care too much about my work.\"",
+      "pro_r2_failed": [
+        "answers_question",
+        "specific_example",
+        "result_stated",
+        "result_specific",
+        "genuine_reflection"
+      ],
+      "pro_r2_top": "genuine_reflection :: Share a real failure instead of perfectionism",
+      "pro_r2_rewrite": "At my last job, I missed a deadline on [project name] because I underestimated how long the data migration phase would take and didn't flag the delay to stakeholders early enough. As a result, the team had to scramble at the last minute. Since then, I started breaking projects into smaller milestone"
+    },
+    "a07": {
+      "flaw": "none",
+      "cur_r1_mean_score": 5.0,
+      "cur_r1_top": "Reduce Filler Words :: The speaker uses a vocal filler while transitioning between actions.",
+      "pro_r1_failed": [],
+      "pro_r1_top": "polish :: Remove filler words",
+      "pro_r1_rewrite": "Then I split the work into daily milestones and ran a fifteen minute check-in every morning so blockers came up early.",
+      "cur_r2_mean_score": 5.0,
+      "cur_r2_top": "Reduce Verbal Fillers :: The speaker uses a hesitation marker during the description of daily milestones.",
+      "pro_r2_failed": [],
+      "pro_r2_top": "polish :: Remove filler words for greater polish",
+      "pro_r2_rewrite": "Then I split the work into daily milestones and ran a fifteen minute check-in every morning so blockers came up early."
+    },
+    "a08": {
+      "flaw": "vague_result",
+      "cur_r1_mean_score": 3.6,
+      "cur_r1_top": "Add Specific Details :: The user mentions messy data without specifying how it was resolved.",
+      "pro_r1_failed": [
+        "specific_example",
+        "result_specific"
+      ],
+      "pro_r1_top": "result_specific :: Add a Specific Result",
+      "pro_r1_rewrite": "In the end we delivered the report [2 days] ahead of the [5-day] deadline, and the client [renewed their contract for the next quarter].",
+      "cur_r2_mean_score": 3.2,
+      "cur_r2_top": "Provide Specific Examples :: The speaker states that some data was messy without explaining what the data issue was or how it was resolved.",
+      "pro_r2_failed": [
+        "specific_example",
+        "result_specific"
+      ],
+      "pro_r2_top": "specific_example :: Add Specific Metrics and Timeline Details",
+      "pro_r2_rewrite": "Yeah, so at my last job we had a [24-hour] deadline for a quarterly financial report for a major enterprise client. I was responsible for pulling the data and building the charts. I stayed late for [two] nights, organized my tasks into a priority list, and synced with my team every morning. When I f"
+    },
+    "a09": {
+      "flaw": "generic_why",
+      "cur_r1_mean_score": 2.4,
+      "cur_r1_top": "Adopt the Motivation-Experience-Contribution Framework :: The user jumped straight into general motivation without linking past experience or specific contributions.",
+      "pro_r1_failed": [
+        "specific_example",
+        "relevance_to_role"
+      ],
+      "pro_r1_top": "relevance_to_role :: Add Company-Specific Motivation",
+      "pro_r1_rewrite": "What really drew me to [Company Name] is your recent work on [specific product or project], particularly how you scaled [specific feature]. Given my background in [your background/skill] where I [what you did], I want to bring that expertise to help your team push [specific goal] forward.",
+      "cur_r2_mean_score": 2.4,
+      "cur_r2_top": "Incorporate Specific Experience :: The speaker talks generally about wanting to grow without linking it to past background.",
+      "pro_r2_failed": [
+        "specific_example",
+        "relevance_to_role"
+      ],
+      "pro_r2_top": "relevance_to_role :: Add Company-Specific Motivation",
+      "pro_r2_rewrite": "I'm drawn to [company name] specifically because of [mention a specific product, recent initiative, or company value], and given my background in [your core skill/domain], I want to contribute directly to [mention a specific goal or project the team is working on]."
+    },
+    "a10": {
+      "flaw": "none",
+      "cur_r1_mean_score": 4.6,
+      "cur_r1_top": "Minimize Filler Words :: The speaker uses a vocal filler before transitioning to the final career goal point.",
+      "pro_r1_failed": [],
+      "pro_r1_top": "polish :: Streamline Transition Filler",
+      "pro_r1_rewrite": "I'm looking for my next step because I want to work closer to product decisions, not just marketing, and your team's focus on experimentation is exactly the kind of work I want to do next.",
+      "cur_r2_mean_score": 4.8,
+      "cur_r2_top": "Reduce Filler Words :: The speaker uses the vocal filler 'Um' right before transitioning to their next career step.",
+      "pro_r2_failed": [],
+      "pro_r2_top": "polish :: Remove Filler Words",
+      "pro_r2_rewrite": "I'm looking for my next step because I want to work closer to product decisions, not just marketing, and your team's focus on experimentation is exactly the kind of work I want to do next."
+    },
+    "a11": {
+      "flaw": "life_story_irrelevant",
+      "cur_r1_mean_score": 1.8,
+      "cur_r1_top": "Adopt the Present-Proof-Next step framework :: You shared your childhood and hobbies instead of focusing on your current professional role.",
+      "pro_r1_failed": [
+        "answers_question",
+        "concise_setup",
+        "relevance_to_role"
+      ],
+      "pro_r1_top": "answers_question :: Focus on Professional Background",
+      "pro_r1_rewrite": "I graduated from Ohio State with a degree in business and have since focused on [your professional field/industry]. Over the last [number] years, I have built experience in [key skill] and [key skill], most recently working on [recent project or responsibility]. I am looking for my next step in [ind",
+      "cur_r2_mean_score": 1.8,
+      "cur_r2_top": "Adopt a professional framework :: You shared your personal background and childhood history instead of a professional summary.",
+      "pro_r2_failed": [
+        "answers_question",
+        "concise_setup",
+        "relevance_to_role"
+      ],
+      "pro_r2_top": "answers_question :: Focus on Professional Background",
+      "pro_r2_rewrite": "I am a business graduate from Ohio State with [number] years of experience in [your field/industry]. Throughout my career, I have focused on [key professional skill or area], most recently working on [mention a past project or responsibility] where I helped [mention an outcome]. I am looking for my "
+    },
+    "a12": {
+      "flaw": "blames_others",
+      "cur_r1_mean_score": 2.8,
+      "cur_r1_top": "Structure responses using the STAR framework :: The speaker jumps from the problem description directly to management escalation and personal workarounds.",
+      "pro_r1_failed": [
+        "result_specific",
+        "constructive_tone"
+      ],
+      "pro_r1_top": "constructive_tone :: Adopt a Constructive Professional Tone",
+      "pro_r1_rewrite": "There was a situation on my last team where a colleague, Kevin, and I experienced a misalignment on project timelines and deliverables. He was frequently delayed in responding to messages and missing deadlines, which impacted our shared milestones. Instead of escalating immediately, I scheduled a 1-",
+      "cur_r2_mean_score": 2.6,
+      "cur_r2_top": "Focus on direct communication :: You stated that you went straight to your manager and did the work yourself instead of addressing the coworker directly.",
+      "pro_r2_failed": [
+        "result_specific",
+        "constructive_tone"
+      ],
+      "pro_r2_top": "constructive_tone :: Adopt a Constructive Tone",
+      "pro_r2_rewrite": "Kevin and I had differing approaches on our last team regarding timeline management and project handoffs. He frequently missed communication deadlines, which created a bottleneck for the deliverables I owned."
+    }
+  }
+}

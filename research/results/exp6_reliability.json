@@ -1,0 +1,438 @@
+{
+  "summary": {
+    "f0_sd_st": {
+      "icc": 0.92,
+      "pearson": 0.95,
+      "mean_abs_diff": 0.33,
+      "between_speaker_sd": 0.9
+    },
+    "f0_range_st": {
+      "icc": 0.93,
+      "pearson": 0.96,
+      "mean_abs_diff": 0.91,
+      "between_speaker_sd": 2.64
+    },
+    "wpm_total": {
+      "icc": 1.0,
+      "pearson": 1.0,
+      "mean_abs_diff": 1.11,
+      "between_speaker_sd": 22.83
+    },
+    "wpm_articulation": {
+      "icc": 0.75,
+      "pearson": 0.77,
+      "mean_abs_diff": 12.79,
+      "between_speaker_sd": 22.23
+    },
+    "vad_pause_total_s": {
+      "icc": 0.54,
+      "pearson": 0.52,
+      "mean_abs_diff": 1.7,
+      "between_speaker_sd": 2.1
+    },
+    "vad_pauses_ge0.5s": {
+      "icc": 0.47,
+      "pearson": 0.47,
+      "mean_abs_diff": 1.92,
+      "between_speaker_sd": 2.23
+    }
+  },
+  "rows": [
+    {
+      "speaker": "121",
+      "h0": {
+        "duration_s": 25.7175,
+        "speech_s": 18.400000000000006,
+        "vad_pauses_ge0.5s": 6,
+        "vad_pause_total_s": 6.199999999999996,
+        "ffmpeg_lowenergy_count": 6,
+        "ffmpeg_lowenergy_total_s": 7.507251,
+        "intensity_sd_db": 13.470450690755236,
+        "f0_median_hz": 165.80523666643978,
+        "f0_sd_st": 3.487183772646459,
+        "f0_range_st": 9.63617160430815,
+        "voiced_frames": 1149,
+        "wpm_total": 95.65470982793816,
+        "wpm_articulation": 133.695652173913
+      },
+      "h1": {
+        "duration_s": 25.7175,
+        "speech_s": 14.900000000000002,
+        "vad_pauses_ge0.5s": 10,
+        "vad_pause_total_s": 9.999999999999996,
+        "ffmpeg_lowenergy_count": 11,
+        "ffmpeg_lowenergy_total_s": 12.808813,
+        "intensity_sd_db": 14.621404448668459,
+        "f0_median_hz": 166.1408693322929,
+        "f0_sd_st": 3.8257775452063876,
+        "f0_range_st": 10.462900625035681,
+        "voiced_frames": 881,
+        "wpm_total": 97.98775153105862,
+        "wpm_articulation": 169.12751677852347
+      }
+    },
+    {
+      "speaker": "1221",
+      "h0": {
+        "duration_s": 28.4425,
+        "speech_s": 27.0,
+        "vad_pauses_ge0.5s": 1,
+        "vad_pause_total_s": 0.7999999999999989,
+        "ffmpeg_lowenergy_count": 1,
+        "ffmpeg_lowenergy_total_s": 0.969125,
+        "intensity_sd_db": 7.247643793020155,
+        "f0_median_hz": 187.66348076170894,
+        "f0_sd_st": 1.664779739728717,
+        "f0_range_st": 4.1842596941338375,
+        "voiced_frames": 1422,
+        "wpm_total": 156.104421200668,
+        "wpm_articulation": 164.44444444444446
+      },
+      "h1": {
+        "duration_s": 28.4425,
+        "speech_s": 24.8,
+        "vad_pauses_ge0.5s": 4,
+        "vad_pause_total_s": 3.3000000000000003,
+        "ffmpeg_lowenergy_count": 5,
+        "ffmpeg_lowenergy_total_s": 4.84075,
+        "intensity_sd_db": 14.974453744534205,
+        "f0_median_hz": 193.25393353767706,
+        "f0_sd_st": 2.0084388047065,
+        "f0_range_st": 5.00049082442213,
+        "voiced_frames": 1213,
+        "wpm_total": 158.21394040608246,
+        "wpm_articulation": 181.4516129032258
+      }
+    },
+    {
+      "speaker": "1284",
+      "h0": {
+        "duration_s": 27.5775,
+        "speech_s": 24.777499999999996,
+        "vad_pauses_ge0.5s": 3,
+        "vad_pause_total_s": 2.5000000000000036,
+        "ffmpeg_lowenergy_count": 3,
+        "ffmpeg_lowenergy_total_s": 3.028563,
+        "intensity_sd_db": 11.092336443633148,
+        "f0_median_hz": 165.90467090996327,
+        "f0_sd_st": 2.491491528125286,
+        "f0_range_st": 6.36288357508771,
+        "voiced_frames": 1689,
+        "wpm_total": 184.93336959477836,
+        "wpm_articulation": 205.83190394511155
+      },
+      "h1": {
+        "duration_s": 27.5775,
+        "speech_s": 23.5,
+        "vad_pauses_ge0.5s": 4,
+        "vad_pause_total_s": 3.5,
+        "ffmpeg_lowenergy_count": 5,
+        "ffmpeg_lowenergy_total_s": 4.977564,
+        "intensity_sd_db": 10.437473589366045,
+        "f0_median_hz": 157.4501575752763,
+        "f0_sd_st": 2.2018766373772696,
+        "f0_range_st": 5.758997061373503,
+        "voiced_frames": 1674,
+        "wpm_total": 184.93336959477836,
+        "wpm_articulation": 217.0212765957447
+      }
+    },
+    {
+      "speaker": "1580",
+      "h0": {
+        "duration_s": 26.22,
+        "speech_s": 23.100000000000005,
+        "vad_pauses_ge0.5s": 2,
+        "vad_pause_total_s": 2.299999999999997,
+        "ffmpeg_lowenergy_count": 3,
+        "ffmpeg_lowenergy_total_s": 3.2255629999999997,
+        "intensity_sd_db": 9.08637922640646,
+        "f0_median_hz": 210.9233334605786,
+        "f0_sd_st": 3.0365847574350107,
+        "f0_range_st": 8.161360522905476,
+        "voiced_frames": 1228,
+        "wpm_total": 176.20137299771167,
+        "wpm_articulation": 199.99999999999994
+      },
+      "h1": {
+        "duration_s": 26.22,
+        "speech_s": 21.8,
+        "vad_pauses_ge0.5s": 3,
+        "vad_pause_total_s": 3.2,
+        "ffmpeg_lowenergy_count": 6,
+        "ffmpeg_lowenergy_total_s": 5.415813,
+        "intensity_sd_db": 9.6912446964945,
+        "f0_median_hz": 215.50231010469906,
+        "f0_sd_st": 3.355647240009333,
+        "f0_range_st": 8.863211540259794,
+        "voiced_frames": 1115,
+        "wpm_total": 176.20137299771167,
+        "wpm_articulation": 211.92660550458714
+      }
+    },
+    {
+      "speaker": "1995",
+      "h0": {
+        "duration_s": 25.535,
+        "speech_s": 21.5,
+        "vad_pauses_ge0.5s": 2,
+        "vad_pause_total_s": 2.0,
+        "ffmpeg_lowenergy_count": 3,
+        "ffmpeg_lowenergy_total_s": 3.0444370000000003,
+        "intensity_sd_db": 10.766743029704909,
+        "f0_median_hz": 171.28309546840129,
+        "f0_sd_st": 3.4948483550394984,
+        "f0_range_st": 9.44616476890593,
+        "voiced_frames": 1616,
+        "wpm_total": 129.23438417857844,
+        "wpm_articulation": 153.48837209302326
+      },
+      "h1": {
+        "duration_s": 25.5350625,
+        "speech_s": 19.8,
+        "vad_pauses_ge0.5s": 6,
+        "vad_pause_total_s": 4.7,
+        "ffmpeg_lowenergy_count": 7,
+        "ffmpeg_lowenergy_total_s": 6.194687,
+        "intensity_sd_db": 13.609159712388873,
+        "f0_median_hz": 174.99886121767028,
+        "f0_sd_st": 4.2489518224085385,
+        "f0_range_st": 11.334639771387687,
+        "voiced_frames": 1290,
+        "wpm_total": 131.58377818734536,
+        "wpm_articulation": 169.6969696969697
+      }
+    },
+    {
+      "speaker": "2094",
+      "h0": {
+        "duration_s": 31.0975,
+        "speech_s": 24.7,
+        "vad_pauses_ge0.5s": 5,
+        "vad_pause_total_s": 4.1,
+        "ffmpeg_lowenergy_count": 7,
+        "ffmpeg_lowenergy_total_s": 5.058250999999999,
+        "intensity_sd_db": 8.989376066787893,
+        "f0_median_hz": 191.509034123123,
+        "f0_sd_st": 2.5865864523115047,
+        "f0_range_st": 6.983312289115793,
+        "voiced_frames": 1497,
+        "wpm_total": 138.9179194469009,
+        "wpm_articulation": 174.8987854251012
+      },
+      "h1": {
+        "duration_s": 31.0975,
+        "speech_s": 23.500000000000004,
+        "vad_pauses_ge0.5s": 6,
+        "vad_pause_total_s": 5.499999999999999,
+        "ffmpeg_lowenergy_count": 8,
+        "ffmpeg_lowenergy_total_s": 7.038501,
+        "intensity_sd_db": 7.770567912080523,
+        "f0_median_hz": 191.00701368724384,
+        "f0_sd_st": 2.5370310159268694,
+        "f0_range_st": 6.80940649573966,
+        "voiced_frames": 1525,
+        "wpm_total": 140.84733499477449,
+        "wpm_articulation": 186.38297872340422
+      }
+    },
+    {
+      "speaker": "1089",
+      "h0": {
+        "duration_s": 25.435,
+        "speech_s": 20.999999999999996,
+        "vad_pauses_ge0.5s": 4,
+        "vad_pause_total_s": 3.900000000000004,
+        "ffmpeg_lowenergy_count": 5,
+        "ffmpeg_lowenergy_total_s": 5.135438000000001,
+        "intensity_sd_db": 10.904796798748166,
+        "f0_median_hz": 93.19980022328484,
+        "f0_sd_st": 2.875172046926535,
+        "f0_range_st": 7.085532403102995,
+        "voiced_frames": 1153,
+        "wpm_total": 139.17829762138786,
+        "wpm_articulation": 168.5714285714286
+      },
+      "h1": {
+        "duration_s": 25.4350625,
+        "speech_s": 21.799999999999997,
+        "vad_pauses_ge0.5s": 3,
+        "vad_pause_total_s": 2.599999999999999,
+        "ffmpeg_lowenergy_count": 5,
+        "ffmpeg_lowenergy_total_s": 4.5684379999999996,
+        "intensity_sd_db": 11.077159014958925,
+        "f0_median_hz": 96.24737620060725,
+        "f0_sd_st": 2.60063937054556,
+        "f0_range_st": 6.5022887999027965,
+        "voiced_frames": 1357,
+        "wpm_total": 139.1779556271977,
+        "wpm_articulation": 162.38532110091745
+      }
+    },
+    {
+      "speaker": "1188",
+      "h0": {
+        "duration_s": 25.8675,
+        "speech_s": 17.567499999999995,
+        "vad_pauses_ge0.5s": 9,
+        "vad_pause_total_s": 7.800000000000002,
+        "ffmpeg_lowenergy_count": 10,
+        "ffmpeg_lowenergy_total_s": 9.718501,
+        "intensity_sd_db": 9.17859678582577,
+        "f0_median_hz": 103.3413598124346,
+        "f0_sd_st": 2.041172914806153,
+        "f0_range_st": 5.187634832571763,
+        "voiced_frames": 1013,
+        "wpm_total": 132.2122354305596,
+        "wpm_articulation": 194.67767183719943
+      },
+      "h1": {
+        "duration_s": 25.8675,
+        "speech_s": 20.500000000000004,
+        "vad_pauses_ge0.5s": 5,
+        "vad_pause_total_s": 3.799999999999999,
+        "ffmpeg_lowenergy_count": 7,
+        "ffmpeg_lowenergy_total_s": 6.295127,
+        "intensity_sd_db": 8.96191324580712,
+        "f0_median_hz": 98.98511710682835,
+        "f0_sd_st": 1.7777135926853957,
+        "f0_range_st": 4.265967937538788,
+        "voiced_frames": 1145,
+        "wpm_total": 132.2122354305596,
+        "wpm_articulation": 166.82926829268288
+      }
+    },
+    {
+      "speaker": "1320",
+      "h0": {
+        "duration_s": 27.3825,
+        "speech_s": 24.7825,
+        "vad_pauses_ge0.5s": 2,
+        "vad_pause_total_s": 2.200000000000001,
+        "ffmpeg_lowenergy_count": 2,
+        "ffmpeg_lowenergy_total_s": 1.96275,
+        "intensity_sd_db": 9.85247480741886,
+        "f0_median_hz": 114.92926026093127,
+        "f0_sd_st": 2.9071051696035015,
+        "f0_range_st": 7.61075457638808,
+        "voiced_frames": 1662,
+        "wpm_total": 164.33853738701725,
+        "wpm_articulation": 181.579743770806
+      },
+      "h1": {
+        "duration_s": 27.3825,
+        "speech_s": 24.699999999999996,
+        "vad_pauses_ge0.5s": 3,
+        "vad_pause_total_s": 2.2000000000000037,
+        "ffmpeg_lowenergy_count": 4,
+        "ffmpeg_lowenergy_total_s": 3.0267489999999997,
+        "intensity_sd_db": 12.301493242981591,
+        "f0_median_hz": 125.42867371889427,
+        "f0_sd_st": 3.339177748777792,
+        "f0_range_st": 8.736457778370788,
+        "voiced_frames": 1439,
+        "wpm_total": 166.52971788551082,
+        "wpm_articulation": 184.61538461538464
+      }
+    },
+    {
+      "speaker": "2300",
+      "h0": {
+        "duration_s": 25.4925,
+        "speech_s": 22.392500000000002,
+        "vad_pauses_ge0.5s": 2,
+        "vad_pause_total_s": 2.3999999999999977,
+        "ffmpeg_lowenergy_count": 3,
+        "ffmpeg_lowenergy_total_s": 3.155499,
+        "intensity_sd_db": 10.643132956177952,
+        "f0_median_hz": 127.45258492038457,
+        "f0_sd_st": 4.736153219194563,
+        "f0_range_st": 13.401240909275767,
+        "voiced_frames": 1507,
+        "wpm_total": 141.2180052956752,
+        "wpm_articulation": 160.7681143239924
+      },
+      "h1": {
+        "duration_s": 25.4925,
+        "speech_s": 22.7,
+        "vad_pauses_ge0.5s": 2,
+        "vad_pause_total_s": 1.7000000000000002,
+        "ffmpeg_lowenergy_count": 3,
+        "ffmpeg_lowenergy_total_s": 2.8270619999999997,
+        "intensity_sd_db": 11.338263534076741,
+        "f0_median_hz": 138.43154911156427,
+        "f0_sd_st": 5.111404627776922,
+        "f0_range_st": 14.110108144705361,
+        "voiced_frames": 1440,
+        "wpm_total": 141.2180052956752,
+        "wpm_articulation": 158.59030837004406
+      }
+    },
+    {
+      "speaker": "260",
+      "h0": {
+        "duration_s": 25.2475,
+        "speech_s": 18.3,
+        "vad_pauses_ge0.5s": 6,
+        "vad_pause_total_s": 5.799999999999999,
+        "ffmpeg_lowenergy_count": 7,
+        "ffmpeg_lowenergy_total_s": 6.948563,
+        "intensity_sd_db": 10.653710166471209,
+        "f0_median_hz": 127.49367793775312,
+        "f0_sd_st": 3.9363267413125644,
+        "f0_range_st": 10.253202719250032,
+        "voiced_frames": 908,
+        "wpm_total": 149.71779384097437,
+        "wpm_articulation": 206.55737704918033
+      },
+      "h1": {
+        "duration_s": 25.2475,
+        "speech_s": 19.6,
+        "vad_pauses_ge0.5s": 5,
+        "vad_pause_total_s": 4.800000000000001,
+        "ffmpeg_lowenergy_count": 6,
+        "ffmpeg_lowenergy_total_s": 5.7250000000000005,
+        "intensity_sd_db": 10.83246187233546,
+        "f0_median_hz": 146.0932191426391,
+        "f0_sd_st": 4.374437882272574,
+        "f0_range_st": 11.927473833478272,
+        "voiced_frames": 1005,
+        "wpm_total": 152.09426675908506,
+        "wpm_articulation": 195.91836734693877
+      }
+    },
+    {
+      "speaker": "2830",
+      "h0": {
+        "duration_s": 30.36,
+        "speech_s": 23.36,
+        "vad_pauses_ge0.5s": 7,
+        "vad_pause_total_s": 6.299999999999998,
+        "ffmpeg_lowenergy_count": 6,
+        "ffmpeg_lowenergy_total_s": 6.306937,
+        "intensity_sd_db": 10.096527472259183,
+        "f0_median_hz": 143.23794277726168,
+        "f0_sd_st": 3.2515538650352016,
+        "f0_range_st": 8.763183288167866,
+        "voiced_frames": 1386,
+        "wpm_total": 166.00790513833994,
+        "wpm_articulation": 215.75342465753425
+      },
+      "h1": {
+        "duration_s": 30.3600625,
+        "speech_s": 23.399999999999995,
+        "vad_pauses_ge0.5s": 5,
+        "vad_pause_total_s": 5.200000000000002,
+        "ffmpeg_lowenergy_count": 6,
+        "ffmpeg_lowenergy_total_s": 6.484375999999999,
+        "intensity_sd_db": 11.058267864911402,
+        "f0_median_hz": 135.48315760824534,
+        "f0_sd_st": 3.1196444640130347,
+        "f0_range_st": 7.870970802107674,
+        "voiced_frames": 1300,
+        "wpm_total": 166.00756339022686,
+        "wpm_articulation": 215.38461538461542
+      }
+    }
+  ]
+}

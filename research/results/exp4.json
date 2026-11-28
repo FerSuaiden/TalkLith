@@ -1,0 +1,2115 @@
+{
+  "121|orig": {
+    "n_words_asr": 82,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 8.0,
+        "dur": 1.3,
+        "boundary": true,
+        "prev": "season.",
+        "next": "Harangue."
+      },
+      {
+        "t": 10.4,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "Harangue.",
+        "next": "tiresome"
+      },
+      {
+        "t": 14.5,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "tongue.",
+        "next": "Angor."
+      },
+      {
+        "t": 17.1,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "Pain.",
+        "next": "to"
+      },
+      {
+        "t": 19.0,
+        "dur": 1.4,
+        "boundary": true,
+        "prev": "hear.",
+        "next": "Hay"
+      },
+      {
+        "t": 21.6,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "fever.",
+        "next": "A"
+      },
+      {
+        "t": 26.3,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "widow.",
+        "next": "A"
+      },
+      {
+        "t": 28.1,
+        "dur": 0.5,
+        "boundary": true,
+        "prev": "Heaven.",
+        "next": "good"
+      },
+      {
+        "t": 30.5,
+        "dur": 1.4,
+        "boundary": true,
+        "prev": "to.",
+        "next": "A"
+      },
+      {
+        "t": 32.4,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "Hedge.",
+        "next": "A"
+      },
+      {
+        "t": 34.0,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "fence.",
+        "next": "Heredity."
+      },
+      {
+        "t": 36.1,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "Heredity.",
+        "next": "cause"
+      },
+      {
+        "t": 38.5,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "faults.",
+        "next": "Horse"
+      },
+      {
+        "t": 40.7,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "sense.",
+        "next": "A"
+      },
+      {
+        "t": 45.3,
+        "dur": 1.4,
+        "boundary": true,
+        "prev": "races.",
+        "next": "Hoes."
+      },
+      {
+        "t": 47.4,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "Hoes.",
+        "next": "excuse"
+      }
+    ],
+    "mid_clause": 0,
+    "boundary": 16,
+    "text": " Also, a popular contrivance, whereby lovemaking may be suspended, but not stopped, during the picnic season. Harangue. The tiresome product of a tireless tongue. Angor. Pain. Painful to hear. Hay fever. A heart trouble caused by falling in love with a grass widow. Heaven. A good place to be raised to. Hedge. A fence. Heredity. The cause of all our faults. Horse sense. A degree of wisdom that keeps one from betting on the races. Hoes. Man's excuse for wetting the walk."
+  },
+  "121|pauses_mid": {
+    "n_words_asr": 111,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 5.1,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "suspended,",
+        "next": "not"
+      },
+      {
+        "t": 8.9,
+        "dur": 1.3,
+        "boundary": true,
+        "prev": "season.",
+        "next": "Harangue."
+      },
+      {
+        "t": 11.3,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "Harangue.",
+        "next": "tiresome"
+      },
+      {
+        "t": 15.4,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "tongue.",
+        "next": "Angor."
+      },
+      {
+        "t": 17.0,
+        "dur": 3.0,
+        "boundary": true,
+        "prev": "Angor.",
+        "next": "Painful"
+      },
+      {
+        "t": 20.7,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "Pain.",
+        "next": "to"
+      },
+      {
+        "t": 22.6,
+        "dur": 1.4,
+        "boundary": true,
+        "prev": "hear.",
+        "next": "fever."
+      },
+      {
+        "t": 25.1,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "fever.",
+        "next": "heart"
+      },
+      {
+        "t": 29.9,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "widow.",
+        "next": "A"
+      },
+      {
+        "t": 31.7,
+        "dur": 0.5,
+        "boundary": true,
+        "prev": "Heaven.",
+        "next": "good"
+      },
+      {
+        "t": 34.1,
+        "dur": 1.4,
+        "boundary": true,
+        "prev": "to.",
+        "next": "Hedge."
+      },
+      {
+        "t": 36.1,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "Hedge.",
+        "next": "Offense."
+      },
+      {
+        "t": 37.5,
+        "dur": 1.4,
+        "boundary": true,
+        "prev": "Offense.",
+        "next": "Heredity."
+      },
+      {
+        "t": 39.7,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "Heredity.",
+        "next": "cause"
+      },
+      {
+        "t": 42.1,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "faults.",
+        "next": "sense."
+      },
+      {
+        "t": 44.3,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "sense.",
+        "next": "A"
+      },
+      {
+        "t": 48.9,
+        "dur": 1.3,
+        "boundary": true,
+        "prev": "races.",
+        "next": "Hose."
+      },
+      {
+        "t": 51.0,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "Hose.",
+        "next": "Man's"
+      }
+    ],
+    "mid_clause": 0,
+    "boundary": 18,
+    "text": " Also, a popular contrivance, whereby lovemaking may be suspended, but not stopped, during the picnic season. Harangue. The tiresome product of a tireless tongue. Angor. Pain. Painful to hear. Hay fever. A heart trouble caused by falling in love with a grass widow. Heaven. A good place to be raised to. Hedge. Offense. Heredity. The cause of all our faults. Horse sense. A degree of wisdom that keeps one from betting on the races. Hose. Man's excuse for wetting the walk. In ですciafe. Do you know is how to make up, your commitment? The seed of theعد Milb, I shall accept it... Thanks, sir. On the path right now, saying, You"
+  },
+  "1221|orig": {
+    "n_words_asr": 148,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 12.3,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "child.",
+        "next": "God,"
+      },
+      {
+        "t": 29.2,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "heaven.",
+        "next": "these"
+      },
+      {
+        "t": 34.5,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "apprehension.",
+        "next": "child"
+      },
+      {
+        "t": 40.6,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "beauty.",
+        "next": "attire,"
+      },
+      {
+        "t": 48.8,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "best.",
+        "next": "outward"
+      }
+    ],
+    "mid_clause": 0,
+    "boundary": 5,
+    "text": " How strange it seemed, to the sad woman, as she watched the growth and the beauty that became every day more brilliant, and the intelligence that threw its quivering sunshine over the tiny features of this child. God, as a direct consequence of the sin which man thus punished, had given her a lovely child, whose place was on that same dishonored bosom to connect her parent forever with the race and descent of mortals, and to be finally a blessed soul in heaven. Yet these thoughts affected Hester Prynne less with hope than apprehension. The child had a native grace which does not invariably co-exist with faultless beauty. Its attire, however simple, always impressed the beholder as if it were the very garb that precisely became it best. This outward mutability indicated, and did not more than fairly express, the various properties of her inner life."
+  },
+  "1221|pauses_mid": {
+    "n_words_asr": 149,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 12.3,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "child.",
+        "next": "as"
+      },
+      {
+        "t": 24.7,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "race",
+        "next": "descent"
+      },
+      {
+        "t": 30.1,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "heaven.",
+        "next": "these"
+      },
+      {
+        "t": 32.2,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "thoughts",
+        "next": "Hester"
+      },
+      {
+        "t": 35.6,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "than",
+        "next": "The"
+      },
+      {
+        "t": 37.4,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "apprehension.",
+        "next": "The"
+      },
+      {
+        "t": 42.3,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "with",
+        "next": "beauty."
+      },
+      {
+        "t": 44.3,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "beauty.",
+        "next": "attire,"
+      },
+      {
+        "t": 50.0,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "garb",
+        "next": "precisely"
+      },
+      {
+        "t": 53.0,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "best.",
+        "next": "outward"
+      },
+      {
+        "t": 55.5,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "mutability",
+        "next": "and"
+      }
+    ],
+    "mid_clause": 6,
+    "boundary": 5,
+    "text": " How strange it seemed to the sad woman, as she watched the growth and the beauty that became every day more brilliant, and the intelligence that threw its quivering sunshine over the tiny features of this child. God, as a direct consequence of the sin which man thus punished, had given her a lovely child, whose place was on that same dishonored bosom to connect her parent for ever with the race and descent of mortals, and to be finally a blessed soul in heaven. Yet these thoughts affected Hester Prynne less with hope than apprehension. The child had a native grace which does not invariably co-exist with faultless beauty. Its attire, however simple, always impressed the beholder as if it were the very garb that precisely became it best. This outward mutability indicated, and did not more than fairly express, the various properties of her inner life."
+  },
+  "1284|orig": {
+    "n_words_asr": 170,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 8.0,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "gold.",
+        "next": "hat"
+      },
+      {
+        "t": 16.0,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "moved.",
+        "next": "Instead"
+      },
+      {
+        "t": 23.9,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "braid.",
+        "next": "a"
+      },
+      {
+        "t": 29.3,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "lived.",
+        "next": "they"
+      },
+      {
+        "t": 33.9,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "path.",
+        "next": "No"
+      },
+      {
+        "t": 40.6,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "gone.",
+        "next": "the"
+      },
+      {
+        "t": 47.9,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "divided.",
+        "next": "knew"
+      }
+    ],
+    "mid_clause": 0,
+    "boundary": 7,
+    "text": " He wore blue silk stockings, blue knee pants with gold buckles, a blue ruffled waist, and a jacket of bright blue braided with gold. His hat had a peaked crown at a flat brim, and around the brim was a row of tiny golden bells that tinkled when he moved. Instead of shoes, the old man wore boots with turnover tops, and his blue coat had wide cuffs of gold braid. For a long time he had wished to explore the beautiful land of Oz in which they lived. When they were outside, Ung simply latched the door and started up the path. No one would disturb their little house, even if anyone came so far into the thick forest while they were gone. At the foot of the mountain that separated the country of the Munchkins from the country of the Gillikins, the path divided. He knew it would take them to the house of the crooked magician, whom he had never seen but who was their nearest neighbor."
+  },
+  "1284|pauses_mid": {
+    "n_words_asr": 170,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 5.8,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "a",
+        "next": "of"
+      },
+      {
+        "t": 7.3,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "of",
+        "next": "blue"
+      },
+      {
+        "t": 9.8,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "gold.",
+        "next": "hat"
+      },
+      {
+        "t": 17.8,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "moved.",
+        "next": "Instead"
+      },
+      {
+        "t": 22.1,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "turnover",
+        "next": "and"
+      },
+      {
+        "t": 26.1,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "gold",
+        "next": "For"
+      },
+      {
+        "t": 27.5,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "braid.",
+        "next": "For"
+      },
+      {
+        "t": 32.9,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "lived.",
+        "next": "they"
+      },
+      {
+        "t": 37.5,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "path.",
+        "next": "one"
+      },
+      {
+        "t": 44.3,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "gone.",
+        "next": "the"
+      },
+      {
+        "t": 46.8,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "that",
+        "next": "the"
+      },
+      {
+        "t": 48.3,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "the",
+        "next": "the"
+      },
+      {
+        "t": 53.3,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "divided.",
+        "next": "He"
+      }
+    ],
+    "mid_clause": 6,
+    "boundary": 7,
+    "text": " He wore blue silk stockings, blue knee pants with gold buckles, a blue ruffled waist, and a jacket of bright blue braided with gold. His hat had a peaked crown and a flat brim, and around the brim was a row of tiny golden bells that tinkled when he moved. Instead of shoes, the old man wore boots with turnover tops, and his blue coat had wide cuffs of gold braid. For a long time he had wished to explore the beautiful land of Oz in which they lived. When they were outside, Ung simply latched the door and started up the path. No one would disturb their little house, even if anyone came so far into the thick forest while they were gone. At the foot of the mountain that separated the country of the munchkins from the country of the gillikins, the path divided. He knew it would take them to the house of the crooked magician, whom he had never seen, but who was their nearest neighbor."
+  },
+  "1580|orig": {
+    "n_words_asr": 197,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 8.5,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "concerned.",
+        "next": "I"
+      },
+      {
+        "t": 19.1,
+        "dur": 1.3,
+        "boundary": true,
+        "prev": "occurred.",
+        "next": "friend's"
+      },
+      {
+        "t": 25.8,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "Street.",
+        "next": "his"
+      },
+      {
+        "t": 32.5,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "man.",
+        "next": "had"
+      },
+      {
+        "t": 37.5,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "correct.",
+        "next": "was"
+      },
+      {
+        "t": 40.5,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "hour.",
+        "next": "The"
+      }
+    ],
+    "mid_clause": 0,
+    "boundary": 6,
+    "text": " I will endeavor in my statement to avoid such terms as would serve to limit the events to any particular place, or give a clue as to the people concerned. I had always known him to be restless in his manner, but on this particular occasion he was in such a state of uncontrollable agitation that it was clear something very unusual had occurred. My friend's temper had not improved, since he had been deprived of the congenial surroundings of Baker Street. Without his scrap-books, his chemicals, and his homely untidiness, he was an uncomfortable man. I had to read it over carefully, as the text must be absolutely correct. I was absent rather more than an hour. The only duplicate which existed, so far as I knew, was that which belonged to my servant, Bannister, a man who has looked after my room for ten years, and whose honesty is absolutely above suspicion. Do you know why he had a 놓ed position, Bannister? 데i or CVR teacher for ten years, he seemed like to zoranlock. The difference is that he had a sense of whatKE-based, and with both these elements, Bannister, H. Thank you."
+  },
+  "1580|pauses_mid": {
+    "n_words_asr": 155,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 8.5,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "concerned.",
+        "next": "I"
+      },
+      {
+        "t": 19.1,
+        "dur": 1.3,
+        "boundary": true,
+        "prev": "occurred.",
+        "next": "friend's"
+      },
+      {
+        "t": 20.9,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "friend's",
+        "next": "had"
+      },
+      {
+        "t": 24.5,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "of",
+        "next": "congenial"
+      },
+      {
+        "t": 27.6,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "Street.",
+        "next": "his"
+      },
+      {
+        "t": 34.3,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "man.",
+        "next": "had"
+      },
+      {
+        "t": 39.3,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "correct.",
+        "next": "was"
+      },
+      {
+        "t": 42.3,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "hour.",
+        "next": "The"
+      },
+      {
+        "t": 44.2,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "duplicate",
+        "next": "existed,"
+      },
+      {
+        "t": 47.6,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "belonged",
+        "next": "my"
+      },
+      {
+        "t": 50.9,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "looked",
+        "next": "my"
+      },
+      {
+        "t": 53.5,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "years,",
+        "next": "whose"
+      }
+    ],
+    "mid_clause": 5,
+    "boundary": 7,
+    "text": " I will endeavor in my statement to avoid such terms as would serve to limit the events to any particular place, or give a clue as to the people concerned. I had always known him to be restless in his manner, but on this particular occasion he was in such a state of uncontrollable agitation that it was clear something very unusual had occurred. My friend's temper had not improved, since he had been deprived of the congenial surroundings of Baker Street. Without his scrap-books, his chemicals, and his homely untidiness, he was an uncomfortable man. I had to read it over carefully, as the text must be absolutely correct. I was absent rather more than an hour. The only duplicate which existed, so far as I knew, was that which belonged to my servant, Bannister, a man who has looked after my room for ten years, and whose honesty is absolutely above suspicion."
+  },
+  "1995|orig": {
+    "n_words_asr": 112,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 9.1,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "enthusiasm.",
+        "next": "South"
+      },
+      {
+        "t": 19.7,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "Orleans.",
+        "next": "John"
+      },
+      {
+        "t": 24.7,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "cotton.",
+        "next": "Better"
+      },
+      {
+        "t": 28.3,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "sententiously.",
+        "next": "learn"
+      },
+      {
+        "t": 31.4,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "there.",
+        "next": "John,"
+      },
+      {
+        "t": 36.9,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "work.",
+        "next": "looking"
+      },
+      {
+        "t": 39.9,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "County.",
+        "next": "Find"
+      }
+    ],
+    "mid_clause": 0,
+    "boundary": 7,
+    "text": " In the debate between the senior societies, her defense of the Fifteenth Amendment had been not only a notable bit of reasoning, but delivered with real enthusiasm. The South she had not thought of seriously, and yet, knowing of its delightful hospitality and mild climate, she was not averse to Charleston or New Orleans. John Taylor, who had supported her through college, was interested in cotton. Better go, he had counseled sententiously. Might learn something useful down there. But John, there's no society, just elementary work. Been looking up Tombs County. Find some crust wells there. Big plantations, rated at two hundred and fifty thousand dollars. Some others, too. Big Cotton County."
+  },
+  "1995|pauses_mid": {
+    "n_words_asr": 115,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 9.1,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "enthusiasm.",
+        "next": "South"
+      },
+      {
+        "t": 19.7,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "Orleans.",
+        "next": "John"
+      },
+      {
+        "t": 24.7,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "cotton.",
+        "next": "go,"
+      },
+      {
+        "t": 28.3,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "sententiously.",
+        "next": "learn"
+      },
+      {
+        "t": 31.4,
+        "dur": 2.1,
+        "boundary": true,
+        "prev": "there.",
+        "next": "there's"
+      },
+      {
+        "t": 37.7,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "work.",
+        "next": "looking"
+      },
+      {
+        "t": 40.2,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "Tombs",
+        "next": "Find"
+      },
+      {
+        "t": 41.7,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "County.",
+        "next": "some"
+      },
+      {
+        "t": 47.6,
+        "dur": 2.0,
+        "boundary": false,
+        "prev": "hundred",
+        "next": "dollars."
+      },
+      {
+        "t": 51.0,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "dollars.",
+        "next": "others,"
+      },
+      {
+        "t": 52.6,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "too.",
+        "next": "Big"
+      },
+      {
+        "t": 54.7,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "County.",
+        "next": "County."
+      }
+    ],
+    "mid_clause": 2,
+    "boundary": 10,
+    "text": " In the debate between the senior societies, her defense of the Fifteenth Amendment had been not only a notable bit of reasoning, but delivered with real enthusiasm. The South she had not thought of seriously, and yet, knowing of its delightful hospitality and mild climate, she was not averse to Charleston or New Orleans. John Taylor, who had supported her through college, was interested in cotton. Better go, he had counseled sententiously. Might learn something useful down there. But, John, there's no society, just elementary work. Been looking up Tombs County. Find some crust wells there. Big plantations, rated at two hundred and fifty thousand dollars. Some others, too. Big Cotton County. Big Cotton County."
+  },
+  "2094|orig": {
+    "n_words_asr": 145,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 3.1,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "brick,",
+        "next": "by"
+      },
+      {
+        "t": 6.6,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "lichen,",
+        "next": "has"
+      },
+      {
+        "t": 11.0,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "irregularity,",
+        "next": "as"
+      },
+      {
+        "t": 22.1,
+        "dur": 1.4,
+        "boundary": true,
+        "prev": "-place.",
+        "next": "the"
+      },
+      {
+        "t": 28.9,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "gate.",
+        "next": "is"
+      },
+      {
+        "t": 30.5,
+        "dur": 1.3,
+        "boundary": true,
+        "prev": "opened.",
+        "next": "it"
+      },
+      {
+        "t": 34.9,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "door,",
+        "next": "must"
+      },
+      {
+        "t": 46.4,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "pair.",
+        "next": "large,"
+      },
+      {
+        "t": 52.8,
+        "dur": 1.5,
+        "boundary": true,
+        "prev": "floor.",
+        "next": "the"
+      },
+      {
+        "t": 57.3,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "up.",
+        "next": "the"
+      }
+    ],
+    "mid_clause": 0,
+    "boundary": 10,
+    "text": " It is a very fine old place of red brick, softened by a pale, powdery lichen, which has dispersed itself with happy irregularity, so as to bring the red brick into terms of friendly companionship with the limestone ornaments surrounding the three gables, the windows, and the door-place. But the windows are patched with wooden panes, and the door, I think, is like the gate. It is never opened. For it is a solid, heavy, handsome door, and must once have been in the habit of shutting with a sonorous bang behind the liveried lackey who had just seen his master and mistress off the grounds in a carriage and pair. A large, open fireplace with rusty dogs in it, and a bare, boarded floor. At the far end, fleeces of wool stacked up. In the middle of the floor, some empty corn bags."
+  },
+  "2094|pauses_mid": {
+    "n_words_asr": 166,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 3.0,
+        "dur": 1.6,
+        "boundary": true,
+        "prev": "brick,",
+        "next": "by"
+      },
+      {
+        "t": 5.6,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "a",
+        "next": "powdery"
+      },
+      {
+        "t": 8.0,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "lichen,",
+        "next": "has"
+      },
+      {
+        "t": 9.3,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "lichen,",
+        "next": "has"
+      },
+      {
+        "t": 11.0,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "has",
+        "next": "itself"
+      },
+      {
+        "t": 14.6,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "irregularity,",
+        "next": "as"
+      },
+      {
+        "t": 19.5,
+        "dur": 1.3,
+        "boundary": true,
+        "prev": "companionship,",
+        "next": "the"
+      },
+      {
+        "t": 26.6,
+        "dur": 1.4,
+        "boundary": true,
+        "prev": "doorplace.",
+        "next": "the"
+      },
+      {
+        "t": 31.9,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "I",
+        "next": "is"
+      },
+      {
+        "t": 34.3,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "gate.",
+        "next": "is"
+      },
+      {
+        "t": 35.9,
+        "dur": 1.3,
+        "boundary": true,
+        "prev": "opened.",
+        "next": "it"
+      },
+      {
+        "t": 40.3,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "door,",
+        "next": "must"
+      },
+      {
+        "t": 51.8,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "pair.",
+        "next": "large,"
+      },
+      {
+        "t": 58.2,
+        "dur": 1.5,
+        "boundary": true,
+        "prev": "floor.",
+        "next": "the"
+      },
+      {
+        "t": 62.7,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "up.",
+        "next": "the"
+      }
+    ],
+    "mid_clause": 3,
+    "boundary": 12,
+    "text": " It is a very fine old place of red brick, softened by a pale, powdery lichen, which has dispersed itself with happy irregularity, so as to bring the red brick into terms of friendly companionship, with the limestone ornaments surrounding the three gables, the windows, and the doorplace. But the windows are patched with wooden panes, and the door, I think, is like the gate. It is never opened. For it is a solid, heavy, handsome door, and must once have been in the habit of shutting with a sonorous bang behind the liveried lackey, who had just seen his master and mistress off the grounds in a carriage and pair. A large, open fireplace with rusty dogs in it, and a bare, boarded floor. At the far end, fleeces of wool stacked up. In the middle of the floor, some empty corn bags. In the middle of the floor, some empty qualities. In the middle of the floor, some softwares of wool, some empty shells."
+  },
+  "1089|orig": {
+    "n_words_asr": 118,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 10.2,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "sauce.",
+        "next": "Stuff"
+      },
+      {
+        "t": 13.7,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "him.",
+        "next": "early"
+      },
+      {
+        "t": 20.6,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "brothels.",
+        "next": "Bertie,"
+      },
+      {
+        "t": 23.9,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "mind?",
+        "next": "Number"
+      },
+      {
+        "t": 27.9,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "you.",
+        "next": "Good"
+      },
+      {
+        "t": 29.7,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "husband.",
+        "next": "music"
+      },
+      {
+        "t": 39.3,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "weariness.",
+        "next": "dull"
+      }
+    ],
+    "mid_clause": 0,
+    "boundary": 7,
+    "text": " He hoped there would be stew for dinner, turnips and carrots and bruised potatoes, and fat mutton pieces to be ladled out in thick, peppered, flour-fattened sauce. Stuff it into you, his belly counseled him. After early nightfall the yellow lamps would light up here and there the squalid quarter of the brothels. Hello, Bertie, any good in your mind? Number ten, fresh Nellie is waiting on you. Good night, husband. The music came nearer and he recalled the words, the words of Shelley's fragment upon the moon wandering companionless, pale for weariness. The dull light fell more faintly upon the page whereon another equation began to unfold itself slowly and to spread abroad its widening tale."
+  },
+  "1089|pauses_mid": {
+    "n_words_asr": 118,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 1.3,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "would",
+        "next": "stew"
+      },
+      {
+        "t": 3.3,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "dinner,",
+        "next": "turnips"
+      },
+      {
+        "t": 5.5,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "carrots,",
+        "next": "bruised"
+      },
+      {
+        "t": 8.6,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "mutton",
+        "next": "to"
+      },
+      {
+        "t": 13.8,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "sauce.",
+        "next": "Stuff"
+      },
+      {
+        "t": 16.9,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "counseled",
+        "next": "After"
+      },
+      {
+        "t": 18.2,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "him.",
+        "next": "early"
+      },
+      {
+        "t": 25.1,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "brothels.",
+        "next": "Bertie."
+      },
+      {
+        "t": 28.4,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "mind?",
+        "next": "Number"
+      },
+      {
+        "t": 32.4,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "you.",
+        "next": "night,"
+      },
+      {
+        "t": 34.1,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "husband.",
+        "next": "music"
+      },
+      {
+        "t": 43.8,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "weariness.",
+        "next": "dull"
+      },
+      {
+        "t": 52.5,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "spread",
+        "next": "its"
+      }
+    ],
+    "mid_clause": 4,
+    "boundary": 9,
+    "text": " He hoped there would be stew for dinner, turnips and carrots, and bruised potatoes, and fat mutton pieces to be ladled out in thick, peppered, flour-fattened sauce. Stuff it into you, his belly counseled him. After early nightfall, the yellow lamps would light up here and there the squalid quarter of the brothels. Hello, Bertie. Any good in your mind? Number ten. Fresh Nellie is waiting on you. Good night, husband. The music came nearer, and he recalled the words, the words of Shelley's fragment upon the moon wandering companionless, pale for weariness. The dull light fell more faintly upon the page whereon another equation began to unfold itself slowly and to spread abroad its widening tail."
+  },
+  "1188|orig": {
+    "n_words_asr": 114,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 3.1,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "men,",
+        "next": "Holbein,"
+      },
+      {
+        "t": 4.5,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "Titian,",
+        "next": "Turner,"
+      },
+      {
+        "t": 6.4,
+        "dur": 0.5,
+        "boundary": true,
+        "prev": "Turner,",
+        "next": "Tintoret,"
+      },
+      {
+        "t": 7.8,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "Tintoret,",
+        "next": "almost"
+      },
+      {
+        "t": 10.2,
+        "dur": 1.4,
+        "boundary": true,
+        "prev": "terms.",
+        "next": "unite"
+      },
+      {
+        "t": 13.1,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "quality,",
+        "next": "sometimes"
+      },
+      {
+        "t": 16.9,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "colorists,",
+        "next": "as"
+      },
+      {
+        "t": 19.6,
+        "dur": 1.4,
+        "boundary": true,
+        "prev": "chiaroscurists.",
+        "next": "being"
+      },
+      {
+        "t": 23.8,
+        "dur": 0.5,
+        "boundary": true,
+        "prev": "division,",
+        "next": "while"
+      },
+      {
+        "t": 29.5,
+        "dur": 0.5,
+        "boundary": true,
+        "prev": "thing,",
+        "next": "unseparated"
+      },
+      {
+        "t": 31.3,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "light,",
+        "next": "colorists"
+      },
+      {
+        "t": 34.1,
+        "dur": 0.5,
+        "boundary": false,
+        "prev": "function",
+        "next": "attainment"
+      },
+      {
+        "t": 38.0,
+        "dur": 1.3,
+        "boundary": true,
+        "prev": "light.",
+        "next": "first"
+      },
+      {
+        "t": 41.9,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "enforced,",
+        "next": "all"
+      },
+      {
+        "t": 44.2,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "resistance,",
+        "next": "on"
+      }
+    ],
+    "mid_clause": 1,
+    "boundary": 14,
+    "text": " You will find me continually speaking of four men, Titian, Holbein, Turner, and Tintoret, in almost the same terms. They unite every quality, and sometimes you will find me referring to them as colorists, sometimes as chiaroscurists. By being studious of color, they are studious of division, and while the chiaroscurist devotes himself to the representation of degrees of force in one thing, unseparated light, the colorists have for their function the attainment of beauty by arrangement of the divisions of light. My first and principal reason was that they enforced, beyond all resistance, on any student who might attempt to copy them, this method of laying portions of distinct hue side by side."
+  },
+  "1188|pauses_mid": {
+    "n_words_asr": 114,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 3.1,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "men,",
+        "next": "Holbein,"
+      },
+      {
+        "t": 4.5,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "Titian,",
+        "next": "Turner,"
+      },
+      {
+        "t": 6.4,
+        "dur": 0.5,
+        "boundary": true,
+        "prev": "Turner,",
+        "next": "Tintoret,"
+      },
+      {
+        "t": 7.8,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "Tintoret,",
+        "next": "almost"
+      },
+      {
+        "t": 10.2,
+        "dur": 1.4,
+        "boundary": true,
+        "prev": "terms.",
+        "next": "unite"
+      },
+      {
+        "t": 13.1,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "quality,",
+        "next": "sometimes"
+      },
+      {
+        "t": 16.7,
+        "dur": 1.8,
+        "boundary": true,
+        "prev": "colorists,",
+        "next": "sometimes"
+      },
+      {
+        "t": 19.2,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "sometimes",
+        "next": "chiaroscurists."
+      },
+      {
+        "t": 20.6,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "as",
+        "next": "By"
+      },
+      {
+        "t": 22.3,
+        "dur": 1.4,
+        "boundary": true,
+        "prev": "chiaroscurists.",
+        "next": "being"
+      },
+      {
+        "t": 25.4,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "are",
+        "next": "of"
+      },
+      {
+        "t": 27.4,
+        "dur": 0.5,
+        "boundary": true,
+        "prev": "division,",
+        "next": "while"
+      },
+      {
+        "t": 33.1,
+        "dur": 0.5,
+        "boundary": true,
+        "prev": "thing,",
+        "next": "light,"
+      },
+      {
+        "t": 34.8,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "light,",
+        "next": "colorists"
+      },
+      {
+        "t": 37.4,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "function",
+        "next": "attainment"
+      },
+      {
+        "t": 42.5,
+        "dur": 1.3,
+        "boundary": true,
+        "prev": "light.",
+        "next": "first"
+      },
+      {
+        "t": 46.4,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "enforced,",
+        "next": "all"
+      },
+      {
+        "t": 48.7,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "resistance,",
+        "next": "on"
+      },
+      {
+        "t": 52.9,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "laying",
+        "next": "of"
+      }
+    ],
+    "mid_clause": 5,
+    "boundary": 14,
+    "text": " You will find me continually speaking of four men, Titian, Holbein, Turner, and Tintoret, in almost the same terms. They unite every quality, and sometimes you will find me referring to them as colorists, sometimes as chiaroscurists. By being studious of color, they are studious of division, and while the chiaroscurist devotes himself to the representation of degrees of force in one thing, unseparated light, the colorists have for their function the attainment of beauty by arrangement of the divisions of light. My first and principal reason was that they enforced, beyond all resistance, on any student who might attempt to copy them, this method of laying portions of distinct hue side by side."
+  },
+  "1320|orig": {
+    "n_words_asr": 151,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 13.0,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "recesses.",
+        "next": "The"
+      },
+      {
+        "t": 22.9,
+        "dur": 1.3,
+        "boundary": true,
+        "prev": "journey.",
+        "next": "proceeding"
+      },
+      {
+        "t": 30.9,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "watchful.",
+        "next": "He"
+      },
+      {
+        "t": 41.1,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "waters.",
+        "next": "Distrusting"
+      },
+      {
+        "t": 47.7,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "earnest.",
+        "next": "Yet"
+      }
+    ],
+    "mid_clause": 0,
+    "boundary": 5,
+    "text": " Since the period of our tale, the active spirit of the country has surrounded it with a belt of rich and thriving settlements, though none but the hunter or the savage is ever known, even now, to penetrate its wild recesses. The dews were suffered to exhale, and the sun had dispersed the mists, and was shedding a strong and clear light in the forest when the travelers resumed their journey. After proceeding a few miles, the progress of Hawkeye, who led the advance, became more deliberate and watchful. He often stopped to examine the trees, nor did he cross a rivulet without attentively considering the quantity, the velocity, and the color of its waters. Distrusting his own judgment, his appeals to the opinion of Chingachgook were frequent and earnest. Yet here are we, within a short range of the skaroons, and not a sign of a trail have we crossed."
+  },
+  "1320|pauses_mid": {
+    "n_words_asr": 151,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 5.4,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "belt",
+        "next": "rich"
+      },
+      {
+        "t": 10.4,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "savage",
+        "next": "ever"
+      },
+      {
+        "t": 14.8,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "recesses.",
+        "next": "dews"
+      },
+      {
+        "t": 17.7,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "exhale,",
+        "next": "the"
+      },
+      {
+        "t": 22.8,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "light",
+        "next": "the"
+      },
+      {
+        "t": 26.5,
+        "dur": 1.3,
+        "boundary": true,
+        "prev": "journey.",
+        "next": "proceeding"
+      },
+      {
+        "t": 34.5,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "watchful.",
+        "next": "He"
+      },
+      {
+        "t": 36.8,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "to",
+        "next": "the"
+      },
+      {
+        "t": 45.6,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "waters.",
+        "next": "Distrusting"
+      },
+      {
+        "t": 52.2,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "earnest.",
+        "next": "Yet"
+      },
+      {
+        "t": 55.0,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "short",
+        "next": "of"
+      }
+    ],
+    "mid_clause": 5,
+    "boundary": 6,
+    "text": " Since the period of our tale, the active spirit of the country has surrounded it with a belt of rich and thriving settlements, though none but the hunter or the savage is ever known even now to penetrate its wild recesses. The dews were suffered to exhale, and the sun had dispersed the mists and was shedding a strong and clear light in the forest when the travelers resumed their journey. After proceeding a few miles, the progress of Hawkeye, who led the advance, became more deliberate and watchful. He often stopped to examine the trees, nor did he cross a rivulet without attentively considering the quantity, the velocity, and the color of its waters. Distrusting his own judgment, his appeals to the opinion of Chingachgook were frequent and earnest. Yet here are we, within a short range of the Skaroons, and not a sign of a trail have we crossed."
+  },
+  "2300|orig": {
+    "n_words_asr": 118,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 4.8,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "exhibit.",
+        "next": "The"
+      },
+      {
+        "t": 19.6,
+        "dur": 1.3,
+        "boundary": true,
+        "prev": "Viaduct.",
+        "next": "Messiers"
+      },
+      {
+        "t": 26.9,
+        "dur": 0.5,
+        "boundary": true,
+        "prev": "art,",
+        "next": "secured"
+      },
+      {
+        "t": 33.2,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "told.",
+        "next": "dynamo"
+      }
+    ],
+    "mid_clause": 0,
+    "boundary": 4,
+    "text": " The Paris plant, like that at the Crystal Palace, was a temporary exhibit. The London plant was less temporary, but not permanent, supplying, before it was torn out, no fewer than 3,000 lamps in hotels, churches, stores, and dwellings in the vicinity of Holborn Viaduct. There, Messiers Johnson and Hammer put into practice many of the ideas now standard in the art, and secured much useful data for the work in New York, of which the story has just been told. The dynamo-electric machine, though small, was robust, for under all the varying speeds of water power and the vicissitudes of the plant to which it belonged, it continued in active use until 1899, 17 years."
+  },
+  "2300|pauses_mid": {
+    "n_words_asr": 118,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 1.7,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "like",
+        "next": "at"
+      },
+      {
+        "t": 5.7,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "exhibit.",
+        "next": "The"
+      },
+      {
+        "t": 14.0,
+        "dur": 1.0,
+        "boundary": false,
+        "prev": "than",
+        "next": ",000"
+      },
+      {
+        "t": 21.5,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "Viaduct.",
+        "next": "Messiers,"
+      },
+      {
+        "t": 25.1,
+        "dur": 1.0,
+        "boundary": false,
+        "prev": "Hammer",
+        "next": "into"
+      },
+      {
+        "t": 28.7,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "now",
+        "next": "in"
+      },
+      {
+        "t": 36.7,
+        "dur": 1.3,
+        "boundary": true,
+        "prev": "told.",
+        "next": "dynamo"
+      },
+      {
+        "t": 47.4,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "plant",
+        "next": "which"
+      },
+      {
+        "t": 50.2,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "it",
+        "next": "in"
+      }
+    ],
+    "mid_clause": 6,
+    "boundary": 3,
+    "text": " The Paris plant, like that at the Crystal Palace, was a temporary exhibit. The London plant was less temporary, but not permanent, supplying, before it was torn out, no fewer than 3,000 lamps in hotels, churches, stores, and dwellings in the vicinity of Holborn Viaduct. There, Messiers, Johnson, and Hammer put into practice many of the ideas now standard in the art, and secured much useful data for the work in New York, of which the story has just been told. The dynamo-electric machine, though small, was robust, for under all the varying speeds of water power and the vicissitudes of the plant to which it belonged, it continued in active use until 1899, 17 years."
+  },
+  "260|orig": {
+    "n_words_asr": 127,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 2.5,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "15th.",
+        "next": "sea"
+      },
+      {
+        "t": 5.1,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "round.",
+        "next": "land"
+      },
+      {
+        "t": 6.8,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "sight.",
+        "next": "horizon"
+      },
+      {
+        "t": 9.9,
+        "dur": 1.4,
+        "boundary": true,
+        "prev": "distant.",
+        "next": "my"
+      },
+      {
+        "t": 16.4,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "him.",
+        "next": "now"
+      },
+      {
+        "t": 20.6,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "sway.",
+        "next": "seem"
+      },
+      {
+        "t": 26.9,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "eye.",
+        "next": "Anxious?"
+      },
+      {
+        "t": 28.2,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "Anxious?",
+        "next": "One"
+      },
+      {
+        "t": 31.9,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "now.",
+        "next": "am"
+      },
+      {
+        "t": 37.1,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "wide.",
+        "next": "are"
+      },
+      {
+        "t": 44.9,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "raft.",
+        "next": "called"
+      }
+    ],
+    "mid_clause": 0,
+    "boundary": 11,
+    "text": " Saturday, August 15th. The sea unbroken all round. No land in sight. The horizon seems extremely distant. All my danger and sufferings were needed to strike a spark of human feeling out of him. But now that I am well, his nature has resumed its sway. You seem anxious, my uncle, I said, seeing him continually with his glass to his eye. Anxious? One might be, with less reason than now. I am not complaining that the raid is slow, but that the sea is so wide. We are losing time, and the fact is, I have not come all this way to take a little sail upon a pond on a raft. He called this sea a pond, and our long voyage taking a little sail."
+  },
+  "260|pauses_mid": {
+    "n_words_asr": 127,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 2.5,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "15th.",
+        "next": "sea"
+      },
+      {
+        "t": 5.1,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "round.",
+        "next": "land"
+      },
+      {
+        "t": 6.8,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "sight.",
+        "next": "horizon"
+      },
+      {
+        "t": 9.9,
+        "dur": 1.4,
+        "boundary": true,
+        "prev": "distant.",
+        "next": "my"
+      },
+      {
+        "t": 16.4,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "him.",
+        "next": "now"
+      },
+      {
+        "t": 18.7,
+        "dur": 2.7,
+        "boundary": true,
+        "prev": "well,",
+        "next": "nature"
+      },
+      {
+        "t": 23.3,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "sway.",
+        "next": "seem"
+      },
+      {
+        "t": 29.6,
+        "dur": 0.5,
+        "boundary": true,
+        "prev": "eye.",
+        "next": "Anxious."
+      },
+      {
+        "t": 30.9,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "Anxious.",
+        "next": "One"
+      },
+      {
+        "t": 34.6,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "now.",
+        "next": "am"
+      },
+      {
+        "t": 39.6,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "wide.",
+        "next": "We"
+      },
+      {
+        "t": 40.8,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "wide.",
+        "next": "are"
+      },
+      {
+        "t": 42.9,
+        "dur": 1.0,
+        "boundary": true,
+        "prev": "time.",
+        "next": "the"
+      },
+      {
+        "t": 49.4,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "raft.",
+        "next": "called"
+      },
+      {
+        "t": 53.2,
+        "dur": 0.8,
+        "boundary": true,
+        "prev": "voyage,",
+        "next": "a"
+      }
+    ],
+    "mid_clause": 0,
+    "boundary": 15,
+    "text": " Saturday, August 15th. The sea unbroken all round. No land in sight. The horizon seems extremely distant. All my danger and sufferings were needed to strike a spark of human feeling out of him. But now that I am well, his nature has resumed its sway. You seem anxious, my uncle, I said, seeing him continually with his glass to his eye. Anxious. One might be, with less reason than now. I am not complaining that the raid is slow, but that the sea is so wide. We are losing time. And the fact is, I have not come all this way to take a little sail upon a pond on a raft. He called this sea a pond, and our long voyage, taking a little sail."
+  },
+  "2830|orig": {
+    "n_words_asr": 171,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 4.5,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "market.",
+        "next": "you"
+      },
+      {
+        "t": 5.7,
+        "dur": 1.3,
+        "boundary": true,
+        "prev": "it?",
+        "next": "condition"
+      },
+      {
+        "t": 10.4,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "American,",
+        "next": "him,"
+      },
+      {
+        "t": 12.8,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "speak,",
+        "next": "you"
+      },
+      {
+        "t": 22.2,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "Americans.",
+        "next": "us"
+      },
+      {
+        "t": 24.5,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "that,",
+        "next": "commentary"
+      },
+      {
+        "t": 26.8,
+        "dur": 1.4,
+        "boundary": true,
+        "prev": "Galatians.",
+        "next": "undertaking,"
+      },
+      {
+        "t": 35.3,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "oppressive.",
+        "next": "was"
+      },
+      {
+        "t": 37.6,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "Latin.",
+        "next": "work"
+      },
+      {
+        "t": 40.2,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "condensed.",
+        "next": "word"
+      },
+      {
+        "t": 45.0,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "Galatians.",
+        "next": "Much"
+      },
+      {
+        "t": 52.7,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "circle,",
+        "next": "If"
+      }
+    ],
+    "mid_clause": 0,
+    "boundary": 12,
+    "text": " We want you to help us publish some leading work of Luther's for the general American market. Will you do it? The condition is that I will be permitted to make Luther talk American, streamline him, so to speak, because you will never get people, whether in or outside the Lutheran Church, actually to read Luther unless we make him talk as he would talk today to Americans. Let us begin with that, his commentary on Galatians. The undertaking, which seemed so attractive when viewed as a literary task, proved a most difficult one, and at times became oppressive. It was written in Latin. The work had to be condensed. A word should now be said about the origin of Luther's commentary on Galatians. Much later, when a friend of his was preparing an edition of all his Latin works, he remarked to his home circle, If I had my way about it, they would republish only those of my books which have doctrine. My Galatians, for instance. Arnence. Yes. Yes."
+  },
+  "2830|pauses_mid": {
+    "n_words_asr": 172,
+    "fillers": [],
+    "pauses": [
+      {
+        "t": 2.4,
+        "dur": 0.8,
+        "boundary": false,
+        "prev": "work",
+        "next": "Luther's"
+      },
+      {
+        "t": 5.4,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "market.",
+        "next": "you"
+      },
+      {
+        "t": 6.6,
+        "dur": 1.3,
+        "boundary": true,
+        "prev": "it?",
+        "next": "condition"
+      },
+      {
+        "t": 9.6,
+        "dur": 1.0,
+        "boundary": false,
+        "prev": "permitted",
+        "next": "make"
+      },
+      {
+        "t": 12.2,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "American,",
+        "next": "him,"
+      },
+      {
+        "t": 14.6,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "speak,",
+        "next": "you"
+      },
+      {
+        "t": 24.0,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "Americans.",
+        "next": "us"
+      },
+      {
+        "t": 26.3,
+        "dur": 0.6,
+        "boundary": true,
+        "prev": "that,",
+        "next": "commentary"
+      },
+      {
+        "t": 28.6,
+        "dur": 1.4,
+        "boundary": true,
+        "prev": "Galatians.",
+        "next": "undertaking,"
+      },
+      {
+        "t": 35.4,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "one,",
+        "next": "at"
+      },
+      {
+        "t": 38.0,
+        "dur": 1.2,
+        "boundary": true,
+        "prev": "oppressive.",
+        "next": "was"
+      },
+      {
+        "t": 40.4,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "Latin.",
+        "next": "work"
+      },
+      {
+        "t": 42.2,
+        "dur": 0.9,
+        "boundary": false,
+        "prev": "be",
+        "next": "A"
+      },
+      {
+        "t": 43.8,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "condensed.",
+        "next": "word"
+      },
+      {
+        "t": 48.6,
+        "dur": 1.3,
+        "boundary": true,
+        "prev": "Galatians.",
+        "next": "later,"
+      },
+      {
+        "t": 56.0,
+        "dur": 0.9,
+        "boundary": true,
+        "prev": "circle,",
+        "next": "If"
+      },
+      {
+        "t": 57.2,
+        "dur": 0.7,
+        "boundary": true,
+        "prev": "circle,",
+        "next": "I"
+      },
+      {
+        "t": 59.1,
+        "dur": 1.1,
+        "boundary": true,
+        "prev": "it,",
+        "next": "would"
+      }
+    ],
+    "mid_clause": 3,
+    "boundary": 15,
+    "text": " We want you to help us publish some leading work of Luther's for the general American market. Will you do it? The condition is that I will be permitted to make Luther talk American, streamline him, so to speak, because you will never get people, whether in or outside the Lutheran Church, actually to read Luther unless we make him talk as he would talk today to Americans. Let us begin with that, his commentary on Galatians. The undertaking, which seemed so attractive when viewed as a literary task, proved a most difficult one, and at times became oppressive. It was written in Latin. The work had to be condensed. A word should now be said about the origin of Luther's commentary on Galatians. Much later, when a friend of his was preparing an edition of all his Latin works, he remarked to his home circle, If I had my way about it, they would republish only those of my books which have doctrine. My Galatians, for instance. I think so. open."
+  }
+}

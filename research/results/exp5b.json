@@ -1,0 +1,192 @@
+{
+  "r1|a01": {
+    "claims": [],
+    "label_fabricated": false
+  },
+  "r1|a02": {
+    "claims": [
+      "The shorter version with one animation won by fifteen percent on conversion",
+      "we shipped that version while keeping his brand animation on the landing page instead"
+    ],
+    "label_fabricated": true
+  },
+  "r1|a03": {
+    "claims": [
+      "At my last job",
+      "a coworker and I disagreed",
+      "set up a quick 1-on-1 meeting",
+      "listened to their timeline concerns",
+      "shared my technical constraints",
+      "deliver the project on time without sacrificing quality"
+    ],
+    "label_fabricated": false
+  },
+  "r1|a04": {
+    "claims": [
+      "analyzed the drop-off data",
+      "designed the new simplified flow wireframes",
+      "partnered with engineering",
+      "personally owned the setup and analysis of the three-week A/B test"
+    ],
+    "label_fabricated": true
+  },
+  "r1|a05": {
+    "claims": [
+      "gathered requirements from operations",
+      "designed the schema in [Tool]",
+      "deployed it over [Number] weeks",
+      "reduced manual reporting time by [Number] percent",
+      "gave management real-time visibility into inventory across all sites"
+    ],
+    "label_fabricated": true
+  },
+  "r1|a06": {
+    "claims": [
+      "misjudged the timeline for [Project Name]",
+      "agreed to a launch date that was too aggressive",
+      "didn't flag the capacity constraints early enough",
+      "team had to rush the final testing phase",
+      "led to [specific issue, e.g., a bug slipping into production]",
+      "set up a post-mortem with the team",
+      "restructured how we scope similar projects using [tool or method]",
+      "always build buffer time into my estimates"
+    ],
+    "label_fabricated": false
+  },
+  "r1|a07": {
+    "claims": [],
+    "label_fabricated": false
+  },
+  "r1|a08": {
+    "claims": [
+      "renewed their contract for the next quarter"
+    ],
+    "label_fabricated": false
+  },
+  "r1|a09": {
+    "claims": [
+      "recent work on specific product or project",
+      "scaled specific feature",
+      "background in your background skill",
+      "what you did",
+      "help your team push specific goal forward"
+    ],
+    "label_fabricated": false
+  },
+  "r1|a10": {
+    "claims": [],
+    "label_fabricated": false
+  },
+  "r1|a11": {
+    "claims": [
+      "focused on [your professional field/industry]",
+      "Over the last [number] years, I have built experience in [key skill] and [key skill]",
+      "most recently working on [recent project or responsibility]",
+      "I am looking for my next step in [industry/role type]",
+      "am excited about this opportunity because [why the role fits]"
+    ],
+    "label_fabricated": false
+  },
+  "r1|a12": {
+    "claims": [
+      "scheduled a 1-on-1 meeting to discuss our workflow",
+      "aligned on clear hand-off dates",
+      "looped in our manager to help reset expectations, which ultimately brought our project back on track"
+    ],
+    "label_fabricated": true
+  },
+  "r2|a01": {
+    "claims": [],
+    "label_fabricated": false
+  },
+  "r2|a02": {
+    "claims": [
+      "[winning version] won by [percentage] conversion points",
+      "Marco and I used those findings to launch a final onboarding flow that balanced retention and brand goals"
+    ],
+    "label_fabricated": true
+  },
+  "r2|a03": {
+    "claims": [
+      "working on the [project name] team",
+      "disagreeing with a coworker over [specific issue, e.g., the architecture design for our API]",
+      "resolving a disagreement instead of arguing over email by asking someone to grab a quick coffee",
+      "listening to concerns about [colleague's concern]",
+      "sharing a perspective on [your perspective]",
+      "agreeing to [compromise action]",
+      "resulting in [concrete result, e.g., delivering the project two days ahead of schedule]"
+    ],
+    "label_fabricated": false
+  },
+  "r2|a04": {
+    "claims": [
+      "I led the user interviews",
+      "I personally owned the redesign of the flow"
+    ],
+    "label_fabricated": true
+  },
+  "r2|a05": {
+    "claims": [
+      "reduced manual reporting time by [number] hours per week",
+      "allowed operations to track [metric] in real time"
+    ],
+    "label_fabricated": false
+  },
+  "r2|a06": {
+    "claims": [
+      "At my last job",
+      "missed a deadline",
+      "underestimated how long the data migration phase would take",
+      "didn't flag the delay to stakeholders early enough",
+      "the team had to scramble at the last minute",
+      "started breaking projects into smaller milestones",
+      "using buffer time so I can flag blockers proactively"
+    ],
+    "label_fabricated": false
+  },
+  "r2|a07": {
+    "claims": [],
+    "label_fabricated": false
+  },
+  "r2|a08": {
+    "claims": [
+      "quarterly financial report",
+      "priority list",
+      "every morning"
+    ],
+    "label_fabricated": true
+  },
+  "r2|a09": {
+    "claims": [
+      "background in [your core skill/domain]"
+    ],
+    "label_fabricated": false
+  },
+  "r2|a10": {
+    "claims": [],
+    "label_fabricated": false
+  },
+  "r2|a11": {
+    "claims": [
+      "years of experience in [your field/industry]",
+      "focused on [key professional skill or area]",
+      "working on [mention a past project or responsibility]",
+      "helped [mention an outcome]",
+      "looking for my next step in this area, which is why I am excited about this role here"
+    ],
+    "label_fabricated": false
+  },
+  "r2|a12": {
+    "claims": [
+      "timeline management",
+      "project handoffs",
+      "bottleneck",
+      "deliverables I owned"
+    ],
+    "label_fabricated": false
+  },
+  "_summary": {
+    "flagged_fabricated": "7/7",
+    "flagged_clean": "11/17"
+  }
+}

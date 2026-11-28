@@ -1,0 +1,34 @@
+{
+  "gemini-3.5-flash-lite|part2": {
+    "pitch_variation": 3,
+    "pace": 3,
+    "estimated_wpm": 125,
+    "mid_sentence_pauses": 2,
+    "audio_quality": 4,
+    "feedback": "Try to maintain a more consistent speaking pace and reduce hesitation pauses for a smoother delivery."
+  },
+  "gemini-3.5-flash-lite|part3": {
+    "pitch_variation": 2,
+    "pace": 3,
+    "estimated_wpm": 128,
+    "mid_sentence_pauses": 2,
+    "audio_quality": 3,
+    "feedback": "Inject more varied intonation and energy to make the delivery sound less monotonic and more engaging."
+  },
+  "gemini-3.5-flash-lite|part4": {
+    "pitch_variation": 3,
+    "pace": 4,
+    "estimated_wpm": 150,
+    "mid_sentence_pauses": 3,
+    "audio_quality": 3,
+    "feedback": "To improve, work on smoothing out mid-sentence pauses and varying your pitch to keep the listener engaged."
+  },
+  "gemini-3.5-flash-lite|part5": {
+    "pitch_variation": 2,
+    "pace": 3,
+    "estimated_wpm": 133,
+    "mid_sentence_pauses": 3,
+    "audio_quality": 4,
+    "feedback": "Try to reduce mid-sentence hesitations by practicing your talking points beforehand to create a more fluid flow."
+  }
+}

@@ -1,0 +1,346 @@
+{
+  "part2": {
+    "duration_s": 42.6,
+    "speech_s": 36.8,
+    "vad_pauses_ge0.5s": 3,
+    "vad_pause_total_s": 2.3,
+    "ffmpeg_lowenergy_count": 0,
+    "ffmpeg_lowenergy_total_s": 0.0,
+    "intensity_sd_db": 5.75,
+    "f0_median_hz": 84.95,
+    "f0_sd_st": 4.38,
+    "f0_range_st": 9.75,
+    "voiced_frames": 3095,
+    "wpm_total": 150.71,
+    "wpm_articulation": 174.46,
+    "fillers": 0,
+    "filler_tokens": [],
+    "pauses": [
+      {
+        "at_s": 4.1,
+        "dur": 0.6,
+        "after": "-commerce.",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 11.5,
+        "dur": 0.9,
+        "after": "team.",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 24.9,
+        "dur": 0.8,
+        "after": "working.",
+        "mid_sentence": false
+      }
+    ]
+  },
+  "part3": {
+    "duration_s": 40.86,
+    "speech_s": 35.5,
+    "vad_pauses_ge0.5s": 6,
+    "vad_pause_total_s": 3.9,
+    "ffmpeg_lowenergy_count": 0,
+    "ffmpeg_lowenergy_total_s": 0.0,
+    "intensity_sd_db": 5.22,
+    "f0_median_hz": 85.25,
+    "f0_sd_st": 3.66,
+    "f0_range_st": 8.1,
+    "voiced_frames": 3115,
+    "wpm_total": 158.57,
+    "wpm_articulation": 182.54,
+    "fillers": 0,
+    "filler_tokens": [],
+    "pauses": [
+      {
+        "at_s": 7.3,
+        "dur": 0.5,
+        "after": "retailer,",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 10.4,
+        "dur": 0.9,
+        "after": "team.",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 17.8,
+        "dur": 0.6,
+        "after": "sales.",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 24.6,
+        "dur": 0.8,
+        "after": "working.",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 28.2,
+        "dur": 0.5,
+        "after": "agency",
+        "mid_sentence": true
+      },
+      {
+        "at_s": 35.0,
+        "dur": 0.6,
+        "after": "numbers.",
+        "mid_sentence": false
+      }
+    ]
+  },
+  "part4": {
+    "duration_s": 35.17,
+    "speech_s": 34.1,
+    "vad_pauses_ge0.5s": 0,
+    "vad_pause_total_s": 0.0,
+    "ffmpeg_lowenergy_count": 1,
+    "ffmpeg_lowenergy_total_s": 0.61,
+    "intensity_sd_db": 5.88,
+    "f0_median_hz": 94.01,
+    "f0_sd_st": 4.18,
+    "f0_range_st": 10.1,
+    "voiced_frames": 2481,
+    "wpm_total": 184.23,
+    "wpm_articulation": 190.03,
+    "fillers": 0,
+    "filler_tokens": [],
+    "pauses": []
+  },
+  "part5": {
+    "duration_s": 63.72,
+    "speech_s": 47.3,
+    "vad_pauses_ge0.5s": 13,
+    "vad_pause_total_s": 9.9,
+    "ffmpeg_lowenergy_count": 6,
+    "ffmpeg_lowenergy_total_s": 4.57,
+    "intensity_sd_db": 6.07,
+    "f0_median_hz": 87.3,
+    "f0_sd_st": 4.43,
+    "f0_range_st": 9.96,
+    "voiced_frames": 4761,
+    "wpm_total": 101.69,
+    "wpm_articulation": 137.0,
+    "fillers": 7,
+    "filler_tokens": [
+      "um,",
+      "um,",
+      "um,",
+      "umm,",
+      "umm,",
+      "umm,",
+      "Umm,"
+    ],
+    "pauses": [
+      {
+        "at_s": 14.4,
+        "dur": 0.7,
+        "after": "team.",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 17.7,
+        "dur": 0.9,
+        "after": "was,",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 23.3,
+        "dur": 0.5,
+        "after": "sales.",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 29.8,
+        "dur": 1.0,
+        "after": "from",
+        "mid_sentence": true
+      },
+      {
+        "at_s": 31.6,
+        "dur": 0.6,
+        "after": "channels",
+        "mid_sentence": true
+      },
+      {
+        "at_s": 33.1,
+        "dur": 0.7,
+        "after": "working.",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 36.8,
+        "dur": 0.5,
+        "after": "spent",
+        "mid_sentence": true
+      },
+      {
+        "at_s": 39.2,
+        "dur": 0.5,
+        "after": "agency",
+        "mid_sentence": true
+      },
+      {
+        "at_s": 40.8,
+        "dur": 0.5,
+        "after": "umm,",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 44.4,
+        "dur": 1.1,
+        "after": "explaining,",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 48.7,
+        "dur": 1.2,
+        "after": "numbers.",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 50.6,
+        "dur": 1.0,
+        "after": "Umm,",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 56.1,
+        "dur": 0.7,
+        "after": "decisions",
+        "mid_sentence": true
+      }
+    ]
+  },
+  "part6": {
+    "duration_s": 59.52,
+    "speech_s": 49.9,
+    "vad_pauses_ge0.5s": 6,
+    "vad_pause_total_s": 3.7,
+    "ffmpeg_lowenergy_count": 2,
+    "ffmpeg_lowenergy_total_s": 1.05,
+    "intensity_sd_db": 6.46,
+    "f0_median_hz": 86.37,
+    "f0_sd_st": 4.69,
+    "f0_range_st": 10.35,
+    "voiced_frames": 4385,
+    "wpm_total": 157.26,
+    "wpm_articulation": 187.58,
+    "fillers": 0,
+    "filler_tokens": [],
+    "pauses": [
+      {
+        "at_s": 20.6,
+        "dur": 0.6,
+        "after": "tense.",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 22.9,
+        "dur": 0.7,
+        "after": "-one",
+        "mid_sentence": true
+      },
+      {
+        "at_s": 27.7,
+        "dur": 0.5,
+        "after": "most,",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 32.6,
+        "dur": 0.6,
+        "after": "testing,",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 44.4,
+        "dur": 0.8,
+        "after": "flow.",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 52.2,
+        "dur": 0.5,
+        "after": "third.",
+        "mid_sentence": false
+      }
+    ]
+  },
+  "part7": {
+    "duration_s": 32.6,
+    "speech_s": 26.8,
+    "vad_pauses_ge0.5s": 3,
+    "vad_pause_total_s": 2.9,
+    "ffmpeg_lowenergy_count": 1,
+    "ffmpeg_lowenergy_total_s": 0.75,
+    "intensity_sd_db": 6.07,
+    "f0_median_hz": 91.41,
+    "f0_sd_st": 4.61,
+    "f0_range_st": 10.63,
+    "voiced_frames": 2534,
+    "wpm_total": 176.71,
+    "wpm_articulation": 214.93,
+    "fillers": 0,
+    "filler_tokens": [],
+    "pauses": [
+      {
+        "at_s": 1.6,
+        "dur": 0.8,
+        "after": "failed.",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 3.3,
+        "dur": 1.4,
+        "after": "think.",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 20.2,
+        "dur": 0.7,
+        "after": "anyway,",
+        "mid_sentence": false
+      }
+    ]
+  },
+  "part8": {
+    "duration_s": 43.55,
+    "speech_s": 38.3,
+    "vad_pauses_ge0.5s": 3,
+    "vad_pause_total_s": 2.6,
+    "ffmpeg_lowenergy_count": 0,
+    "ffmpeg_lowenergy_total_s": 0.0,
+    "intensity_sd_db": 5.78,
+    "f0_median_hz": 98.76,
+    "f0_sd_st": 1.72,
+    "f0_range_st": 4.08,
+    "voiced_frames": 1791,
+    "wpm_total": 133.64,
+    "wpm_articulation": 151.96,
+    "fillers": 0,
+    "filler_tokens": [],
+    "pauses": [
+      {
+        "at_s": 2.6,
+        "dur": 0.6,
+        "after": "of",
+        "mid_sentence": true
+      },
+      {
+        "at_s": 19.3,
+        "dur": 1.4,
+        "after": "graphs.",
+        "mid_sentence": false
+      },
+      {
+        "at_s": 35.1,
+        "dur": 0.6,
+        "after": "event",
+        "mid_sentence": true
+      }
+    ]
+  }
+}

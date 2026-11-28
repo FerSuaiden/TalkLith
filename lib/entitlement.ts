@@ -1,6 +1,6 @@
 import type { User, Prisma } from '@prisma/client';
 import { db } from './db';
-import { proLimit } from './config';
+import { freeLimit, proLimit } from './config';
 import { ApiError } from './http';
 import { getExercise } from './exercises';
 export function isPro(
@@ -19,7 +19,7 @@ export function allowance(user: User) {
   const pro = isPro(user);
   return {
     pro,
-    limit: pro ? proLimit() : 2,
+    limit: pro ? proLimit() : freeLimit(),
     period: pro ? 'pro:' + user.periodStart!.toISOString() : 'free',
   };
 }
@@ -66,7 +66,7 @@ export async function reserveSession(
               403,
               a.pro
                 ? 'You’ve used this month’s analyses. Your allowance renews with your next billing period.'
-                : 'You’ve used your two complimentary analyses. Upgrade to keep practicing.',
+                : 'You’ve used your complimentary analyses. Upgrade to keep practicing.',
             );
           await tx.usageBucket.update({
             where: { id: bucket.id },

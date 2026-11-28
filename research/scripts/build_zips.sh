@@ -10,7 +10,7 @@ rm -rf "$S" && mkdir -p "$S/talklith-research/scripts" "$S/talklith-research/res
 T=$S/talklith-research
 cp "$R"/README.md "$R"/REPORT.md "$R"/ROTEIRO_GRAVACAO.md "$R"/ROTEIRO_CURTO.md "$R"/SCRIPT_GRAVACAO.md \
    "$R"/avaliacao_template.csv "$R"/requirements.txt "$R"/.env.example "$R"/.gitignore "$T"/
-cp "$R"/scripts/*.py "$R"/scripts/build_zips.sh "$T"/scripts/
+cp "$R"/scripts/*.py "$R"/scripts/*.mts "$R"/scripts/build_zips.sh "$T"/scripts/
 cp "$R"/results/*.json "$T"/results/
 cp "$R"/data/exp5_answers.json "$R"/data/script_answer_key.json "$T"/data/
 cat > "$T"/env.sh <<'EOF'

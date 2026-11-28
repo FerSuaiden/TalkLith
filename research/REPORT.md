@@ -388,7 +388,7 @@ O conteúdo vem de trechos literais da Wikipedia. Isso elimina o risco de o usu�
 
 ### Teste de hipótese: o coach detecta erros de compreensão?
 
-Escrevi 8 explicações sobre "Base rate fallacy" e "Network effect", com defeitos plantados (`devtools/explain-test.mts`, resultados em `results/explain_coach_test.json`):
+Escrevi 8 explicações sobre "Base rate fallacy" e "Network effect", com defeitos plantados (`scripts/explain_coach_test.mts`, resultados em `results/explain_coach_test.json`):
 
 | Caso | Defeito | Correção principal escolhida | Resultado |
 |---|---|---|---|

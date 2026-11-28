@@ -26,6 +26,12 @@ export function isHesitation(prev: string, next: string) {
   return true;
 }
 
+/**
+ * A recording counts as flatter than usual below 78% of the speaker's median pitch variation. On real laptop recordings
+ * a deliberately monotone reading measured 74% of the natural one, while normal attempts ranged 84-107%.
+ */
+export const VOICE_FLAT_RATIO = 0.78;
+
 const round = (v: number, d = 1) => Math.round(v * 10 ** d) / 10 ** d;
 export const median = (v: number[]) => {
   const s = v.filter((x) => Number.isFinite(x)).sort((a, b) => a - b);
@@ -35,7 +41,15 @@ export const median = (v: number[]) => {
 export const fmtTime = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`;
 
 export function measureDelivery(f: AudioFeatures, baseline: Baseline | null): { delivery: Delivery; words: Word[] } {
-  const words: Word[] = f.words.map(({ w, t0, t1, filler }) => ({ w, t0, t1, filler }));
+  // Whisper splits some tokens ("one -on -one", "$200 ,000", "e -commerce"): glue continuation pieces to the previous word
+  const words: Word[] = [];
+  for (const { w, t0, t1, filler } of f.words) {
+    const prev = words[words.length - 1];
+    if (prev && !prev.filler && /^[-,.'’%]/.test(w) && !/^[,.]$/.test(w) && t0 - prev.t1 < 0.3) {
+      prev.w += w;
+      prev.t1 = t1;
+    } else words.push({ w, t0, t1, filler });
+  }
   const lexical = words.filter((w) => !w.filler);
   const fillers = words.filter((w) => w.filler);
   const speechSeconds = f.speech.reduce((a, [s, e]) => a + (e - s), 0);
@@ -118,7 +132,7 @@ export function findMoments(d: Delivery, words: Word[], gaze: GazeSummary | null
     if (fast)
       out.push({ start: fast.start, end: fast.end, kind: 'rushing', title: 'You sped up here', detail: `About ${fast.wpmSpeaking} words per minute while speaking, versus ${Math.round(medRate)} in the rest of your answer.`, severity: 2.5 });
   }
-  const flatVsBaseline = d.baseline?.pitchSd && d.pitchSd != null && d.pitchSd < 0.7 * d.baseline.pitchSd;
+  const flatVsBaseline = d.baseline?.pitchSd && d.pitchSd != null && d.pitchSd < VOICE_FLAT_RATIO * d.baseline.pitchSd;
   const sds = d.windows.map((w) => w.pitchSd).filter((v): v is number => v != null);
   const medSd = median(sds);
   const flattest = d.windows.filter((w) => w.pitchSd != null).sort((a, b) => a.pitchSd! - b.pitchSd!)[0];
@@ -191,7 +205,7 @@ export function chooseFocus(content: Coach | null, d: Delivery, gaze: GazeSummar
     { key: 'fillers', metric: { name: 'fillersPerMin', value: d.fillersPerMin, unit: 'per minute' }, hit: d.fillersPerMin >= 6 || (!!d.baseline?.fillersPerMin && d.fillersPerMin >= 4 && d.fillersPerMin > 1.5 * d.baseline.fillersPerMin) },
     { key: 'eye_contact', metric: { name: 'eyeContactShare', value: Math.round((1 - offCamera) * 100), unit: '% of the time' }, hit: offCamera >= 0.25 },
     { key: 'pace', metric: { name: 'wpm', value: d.wpm, unit: 'words per minute' }, hit: d.baseline?.wpm ? d.wpm > 1.15 * d.baseline.wpm && pausesPerMin < 2 : d.wpm >= 185 && pausesPerMin < 1 },
-    { key: 'vocal_variety', metric: { name: 'pitchSd', value: d.pitchSd ?? 0, unit: 'semitones' }, hit: !!(d.baseline?.pitchSd && d.pitchSd != null && d.pitchSd < 0.7 * d.baseline.pitchSd) },
+    { key: 'vocal_variety', metric: { name: 'pitchSd', value: d.pitchSd ?? 0, unit: 'semitones' }, hit: !!(d.baseline?.pitchSd && d.pitchSd != null && d.pitchSd < VOICE_FLAT_RATIO * d.baseline.pitchSd) },
     { key: 'pausing', metric: { name: 'hesitationCount', value: d.hesitationCount, unit: 'mid-sentence pauses' }, hit: d.hesitationCount >= 3 },
   ];
   const hit = candidates.find((x) => x.hit);

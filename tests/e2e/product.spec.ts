@@ -81,9 +81,9 @@ test('real account, empty dashboard, filters, preferences and audio recording', 
   await page.screenshot({ path: 'test-results/recording-review.png', fullPage: true });
   await page.getByRole('button', { name: 'Try again', exact: true }).click();
   await page.getByRole('button', { name: 'Camera + audio' }).click();
-  await page.getByLabel('Add experimental visual observations').check();
+  await page.getByLabel(/Measure eye contact/).check();
   await page.getByRole('button', { name: 'Prepare my response' }).click();
-  await expect(page.getByText('Visual observations ready', { exact: true })).toBeVisible({
+  await expect(page.getByText('Eye contact ready. Look at the camera during the countdown.', { exact: true })).toBeVisible({
     timeout: 20000,
   });
   await expect(page.locator('.camera-preview')).toHaveJSProperty('paused', false);

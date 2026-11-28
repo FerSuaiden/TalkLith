@@ -6624,3 +6624,47 @@ button {
     grid-template-columns: 1fr;
   }
 }
+.attempt-compare {
+  padding: 18px 23px 20px;
+}
+.inline-arrow {
+  vertical-align: -1px;
+  opacity: 0.7;
+}
+.top-fix {
+  padding: 20px 23px 23px;
+}
+.top-fix > p {
+  line-height: 1.6;
+}
+.moment-list {
+  padding: 14px;
+}
+.moments-panel .quiet-note {
+  padding: 0 23px 20px;
+}
+.check-list {
+  padding: 16px 23px 20px;
+}
+.strength {
+  padding: 0 23px;
+}
+.strength:first-of-type {
+  padding-top: 16px;
+}
+.strength:last-child {
+  padding-bottom: 16px;
+}
+.report-player {
+  align-self: start;
+}
+.countdown-overlay {
+  flex-direction: column;
+}
+.countdown-overlay .countdown-hint {
+  margin-top: 4px;
+  font-family: var(--font-body, inherit);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: #c4ddcc;
+}

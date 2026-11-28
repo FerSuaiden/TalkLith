@@ -213,7 +213,7 @@ export function SessionFeedback({
                     <div key={m.label}>
                       <span>{m.label}</span>
                       <strong>
-                        {m.previous} → {m.current}
+                        {m.previous} <ArrowRight size={13} className="inline-arrow" /> {m.current}
                         <small> {m.unit}</small>
                       </strong>
                       {good !== null && <em className={good ? 'better' : 'worse'}>{good ? 'better' : 'worse'}</em>}
@@ -224,7 +224,7 @@ export function SessionFeedback({
                   <div>
                     <span>Content checks passed</span>
                     <strong>
-                      {delta.checksPassed.previous} → {delta.checksPassed.current}
+                      {delta.checksPassed.previous} <ArrowRight size={13} className="inline-arrow" /> {delta.checksPassed.current}
                       <small> of {delta.checksPassed.total}</small>
                     </strong>
                   </div>
@@ -290,7 +290,11 @@ export function SessionFeedback({
             <>
               <DeliveryCards report={report} />
               {report.content ? (
-                <ContentSection sessionId={session.id} coach={report.content} />
+                <ContentSection
+                  sessionId={session.id}
+                  coach={report.content}
+                  isFocus={report.focus.source === 'content' && report.focus.key === report.content.topFix.check}
+                />
               ) : (
                 <section className="panel">
                   <p className="quiet-note">Content feedback was unavailable for this attempt.</p>
@@ -497,7 +501,7 @@ function DeliveryCards({ report }: { report: ReportV2 }) {
   );
 }
 
-function ContentSection({ sessionId, coach }: { sessionId: string; coach: Coach }) {
+function ContentSection({ sessionId, coach, isFocus }: { sessionId: string; coach: Coach; isFocus: boolean }) {
   const fix = coach.topFix;
   const [answers, setAnswers] = useState<string[]>(coach.factQuestions.map(() => ''));
   const [personal, setPersonal] = useState(coach.personalRewrite);
@@ -525,16 +529,20 @@ function ContentSection({ sessionId, coach }: { sessionId: string; coach: Coach 
     <div className="report-columns">
       <section className="panel recommendations">
         <div className="panel-heading">
-          <h2>{fix.check === 'polish' ? 'A refinement' : 'The most important content fix'}</h2>
+          <h2>{isFocus ? 'Your focus, in detail' : fix.check === 'polish' ? 'A content refinement' : 'The most important content fix'}</h2>
           <WandSparkles size={17} />
         </div>
         <div className="top-fix">
-          <h3>{fix.title}</h3>
+          {!isFocus && <h3>{fix.title}</h3>}
           <p>{fix.whatToChange}</p>
-          <p className="quiet-note">{fix.whyItMatters}</p>
-          <div className="focus-drill">
-            <strong>30-second drill:</strong> {fix.drill}
-          </div>
+          {!isFocus && (
+            <>
+              <p className="quiet-note">{fix.whyItMatters}</p>
+              <div className="focus-drill">
+                <strong>30-second drill:</strong> {fix.drill}
+              </div>
+            </>
+          )}
           {personal ? (
             <div className="rewrite-box personal">
               <span className="eyebrow">YOUR ANSWER, IMPROVED WITH YOUR FACTS</span>

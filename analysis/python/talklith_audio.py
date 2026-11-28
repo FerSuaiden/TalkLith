@@ -10,7 +10,8 @@ Validation of each choice is documented in research/REPORT.md:
   - default Whisper drops most fillers; a filler-rich prompt + hotwords on every window keeps ~86-99% of them
   - conditioning on previous text can trigger repetition loops; a loop filter removes "uh uh uh" bursts
   - VAD pauses are robust to gain and noise, unlike a fixed -35 dB energy threshold
-  - semitone pitch variation is invariant to gain/noise/codec and stable within a speaker (ICC 0.92)
+  - semitone pitch variation is invariant to gain/noise/codec and stable within a speaker (ICC 0.92);
+    a 75 Hz floor keeps 50/60 Hz mains hum from causing octave jumps
 """
 import argparse
 import json
@@ -23,6 +24,7 @@ FILLER_PROMPT = "Umm, let me think, uh, like, hmm... Okay, so, um, here's what I
 HOTWORDS = "Um, uh, umm, uhh, hmm."
 FILLER_RE = re.compile(r"^(u+h+m*|u+m+|e+r+m+|e+r+|a+h+|h+m+)$", re.IGNORECASE)
 WINDOW_S = 15.0
+PITCH_FLOOR = 75.0
 
 
 def is_filler(word):
@@ -90,12 +92,14 @@ def pitch_features(path, duration):
     import parselmouth
 
     snd = parselmouth.Sound(path)
-    first = snd.to_pitch(time_step=0.01, pitch_floor=60, pitch_ceiling=500).selected_array["frequency"]
+    # A 75 Hz floor matters: with a lower floor, mains hum (50/60 Hz) and creaky voice make the tracker jump an octave
+    # between ~60 Hz and the real voice, inflating variation 2-3x on real laptop recordings (research/REPORT.md).
+    first = snd.to_pitch(time_step=0.01, pitch_floor=PITCH_FLOOR, pitch_ceiling=600).selected_array["frequency"]
     voiced = first[first > 0]
     if len(voiced) < 50:
         return None
     q1, q3 = np.percentile(voiced, [25, 75])
-    p = snd.to_pitch(time_step=0.01, pitch_floor=max(50, 0.75 * q1), pitch_ceiling=min(700, 1.5 * q3))
+    p = snd.to_pitch(time_step=0.01, pitch_floor=max(PITCH_FLOOR, 0.75 * q1), pitch_ceiling=min(700, 1.5 * q3))
     f0 = p.selected_array["frequency"]
     t = np.array(p.xs())
     med = float(np.median(f0[f0 > 0]))

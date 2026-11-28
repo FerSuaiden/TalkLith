@@ -369,3 +369,38 @@ O que entrou no app, com o código em `src/Talklith`:
    - números comparados com a linha de base pessoal;
    - lembrete do foco ao praticar de novo o mesmo exercício.
 7. **Testes:** 23 unitários, 14 de integração com Postgres real e 2 de Python. Também rodei o fluxo completo no navegador com a sua gravação injetada como câmera e microfone: login, calibração, gravação, upload, worker e relatório. Foram 60 s do envio até o relatório.
+
+## Novo modo: Ler e explicar (28/11/2026)
+
+**Inspiração:** o [unprompted.cool](https://www.unprompted.cool/) tem dois modos. "Off the cuff" sorteia uma palavra e dá 1 minuto de fala. "Deep research" sorteia um conceito ("The Lindy effect", "The false positive paradox"), dá 10 minutos para a pessoa pesquisar sozinha e depois cronometra a fala. A mecânica é a roleta ("Spin"), com tipografia grande e timers configuráveis. Ele não fornece conteúdo nem dá feedback. O Talklith fornece o texto e avalia a compreensão.
+
+### Fluxo
+
+1. Escolher a trilha (Ciência e tecnologia, Negócios e economia, Mente e comportamento, Ideias e paradoxos, ou qualquer uma).
+2. **Spin:** sorteia o tema, sem repetir os 20 últimos, e um ouvinte aleatório (amigo, criança de 12 anos ou gestor ocupado).
+3. **Leitura de 5 minutos:** trecho real da Wikipedia, de 550 a 850 palavras, sem nenhuma reescrita por IA, com atribuição CC BY-SA 4.0 na página.
+4. **Explicação sem o texto:** gravação com olhar e voz, como nos outros exercícios.
+5. **Relatório:** ideia principal (captada, parcial ou perdida), cobertura de cada ponto-chave com citação, imprecisões ("Você disse" contra "O artigo diz", com as duas citações verificadas), estrutura, adequação ao ouvinte, exemplo e fechamento. Mais o foco único e a entrega.
+
+### Por que conteúdo real, e como
+
+O conteúdo vem de trechos literais da Wikipedia. Isso elimina o risco de o usuário aprender um fato inventado por IA. A IA só propõe a ideia principal e de 3 a 5 pontos-chave, e cada ponto precisa de uma citação exata do trecho, verificada pelo script. A biblioteca tem 46 temas; dois foram descartados, um porque os pontos não se verificaram e outro por um redirecionamento errado.
+
+### Teste de hipótese: o coach detecta erros de compreensão?
+
+Escrevi 8 explicações sobre "Base rate fallacy" e "Network effect", com defeitos plantados (`devtools/explain-test.mts`, resultados em `results/explain_coach_test.json`):
+
+| Caso | Defeito | Correção principal escolhida | Resultado |
+|---|---|---|---|
+| e1 | nenhum | clear_close (polimento) | ok |
+| e2 | contradiz o texto ("falsos positivos somem") | accuracy, com 3 imprecisões citadas | ok |
+| e3 | perde a ideia principal (só fala de tribunais) | main_idea | ok |
+| e4 | fato inventado ("descoberta por Einstein em 1952") | accuracy, com a imprecisão citada | ok |
+| e5 | jargão para uma criança de 12 anos | audience_fit | ok |
+| e6 | nenhum (boa explicação para o gestor) | coverage (3 de 4 pontos não citados) | discutível: a explicação era boa, mas deixou de fora pontos do texto |
+| e7 | cobertura rala | coverage | ok |
+| e8 | confunde com economias de escala | accuracy | ok |
+
+O resultado foi 7 de 8, e o oitavo é discutível. Como o exercício é explicar o que se leu, apontar o que ficou de fora faz sentido. Nas explicações boas (e1 e e6), nenhuma imprecisão foi inventada.
+
+**Teste no navegador:** fiz o fluxo completo (spin, leitura, explicação, envio e relatório) com câmera e microfone falsos. Usei de propósito a sua gravação sobre outro assunto, e o relatório marcou corretamente "ideia principal perdida, 0 de 3 pontos". Uma explicação real ainda não foi testada.

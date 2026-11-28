@@ -28,8 +28,8 @@ const INTERVIEW_PRIORITY = ['answers_question', 'specific_example', 'genuine_ref
 
 export const GENERAL_CHECKS: CheckDef[] = [
   { id: 'answers_prompt', label: 'Does what the exercise asks', definition: 'The response does what the exercise prompt asks, for the stated audience.' },
-  { id: 'clear_main_point', label: 'Clear main point', definition: 'The main point, recommendation or request is stated clearly, ideally early.' },
-  { id: 'follows_structure', label: 'Follows the structure', definition: 'The response follows the suggested framework closely enough to be easy to follow.' },
+  { id: 'clear_main_point', label: 'Clear main point', definition: 'Makes clear what the response is about and why it matters. A story, question or example opening passes as long as the point or the stakes become clear; it does not need to be stated in the first sentence.' },
+  { id: 'follows_structure', label: 'Easy to follow', definition: 'Ideas come in a logical order with clear transitions. The suggested framework is a guide, not a requirement: do not fail a response only for not matching it literally.' },
   { id: 'concrete_support', label: 'Concrete support', definition: 'Uses at least one concrete example, number, fact or detail to support the main point.' },
   { id: 'audience_fit', label: 'Right for the audience', definition: 'Language and level of detail fit the audience; jargon is avoided or explained.' },
   { id: 'concise', label: 'Concise', definition: 'No long digressions or repetition; every part serves the main point.' },

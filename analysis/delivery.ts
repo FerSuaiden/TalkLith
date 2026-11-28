@@ -193,11 +193,13 @@ export type ContentFix = { key: string; title: string; why: string; drill: strin
 export function coachFix(content: Coach | null): ContentFix | null {
   if (!content) return null;
   const t = content.topFix;
-  if (t.check !== 'polish' && HIGH_PRIORITY_CHECKS.has(t.check)) return { key: t.check, title: t.title, why: t.whyItMatters, drill: t.drill, high: true };
+  // a fix only outranks delivery when its check actually failed (on strong answers the model may still pick one)
+  const failed = (id: string) => content.checks.some((k) => k.check === id && k.status === 'fail');
+  if (t.check !== 'polish' && HIGH_PRIORITY_CHECKS.has(t.check) && failed(t.check)) return { key: t.check, title: t.title, why: t.whyItMatters, drill: t.drill, high: true };
   // the model's fix did not target a failed high-priority check: build the focus from that check instead
   const missed = content.checks.find((k) => k.status === 'fail' && HIGH_PRIORITY_CHECKS.has(k.check) && k.check !== t.check);
   if (missed) return { key: missed.check, title: missed.label, why: missed.note, drill: `Answer again and focus only on this: ${missed.label.toLowerCase()}.`, high: true };
-  return { key: t.check, title: t.title, why: t.whyItMatters, drill: t.drill, high: false };
+  return { key: failed(t.check) ? t.check : 'polish', title: t.title, why: t.whyItMatters, drill: t.drill, high: false };
 }
 
 const EXPLAIN_HIGH = new Set(['accuracy', 'main_idea', 'coverage']);

@@ -99,11 +99,17 @@ describe('moments and focus', () => {
   });
   it('puts an important content gap before delivery, and delivery before content polish', () => {
     const { delivery } = measureDelivery(features({ words: fillersAt([1, 5, 9, 14, 18, 22, 30, 40]) }), null);
-    expect(chooseFocus(coachFix(coach({ check: 'genuine_reflection', title: 'Own a real failure' })), delivery, null)).toMatchObject({ source: 'content', key: 'genuine_reflection' });
-    expect(chooseFocus(coachFix(coach({ check: 'concise_setup' })), delivery, null)).toMatchObject({ source: 'delivery', key: 'fillers', metric: { value: 8 } });
+    expect(chooseFocus(coachFix(coach({ check: 'genuine_reflection', title: 'Own a real failure' }, [{ check: 'genuine_reflection', label: 'genuine_reflection', status: 'fail', evidence: '', note: '' }])), delivery, null)).toMatchObject({ source: 'content', key: 'genuine_reflection' });
+    expect(chooseFocus(coachFix(coach({ check: 'concise_setup' }, [{ check: 'concise_setup', label: 'concise_setup', status: 'fail', evidence: '', note: '' }])), delivery, null)).toMatchObject({ source: 'delivery', key: 'fillers', metric: { value: 8 } });
     const calm = measureDelivery(features(), null).delivery;
-    expect(chooseFocus(coachFix(coach({ check: 'concise_setup', title: 'Shorter setup' })), calm, null)).toMatchObject({ source: 'content', key: 'concise_setup' });
+    expect(chooseFocus(coachFix(coach({ check: 'concise_setup', title: 'Shorter setup' }, [{ check: 'concise_setup', label: 'concise_setup', status: 'fail', evidence: '', note: '' }])), calm, null)).toMatchObject({ source: 'content', key: 'concise_setup' });
     expect(chooseFocus(coachFix(coach()), calm, null)).toMatchObject({ key: 'polish' });
+  });
+  it('does not let a fix on a passing check outrank delivery (strong answers)', () => {
+    const { delivery } = measureDelivery(features({ words: [1, 5, 9, 14, 18, 22, 30, 40].map((t) => word('um', t, true)) }), null);
+    const c = coach({ check: 'clear_main_point', title: 'Sharpen the point' }, [{ check: 'clear_main_point', label: 'Clear main point', status: 'pass', evidence: '', note: '' }]);
+    expect(chooseFocus(coachFix(c), delivery, null)).toMatchObject({ source: 'delivery', key: 'fillers' });
+    expect(chooseFocus(coachFix(c), measureDelivery(features(), null).delivery, null)).toMatchObject({ source: 'content', key: 'polish' });
   });
   it('does not let a polish suggestion hide a failed high-priority check', () => {
     const calm = measureDelivery(features(), null).delivery;

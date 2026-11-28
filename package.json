@@ -17,7 +17,9 @@
     "setup": "node scripts/setup.mjs",
     "test:integration": "RUN_INTEGRATION=1 vitest run tests/integration.test.ts",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "analysis:setup": "python3 -m venv .venv-analysis && .venv-analysis/bin/pip install -r analysis/python/requirements.txt",
+    "test:python": "python3 -m unittest discover -s analysis/python -p 'test_*.py'"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.922.0",

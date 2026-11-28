@@ -20,5 +20,5 @@ try {
 execFileSync('npx', ['prisma', 'generate'], { stdio: 'inherit' });
 await import('./assets.mjs');
 console.log(
-  'Next: docker compose up -d db; npm run db:migrate; npm run dev; npm run worker (another terminal).',
+  'Next: npm run analysis:setup; docker compose up -d db; npm run db:migrate; npm run dev; npm run worker (another terminal).',
 );

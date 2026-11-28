@@ -67,14 +67,14 @@ export function ProductDemo() {
                   <strong>
                     142 <small>wpm</small>
                   </strong>
-                  <em>Transcript-based estimate</em>
+                  <em>Your usual: 150 wpm</em>
                 </div>
                 <div>
-                  <span>Response structure</span>
+                  <span>Filler words</span>
                   <strong>
-                    4 <small>/ 5</small>
+                    3 <small>per min</small>
                   </strong>
-                  <em>Coaching rubric</em>
+                  <em>Verbatim transcript</em>
                 </div>
                 <div>
                   <span>Your next focus</span>

@@ -45,11 +45,11 @@ export function MarketingNav() {
 const faqs = [
   [
     'What does Talklith actually analyze?',
-    'Talklith combines a transcript-based content assessment with measured audio characteristics such as speaking rate and low-energy intervals. Optional visual observations describe visible movement. Each result explains its source and limitations.',
+    'Talklith listens to every word you say, filler words included, and measures pace, pauses and how much your voice varies compared with your own recordings. A checklist built for interviews reviews what you said, quoting your exact words. Optional eye contact runs on your device. You get one focus for your next attempt and the exact moments to replay.',
   ],
   [
     'Can I practice without a camera?',
-    'Yes. Audio-only practice includes transcription, speech measurements, and content feedback. Visual observations are unavailable when you practice without a camera.',
+    'Yes. Audio-only practice includes the verbatim transcript, voice measurements, and content feedback. Eye contact is only measured when you practice with a camera.',
   ],
   [
     'How does the free plan work?',
@@ -61,7 +61,7 @@ const faqs = [
   ],
   [
     'What happens to my recordings?',
-    'Uploaded recordings are private and expire within 24 hours under the default retention policy. You can delete completed sessions and their transcripts and feedback at any time. AI analysis sends your audio and transcript to our AI provider only after your explicit consent.',
+    'Uploaded recordings are private and expire within 24 hours under the default retention policy. You can delete completed sessions and their transcripts and feedback at any time. Your audio is analyzed on our own server; only the transcript is sent to our AI provider, and only after your explicit consent.',
   ],
   [
     'Can I cancel Pro at any time?',

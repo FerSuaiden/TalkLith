@@ -32,22 +32,20 @@ def is_filler(word):
 
 
 def loop_filter(words):
-    """Drop runs of >= 4 consecutive filler tokens packed into < 0.375 s each (Whisper repetition-loop signature)."""
+    """Drop Whisper repetition loops: 4+ consecutive filler tokens starting less than 0.25 s apart.
+    Real filled pauses take at least a few hundred milliseconds each, so natural "um, um, um" survives."""
     out, i = [], 0
     while i < len(words):
-        j = i
-        while j < len(words) and words[j]["filler"]:
-            j += 1
-        run = words[i:j]
-        if len(run) >= 4 and (run[-1]["t1"] - run[0]["t0"]) < 0.375 * len(run):
-            i = j
-            continue
-        if run:
-            out += run
-            i = j
-        else:
+        if not words[i]["filler"]:
             out.append(words[i])
             i += 1
+            continue
+        j = i + 1
+        while j < len(words) and words[j]["filler"] and words[j]["t0"] - words[j - 1]["t0"] < 0.25:
+            j += 1
+        if j - i < 4:
+            out += words[i:j]
+        i = j
     return out
 
 

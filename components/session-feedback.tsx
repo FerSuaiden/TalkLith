@@ -70,6 +70,7 @@ export function SessionFeedback({
   exercise: Exercise;
   previous: unknown;
   pro: boolean;
+  votes?: Record<string, number>;
 }) {
   const [session, setSession] = useState(initial);
   const [tab, setTab] = useState('Feedback');

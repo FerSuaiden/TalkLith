@@ -26,8 +26,10 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
     orderBy: { createdAt: 'desc' },
     select: { report: true },
   });
+  const votes = await db.feedbackVote.findMany({ where: { sessionId: session.id }, select: { target: true, vote: true } });
   return (
     <SessionFeedback
+      votes={Object.fromEntries(votes.map((v) => [v.target, v.vote]))}
       pro={pro}
       exercise={exercise}
       initial={{

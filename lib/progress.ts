@@ -76,12 +76,15 @@ export function comparison(current: ReportV2, previous: unknown): AttemptCompari
       wpm: c.wpm,
       pitchSd: c.pitchSd,
       hesitationCount: c.hesitationCount,
+      pausesPerMin: c.duration ? c.pauses.length / (c.duration / 60) : null,
     };
     const v = now[f.metric.name];
     const was = f.metric.value;
     if (v != null)
       resolved =
-        f.metric.name === 'eyeContactShare' || f.metric.name === 'pitchSd'
+        f.metric.name === 'pausesPerMin'
+          ? v >= 4 || v >= was * 1.5
+          : f.metric.name === 'eyeContactShare' || f.metric.name === 'pitchSd'
           ? v >= was * 1.15 || (f.metric.name === 'eyeContactShare' && v >= 80)
           : f.metric.name === 'wpm'
             ? v <= was * 0.92

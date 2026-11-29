@@ -62,6 +62,7 @@ export type FocusKey =
   | 'pace'
   | 'vocal_variety'
   | 'pausing'
+  | 'pause_more'
   | 'polish'
   | (string & {}); // content check ids
 
@@ -72,7 +73,7 @@ export type Focus = {
   why: string;
   drill: string;
   /** Delivery focus only: the number the next attempt is compared on. */
-  metric: { name: 'fillersPerMin' | 'eyeContactShare' | 'wpm' | 'pitchSd' | 'hesitationCount'; value: number; unit: string } | null;
+  metric: { name: 'fillersPerMin' | 'eyeContactShare' | 'wpm' | 'pitchSd' | 'hesitationCount' | 'pausesPerMin'; value: number; unit: string } | null;
 };
 
 export type CheckStatus = 'pass' | 'fail' | 'not_applicable';

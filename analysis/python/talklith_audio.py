@@ -49,16 +49,27 @@ def loop_filter(words):
     return out
 
 
-def transcribe(path, model_name, threads):
-    from faster_whisper import WhisperModel
+_MODELS = {}
 
-    model = WhisperModel(
-        model_name,
-        device="cpu",
-        compute_type="int8",
-        cpu_threads=threads,
-        download_root=os.environ.get("TALKLITH_MODEL_DIR") or None,
-    )
+
+def load_model(model_name, threads):
+    """Loading Whisper takes ~15 s; in --serve mode it happens once per worker process."""
+    key = (model_name, threads)
+    if key not in _MODELS:
+        from faster_whisper import WhisperModel
+
+        _MODELS[key] = WhisperModel(
+            model_name,
+            device="cpu",
+            compute_type="int8",
+            cpu_threads=threads,
+            download_root=os.environ.get("TALKLITH_MODEL_DIR") or None,
+        )
+    return _MODELS[key]
+
+
+def transcribe(path, model_name, threads):
+    model = load_model(model_name, threads)
     segments, _ = model.transcribe(
         path,
         language="en",
@@ -119,22 +130,17 @@ def pitch_features(path, duration):
     }
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("input")
-    ap.add_argument("--model", default=os.environ.get("WHISPER_MODEL", "large-v3-turbo"))
-    ap.add_argument("--threads", type=int, default=int(os.environ.get("WHISPER_THREADS", "0") or 0) or max(1, (os.cpu_count() or 2)))
-    args = ap.parse_args()
+def analyze(path, model_name, threads):
     from faster_whisper.audio import decode_audio
 
     started = time.time()
-    audio = decode_audio(args.input, sampling_rate=16000)
+    audio = decode_audio(path, sampling_rate=16000)
     duration = round(len(audio) / 16000, 2)
     speech = speech_segments(audio)
     t_vad = time.time()
-    words = transcribe(args.input, args.model, args.threads)
+    words = transcribe(path, model_name, threads)
     t_asr = time.time()
-    pitch = pitch_features(args.input, duration)
+    pitch = pitch_features(path, duration)
     out = {
         "version": 1,
         "duration": duration,
@@ -142,9 +148,40 @@ def main():
         "speech": speech,
         "pitch": pitch,
         "timing": {"vad_s": round(t_vad - started, 1), "asr_s": round(t_asr - t_vad, 1), "pitch_s": round(time.time() - t_asr, 1)},
-        "engine": {"asr": f"faster-whisper {args.model} int8, filler prompt + hotwords", "vad": "silero v6 (faster-whisper)", "pitch": "praat (parselmouth)"},
+        "engine": {"asr": f"faster-whisper {model_name} int8, filler prompt + hotwords", "vad": "silero v6 (faster-whisper)", "pitch": "praat (parselmouth)"},
     }
-    json.dump(out, sys.stdout, separators=(",", ":"))
+    return out
+
+
+def serve(model_name, threads):
+    """Line protocol for the worker: one JSON request per stdin line, one JSON response per stdout line.
+    Request {"id": "...", "input": "/path.wav"} -> {"id": "...", "ok": true, "result": {...}} or {"id", "ok": false, "error"}."""
+    load_model(model_name, threads)
+    print(json.dumps({"ready": True}), flush=True)
+    for line in sys.stdin:
+        if not line.strip():
+            continue
+        req = {}
+        try:
+            req = json.loads(line)
+            res = {"id": req.get("id"), "ok": True, "result": analyze(req["input"], model_name, threads)}
+        except Exception as e:  # noqa: BLE001
+            res = {"id": req.get("id"), "ok": False, "error": type(e).__name__ + ": " + str(e)[:400]}
+        print(json.dumps(res, separators=(",", ":")), flush=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("input", nargs="?")
+    ap.add_argument("--serve", action="store_true", help="keep the model loaded and read requests from stdin")
+    ap.add_argument("--model", default=os.environ.get("WHISPER_MODEL", "large-v3-turbo"))
+    ap.add_argument("--threads", type=int, default=int(os.environ.get("WHISPER_THREADS", "0") or 0) or max(1, (os.cpu_count() or 2)))
+    args = ap.parse_args()
+    if args.serve:
+        return serve(args.model, args.threads)
+    if not args.input:
+        ap.error("input is required unless --serve is used")
+    json.dump(analyze(args.input, args.model, args.threads), sys.stdout, separators=(",", ":"))
 
 
 if __name__ == "__main__":

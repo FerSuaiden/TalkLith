@@ -20,7 +20,8 @@
     "format:check": "prettier --check .",
     "analysis:setup": "python3 -m venv .venv-analysis && .venv-analysis/bin/pip install -r analysis/python/requirements.txt",
     "test:python": "python3 -m unittest discover -s analysis/python -p 'test_*.py'",
-    "stripe:setup": "tsx scripts/stripe-setup.ts"
+    "stripe:setup": "tsx scripts/stripe-setup.ts",
+    "feedback:report": "tsx scripts/feedback-report.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.922.0",

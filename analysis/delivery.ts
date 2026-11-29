@@ -31,6 +31,8 @@ export function isHesitation(prev: string, next: string) {
  * a deliberately monotone reading measured 74% of the natural one, while normal attempts ranged 84-107%.
  */
 export const VOICE_FLAT_RATIO = 0.78;
+/** Fewer pauses (0.5 s or longer) than this per minute counts as speaking without room to breathe. */
+export const FEW_PAUSES_PER_MIN = 4;
 
 const round = (v: number, d = 1) => Math.round(v * 10 ** d) / 10 ** d;
 export const median = (v: number[]) => {
@@ -180,6 +182,11 @@ export const DELIVERY_FOCUS: Record<string, { title: string; why: string; drill:
     why: 'A flat voice makes even strong content sound less engaged. People rarely notice it in themselves.',
     drill: 'Pick the three most important words in your answer (a number, a result, a name) and stress them as you answer again.',
   },
+  pause_more: {
+    title: 'Give your key points room to land',
+    why: 'Speakers audiences rate highly pause about 9 times a minute; long stretches without a breath make it hard to follow.',
+    drill: 'Answer again and stop for a full second after each key point, especially after a number or a result.',
+  },
   pausing: {
     title: 'Pause between ideas, not inside them',
     why: 'Pauses in the middle of a sentence sound like searching for words; pauses between sentences sound confident.',
@@ -221,6 +228,8 @@ export function chooseFocus(fix: ContentFix | null, d: Delivery, gaze: GazeSumma
     { key: 'pace', metric: { name: 'wpm', value: d.wpm, unit: 'words per minute' }, hit: d.baseline?.wpm ? d.wpm > 1.15 * d.baseline.wpm && pausesPerMin < 2 : d.wpm >= 185 && pausesPerMin < 1 },
     { key: 'vocal_variety', metric: { name: 'pitchSd', value: d.pitchSd ?? 0, unit: 'semitones' }, hit: !!(d.baseline?.pitchSd && d.pitchSd != null && d.pitchSd < VOICE_FLAT_RATIO * d.baseline.pitchSd) },
     { key: 'pausing', metric: { name: 'hesitationCount', value: d.hesitationCount, unit: 'mid-sentence pauses' }, hit: d.hesitationCount >= 3 },
+    // TED openings (research/REPORT.md): best-rated talks ~9-10 pauses/min, worst-rated 2-6; fewer than 4 a minute is a clear signal
+    { key: 'pause_more', metric: { name: 'pausesPerMin', value: Math.round(pausesPerMin * 10) / 10, unit: 'pauses per minute' }, hit: d.duration >= 40 && pausesPerMin < FEW_PAUSES_PER_MIN },
   ];
   const hit = candidates.find((x) => x.hit);
   if (hit) return { source: 'delivery', key: hit.key, ...DELIVERY_FOCUS[hit.key], metric: hit.metric };

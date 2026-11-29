@@ -19,7 +19,8 @@ function features(over: Partial<AudioFeatures> = {}): AudioFeatures {
     version: 1,
     duration: 60,
     words: [],
-    speech: [[0, 60]],
+    // a pause about every 6 s, like a calm speaker (fewer than 4 a minute triggers the "pause more" focus)
+    speech: Array.from({ length: 10 }, (_, i) => [i * 6, i * 6 + 5.2] as [number, number]),
     pitch: { median_hz: 120, sd_st: 4, range_st: 9, voiced_s: 30, windows: [0, 15, 30, 45].map((t) => ({ t0: t, t1: t + 15, sd: 4 })) },
     timing: {},
     engine: {},
@@ -85,7 +86,7 @@ describe('delivery measurements', () => {
 describe('moments and focus', () => {
   const fillersAt = (ts: number[]) => ts.map((t) => word('um', t, true));
   it('flags the densest filler stretch and a flat voice relative to the speaker baseline', () => {
-    const f = features({ words: [...fillersAt([10, 12, 13, 15, 17]), word('ok', 30)], pitch: { ...features().pitch!, sd_st: 1.7, windows: [0, 15, 30, 45].map((t) => ({ t0: t, t1: t + 15, sd: 1.7 })) } });
+    const f = features({ speech: [[0, 60]], words: [...fillersAt([10, 12, 13, 15, 17]), word('ok', 30)], pitch: { ...features().pitch!, sd_st: 1.7, windows: [0, 15, 30, 45].map((t) => ({ t0: t, t1: t + 15, sd: 1.7 })) } });
     const { delivery, words } = measureDelivery(f, { sessions: 3, pitchSd: 4.5, wpm: 150, fillersPerMin: 1 });
     const moments = findMoments(delivery, words, null);
     expect(moments.map((m) => m.kind).sort()).toEqual(['filler_cluster', 'flat_voice']);
@@ -110,6 +111,15 @@ describe('moments and focus', () => {
     const c = coach({ check: 'clear_main_point', title: 'Sharpen the point' }, [{ check: 'clear_main_point', label: 'Clear main point', status: 'pass', evidence: '', note: '' }]);
     expect(chooseFocus(coachFix(c), delivery, null)).toMatchObject({ source: 'delivery', key: 'fillers' });
     expect(chooseFocus(coachFix(c), measureDelivery(features(), null).delivery, null)).toMatchObject({ source: 'content', key: 'polish' });
+  });
+  it('asks for more pauses when a long answer barely breathes (TED-validated signal)', () => {
+    const breathless = measureDelivery(features({ duration: 60, speech: [[0, 30], [30.6, 60]] }), null).delivery;
+    expect(chooseFocus(null, breathless, null)).toMatchObject({ source: 'delivery', key: 'pause_more', metric: { name: 'pausesPerMin', value: 1 } });
+    const calm = measureDelivery(
+      features({ duration: 60, speech: Array.from({ length: 10 }, (_, i) => [i * 6, i * 6 + 5.2] as [number, number]) }),
+      null,
+    ).delivery;
+    expect(chooseFocus(null, calm, null)).toMatchObject({ key: 'polish' });
   });
   it('does not let a polish suggestion hide a failed high-priority check', () => {
     const calm = measureDelivery(features(), null).delivery;
@@ -170,7 +180,7 @@ describe('content coaching', () => {
         strengths: [{ title: 'Honest', evidence: 'pretty organized person' }],
       })
       .mockResolvedValueOnce({ unsupported_claims: ['missed a client deadline at Acme'] });
-    const c = await coachResponse(transcript, getExercise('a-challenge-you-solved')!);
+    const c = await coachResponse(transcript, { ...getExercise('a-challenge-you-solved')!, prompt: 'Tell me about a time you failed.' });
     expect(c.checks.map((k) => [k.check, k.status, k.evidence])).toEqual([
       ['answers_question', 'pass', ''],
       ['genuine_reflection', 'fail', 'I do not fail very often'],
@@ -179,10 +189,20 @@ describe('content coaching', () => {
     expect(c.strengths).toHaveLength(1);
     expect(c.factQuestions).toEqual(['What went wrong?']);
   });
+  it('tailors the interview checklist to the question instead of showing n/a items', async () => {
+    const { checkSet } = await import('@/analysis/coach');
+    const ids = (prompt: string) => checkSet({ ...getExercise('tell-your-story')!, prompt }).map((c) => c.id);
+    expect(ids('Tell me about yourself.')).not.toContain('specific_example');
+    expect(ids('Why do you want to work here?')).not.toContain('specific_example');
+    expect(ids('Tell me about a time you had a conflict with a coworker.')).toContain('specific_example');
+    expect(ids("Tell me about a project you're proud of.")).toContain('specific_example');
+    expect(ids('Tell me about a time you failed.')).toEqual(expect.arrayContaining(['specific_example', 'genuine_reflection']));
+    expect(ids('Tell me about a time you led a team.')).not.toContain('genuine_reflection');
+  });
   it('uses the general checklist outside job interviews', async () => {
     const { checkSet } = await import('@/analysis/coach');
     expect(checkSet(getExercise('the-project-update')!).map((c) => c.id)).toContain('clear_main_point');
-    expect(checkSet(getExercise('tell-your-story')!).map((c) => c.id)).toContain('genuine_reflection');
+    expect(checkSet(getExercise('tell-your-story')!).map((c) => c.id)).toContain('answers_question');
   });
 });
 

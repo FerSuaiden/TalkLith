@@ -4,6 +4,7 @@ import { db } from '../lib/db';
 import { failSession } from '../lib/entitlement';
 import { deleteRecording } from '../lib/storage';
 import { processSession } from '../analysis/pipeline';
+import { stopAudioFeatures } from '../analysis/audio-features';
 let stopping = false;
 const once = process.argv.includes('--once');
 process.on('SIGINT', () => {
@@ -93,6 +94,7 @@ async function main() {
       await new Promise((r) => setTimeout(r, 5000));
     }
   }
+  stopAudioFeatures();
   await db.$disconnect();
 }
 main().catch(() => {

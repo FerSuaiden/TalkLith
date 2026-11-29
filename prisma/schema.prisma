@@ -64,6 +64,7 @@ model Session {
   createdAt       DateTime  @default(now())
   completedAt     DateTime?
   leaseAt         DateTime?
+  votes           FeedbackVote[]
   @@index([userId, createdAt])
   @@index([status, createdAt])
   @@index([expiresAt])
@@ -86,4 +87,21 @@ model RateLimit {
 model BillingEvent {
   id        String @id
   createdAt DateTime @default(now())
+}
+/// A user's thumbs up/down on one part of a report (focus, a moment, a checklist item...), to measure feedback quality
+model FeedbackVote {
+  id        String   @id @default(cuid())
+  sessionId String
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  userId    String
+  /// e.g. "focus", "moment:filler_cluster", "check:result_specific", "inaccuracy:0", "main_idea"
+  target    String
+  vote      Int
+  /// snapshot of what was rated (title, status, analysis version), so votes stay interpretable after changes
+  context   Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  @@unique([sessionId, target])
+  @@index([userId])
+  @@index([target])
 }

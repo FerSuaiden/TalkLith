@@ -15,7 +15,6 @@ import {
   LoaderCircle,
   Minus,
   Play,
-  RotateCcw,
   ShieldCheck,
   Sparkles,
   Target,
@@ -33,6 +32,7 @@ import {
 } from '@/lib/report';
 import { comparison } from '@/lib/progress';
 import { formatDuration } from './ui';
+import { Vote, VoteProvider } from './vote';
 
 type SessionData = {
   id: string;
@@ -65,11 +65,16 @@ export function SessionFeedback({
   initial,
   exercise,
   previous,
+  pro,
+  remaining,
+  votes = {},
 }: {
   initial: SessionData;
   exercise: Exercise;
   previous: unknown;
   pro: boolean;
+  /** Analyses left on the plan; drives the upgrade nudge for free users. */
+  remaining: number;
   votes?: Record<string, number>;
 }) {
   const [session, setSession] = useState(initial);
@@ -137,45 +142,33 @@ export function SessionFeedback({
   const legacy = !report && session.report ? (session.report as { transcript?: string }) : null;
   const delta = report ? comparison(report, previous) : null;
   const mediaAvailable = new Date(session.expiresAt) > new Date();
+  const again = report?.briefing
+    ? { href: `/explain?topic=${report.briefing.id}&audience=${report.briefing.audience}`, label: 'Explain it again' }
+    : { href: '/practice/' + exercise.id, label: 'Answer it again' };
   return (
-    <>
-      <div className="practice-breadcrumb">
-        <Link href="/history">
-          <ArrowLeft size={14} />
-          Session history
-        </Link>
-        <span>/</span>
-        <span>Your feedback</span>
-      </div>
-      <div className="page-heading">
-        <div>
-          <span className="eyebrow">{exercise.category.toUpperCase()} · YOUR FEEDBACK</span>
-          <h1>{report?.briefing ? report.briefing.title : exercise.title}.</h1>
-          <p>
-            {new Date(session.createdAt).toLocaleDateString('en-US', {
-              month: 'long',
-              day: 'numeric',
-              year: 'numeric',
-            })}
-            {report && ' · ' + formatDuration(report.delivery.duration)}
-          </p>
-        </div>
-        <Link href={'/practice/' + exercise.id} className="button primary small">
-          <RotateCcw size={15} />
-          Practice again
-        </Link>
+    <VoteProvider sessionId={session.id} votes={votes}>
+      <Link className="rec-back" href="/history">
+        <ArrowLeft size={15} />
+        All sessions
+      </Link>
+      <div className="report-head">
+        <h1 className="rec-title">{report?.briefing ? report.briefing.title : exercise.title}</h1>
+        <p>
+          {report?.briefing ? 'Read & explain' : exercise.category} ·{' '}
+          {new Date(session.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+          {report && ' · ' + formatDuration(report.delivery.duration)}
+        </p>
       </div>
       {pending ? (
         <div className="analysis-pending">
           <div className="analysis-orbit">
             <AudioLines size={38} strokeWidth={1.1} />
           </div>
-          <span className="eyebrow">A CLEARER PICTURE IS ON ITS WAY</span>
           <h2>{session.stage}</h2>
           <p>
-            We’re listening to your recording word by word. This usually takes under a minute.
+            This usually takes about a minute.
             <br />
-            You can leave this page and return from your session history.
+            You can leave this page. Your feedback will be waiting under Progress.
           </p>
           <div className="analysis-stages">
             {STAGES.map((s, i) => {
@@ -219,11 +212,11 @@ export function SessionFeedback({
               <p>{report.contentError}</p>
             </div>
           )}
-          <FocusCard report={report} exercise={exercise} />
+          <FocusCard report={report} again={again} />
           {delta && (
             <section className="panel attempt-compare">
               <div className="attempt-compare-head">
-                <span className="eyebrow">COMPARED WITH YOUR PREVIOUS ATTEMPT</span>
+                <h2>Compared with last time</h2>
                 <p>
                   Last time’s focus: <strong>{delta.previousFocus.title}</strong>
                   {delta.resolved === true && (
@@ -278,7 +271,7 @@ export function SessionFeedback({
               </button>
             ))}
           </div>
-          <div className="report-player-row">
+          <div className={'report-player-row' + (mediaAvailable ? '' : ' expired')}>
             <section className="panel report-player">
               {mediaAvailable ? (
                 session.audioOnly ? (
@@ -302,14 +295,10 @@ export function SessionFeedback({
                   />
                 )
               ) : (
-                <div className="empty-state">
-                  <ShieldCheck size={24} />
-                  <h3>Your recording has expired.</h3>
-                  <p>
-                    Your transcript and feedback remain available. Recordings expire within 24
-                    hours.
-                  </p>
-                </div>
+                <p className="expired-note">
+                  <ShieldCheck size={17} />
+                  The recording was deleted after 24 hours, as promised. The transcript and feedback stay here.
+                </p>
               )}
             </section>
             <section className="panel moments-panel">
@@ -335,6 +324,7 @@ export function SessionFeedback({
                             <span>{m.detail}</span>
                           </span>
                         </button>
+                        <Vote compact target={`moment:${m.kind}:${m.start.toFixed(1)}`} context={{ title: m.title }} label="Was this moment useful?" />
                       </li>
                     );
                   })}
@@ -346,58 +336,45 @@ export function SessionFeedback({
           </div>
           {tab === 'Feedback' ? (
             <>
-              <DeliveryCards report={report} />
               {report.explain && report.briefing ? (
                 <ExplainSection feedback={report.explain} briefing={report.briefing} />
               ) : report.content ? (
                 <ContentSection
                   sessionId={session.id}
                   coach={report.content}
-                  isFocus={
-                    report.focus.source === 'content' &&
-                    report.focus.key === report.content.topFix.check
-                  }
+                  isFocus={report.focus.source === 'content' && report.focus.key === report.content.topFix.check}
                 />
               ) : (
                 <section className="panel">
                   <p className="quiet-note">Content feedback was unavailable for this attempt.</p>
                 </section>
               )}
+              <DeliveryCards report={report} />
               <div className="retry-banner">
                 <div>
-                  <span className="eyebrow">ONE FOCUS, ONE MORE TRY</span>
-                  <h2>
-                    {report.briefing ? 'Spin a new topic.' : 'Answer the same question again.'}
-                  </h2>
-                  <p>
-                    Work only on “{report.focus.title.toLowerCase()}”. Your next report will show
-                    whether it changed.
-                  </p>
+                  <h2>{report.briefing ? 'Explain it again with this focus' : 'Answer it again with this focus'}</h2>
+                  <p>Work only on “{report.focus.title}”. Your next report shows whether it changed.</p>
                 </div>
                 <div className="retry-actions">
                   {report.briefing && (
-                    <Link
-                      className="button"
-                      href={`/explain?topic=${report.briefing.id}&audience=${report.briefing.audience}`}
-                    >
-                      Same topic again
+                    <Link className="text-link" href="/explain">
+                      Spin a new topic
                     </Link>
                   )}
-                  <Link
-                    className="button primary"
-                    href={report.briefing ? '/explain' : '/practice/' + exercise.id}
-                  >
-                    {report.briefing ? 'New topic' : 'Practice again'}
+                  <Link className="button primary" href={again.href}>
+                    {again.label}
                     <ArrowRight size={16} />
                   </Link>
                 </div>
               </div>
-              {!report.briefing && (
-                <div className="next-exercise-link">
-                  <span>Ready for a new prompt?</span>
-                  <Link href={'/practice/' + report.nextExerciseId}>
-                    Explore your next exercise
-                    <ArrowUpRight size={14} />
+              {!pro && remaining <= 1 && (
+                <div className="upgrade-banner report-upgrade">
+                  <div>
+                    <strong>{remaining === 0 ? 'You’ve used your free analyses.' : 'You have 1 free analysis left.'}</strong>
+                    <span> Pro gives you 30 a month, every exercise and your progress over time.</span>
+                  </div>
+                  <Link className="button primary small" href="/settings#plan">
+                    Upgrade to Pro · $19.99/mo
                   </Link>
                 </div>
               )}
@@ -517,38 +494,38 @@ export function SessionFeedback({
           )}
         </div>
       )}
-    </>
+    </VoteProvider>
   );
 }
 
-function FocusCard({ report, exercise }: { report: ReportV2; exercise: Exercise }) {
+function FocusCard({ report, again }: { report: ReportV2; again: { href: string; label: string } }) {
   const f = report.focus;
   return (
     <section className="focus-card">
-      <div className="focus-card-icon">
-        <Target size={24} />
-      </div>
       <div className="focus-card-body">
-        <span className="eyebrow">YOUR FOCUS FOR THE NEXT ATTEMPT</span>
+        <span className="next-label">
+          <Target size={15} /> Your one thing to work on
+        </span>
         <h2>{f.title}</h2>
         <p>{f.why}</p>
         <div className="focus-drill">
           <strong>Try this:</strong> {f.drill}
         </div>
         {report.content?.summary && <p className="quiet-note">{report.content.summary}</p>}
+        <div className="focus-actions">
+          <Link className="button primary" href={again.href}>
+            {again.label}
+            <ArrowRight size={16} />
+          </Link>
+          <Vote target={'focus:' + f.key} context={{ title: f.title, source: f.source }} label="Is this the right focus?" />
+        </div>
       </div>
-      <div className="focus-card-side">
-        {f.metric && (
-          <div className="focus-metric">
-            <strong>{f.metric.value}</strong>
-            <span>{f.metric.unit}</span>
-          </div>
-        )}
-        <Link className="button primary small" href={'/practice/' + exercise.id}>
-          Try it now
-          <ArrowRight size={15} />
-        </Link>
-      </div>
+      {f.metric && (
+        <div className="focus-metric">
+          <strong>{f.metric.value}</strong>
+          <span>{f.metric.unit}</span>
+        </div>
+      )}
     </section>
   );
 }
@@ -573,12 +550,12 @@ function DeliveryCards({ report }: { report: ReportV2 }) {
       note: `${d.fillersPerMin} per minute${b?.fillersPerMin != null ? ` · your usual ${b.fillersPerMin}` : ''}`,
     },
     {
-      label: 'Pitch variation',
+      label: 'Voice variety',
       value: d.pitchSd ?? '—',
       unit: 'semitones',
       note: b?.pitchSd
-        ? `Your usual: ${b.pitchSd.toFixed(1)} semitones`
-        : 'Compared with your own voice from your next recordings on',
+        ? `Pitch range. Your usual: ${b.pitchSd.toFixed(1)}`
+        : 'Pitch range. Compared with your own voice from your next recordings on',
     },
     gaze
       ? {
@@ -595,12 +572,13 @@ function DeliveryCards({ report }: { report: ReportV2 }) {
         },
   ];
   return (
-    <div className="report-metrics">
+    <section className="report-numbers">
+      <h2 className="report-section-title">Delivery in numbers</h2>
+      <div className="report-metrics">
       {cards.map((m) => (
         <div className="stat-card" key={m.label}>
           <div>
             <span>{m.label}</span>
-            <AudioLines size={14} />
           </div>
           <strong>
             {m.value}
@@ -609,7 +587,8 @@ function DeliveryCards({ report }: { report: ReportV2 }) {
           <p>{m.note}</p>
         </div>
       ))}
-    </div>
+      </div>
+    </section>
   );
 }
 
@@ -671,8 +650,9 @@ function ContentSection({
           )}
           {personal ? (
             <div className="rewrite-box personal">
-              <span className="eyebrow">YOUR ANSWER, IMPROVED WITH YOUR FACTS</span>
+              <span className="rewrite-label">Your answer, improved with your facts</span>
               <p>{personal.rewrite}</p>
+              <Vote target="rewrite:personal" label="Is this rewrite useful?" />
             </div>
           ) : (
             fix.rewrite && (
@@ -682,10 +662,8 @@ function ContentSection({
                   (fix.rewriteKind === 'your_answer_improved' ? 'personal' : 'example')
                 }
               >
-                <span className="eyebrow">
-                  {fix.rewriteKind === 'your_answer_improved'
-                    ? 'YOUR ANSWER, IMPROVED'
-                    : 'EXAMPLE STRUCTURE · FILL IT WITH YOUR REAL STORY'}
+                <span className="rewrite-label">
+                  {fix.rewriteKind === 'your_answer_improved' ? 'Your answer, improved' : 'Example structure: fill it with your real story'}
                 </span>
                 <p>{fix.rewrite}</p>
                 {fix.rewriteKind === 'example_structure' && (
@@ -694,14 +672,13 @@ function ContentSection({
                     claim something you didn’t do.
                   </p>
                 )}
+                <Vote target={'rewrite:' + fix.rewriteKind} label="Is this rewrite useful?" />
               </div>
             )
           )}
           {!personal && coach.factQuestions.length > 0 && (
             <div className="fact-questions">
-              <span className="eyebrow">
-                TELL US THE MISSING FACTS AND WE’LL REWRITE IT WITH THEM
-              </span>
+              <span className="rewrite-label">Add the missing facts and we’ll rewrite it with them</span>
               {coach.factQuestions.map((q, i) => (
                 <label key={q}>
                   {q}
@@ -730,25 +707,22 @@ function ContentSection({
         <section className="panel">
           <div className="panel-heading">
             <h2>Content checklist</h2>
-            <Sparkles size={16} />
+            <span className="panel-hint">Tap a line for details</span>
           </div>
           <ul className="check-list">
-            {coach.checks.map((c) => (
-              <li key={c.check} className={c.status}>
-                {c.status === 'pass' ? (
-                  <Check size={14} />
-                ) : c.status === 'fail' ? (
-                  <X size={14} />
-                ) : (
-                  <Minus size={14} />
-                )}
-                <details>
-                  <summary>{c.label}</summary>
-                  <p>{c.note}</p>
-                  {c.evidence && <blockquote>“{c.evidence}”</blockquote>}
-                </details>
-              </li>
-            ))}
+            {coach.checks
+              .filter((c) => c.status !== 'not_applicable')
+              .map((c) => (
+                <li key={c.check} className={c.status}>
+                  {c.status === 'pass' ? <Check size={14} /> : <X size={14} />}
+                  <details>
+                    <summary>{c.label}</summary>
+                    <p>{c.note}</p>
+                    {c.evidence && <blockquote>“{c.evidence}”</blockquote>}
+                    <Vote target={'check:' + c.check} context={{ title: c.label, status: c.status }} label="Is this right?" />
+                  </details>
+                </li>
+              ))}
           </ul>
         </section>
         {!!coach.strengths.length && (
@@ -789,9 +763,10 @@ function ExplainSection({
         </div>
         <div className="top-fix">
           <div className={'main-idea ' + f.mainIdea.status}>
-            <span className="eyebrow">MAIN IDEA · {f.mainIdea.status.toUpperCase()}</span>
+            <span className="rewrite-label">Main idea: {f.mainIdea.status}</span>
             <p>{f.mainIdea.note}</p>
             {f.mainIdea.evidence && <blockquote>“{f.mainIdea.evidence}”</blockquote>}
+            <Vote target="main_idea" context={{ status: f.mainIdea.status }} label="Is this right?" />
           </div>
           <h3>
             Key ideas covered: {covered} of {f.keyPoints.length}
@@ -822,7 +797,7 @@ function ExplainSection({
           {f.inaccuracies.length > 0 ? (
             <div className="inaccuracies">
               <h3>Check these against the article</h3>
-              {f.inaccuracies.map((i) => (
+              {f.inaccuracies.map((i, n) => (
                 <div className="inaccuracy" key={i.said}>
                   <p>
                     <strong>You said:</strong> “{i.said}”
@@ -833,6 +808,7 @@ function ExplainSection({
                       <strong>The article says:</strong> “{i.sourceQuote}”
                     </p>
                   )}
+                  <Vote target={'inaccuracy:' + n} context={{ title: i.said.slice(0, 200) }} label="Is this right?" />
                 </div>
               ))}
             </div>
@@ -850,7 +826,7 @@ function ExplainSection({
         <section className="panel">
           <div className="panel-heading">
             <h2>Your explanation</h2>
-            <WandSparkles size={16} />
+            <span className="panel-hint">Tap a line for details</span>
           </div>
           <ul className="check-list">
             {f.checks.map((c) => (
@@ -860,6 +836,7 @@ function ExplainSection({
                   <summary>{c.label}</summary>
                   <p>{c.note}</p>
                   {c.evidence && <blockquote>“{c.evidence}”</blockquote>}
+                  <Vote target={'explain_check:' + c.check} context={{ title: c.label, status: c.status }} label="Is this right?" />
                 </details>
               </li>
             ))}

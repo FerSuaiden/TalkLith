@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowUpRight, LoaderCircle } from 'lucide-react';
 import { CONSENT_POINTS } from '@/lib/legal';
-export function AuthForm({ register = false }: { register?: boolean }) {
+export function AuthForm({ register = false, next = '/dashboard' }: { register?: boolean; next?: string }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const router = useRouter();
@@ -31,7 +31,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
         throw new Error(
           'We couldn’t sign you in. Check your email and password, or wait a few minutes if you’ve tried several times.',
         );
-      router.push('/dashboard');
+      router.push(next.startsWith('/') && !next.startsWith('//') ? next : '/dashboard');
       router.refresh();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong. Please try again.');

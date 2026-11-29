@@ -29,6 +29,7 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
       analysisAvailable={analysisReady()}
       remaining={Math.max(0, usage.limit - usage.used)}
       focus={focus}
+      pro={usage.pro}
     />
   );
 }

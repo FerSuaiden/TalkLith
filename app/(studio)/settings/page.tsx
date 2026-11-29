@@ -3,7 +3,7 @@ import { getUsage } from '@/lib/entitlement';
 import { analysisReady, billingReady, proLimit } from '@/lib/config';
 import { PageHeading } from '@/components/ui';
 import { Settings } from '@/components/settings';
-export const metadata = { title: 'Settings & billing' };
+export const metadata = { title: 'Settings' };
 export default async function SettingsPage({
   searchParams,
 }: {
@@ -14,11 +14,7 @@ export default async function SettingsPage({
   const { billing, upgrade } = await searchParams;
   return (
     <>
-      <PageHeading
-        eyebrow="MAKE THIS SPACE YOURS"
-        title="Your practice. Your preferences."
-        description="Set your intentions, manage your plan, and stay in control of your data."
-      />
+      <PageHeading title="Settings" description="Your plan, practice preferences, password and data." />
       {upgrade === 'exercise' && !usage.pro && (
         <div className="notice">That exercise is included with Pro. Upgrade below, or keep practicing with the free exercises.</div>
       )}

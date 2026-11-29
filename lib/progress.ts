@@ -44,7 +44,7 @@ export function comparison(current: ReportV2, previous: unknown): AttemptCompari
     { label: 'Pace', previous: p.wpm, current: c.wpm, unit: 'wpm', better: null },
   ];
   if (p.pitchSd != null && c.pitchSd != null)
-    metrics.push({ label: 'Pitch variation', previous: p.pitchSd, current: c.pitchSd, unit: 'st', better: 'higher' });
+    metrics.push({ label: 'Voice variety', previous: p.pitchSd, current: c.pitchSd, unit: 'st', better: 'higher' });
   const po = offCamera(previous);
   const co = offCamera(current);
   if (po != null && co != null)

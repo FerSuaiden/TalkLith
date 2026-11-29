@@ -132,7 +132,7 @@ export function Settings({
       <div>
         <section className="panel">
           <div className="panel-heading">
-            <h2>Your practice preferences</h2>
+            <h2>Preferences</h2>
             <ShieldCheck size={17} />
           </div>
           <form className="settings-form" onSubmit={save}>
@@ -176,7 +176,7 @@ export function Settings({
         </section>
         <section className="panel privacy-settings">
           <div className="panel-heading">
-            <h2>Your data, with intention</h2>
+            <h2>Your data</h2>
             <ShieldCheck size={17} />
           </div>
           <div className="panel-body">
@@ -199,7 +199,7 @@ export function Settings({
         {(!analysis || !billing) && (
           <section className="panel service-status">
             <div className="panel-heading">
-              <h2>Practice availability</h2>
+              <h2>Setup status</h2>
             </div>
             <div className="panel-body">
               <div>
@@ -322,11 +322,11 @@ export function Settings({
           <div className="plan-label">
             YOUR CURRENT PLAN<span className="tag">{usage.pro ? 'PRO' : 'FREE'}</span>
           </div>
-          <h2>{usage.pro ? 'A habit worth keeping.' : 'Make room to grow.'}</h2>
+          <h2>{usage.pro ? 'Pro plan' : 'Free plan'}</h2>
           <p>
             {usage.pro
-              ? 'Your deliberate practice routine, in one place.'
-              : 'More opportunities to practice the moments that matter.'}
+              ? `${proAllowance} analyses each billing month, every exercise and your trends.`
+              : `${usage.limit} analyses with the full feedback. Upgrade to keep practicing.`}
           </p>
           <div className="usage-detail">
             <strong>
@@ -336,7 +336,7 @@ export function Settings({
             <div className="progress-track">
               <i style={{ width: Math.min(100, (usage.used / usage.limit) * 100) + '%' }} />
             </div>
-            <span>{usage.pro ? 'Current billing period' : 'Complimentary lifetime allowance'}</span>
+            <span>{usage.pro ? 'Used this billing month' : 'Free analyses used'}</span>
           </div>
           {usage.pro ? (
             <>
@@ -395,7 +395,7 @@ export function Settings({
               <PlanFeatures
                 items={[
                   `${proAllowance} analyses per billing month`,
-                  'All exercises and training programs',
+                  'Every question and exercise',
                   'Progress trends across your attempts',
                   'Cancel anytime',
                 ]}
@@ -426,14 +426,6 @@ export function Settings({
             </p>
           )}
         </section>
-        <div className="practice-note">
-          <ShieldCheck size={20} />
-          <h3>Just your communication.</h3>
-          <p>
-            No personality judgments. No accent scoring. Feedback is here to support your next
-            practice.
-          </p>
-        </div>
       </aside>
       {error && (
         <div className="error-message settings-error" role="alert">

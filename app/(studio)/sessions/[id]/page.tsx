@@ -2,7 +2,7 @@ import { notFound } from 'next/navigation';
 import { requirePageUser } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { getExercise } from '@/lib/exercises';
-import { isPro } from '@/lib/entitlement';
+import { getUsage } from '@/lib/entitlement';
 import { reportForPlan } from '@/lib/report-access';
 import { SessionFeedback } from '@/components/session-feedback';
 export const metadata = { title: 'Your feedback' };
@@ -13,7 +13,8 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
   if (!session) notFound();
   const exercise = getExercise(session.exerciseId);
   if (!exercise) notFound();
-  const pro = isPro(user);
+  const usage = await getUsage(user);
+  const pro = usage.pro;
   // the previous attempt at the same exercise drives the "did you fix last time's focus?" comparison (all plans)
   const previous = await db.session.findFirst({
     where: {
@@ -31,6 +32,7 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
     <SessionFeedback
       votes={Object.fromEntries(votes.map((v) => [v.target, v.vote]))}
       pro={pro}
+      remaining={Math.max(0, usage.limit - usage.used)}
       exercise={exercise}
       initial={{
         id: session.id,

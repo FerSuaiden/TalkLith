@@ -13,7 +13,18 @@ export function VoteProvider({ sessionId, votes, children }: Ctx & { children: R
  * Small "was this useful?" control. Saves immediately and optimistically; clicking the active thumb removes the vote.
  * `context` is a snapshot of what was rated (title, status) so the data stays interpretable after analysis changes.
  */
-export function Vote({ target, context, label = 'Was this useful?' }: { target: string; context?: Record<string, string | number | boolean | null>; label?: string }) {
+export function Vote({
+  target,
+  context,
+  label = 'Was this useful?',
+  compact = false,
+}: {
+  target: string;
+  context?: Record<string, string | number | boolean | null>;
+  label?: string;
+  /** Thumbs only; the label is kept for screen readers and the "Thanks" confirmation still shows. */
+  compact?: boolean;
+}) {
   const ctx = useContext(VoteContext);
   const [vote, setVote] = useState<number>(ctx?.votes[target] ?? 0);
   const [thanks, setThanks] = useState(false);
@@ -36,8 +47,8 @@ export function Vote({ target, context, label = 'Was this useful?' }: { target: 
     }
   }
   return (
-    <span className="vote" role="group" aria-label={label}>
-      <span className="vote-label">{thanks ? 'Thanks' : label}</span>
+    <span className={'vote' + (compact ? ' compact' : '')} role="group" aria-label={label}>
+      {(!compact || thanks) && <span className="vote-label">{thanks ? 'Thanks' : label}</span>}
       <button type="button" className={vote === 1 ? 'on up' : ''} aria-pressed={vote === 1} aria-label="Useful" onClick={() => send(1)}>
         <ThumbsUp size={14} />
       </button>

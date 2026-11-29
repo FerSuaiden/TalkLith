@@ -39,10 +39,12 @@ docker compose --profile full up --build
 ## 4. Usar
 
 1. Abra **http://localhost:3000** no Chrome ou no Edge. Use `localhost`, não `127.0.0.1`.
-2. Crie uma conta em **Sign up**.
-3. Teste:
-   - **Practice studio:** exercícios de entrevista. Escolha "Camera + audio" e deixe "Measure eye contact" ligado.
+2. Crie uma conta em **Start free**. A tela inicial (Home) já mostra a primeira pergunta; clique em **Start my first practice**.
+3. Teste pelo menu lateral:
+   - **Practice:** as perguntas de entrevista (1, 2, 3) e os outros exercícios. Escolha "Camera + audio" e deixe "Measure eye contact" ligado.
    - **Read & explain:** sorteie um tema, leia por 5 minutos e explique.
+   - **Progress:** a lista de sessões (Sessions) e os gráficos (Trends).
+   - Em cada relatório há polegares (👍/👎) no foco, nos momentos, no checklist e na reescrita. Peça para quem testar clicar neles; depois, com o app ligado, rode num segundo terminal `docker compose exec app npm run feedback:report` para ver o que foi útil ou errado.
 4. **A primeira análise demora mais**, uns 2 a 4 minutos, porque o worker baixa o modelo de transcrição (cerca de 1,6 GB). As seguintes levam de 30 s a 2 min, dependendo do seu computador.
 
 ## 5. Testar pagamentos (opcional, modo de teste do Stripe; nenhum dinheiro real)
@@ -52,7 +54,7 @@ docker compose --profile full up --build
 3. No terminal, dentro da pasta `Talklith` (precisa de Node 20+ instalado; se não tiver, peça que eu explique outro caminho):
    `npm ci` e depois `npm run stripe:setup`. Copie as linhas `STRIPE_PRICE_ID` e `STRIPE_PORTAL_CONFIGURATION` que ele imprime para o `.env`.
 4. Instale o Stripe CLI (https://docs.stripe.com/stripe-cli) e rode o comando `stripe listen ...` que está no README, seção "Payments with Stripe". Copie o `whsec_...` para `STRIPE_WEBHOOK_SECRET`.
-5. Reinicie o app. Em **Settings & billing**, clique em **Upgrade to Pro** e pague com o cartão de teste `4242 4242 4242 4242`, qualquer data futura e qualquer CVC.
+5. Reinicie o app. Em **Settings**, clique em **Upgrade to Pro** e pague com o cartão de teste `4242 4242 4242 4242`, qualquer data futura e qualquer CVC.
 
 ## 6. Esqueci a senha (sem e-mail configurado)
 

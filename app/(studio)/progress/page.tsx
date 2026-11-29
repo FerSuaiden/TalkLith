@@ -1,13 +1,13 @@
 import Link from 'next/link';
-import { ArrowUpRight, ChartNoAxesCombined, Clock3, Flame } from 'lucide-react';
+import { ArrowRight, ChartNoAxesCombined } from 'lucide-react';
 import { requirePageUser } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { isPro } from '@/lib/entitlement';
 import { practiceStats } from '@/lib/progress';
 import { isReportV2 } from '@/lib/report';
-import { PageHeading } from '@/components/ui';
+import { PageHeading, ProgressTabs } from '@/components/ui';
 import { ProgressCharts } from '@/components/progress-charts';
-export const metadata = { title: 'Your progress' };
+export const metadata = { title: 'Progress' };
 export default async function ProgressPage() {
   const user = await requirePageUser();
   const pro = isPro(user);
@@ -18,21 +18,17 @@ export default async function ProgressPage() {
   const stats = practiceStats(sessions);
   return (
     <>
-      <PageHeading
-        eyebrow="YOUR PROGRESS, WITH PERSPECTIVE"
-        title="Small steps leave a trail."
-        description="See how often you practice and how comparable measurements change."
-      />
+      <PageHeading title="Progress" description="How your answers change when you practice the same question again." />
+      <ProgressTabs active="trends" />
       <div className="progress-summary">
         {[
-          { label: 'Completed analyses', value: stats.completed, icon: ChartNoAxesCombined },
-          { label: 'Practice time', value: stats.minutes + ' min', icon: Clock3 },
-          { label: 'Current streak (UTC)', value: stats.streak + ' days', icon: Flame },
-        ].map(({ label, value, icon: Icon }) => (
+          { label: 'Analyses completed', value: String(stats.completed) },
+          { label: 'Time practiced', value: stats.minutes + ' min' },
+          { label: 'Current streak', value: stats.streak + (stats.streak === 1 ? ' day' : ' days') },
+        ].map(({ label, value }) => (
           <div className="stat-card" key={label}>
             <div>
               <span>{label}</span>
-              <Icon size={17} />
             </div>
             <strong>{value}</strong>
           </div>
@@ -63,15 +59,14 @@ export default async function ProgressPage() {
       ) : (
         <section className="pro-feature-panel">
           <ChartNoAxesCombined size={38} strokeWidth={1} />
-          <span className="eyebrow">SEE YOUR PRACTICE IN PERSPECTIVE</span>
-          <h2>Make progress easier to follow.</h2>
+          <h2>See your trends with Pro</h2>
           <p>
-            Pro adds trends for filler words, pace, pitch variation and content checks across your attempts.
-            Your completed practice activity is shown above.
+            Track filler words, pace, voice variety and content checks across every attempt at the same question, so you can see
+            what actually improved.
           </p>
-          <Link href="/settings" className="button primary small">
-            Explore Pro
-            <ArrowUpRight size={15} />
+          <Link href="/settings#plan" className="button primary small">
+            Upgrade to Pro · $19.99/mo
+            <ArrowRight size={15} />
           </Link>
         </section>
       )}

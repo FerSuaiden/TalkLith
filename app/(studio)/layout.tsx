@@ -13,12 +13,6 @@ export default async function StudioLayout({ children }: { children: React.React
     <div className="studio-layout">
       <Sidebar name={user.name} {...usage} />
       <div className="studio-body">
-        <header className="studio-topbar">
-          <span>Your voice. A work in progress.</span>
-          <div>
-            <i />A space to practice
-          </div>
-        </header>
         <main id="main" className="studio-main">
           {hasAcceptedTerms(user) ? (
             children
@@ -26,10 +20,6 @@ export default async function StudioLayout({ children }: { children: React.React
             <ConsentGate version={TERMS_VERSION} points={CONSENT_POINTS} firstTime={!user.termsAcceptedAt} />
           )}
         </main>
-        <footer className="studio-footer">
-          <span>Speak with impact.</span>
-          <span>Small steps. Real practice.</span>
-        </footer>
       </div>
     </div>
   );

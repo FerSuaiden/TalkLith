@@ -21,6 +21,7 @@ export default async function ExplainPage({ searchParams }: { searchParams: Prom
         exercise={exercise}
         analysisAvailable={analysisReady()}
         remaining={Math.max(0, usage.limit - usage.used)}
+        pro={usage.pro}
       />
     );
   }

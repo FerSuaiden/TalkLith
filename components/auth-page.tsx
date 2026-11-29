@@ -2,16 +2,16 @@ import { Brand } from './brand';
 import { AuthForm } from './auth-form';
 import { ArrowLeft, Check } from 'lucide-react';
 import Link from 'next/link';
-export function AuthPage({ register = false, notice }: { register?: boolean; notice?: string }) {
+import { freeLimit } from '@/lib/config';
+export function AuthPage({ register = false, notice, next }: { register?: boolean; notice?: string; next?: string }) {
   return (
     <AuthShell
-      eyebrow={register ? 'YOUR NEXT CHAPTER' : 'BACK TO YOUR PRACTICE'}
-      title={register ? 'Make room for your voice.' : 'Good to see you again.'}
-      subtitle={register ? 'Two complimentary analyses. A clearer next step.' : 'Pick up where you left off.'}
+      title={register ? 'Create your free account' : 'Log in'}
+      subtitle={register ? `${freeLimit()} analyses with the full report. No card needed.` : 'Pick up where you left off.'}
       perks={register}
     >
       {notice && <div className="notice success">{notice}</div>}
-      <AuthForm register={register} />
+      <AuthForm register={register} next={next} />
     </AuthShell>
   );
 }
@@ -22,7 +22,7 @@ export function AuthShell({
   perks = false,
   children,
 }: {
-  eyebrow: string;
+  eyebrow?: string;
   title: string;
   subtitle: string;
   perks?: boolean;
@@ -33,26 +33,27 @@ export function AuthShell({
       <aside className="auth-aside">
         <Brand />
         <div>
-          <span className="eyebrow">A PLACE TO FIND YOUR VOICE</span>
           <h1>
-            Good communication
-            <br />
-            starts with
-            <br />
-            <span>practice.</span>
+            Practice your interview answers <span>out loud.</span>
           </h1>
-          <p>
-            Your next interview. Your next presentation.
-            <br />
-            Your next step forward.
-          </p>
+          <ul className="auth-aside-points">
+            <li>
+              <Check size={17} /> One clear thing to fix after every answer
+            </li>
+            <li>
+              <Check size={17} /> The exact moments to replay
+            </li>
+            <li>
+              <Check size={17} /> A stronger version of your own answer
+            </li>
+          </ul>
           <div className="auth-aside-lines" aria-hidden="true">
             {[42, 66, 110, 158, 210, 260, 210, 158, 110, 66, 42].map((h, i) => (
               <i key={i} style={{ height: h }} />
             ))}
           </div>
         </div>
-        <span className="label">SPEAK WITH IMPACT.</span>
+        <span />
       </aside>
       <section className="auth-panel">
         <Link href="/" className="back-link">
@@ -63,7 +64,7 @@ export function AuthShell({
           <div className="auth-mobile-brand">
             <Brand />
           </div>
-          <span className="eyebrow">{eyebrow}</span>
+          {eyebrow && <span className="eyebrow">{eyebrow}</span>}
           <h2>{title}</h2>
           <p>{subtitle}</p>
           {perks && (
@@ -80,7 +81,6 @@ export function AuthShell({
           )}
           {children}
         </div>
-        <div className="auth-panel-footer">A little practice. A lasting presence.</div>
       </section>
     </main>
   );

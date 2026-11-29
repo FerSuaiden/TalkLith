@@ -8,7 +8,6 @@ import {
   ArrowRight,
   AudioLines,
   Camera,
-  Check,
   CheckCircle2,
   Clock3,
   Download,
@@ -17,12 +16,14 @@ import {
   Mic,
   RotateCcw,
   ShieldCheck,
+  Sparkles,
   Square,
+  Target,
 } from 'lucide-react';
 import type { Exercise } from '@/lib/exercises';
 import { MAX_BYTES, MAX_SECONDS } from '@/lib/config';
 import { faceFeatures, summarizeGaze, type FaceSample } from '@/analysis/gaze';
-import { formatDuration } from './ui';
+import { formatDuration, Steps } from './ui';
 type Stage = 'learn' | 'prepare' | 'ready' | 'countdown' | 'recording' | 'review' | 'uploading';
 export function Recorder({
   exercise,
@@ -31,6 +32,7 @@ export function Recorder({
   focus = null,
   extraForm,
   prepSeconds = 30,
+  pro = false,
 }: {
   exercise: Exercise;
   analysisAvailable: boolean;
@@ -41,6 +43,8 @@ export function Recorder({
   extraForm?: Record<string, string>;
   /** Preparation time before recording; 0 goes straight to "ready" (used after the reading step). */
   prepSeconds?: number;
+  /** Pro users who run out see "renews next month" instead of an upgrade offer. */
+  pro?: boolean;
 }) {
   const router = useRouter();
   const [stage, setStage] = useState<Stage>('learn');
@@ -372,120 +376,97 @@ export function Recorder({
     request.send(form);
   }
   const isLive = ['prepare', 'ready', 'countdown', 'recording'].includes(stage);
-  const step =
-    stage === 'learn'
-      ? 0
-      : ['prepare', 'ready', 'countdown'].includes(stage)
-        ? 1
-        : stage === 'recording'
-          ? 2
-          : 3;
+  const isExplain = exercise.id === 'read-and-explain';
+  const back = isExplain ? { href: '/explain', label: 'Read & explain' } : { href: '/practice', label: 'All questions' };
+  const outOfAnalyses = analysisAvailable && remaining <= 0;
   return (
     <>
-      <div className="practice-breadcrumb">
-        <Link href="/practice">
-          <ArrowLeft size={14} />
-          Practice studio
-        </Link>
-        <span>/</span>
-        <span>{exercise.category}</span>
-      </div>
-      <div className="practice-header">
-        <div>
-          <span className="eyebrow">{exercise.category.toUpperCase()}</span>
-          <h1>{exercise.title}.</h1>
-        </div>
-        <span className="tag">{exercise.level}</span>
-      </div>
-      <div className="practice-steps">
-        {['Learn', 'Prepare', 'Record', 'Reflect'].map((s, i) => (
-          <div className={i === step ? 'current' : i < step ? 'done' : ''} key={s}>
-            <span>{i < step ? <Check size={12} /> : String(i + 1).padStart(2, '0')}</span>
-            {s}
-            {i < 3 && <i />}
-          </div>
-        ))}
-      </div>
+      <Link className="rec-back" href={back.href}>
+        <ArrowLeft size={15} />
+        {back.label}
+      </Link>
+      <h1 className="rec-title">{exercise.title}</h1>
       <div className="recording-layout">
         <div className="recording-main">
           {stage === 'learn' ? (
-            <section className="lesson-panel">
-              <div className="lesson-icon">
-                <Focus size={25} strokeWidth={1.3} />
-              </div>
-              <span className="eyebrow">BEFORE YOU PRESS RECORD</span>
-              <h2>Give your answer a direction.</h2>
-              <p className="lesson-intro">{exercise.intro}</p>
-              <div className="framework">
-                <span className="label">A SIMPLE FRAMEWORK</span>
-                <p>{exercise.framework}</p>
-              </div>
-              <div className="concepts">
-                {exercise.concepts.map((c, i) => (
-                  <div key={c}>
-                    <span>0{i + 1}</span>
-                    <p>{c}</p>
-                  </div>
-                ))}
-              </div>
-              <details className="example-details">
-                <summary>See an example response</summary>
-                <p>{exercise.example}</p>
-                <span className="quiet-note">
-                  A starting point, not a script. Use your own experience.
+            <section className="rec-start">
+              <div className="question-card">
+                <span className="question-label">{isExplain ? 'Your task' : 'The question'}</span>
+                <p className="question-text">{isExplain ? exercise.prompt : `“${exercise.prompt}”`}</p>
+                <span className="question-meta">
+                  <Clock3 size={15} />
+                  Aim for about {formatDuration(exercise.seconds)}
+                  {prepSeconds > 0 ? `, after ${prepSeconds} seconds to think` : ''}
                 </span>
-              </details>
-              <div className="record-options">
-                <div className="mode-toggle">
-                  <button
-                    className={!audioOnly ? 'active' : ''}
-                    onClick={() => setAudioOnly(false)}
-                  >
+              </div>
+              {focus && (
+                <div className="focus-strip">
+                  <Target size={18} />
+                  <div>
+                    <strong>Your focus this time: {focus.title}</strong>
+                    <span>{focus.drill}</span>
+                  </div>
+                </div>
+              )}
+              <div className="setup-row">
+                <div className="mode-toggle" role="group" aria-label="Recording mode">
+                  <button className={!audioOnly ? 'active' : ''} aria-pressed={!audioOnly} onClick={() => setAudioOnly(false)}>
                     <Camera size={15} />
                     Camera + audio
                   </button>
-                  <button className={audioOnly ? 'active' : ''} onClick={() => setAudioOnly(true)}>
+                  <button className={audioOnly ? 'active' : ''} aria-pressed={audioOnly} onClick={() => setAudioOnly(true)}>
                     <Mic size={15} />
                     Audio only
                   </button>
                 </div>
-                {audioOnly && (
-                  <p className="form-note">
-                    Audio-only practice includes voice and content feedback. Eye contact
-                    will not be measured.
-                  </p>
-                )}
-                {!audioOnly && (
+                {audioOnly ? (
+                  <p className="form-note">You still get voice and content feedback. Eye contact is not measured.</p>
+                ) : (
                   <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={visualEnabled}
-                      onChange={(e) => setVisualEnabled(e.target.checked)}
-                    />
+                    <input type="checkbox" checked={visualEnabled} onChange={(e) => setVisualEnabled(e.target.checked)} />
                     <span>
                       Measure eye contact
                       <small>
-                        Runs on your device. Only a summary of when you looked away or down is
-                        sent; no face measurements are stored. No emotion or personality is inferred.
+                        Runs on your device. We only receive when you looked away or down, never face measurements. No emotion or
+                        personality is inferred.
                       </small>
                     </span>
                   </label>
                 )}
               </div>
-              <p className="form-note">
-                Your browser will ask to use your {audioOnly ? 'microphone' : 'camera and microphone'}. The recording stays on
-                this device until you choose to get feedback.
-              </p>
-              <button className="button primary" disabled={busy} onClick={prepare}>
-                {busy ? (
-                  <LoaderCircle className="spin" size={17} />
-                ) : (
-                  <>
-                    Prepare my response
-                    <ArrowRight size={17} />
-                  </>
-                )}
-              </button>
+              {outOfAnalyses && (
+                <div className="notice warning">
+                  <Sparkles size={17} />
+                  <div>
+                    <strong>{pro ? 'You’ve used this month’s analyses.' : 'You’ve used your free analyses.'}</strong>
+                    <p>
+                      You can still record and play it back.{' '}
+                      {pro ? 'Feedback is available again when your billing month renews.' : 'Pro adds 30 analyses a month.'}
+                    </p>
+                    {!pro && (
+                      <Link href="/settings#plan" className="button primary small">
+                        Upgrade to Pro · $19.99/mo
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              )}
+              <div className="start-row">
+                <button className="button primary" disabled={busy} onClick={prepare}>
+                  {busy ? (
+                    <LoaderCircle className="spin" size={17} />
+                  ) : (
+                    <>
+                      {prepSeconds > 0 ? 'Start practice' : 'Continue to recording'}
+                      <ArrowRight size={17} />
+                    </>
+                  )}
+                </button>
+                <span className="form-note">
+                  Your browser will ask for your {audioOnly ? 'microphone' : 'camera and microphone'}. The recording stays on this device until
+                  you ask for feedback.
+                </span>
+              </div>
             </section>
           ) : (
             <>
@@ -583,7 +564,7 @@ export function Recorder({
                   </>
                 ) : stage === 'ready' ? (
                   <>
-                    <span>Take a breath. Make it yours.</span>
+                    <span>{pose.current ? 'Look at the camera, then start.' : 'Start when you’re ready.'}</span>
                     <button
                       className="button primary small"
                       onClick={() => {
@@ -644,12 +625,8 @@ export function Recorder({
               )}
               {stage === 'review' && (
                 <section className="submit-panel">
-                  <span className="eyebrow">A MOMENT TO REFLECT</span>
-                  <h2>Ready for another perspective?</h2>
-                  <p>
-                    Watch or listen back first. When you’re ready, get your transcript, speech
-                    measurements, and focused coaching feedback.
-                  </p>
+                  <h2>Get your feedback</h2>
+                  <p>Play it back first if you like. Feedback takes about a minute: the one thing to fix, the moments behind it and a stronger version of your answer.</p>
                   {!analysisAvailable ? (
                     <div className="notice">
                       <ShieldCheck size={17} />
@@ -665,13 +642,17 @@ export function Recorder({
                     <div className="notice">
                       <SparklesIcon />
                       <div>
-                        <strong>You’ve used all your analyses.</strong>
+                        <strong>{pro ? 'You’ve used this month’s analyses.' : 'You’ve used your free analyses.'}</strong>
                         <p>
-                          Upgrade to Pro to keep getting feedback. You can still record and review on this device.
+                          {pro
+                            ? 'Feedback is available again when your billing month renews. You can still save this recording.'
+                            : 'Pro adds 30 analyses a month and every exercise. You can still save this recording.'}
                         </p>
-                        <Link href="/settings#plan" className="button primary small">
-                          See Pro <ArrowUpRightIcon />
-                        </Link>
+                        {!pro && (
+                          <Link href="/settings#plan" className="button primary small">
+                            Upgrade to Pro · $19.99/mo <ArrowUpRightIcon />
+                          </Link>
+                        )}
                       </div>
                     </div>
                   ) : (
@@ -703,32 +684,39 @@ export function Recorder({
           )}
         </div>
         <aside className="prompt-sidebar">
-          {focus && (
-            <div className="prompt-card focus-reminder">
-              <span className="label">YOUR FOCUS THIS TIME</span>
-              <h3>{focus.title}</h3>
-              <p>{focus.drill}</p>
-            </div>
+          {stage !== 'learn' && (
+            <>
+              <div className="prompt-card">
+                <span className="label">{isExplain ? 'YOUR TASK' : 'THE QUESTION'}</span>
+                <h2>{isExplain ? exercise.prompt : `“${exercise.prompt}”`}</h2>
+                <div>
+                  <Clock3 size={14} />
+                  Aim for about {formatDuration(exercise.seconds)}
+                </div>
+              </div>
+              {focus && (
+                <div className="prompt-card focus-reminder">
+                  <span className="label">YOUR FOCUS THIS TIME</span>
+                  <h3>{focus.title}</h3>
+                  <p>{focus.drill}</p>
+                </div>
+              )}
+            </>
           )}
-          <div className="prompt-card">
-            <span className="label">YOUR PROMPT</span>
-            <h2>“{exercise.prompt}”</h2>
-            <div>
-              <Clock3 size={14} />
-              {formatDuration(exercise.seconds)} suggested response
-            </div>
-          </div>
-          <div className="practice-note">
-            <ShieldCheck size={20} strokeWidth={1.3} />
-            <h3>A space to try.</h3>
-            <p>
-              You don’t need a perfect take. Your own experience, in your own words, is the best
-              starting point.
-            </p>
-          </div>
-          <div className="prompt-tip">
-            <span className="label">KEEP IT SIMPLE</span>
-            <p>{exercise.framework}</p>
+          <div className="how-card">
+            <h2>How to answer</h2>
+            <p>{exercise.intro}</p>
+            <Steps text={exercise.framework} />
+            <ol>
+              {exercise.concepts.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ol>
+            <details className="example-details">
+              <summary>See an example answer</summary>
+              <p>{exercise.example}</p>
+              <span className="quiet-note">A starting point, not a script. Use your own experience.</span>
+            </details>
           </div>
         </aside>
       </div>

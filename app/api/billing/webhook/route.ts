@@ -1,6 +1,6 @@
 import { NextResponse } from 'next/server';
 import type Stripe from 'stripe';
-import { stripe, syncSubscription } from '@/lib/billing';
+import { stripe, subscriptionIdFromEvent, syncSubscription } from '@/lib/billing';
 import { db } from '@/lib/db';
 export const runtime = 'nodejs';
 export async function POST(request: Request) {
@@ -23,17 +23,7 @@ export async function POST(request: Request) {
       async (tx) => {
         await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext('talklith-billing'))::text`;
         if (await tx.billingEvent.findUnique({ where: { id: event.id } })) return;
-        let id: string | undefined;
-        if (event.type.startsWith('customer.subscription.'))
-          id = (event.data.object as Stripe.Subscription).id;
-        if (event.type === 'checkout.session.completed') {
-          const checkout = event.data.object as Stripe.Checkout.Session;
-          if (checkout.subscription)
-            id =
-              typeof checkout.subscription === 'string'
-                ? checkout.subscription
-                : checkout.subscription.id;
-        }
+        const id = subscriptionIdFromEvent(event);
         if (id) await syncSubscription(id, tx);
         await tx.billingEvent.create({ data: { id: event.id } });
       },

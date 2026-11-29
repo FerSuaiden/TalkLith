@@ -15,11 +15,12 @@
     "db:dev": "prisma migrate dev",
     "worker": "tsx scripts/worker.ts",
     "setup": "node scripts/setup.mjs",
-    "test:integration": "RUN_INTEGRATION=1 vitest run tests/integration.test.ts",
+    "test:integration": "RUN_INTEGRATION=1 vitest run",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "analysis:setup": "python3 -m venv .venv-analysis && .venv-analysis/bin/pip install -r analysis/python/requirements.txt",
-    "test:python": "python3 -m unittest discover -s analysis/python -p 'test_*.py'"
+    "test:python": "python3 -m unittest discover -s analysis/python -p 'test_*.py'",
+    "stripe:setup": "tsx scripts/stripe-setup.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.922.0",

@@ -46,25 +46,38 @@ Validation of every threshold and model choice (filler recall, VAD vs. energy th
 
 Without a key, recording, playback and download still work; the app states that analysis is unavailable and never fabricates a report.
 
-### Enable Stripe in test mode first
+### Payments with Stripe (test mode first)
 
-1. Create a recurring **$19.99 USD / month** price in Stripe; the backend verifies the amount, currency and recurrence before Checkout.
-2. Set `STRIPE_SECRET_KEY`, `STRIPE_PRICE_ID`, and `STRIPE_WEBHOOK_SECRET` in `.env`.
-3. Configure Stripe's customer portal with payment methods and cancellation. Disable changing to unrecognized prices or modifying subscription quantity; this MVP recognizes one configured price.
-4. Forward signed events locally:
+1. Put a **test** key in `.env` (`STRIPE_SECRET_KEY=sk_test_...`) and run `npm run stripe:setup`. It creates the "Talklith Pro" product with a **$19.99 USD / month** price and a Customer Portal configuration (update card, invoices, cancel at period end; plan and quantity changes disabled), and prints `STRIPE_PRICE_ID` and `STRIPE_PORTAL_CONFIGURATION` for `.env`. With `--webhook-url https://your-domain/api/billing/webhook` it also creates the production webhook and prints its secret.
+2. Locally, forward signed events with the Stripe CLI and copy the `whsec_...` it prints into `STRIPE_WEBHOOK_SECRET`:
 
 ```bash
-stripe listen --forward-to localhost:3000/api/billing/webhook
+stripe listen --forward-to localhost:3000/api/billing/webhook \
+  --events checkout.session.completed,customer.subscription.created,customer.subscription.updated,customer.subscription.deleted,invoice.paid,invoice.payment_failed
 ```
 
-Subscribe to `checkout.session.completed`, `customer.subscription.created`, `customer.subscription.updated`, and `customer.subscription.deleted`. The app retrieves canonical subscription state before applying access, serializes events, and ignores duplicate event IDs. A checkout success URL never grants Pro access. Free provides **two lifetime analyses**; Pro defaults to **30 per verified billing period**, configurable with `PRO_MONTHLY_ANALYSES`. Pending jobs reserve credits atomically. Failed or partial analyses return credits once. Deleting completed sessions does not refund usage. Cancel at period end retains access until the paid period ends. No configured Stripe credentials means no checkout, payment simulation or claimed activation.
+3. Test with card `4242 4242 4242 4242`, any future date and CVC.
+
+How it behaves:
+- **Upgrade** opens Stripe Checkout. On return, `/billing/success` fetches the Checkout session from Stripe, checks it belongs to the signed-in customer and activates Pro immediately from the canonical subscription; the webhook does the same independently. A forged or reused return URL cannot grant Pro.
+- **Manage** opens the Customer Portal: card, invoices, cancel. Canceling keeps Pro until the end of the paid period, and Settings shows the end date with a resume option.
+- **Failed renewal** (`invoice.payment_failed`, status `past_due`) pauses Pro and Settings asks the user to update the card; `invoice.paid` restores it.
+- Webhooks are signature-verified, serialized with a database lock and de-duplicated by event id. Account deletion cancels the subscription.
+- **US sales tax:** set `STRIPE_AUTOMATIC_TAX=true` after enabling Stripe Tax and registering where required; Checkout then collects the billing address and adds tax. Promotion codes: `STRIPE_PROMOTION_CODES=true`.
+- Free gives `FREE_LIFETIME_ANALYSES` (default 2); Pro gives `PRO_MONTHLY_ANALYSES` (default 30) per verified billing period. Failed or partial analyses return their credit once; deleting a session does not.
+
+### Accounts, consent and email
+
+- Users accept the Terms and Privacy Notice **once, at sign-up** (checkbox with a short summary). The accepted version is stored (`lib/legal.ts`, `TERMS_VERSION`); bumping it shows a single re-acceptance screen to signed-in users and blocks uploads until they accept. There is no per-recording consent step; the browser's own camera/microphone permission prompt still applies.
+- **Forgot password** sends a single-use link (1 hour, only its SHA-256 is stored). Changing or resetting a password signs out every other session.
+- Email uses Resend when `RESEND_API_KEY` and a verified `EMAIL_FROM` are set. For local testing without email, `EMAIL_LOG_LINKS=true` prints reset links to the server log.
 
 ## Capabilities and verification status
 
 | Capability                         | Implementation                                                                                                                                    | Verification                                                                                                                                               |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | Marketing, dashboard and exercises | Responsive dark design, custom geometric wordmark, locally served Manrope / Geist / Geist Mono; nine exercises across seven categories            | Desktop/mobile Chromium browser flows and screenshots                                                                                                      |
-| Authentication                     | NextAuth credentials, bcrypt, persistent PostgreSQL users, protected pages and APIs                                                               | Real browser registration/login; API ownership tests                                                                                                       |
+| Authentication                     | NextAuth credentials, bcrypt, one-time terms acceptance, password reset by email, sign-out everywhere on password change                         | Real browser registration/login; API ownership tests                                                                                                       |
 | Recording and playback             | MediaRecorder, 30-second preparation, 3-second countdown, timer, live microphone level, camera/audio modes, local download and retry              | Chromium with synthetic capture devices; physical Safari/iOS/Android devices still need testing                                                            |
 | Private upload and queue           | Consent, size limit, durable queue, owner authorization, upload progress and retention                                                            | Real PostgreSQL integration tests; simulated provider boundary                                                                                             |
 | Transcription                      | Local faster-whisper large-v3-turbo with fillers kept and word timestamps; repetition-loop filter                                              | 390 human-annotated fillers: 86% time-matched recall, r = 0.91 per clip; 3-minute answers 105 of 106; real laptop recordings vs. script     |

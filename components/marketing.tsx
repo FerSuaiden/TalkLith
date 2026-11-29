@@ -61,7 +61,7 @@ const faqs = [
   ],
   [
     'What happens to my recordings?',
-    'Uploaded recordings are private and expire within 24 hours under the default retention policy. You can delete completed sessions and their transcripts and feedback at any time. Your audio is analyzed on our own server; only the transcript is sent to our AI provider, and only after your explicit consent.',
+    'Uploaded recordings are private and expire within 24 hours under the default retention policy. You can delete completed sessions and their transcripts and feedback at any time. Your audio is analyzed on our own server; only the transcript is sent to our AI provider, and nothing is uploaded until you ask for feedback on a recording.',
   ],
   [
     'Can I cancel Pro at any time?',

@@ -5,6 +5,7 @@ import { requireUser } from '@/lib/auth';
 import { MAX_BYTES, analysisReady, retentionHours } from '@/lib/config';
 import { sameOrigin, apiError, ApiError } from '@/lib/http';
 import { gazeSchema } from '@/lib/report';
+import { hasAcceptedTerms } from '@/lib/legal';
 import { AUDIENCES, EXPLAIN_EXERCISE_ID, getBriefing } from '@/lib/briefings';
 import { reserveSession, failSession } from '@/lib/entitlement';
 import { storeRecording, deleteRecording } from '@/lib/storage';
@@ -36,8 +37,9 @@ export async function POST(request: Request) {
     if (!Number.isFinite(length) || length <= 0 || length > MAX_BYTES + 65536)
       throw new ApiError(413, 'Recordings must be smaller than 24 MB. Try a shorter recording.');
     const form = await request.formData();
-    if (form.get('consent') !== 'true')
-      throw new ApiError(400, 'Please consent to recording storage and external AI processing.');
+    // consent is given once, at sign-up (or on the re-acceptance screen after a policy update)
+    if (!hasAcceptedTerms(user))
+      throw new ApiError(403, 'Please review and accept the updated Terms and Privacy Notice to continue.');
     const file = form.get('recording');
     if (!(file instanceof File) || file.size === 0 || file.size > MAX_BYTES)
       throw new ApiError(400, 'Choose a recording smaller than 24 MB.');
@@ -60,6 +62,7 @@ export async function POST(request: Request) {
       audioOnly: form.get('audioOnly') === 'true',
       visual,
       briefing,
+      consentAt: user.termsAcceptedAt ?? new Date(),
       expiresAt: new Date(Date.now() + retentionHours() * 3600000),
       storageKey: key,
     });

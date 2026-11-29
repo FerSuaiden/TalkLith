@@ -12,13 +12,15 @@ export default function Privacy() {
       <p>
         Account email, name, a one-way password hash, training preferences, usage counters, exercise
         history, transcripts, analysis reports, and subscription identifiers. We do not store card
-        details; Stripe processes payment information.
+        details; Stripe processes payment information. If email is configured, our email provider (Resend) delivers account emails such as password resets.
       </p>
       <h2>Recording and AI processing</h2>
       <p>
-        Camera and microphone access begins only after you agree and enable your devices. Recording
-        and playback happen on your device. Nothing is uploaded until you separately consent to
-        private storage and external AI processing.
+        You agree to this notice and the Terms once, when you create your account; if either changes
+        materially, we ask you to review and accept again before you continue. Your browser asks for
+        permission before Talklith can use your camera or microphone, and you can revoke it in your
+        browser settings at any time. Recording and playback happen on your device; nothing is uploaded
+        until you choose “Get my feedback” for a recording.
       </p>
       <p>
         Your audio is transcribed and measured on Talklith’s own server: speech recognition, voice

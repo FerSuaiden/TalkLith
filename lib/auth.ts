@@ -29,17 +29,23 @@ export const authOptions: NextAuthOptions = {
           user?.passwordHash || '$2b$12$LQv3c1yqBWVHxkd0LHAkCOYz6TtxoC9lV6Tv2RUqkWE2V5/8V6CyK',
         );
         if (!user || !valid) return null;
-        return { id: user.id, email: user.email, name: user.name };
+        return { id: user.id, email: user.email, name: user.name, sv: user.sessionVersion };
       },
     }),
   ],
   callbacks: {
     async jwt({ token, user }) {
-      if (user) token.sub = user.id;
+      if (user) {
+        token.sub = user.id;
+        token.sv = user.sv ?? 0;
+      }
       return token;
     },
     async session({ session, token }) {
-      if (session.user && token.sub) session.user.id = token.sub;
+      if (session.user && token.sub) {
+        session.user.id = token.sub;
+        session.user.sv = token.sv ?? 0;
+      }
       return session;
     },
   },
@@ -47,7 +53,10 @@ export const authOptions: NextAuthOptions = {
 export async function currentUser() {
   const session = await getServerSession(authOptions);
   if (!session?.user?.id) return null;
-  return db.user.findUnique({ where: { id: session.user.id } });
+  const user = await db.user.findUnique({ where: { id: session.user.id } });
+  // a password change or reset signs out every session issued before it
+  if (!user || (session.user.sv ?? 0) !== user.sessionVersion) return null;
+  return user;
 }
 export async function requireUser() {
   const user = await currentUser();

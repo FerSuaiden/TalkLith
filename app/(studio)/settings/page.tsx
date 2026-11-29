@@ -7,11 +7,11 @@ export const metadata = { title: 'Settings & billing' };
 export default async function SettingsPage({
   searchParams,
 }: {
-  searchParams: Promise<{ billing?: string }>;
+  searchParams: Promise<{ billing?: string; upgrade?: string }>;
 }) {
   const user = await requirePageUser();
   const usage = await getUsage(user);
-  const { billing } = await searchParams;
+  const { billing, upgrade } = await searchParams;
   return (
     <>
       <PageHeading
@@ -19,15 +19,10 @@ export default async function SettingsPage({
         title="Your practice. Your preferences."
         description="Set your intentions, manage your plan, and stay in control of your data."
       />
-      {billing === 'processing' && (
-        <div className="notice">
-          Your checkout has returned. Your plan will update after payment verification. If it still
-          shows Free, refresh in a moment. A redirect alone does not activate Pro.
-        </div>
+      {upgrade === 'exercise' && !usage.pro && (
+        <div className="notice">That exercise is included with Pro. Upgrade below, or keep practicing with the free exercises.</div>
       )}
-      {billing === 'canceled' && (
-        <div className="notice">Checkout was canceled. Your plan has not changed.</div>
-      )}
+      {billing === 'canceled' && <div className="notice">Checkout was canceled. You were not charged and your plan has not changed.</div>}
       <Settings
         user={{
           name: user.name,
@@ -40,6 +35,7 @@ export default async function SettingsPage({
             !['canceled', 'incomplete_expired'].includes(user.subscriptionStatus),
           periodEnd: user.periodEnd?.toISOString() || null,
           cancelAtPeriodEnd: user.cancelAtPeriodEnd,
+          subscriptionStatus: user.subscriptionStatus,
         }}
         usage={usage}
         billing={billingReady()}

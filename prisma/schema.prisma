@@ -18,9 +18,26 @@ model User {
   periodStart        DateTime?
   periodEnd          DateTime?
   cancelAtPeriodEnd  Boolean  @default(false)
+  /// Consent to the Terms and Privacy Notice (recording storage, AI processing), given once at sign-up
+  termsAcceptedAt    DateTime?
+  termsVersion       String?
+  /// Incremented on password change/reset; sessions issued with an older value are signed out
+  sessionVersion     Int      @default(0)
   createdAt          DateTime @default(now())
   sessions           Session[]
   usage              UsageBucket[]
+  passwordResets     PasswordReset[]
+}
+model PasswordReset {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// SHA-256 of the emailed token; the token itself is never stored
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+  @@index([userId])
 }
 model Session {
   id              String    @id @default(cuid())

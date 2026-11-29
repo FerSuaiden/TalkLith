@@ -2,6 +2,8 @@ import { redirect } from 'next/navigation';
 import { currentUser } from '@/lib/auth';
 import { getUsage } from '@/lib/entitlement';
 import { Sidebar } from '@/components/sidebar';
+import { ConsentGate } from '@/components/consent-gate';
+import { CONSENT_POINTS, TERMS_VERSION, hasAcceptedTerms } from '@/lib/legal';
 export const dynamic = 'force-dynamic';
 export default async function StudioLayout({ children }: { children: React.ReactNode }) {
   const user = await currentUser();
@@ -18,7 +20,11 @@ export default async function StudioLayout({ children }: { children: React.React
           </div>
         </header>
         <main id="main" className="studio-main">
-          {children}
+          {hasAcceptedTerms(user) ? (
+            children
+          ) : (
+            <ConsentGate version={TERMS_VERSION} points={CONSENT_POINTS} firstTime={!user.termsAcceptedAt} />
+          )}
         </main>
         <footer className="studio-footer">
           <span>Speak with impact.</span>

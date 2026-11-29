@@ -10,4 +10,12 @@ export const credentialsSchema = z.object({
       'Password must be at most 72 UTF-8 bytes.',
     ),
 });
-export const registerSchema = credentialsSchema.extend({ name: z.string().trim().min(2).max(60) });
+export const passwordSchema = z
+  .string()
+  .min(10)
+  .max(72)
+  .refine((v) => new TextEncoder().encode(v).length <= 72, 'Password must be at most 72 UTF-8 bytes.');
+export const registerSchema = credentialsSchema.extend({
+  name: z.string().trim().min(2).max(60),
+  acceptTerms: z.literal(true, { message: 'Please accept the Terms and Privacy Notice to continue.' }),
+});

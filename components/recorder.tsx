@@ -45,8 +45,6 @@ export function Recorder({
   const router = useRouter();
   const [stage, setStage] = useState<Stage>('learn');
   const [audioOnly, setAudioOnly] = useState(false);
-  const [recordConsent, setRecordConsent] = useState(false);
-  const [processConsent, setProcessConsent] = useState(false);
   const [visualEnabled, setVisualEnabled] = useState(true);
   const [visualStatus, setVisualStatus] = useState('');
   const [error, setError] = useState('');
@@ -71,6 +69,19 @@ export function Recorder({
   const xhr = useRef<XMLHttpRequest | null>(null);
   const alive = useRef(true);
   const startTime = useRef(0);
+  // remember the camera/audio mode and the eye-contact choice between sessions
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('talklith.recorder') || '{}');
+      if (typeof saved.audioOnly === 'boolean') setAudioOnly(saved.audioOnly);
+      if (typeof saved.eyeContact === 'boolean') setVisualEnabled(saved.eyeContact);
+    } catch {
+      /* ignore */
+    }
+  }, []);
+  useEffect(() => {
+    localStorage.setItem('talklith.recorder', JSON.stringify({ audioOnly, eyeContact: visualEnabled }));
+  }, [audioOnly, visualEnabled]);
   useEffect(() => {
     alive.current = true;
     return () => {
@@ -325,7 +336,7 @@ export function Recorder({
     setStage('learn');
   }
   function upload() {
-    if (!blob || !processConsent) return;
+    if (!blob) return;
     setError('');
     setStage('uploading');
     setProgress(0);
@@ -333,7 +344,6 @@ export function Recorder({
     form.append('recording', blob, 'recording.' + (blob.type.includes('mp4') ? 'mp4' : 'webm'));
     form.append('exerciseId', exercise.id);
     form.append('audioOnly', String(audioOnly));
-    form.append('consent', 'true');
     for (const [k, v] of Object.entries(extraForm ?? {})) form.append(k, v);
     if (frames.current.length)
       form.append('visual', JSON.stringify(summarizeGaze(calibration.current, frames.current)));
@@ -461,25 +471,12 @@ export function Recorder({
                     </span>
                   </label>
                 )}
-                <label className="checkbox-label">
-                  <input
-                    type="checkbox"
-                    checked={recordConsent}
-                    onChange={(e) => setRecordConsent(e.target.checked)}
-                  />
-                  <span>
-                    I agree to record my camera and/or microphone.
-                    <small>
-                      Your recording stays on this device until you choose to submit it.
-                    </small>
-                  </span>
-                </label>
               </div>
-              <button
-                className="button primary"
-                disabled={!recordConsent || busy}
-                onClick={prepare}
-              >
+              <p className="form-note">
+                Your browser will ask to use your {audioOnly ? 'microphone' : 'camera and microphone'}. The recording stays on
+                this device until you choose to get feedback.
+              </p>
+              <button className="button primary" disabled={busy} onClick={prepare}>
                 {busy ? (
                   <LoaderCircle className="spin" size={17} />
                 ) : (
@@ -668,34 +665,20 @@ export function Recorder({
                     <div className="notice">
                       <SparklesIcon />
                       <div>
-                        <strong>Your analysis allowance is complete.</strong>
+                        <strong>You’ve used all your analyses.</strong>
                         <p>
-                          <Link href="/settings">Manage your plan</Link> to continue receiving AI
-                          feedback. You can keep recording and reviewing on this device.
+                          Upgrade to Pro to keep getting feedback. You can still record and review on this device.
                         </p>
+                        <Link href="/settings#plan" className="button primary small">
+                          See Pro <ArrowUpRightIcon />
+                        </Link>
                       </div>
                     </div>
                   ) : (
                     <>
-                      <label className="checkbox-label">
-                        <input
-                          type="checkbox"
-                          checked={processConsent}
-                          onChange={(e) => setProcessConsent(e.target.checked)}
-                        />
-                        <span>
-                          I agree to private recording storage and external AI processing.
-                          <small>
-                            Talklith transcribes and measures my audio on its own server and sends
-                            only the transcript to its AI provider (Google Gemini or OpenAI) for
-                            content feedback. Uploaded recordings expire within 24 hours. Feedback
-                            stays until I delete it. <Link href="/privacy">Read the privacy notice.</Link>
-                          </small>
-                        </span>
-                      </label>
                       <button
                         className="button primary"
-                        disabled={!processConsent || !blob || blob.size > MAX_BYTES || seconds < 3}
+                        disabled={!blob || blob.size > MAX_BYTES || seconds < 3}
                         onClick={upload}
                       >
                         Get my feedback <ArrowUpRightIcon />
@@ -703,6 +686,10 @@ export function Recorder({
                       <span className="quiet-note credit-note">
                         Uses 1 analysis · {remaining} remaining
                       </span>
+                      <p className="quiet-note upload-note">
+                        Stored privately and deleted within 24 hours. Only your transcript goes to our AI provider.{' '}
+                        <Link href="/privacy">Privacy</Link>
+                      </p>
                     </>
                   )}
                 </section>

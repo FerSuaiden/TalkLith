@@ -37,6 +37,8 @@ beforeAll(async () => {
       email: 'a-' + randomUUID() + '@test.example',
       name: 'Test A',
       passwordHash: 'test-only',
+      termsAcceptedAt: new Date(),
+      termsVersion: (await import('@/lib/legal')).TERMS_VERSION,
     },
   });
   userId = a.id;
@@ -46,6 +48,8 @@ beforeAll(async () => {
       email: 'b-' + randomUUID() + '@test.example',
       name: 'Test B',
       passwordHash: 'test-only',
+      termsAcceptedAt: new Date(),
+      termsVersion: (await import('@/lib/legal')).TERMS_VERSION,
     },
   });
   secondUserId = b.id;
@@ -267,11 +271,21 @@ describe('upload consent and durable queue', () => {
       body: form,
     });
   }
-  it('does not create a session or reserve credit without explicit processing consent', async () => {
+  it('does not create a session or reserve credit for an account that has not accepted the current terms', async () => {
     const { POST } = await import('@/app/api/sessions/route');
-    expect((await POST(await uploadRequest(false))).status).toBe(400);
+    const { TERMS_VERSION } = await import('@/lib/legal');
+    await db.user.update({ where: { id: userId }, data: { termsVersion: '2020-01-01' } });
+    expect((await POST(await uploadRequest(true))).status).toBe(403);
     expect(await db.session.count({ where: { userId } })).toBe(0);
     expect(await db.usageBucket.count({ where: { userId } })).toBe(0);
+    // accepting once (the re-acceptance screen) unlocks uploads; no per-upload checkbox is needed
+    const { POST: accept } = await import('@/app/api/account/consent/route');
+    const r = await accept(new Request('http://localhost:3000/api/account/consent', { method: 'POST', headers: { origin: 'http://localhost:3000' }, body: JSON.stringify({ version: TERMS_VERSION }) }));
+    expect(r.status).toBe(200);
+    expect((await db.user.findUniqueOrThrow({ where: { id: userId } })).termsVersion).toBe(TERMS_VERSION);
+    expect((await POST(await uploadRequest(false))).status).toBe(202);
+    await db.session.deleteMany({ where: { userId } });
+    await db.usageBucket.deleteMany({ where: { userId } });
   });
   it('requires a valid reading and listener for Read & explain uploads', async () => {
     const { POST } = await import('@/app/api/sessions/route');
@@ -333,6 +347,46 @@ describe('Stripe webhook signature and replay protection (no external requests)'
     await db.billingEvent.delete({ where: { id } });
     delete process.env.STRIPE_SECRET_KEY;
     delete process.env.STRIPE_WEBHOOK_SECRET;
+  });
+});
+
+describe('accounts: sign-up consent, password reset and session invalidation', () => {
+  const req = (url: string, body: unknown) =>
+    new Request('http://localhost:3000' + url, { method: 'POST', headers: { origin: 'http://localhost:3000', 'content-type': 'application/json' }, body: JSON.stringify(body) });
+  it('requires accepting the terms at sign-up and records the version', async () => {
+    const { POST } = await import('@/app/api/register/route');
+    const { TERMS_VERSION } = await import('@/lib/legal');
+    const email = 'new-' + randomUUID() + '@test.example';
+    expect((await POST(req('/api/register', { email, name: 'New User', password: 'long-password-1' }))).status).toBe(400);
+    expect((await POST(req('/api/register', { email, name: 'New User', password: 'long-password-1', acceptTerms: true }))).status).toBe(201);
+    const u = await db.user.findUniqueOrThrow({ where: { email } });
+    expect(u.termsVersion).toBe(TERMS_VERSION);
+    expect(u.termsAcceptedAt).toBeInstanceOf(Date);
+    await db.user.delete({ where: { id: u.id } });
+  });
+  it('resets a password once with an emailed link, signs out old sessions and rejects reuse', async () => {
+    const { hash, compare } = await import('bcryptjs');
+    const email = 'reset-' + randomUUID() + '@test.example';
+    const u = await db.user.create({ data: { email, name: 'Reset Me', passwordHash: await hash('old-password-1', 4) } });
+    const logs: string[] = [];
+    const spy = vi.spyOn(console, 'log').mockImplementation((m: string) => void logs.push(String(m)));
+    const { POST: forgot } = await import('@/app/api/password/forgot/route');
+    expect((await forgot(req('/api/password/forgot', { email: 'nobody-' + randomUUID() + '@test.example' }))).status).toBe(200);
+    expect(logs).toHaveLength(0); // unknown accounts get the same answer and no email
+    expect((await forgot(req('/api/password/forgot', { email }))).status).toBe(200);
+    spy.mockRestore();
+    const token = /reset-password\?token=([\w-]+)/.exec(logs.join('\n'))?.[1];
+    expect(token).toBeTruthy();
+    expect(await db.passwordReset.count({ where: { userId: u.id } })).toBe(1);
+    const { POST: reset } = await import('@/app/api/password/reset/route');
+    expect((await reset(req('/api/password/reset', { token: 'x'.repeat(43), password: 'new-password-1' }))).status).toBe(400);
+    expect((await reset(req('/api/password/reset', { token, password: 'new-password-1' }))).status).toBe(200);
+    const after = await db.user.findUniqueOrThrow({ where: { id: u.id } });
+    expect(await compare('new-password-1', after.passwordHash)).toBe(true);
+    expect(after.sessionVersion).toBe(1);
+    expect((await reset(req('/api/password/reset', { token, password: 'another-pass-1' }))).status).toBe(400);
+    await db.passwordReset.updateMany({ where: { userId: u.id }, data: { expiresAt: new Date(0) } });
+    await db.user.delete({ where: { id: u.id } });
   });
 });
 

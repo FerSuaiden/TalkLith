@@ -15,7 +15,7 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
   if (exercise.id === EXPLAIN_EXERCISE_ID) redirect('/explain');
   const user = await requirePageUser();
   const usage = await getUsage(user);
-  if (!exercise.free && !usage.pro) redirect('/settings');
+  if (!exercise.free && !usage.pro) redirect('/settings?upgrade=exercise#plan');
   // deliberate practice: remind the speaker what their last attempt at this exercise asked them to work on
   const last = await db.session.findFirst({
     where: { userId: user.id, exerciseId: exercise.id, status: { in: ['completed', 'partial'] } },

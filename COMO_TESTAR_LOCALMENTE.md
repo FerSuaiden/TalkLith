@@ -45,7 +45,20 @@ docker compose --profile full up --build
    - **Read & explain:** sorteie um tema, leia por 5 minutos e explique.
 4. **A primeira análise demora mais**, uns 2 a 4 minutos, porque o worker baixa o modelo de transcrição (cerca de 1,6 GB). As seguintes levam de 30 s a 2 min, dependendo do seu computador.
 
-## 5. Outras pessoas
+## 5. Testar pagamentos (opcional, modo de teste do Stripe; nenhum dinheiro real)
+
+1. Crie uma conta grátis em https://dashboard.stripe.com e deixe o modo **Test** ligado.
+2. Em Developers > API keys, copie a **Secret key** (`sk_test_...`) para `STRIPE_SECRET_KEY` no `.env`.
+3. No terminal, dentro da pasta `Talklith` (precisa de Node 20+ instalado; se não tiver, peça que eu explique outro caminho):
+   `npm ci` e depois `npm run stripe:setup`. Copie as linhas `STRIPE_PRICE_ID` e `STRIPE_PORTAL_CONFIGURATION` que ele imprime para o `.env`.
+4. Instale o Stripe CLI (https://docs.stripe.com/stripe-cli) e rode o comando `stripe listen ...` que está no README, seção "Payments with Stripe". Copie o `whsec_...` para `STRIPE_WEBHOOK_SECRET`.
+5. Reinicie o app. Em **Settings & billing**, clique em **Upgrade to Pro** e pague com o cartão de teste `4242 4242 4242 4242`, qualquer data futura e qualquer CVC.
+
+## 6. Esqueci a senha (sem e-mail configurado)
+
+Coloque `EMAIL_LOG_LINKS=true` no `.env`. O link de redefinição aparece no terminal, numa linha `[email not configured]`.
+
+## 7. Outras pessoas
 
 - **No mesmo computador:** cada pessoa cria a própria conta em Sign up.
 - **Em outro computador:** o navegador só libera câmera e microfone em `localhost` ou HTTPS. Abrir pelo IP da sua rede não funciona para gravar. Para isso dá para usar um túnel gratuito (Cloudflare Tunnel); peça que eu explico.

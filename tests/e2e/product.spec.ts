@@ -35,6 +35,8 @@ test('real account, empty dashboard, filters, preferences and audio recording', 
   await page.getByLabel('Your name').fill('Alex Test');
   await page.getByLabel('Email address').fill(email);
   await page.getByLabel('Password', { exact: true }).fill(password);
+  // consent is given once, here, instead of before every recording
+  await page.getByRole('checkbox', { name: /I agree to the Terms/ }).check();
   await page.getByRole('button', { name: 'Create your free account' }).click();
   await expect(page).toHaveURL('/dashboard');
   await expect(page.getByRole('heading', { name: 'A little practice, Alex.' })).toBeVisible();
@@ -60,7 +62,6 @@ test('real account, empty dashboard, filters, preferences and audio recording', 
   await context.grantPermissions(['microphone', 'camera']);
   await page.goto('/practice/tell-your-story');
   await page.getByRole('button', { name: 'Audio only', exact: true }).click();
-  await page.getByLabel('I agree to record my camera and/or microphone.').check();
   await page.getByRole('button', { name: 'Prepare my response' }).click();
   await expect(page.getByText('Your microphone is ready.')).toBeVisible();
   await page.getByRole('button', { name: 'I’m ready' }).click();

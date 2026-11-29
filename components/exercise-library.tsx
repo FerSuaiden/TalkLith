@@ -61,7 +61,7 @@ export function ExerciseLibrary({
           const locked = !e.free && !pro;
           return (
             <Link
-              href={locked ? '/settings' : '/practice/' + e.id}
+              href={locked ? '/settings?upgrade=exercise#plan' : '/practice/' + e.id}
               className="exercise-card"
               key={e.id}
             >

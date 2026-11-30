@@ -16,6 +16,7 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
   const exercise = getExercise(id);
   if (!exercise) notFound();
   if (exercise.id === EXPLAIN_EXERCISE_ID) redirect('/explain');
+  if (exercise.hidden) redirect('/practice');
   const user = await requirePageUser();
   const usage = await getPlan(user);
   if (!exercise.free && !usage.pro) redirect('/settings?upgrade=exercise#plan');

@@ -569,3 +569,75 @@ describe('email confirmation, funnel events, spend cap and health', () => {
     await db.event.deleteMany({ where: { name: 'landing_view', userId: null } });
   });
 });
+
+describe('own questions and follow-ups (Pro)', () => {
+  const json = (url: string, body: unknown, method = 'POST') =>
+    new Request('http://localhost:3000' + url, { method, headers: { origin: 'http://localhost:3000', 'content-type': 'application/json' }, body: method === 'DELETE' ? undefined : JSON.stringify(body) });
+  const makePro = (id: string) =>
+    db.user.update({ where: { id }, data: { subscriptionStatus: 'active', periodStart: new Date(Date.now() - 1000), periodEnd: new Date(Date.now() + 86400000) } });
+  const makeFree = (id: string) => db.user.update({ where: { id }, data: { subscriptionStatus: 'free', periodStart: null, periodEnd: null } });
+  it('keeps own questions Pro-only and private, and analyzes an answer against the question', async () => {
+    const { POST: add } = await import('@/app/api/questions/route');
+    expect((await add(json('/api/questions', { prompt: 'Why should we hire you over other candidates?' }))).status).toBe(403);
+    await makePro(userId);
+    try {
+      const created = await add(json('/api/questions', { prompt: 'Why should we hire you over other candidates?' }));
+      expect(created.status).toBe(201);
+      const { id } = await created.json();
+      // another user can neither use nor delete it
+      auth.id = secondUserId;
+      await makePro(secondUserId);
+      const recording = await readFile(path.join(dir, 'input.wav'));
+      const upload = (questionId: string) => {
+        const form = new FormData();
+        form.append('recording', new File([recording], 'recording.wav', { type: 'audio/wav' }));
+        form.append('exerciseId', 'tell-your-story');
+        form.append('customQuestionId', questionId);
+        form.append('audioOnly', 'true');
+        return new Request('http://localhost:3000/api/sessions', { method: 'POST', headers: { origin: 'http://localhost:3000', 'content-length': String(recording.length + 2048) }, body: form });
+      };
+      const { POST } = await import('@/app/api/sessions/route');
+      expect((await POST(upload(id))).status).toBe(400);
+      const { DELETE } = await import('@/app/api/questions/[id]/route');
+      expect((await DELETE(json('/api/questions/' + id, null, 'DELETE'), { params: Promise.resolve({ id }) })).status).toBe(404);
+      auth.id = userId;
+      const ok = await POST(upload(id));
+      expect(ok.status).toBe(202);
+      const session = await db.session.findUniqueOrThrow({ where: { id: (await ok.json()).id } });
+      expect(session).toMatchObject({ exerciseId: 'your-question', customQuestionId: id });
+      // the pipeline coaches against the user's question, not the built-in placeholder
+      provider.features.mockResolvedValue(featuresFor('I would bring five years of onboarding experience and I cut setup time by half at my last job'));
+      provider.llm.mockImplementation(async ({ name, user }: { name: string; user: string }) => {
+        if (name === 'communication_coaching') {
+          expect(JSON.parse(user).prompt).toBe('Why should we hire you over other candidates?');
+          return { summary: 'Clear.', checks: [], top_fix: { check: 'polish', title: 'Polish', what_to_change: 'x', why_it_matters: 'y', drill: 'z', rewrite: '' }, fact_questions: [], strengths: [] };
+        }
+        return { unsupported_claims: [] };
+      });
+      await db.session.update({ where: { id: session.id }, data: { status: 'processing' } });
+      const { processSession } = await import('@/analysis/pipeline');
+      await processSession(session.id);
+      expect((await db.session.findUniqueOrThrow({ where: { id: session.id } })).status).toBe('completed');
+      // a follow-up is generated once, grounded in the answer, and saved as a question to practice
+      const { POST: followUp } = await import('@/app/api/sessions/[id]/follow-up/route');
+      provider.llm.mockReset();
+      provider.llm.mockResolvedValue({ question: 'How did you cut setup time by half?', basis: 'I cut setup time by half', why: 'They want the how.' });
+      const params = { params: Promise.resolve({ id: session.id }) };
+      const f1 = await (await followUp(json('/api/sessions/' + session.id + '/follow-up', {}), params)).json();
+      expect(f1.followUp).toMatchObject({ question: 'How did you cut setup time by half?', basis: 'I cut setup time by half' });
+      expect(f1.followUp.questionId).toBeTruthy();
+      const f2 = await (await followUp(json('/api/sessions/' + session.id + '/follow-up', {}), params)).json();
+      expect(f2.followUp.questionId).toBe(f1.followUp.questionId);
+      expect(provider.llm).toHaveBeenCalledTimes(1);
+      expect(await db.customQuestion.count({ where: { userId, source: 'follow_up' } })).toBe(1);
+      // deleting the question keeps the report
+      expect((await DELETE(json('/api/questions/' + id, null, 'DELETE'), { params: Promise.resolve({ id }) })).status).toBe(200);
+      expect((await db.session.findUniqueOrThrow({ where: { id: session.id } })).customQuestionId).toBeNull();
+    } finally {
+      auth.id = userId;
+      await makeFree(userId);
+      await makeFree(secondUserId);
+      await db.customQuestion.deleteMany({ where: { userId: { in: [userId, secondUserId] } } });
+    }
+  });
+});

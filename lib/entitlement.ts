@@ -17,8 +17,9 @@ export class LimitError extends ApiError {
 export const FREE_QUESTION_MESSAGE =
   'Your free practice covers one question, answered twice. Upgrade to Pro to practice any question.';
 
-/** The question a session answers: an exercise, or a Read & explain topic (each topic is its own question). */
-export function questionKey(s: { exerciseId: string; briefing?: unknown }) {
+/** The question a session answers: an exercise, a Read & explain topic, or one of the user's own questions. */
+export function questionKey(s: { exerciseId: string; briefing?: unknown; customQuestionId?: string | null }) {
+  if (s.customQuestionId) return 'custom:' + s.customQuestionId;
   const b = s.briefing as { id?: string } | null | undefined;
   if (s.exerciseId === EXPLAIN_EXERCISE_ID) return 'explain:' + (b?.id ?? '');
   return s.exerciseId;
@@ -36,7 +37,7 @@ async function freeQuestionsUsed(userId: string, tx: Prisma.TransactionClient = 
   const rows = await tx.session.findMany({
     where: { userId, reserved: true, usageBucket: { period: 'free' } },
     orderBy: { createdAt: 'asc' },
-    select: { exerciseId: true, briefing: true },
+    select: { exerciseId: true, briefing: true, customQuestionId: true },
   });
   return [...new Set(rows.map(questionKey))];
 }
@@ -91,6 +92,7 @@ export async function reserveSession(
     audioOnly: boolean;
     visual?: Prisma.InputJsonValue;
     briefing?: Prisma.InputJsonValue;
+    customQuestionId?: string;
     consentAt?: Date;
     expiresAt: Date;
     storageKey: string;

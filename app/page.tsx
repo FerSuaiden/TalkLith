@@ -18,7 +18,7 @@ import { MarketingNav, FAQ, PlanFeatures } from '@/components/marketing';
 import { ProductDemo } from '@/components/demo';
 import { PageBeacon } from '@/components/page-beacon';
 import { Brand } from '@/components/brand';
-import { exercises } from '@/lib/exercises';
+import { listedExercises as exercises } from '@/lib/exercises';
 import { briefings } from '@/lib/briefings';
 import { freeOffer, proLimit } from '@/lib/config';
 export const dynamic = 'force-dynamic';
@@ -58,9 +58,9 @@ const FEATURES = [
 
 export default function Home() {
   const interview = exercises.filter((e) => e.category === 'Job Interviews');
-  const others = exercises.filter((e) => e.category !== 'Job Interviews' && e.id !== 'read-and-explain');
+  const others = exercises.filter((e) => e.category !== 'Job Interviews');
   const offer = freeOffer();
-  const practice = exercises.filter((e) => e.id !== 'read-and-explain');
+  const practice = exercises;
   const freeCount = practice.filter((e) => e.free).length;
   const freeInterview = interview.filter((e) => e.free).length;
   return (

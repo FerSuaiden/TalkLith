@@ -7,6 +7,7 @@ import { practiceStats } from '@/lib/progress';
 import { isReportV2 } from '@/lib/report';
 import { PageHeading, ProgressTabs } from '@/components/ui';
 import { ProgressCharts } from '@/components/progress-charts';
+import { sessionLabel } from '@/lib/custom-questions';
 export const metadata = { title: 'Progress' };
 export default async function ProgressPage() {
   const user = await requirePageUser();
@@ -14,6 +15,7 @@ export default async function ProgressPage() {
   const sessions = await db.session.findMany({
     where: { userId: user.id, status: { in: ['completed', 'partial'] } },
     orderBy: { createdAt: 'asc' },
+    include: { customQuestion: { select: { id: true, prompt: true } } },
   });
   const stats = practiceStats(sessions);
   return (
@@ -43,7 +45,10 @@ export default async function ProgressPage() {
             return [
               {
                 id: s.id,
-                exerciseId: s.exerciseId,
+                // trends compare attempts at the same question (all Read & explain topics together)
+                exerciseId: s.customQuestion ? 'custom:' + s.customQuestion.id : s.exerciseId,
+                title: s.customQuestion ? sessionLabel(s).title : s.exerciseId === 'read-and-explain' ? 'Read & explain (all topics)' : sessionLabel(s).title,
+                href: s.customQuestion ? '/practice/q/' + s.customQuestion.id : s.exerciseId === 'read-and-explain' ? '/explain' : '/practice/' + s.exerciseId,
                 date: s.createdAt.toISOString(),
                 pace: r.delivery.wpm,
                 fillers: r.delivery.fillersPerMin,

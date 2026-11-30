@@ -2,11 +2,12 @@ import Link from 'next/link';
 import { ArrowRight, Check, ChevronRight, Clock3, LockKeyhole, Mic, Shuffle, Sparkles, Target } from 'lucide-react';
 import { requirePageUser } from '@/lib/auth';
 import { db } from '@/lib/db';
-import { exercises, getExercise } from '@/lib/exercises';
+import { listedExercises, getExercise } from '@/lib/exercises';
 import { canAnswer, getPlan } from '@/lib/entitlement';
 import { practiceStats } from '@/lib/progress';
 import { isReportV2 } from '@/lib/report';
 import { formatDuration } from '@/components/ui';
+import { sessionLabel } from '@/lib/custom-questions';
 export const metadata = { title: 'Home' };
 
 const STATUS: Record<string, string> = { completed: 'Feedback ready', partial: 'Partial feedback', failed: 'Didn’t finish', queued: 'Analyzing…', processing: 'Analyzing…', uploading: 'Uploading…' };
@@ -14,7 +15,7 @@ const STATUS: Record<string, string> = { completed: 'Feedback ready', partial: '
 export default async function Dashboard() {
   const user = await requirePageUser();
   const [sessions, usage] = await Promise.all([
-    db.session.findMany({ where: { userId: user.id }, orderBy: { createdAt: 'desc' }, take: 40 }),
+    db.session.findMany({ where: { userId: user.id }, orderBy: { createdAt: 'desc' }, take: 40, include: { customQuestion: { select: { id: true, prompt: true } } } }),
     getPlan(user),
   ]);
   const first = user.name.split(' ')[0];
@@ -64,10 +65,17 @@ export default async function Dashboard() {
   const latest = done.find((s) => isReportV2(s.report));
   const report = latest && isReportV2(latest.report) ? latest.report : null;
   const latestExercise = latest ? getExercise(latest.exerciseId) : null;
-  const again = report?.briefing ? `/explain?topic=${report.briefing.id}&audience=${report.briefing.audience}` : latestExercise ? '/practice/' + latestExercise.id : '/practice';
+  const again = report?.briefing
+    ? `/explain?topic=${report.briefing.id}&audience=${report.briefing.audience}`
+    : latest?.customQuestion
+      ? '/practice/q/' + latest.customQuestion.id
+      : latestExercise
+        ? '/practice/' + latestExercise.id
+        : '/practice';
+  const latestTitle = latest ? sessionLabel(latest).title : 'it';
   const practiced = new Set(done.map((s) => s.exerciseId));
-  const suggestions = exercises
-    .filter((e) => !practiced.has(e.id) && e.id !== 'read-and-explain')
+  const suggestions = listedExercises
+    .filter((e) => !practiced.has(e.id))
     .sort((a, b) => Number(b.category === user.focus) - Number(a.category === user.focus) || Number(b.free) - Number(a.free))
     .slice(0, 3);
   const weekDone = Math.min(stats.weekly, user.weeklyGoal);
@@ -114,7 +122,7 @@ export default async function Dashboard() {
             ) : (
               <>
                 <Link className="button primary" href={again}>
-                  Try {report.briefing ? 'this topic' : '“' + (latestExercise?.title ?? 'it') + '”'} again{freeRetry ? ' (free)' : ''} <ArrowRight size={16} />
+                  Try {report.briefing ? 'this topic' : '“' + latestTitle + '”'} again{freeRetry ? ' (free)' : ''} <ArrowRight size={16} />
                 </Link>
                 <Link className="text-link" href={'/sessions/' + latest.id}>
                   Open last feedback
@@ -132,8 +140,7 @@ export default async function Dashboard() {
           </div>
           <ul className="recent-list">
             {sessions.slice(0, 4).map((s) => {
-              const r = isReportV2(s.report) ? s.report : null;
-              const title = r?.briefing?.title ?? getExercise(s.exerciseId)?.title ?? 'Practice';
+              const { title } = sessionLabel(s);
               return (
                 <li key={s.id}>
                   <Link href={'/sessions/' + s.id}>

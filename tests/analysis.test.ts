@@ -225,6 +225,15 @@ describe('attempt comparison and access', () => {
     const now = report({}, {}, [{ check: 'result_stated', label: 'States the result', status: 'pass', evidence: '', note: '' }]);
     expect(comparison(now, prev)?.resolved).toBe(true);
   });
+  it('lists the content checks that flipped since the last attempt, fixes first', () => {
+    const chk = (check: string, status: 'pass' | 'fail' | 'not_applicable') => ({ check, label: check, status, evidence: '', note: '' });
+    const prev = report({}, {}, [chk('result_stated', 'fail'), chk('concise_setup', 'pass'), chk('clear_language', 'not_applicable')]);
+    const now = report({}, {}, [chk('result_stated', 'pass'), chk('concise_setup', 'fail'), chk('clear_language', 'pass')]);
+    expect(comparison(now, prev)?.changes).toEqual([
+      { label: 'result_stated', now: 'pass' },
+      { label: 'concise_setup', now: 'fail' },
+    ]);
+  });
   it('shows the full report on every plan', () => {
     const r = report({});
     expect(reportForPlan(r, false)).toBe(r);

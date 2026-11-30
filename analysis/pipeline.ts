@@ -14,6 +14,9 @@ import { chooseFocus, coachFix, computeBaseline, explainFix, findMoments, measur
 import { coachResponse } from './coach';
 import { coachExplanation } from './explain-coach';
 import { getBriefing, type BriefingAudience } from '@/lib/briefings';
+import { alert } from '@/lib/alert';
+import { customExercise } from '@/lib/custom-questions';
+import { BudgetError } from '@/lib/llm-budget';
 
 const LIMITATIONS = [
   'Filler words come from a verbatim transcript. Speech recognition can still miss or mishear a few; check the transcript before acting on a count.',
@@ -33,10 +36,12 @@ async function userBaseline(userId: string, excludeId: string): Promise<Delivery
 }
 
 export async function processSession(id: string) {
-  const session = await db.session.findUniqueOrThrow({ where: { id } });
+  const session = await db.session.findUniqueOrThrow({ where: { id }, include: { customQuestion: true } });
   if (!session.storageKey) throw new RecordingError('The recording is no longer available. Please try again.');
-  const exercise = getExercise(session.exerciseId);
-  if (!exercise) throw new RecordingError('This exercise is no longer available.');
+  const base = getExercise(session.exerciseId);
+  if (!base) throw new RecordingError('This exercise is no longer available.');
+  // the user's own question: coach against the real prompt
+  const exercise = session.customQuestion ? customExercise(session.customQuestion) : base;
   const dir = await mkdtemp(path.join(tmpdir(), 'talklith-'));
   const stage = async (value: string) => {
     await db.session.update({ where: { id }, data: { stage: value, leaseAt: new Date() } });
@@ -76,9 +81,10 @@ export async function processSession(id: string) {
     try {
       if (briefing) explain = await coachExplanation(transcript, briefing, ref?.audience ?? 'friend');
       else content = await coachResponse(transcript, exercise);
-    } catch {
+    } catch (e) {
       contentError =
         'Your voice measurements and transcript are ready. The content feedback could not be completed, so this attempt was returned to your allowance.';
+      if (!(e instanceof BudgetError)) await alert('llm_error', `Content feedback failed: ${e instanceof Error ? e.name + ': ' + e.message.slice(0, 200) : 'unknown'}.`);
     }
     const parsedGaze = hasVideo && session.visual ? gazeSchema.safeParse(session.visual) : null;
     const gaze = parsedGaze?.success ? parsedGaze.data : null;

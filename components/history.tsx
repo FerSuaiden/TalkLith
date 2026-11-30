@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { ChevronRight } from 'lucide-react';
-import { getExercise } from '@/lib/exercises';
 import { EmptyState, formatDuration } from './ui';
 
 const STATUS: Record<string, string> = {
@@ -15,7 +14,7 @@ const STATUS: Record<string, string> = {
 export function History({
   sessions,
 }: {
-  sessions: { id: string; exerciseId: string; status: string; duration: number | null; createdAt: string }[];
+  sessions: { id: string; title: string; category: string; status: string; duration: number | null; createdAt: string }[];
 }) {
   if (!sessions.length)
     return (
@@ -38,12 +37,11 @@ export function History({
         <span />
       </div>
       {sessions.map((s) => {
-        const e = getExercise(s.exerciseId);
         return (
           <Link className="history-table-row" href={'/sessions/' + s.id} key={s.id}>
             <div>
-              <strong>{e?.title ?? 'Practice'}</strong>
-              <span>{e?.category}</span>
+              <strong>{s.title}</strong>
+              <span>{s.category}</span>
             </div>
             <span>{new Date(s.createdAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}</span>
             <span>{s.duration ? formatDuration(s.duration) : '—'}</span>

@@ -13,6 +13,7 @@ import { track } from '@/lib/events';
 import { storeRecording, deleteRecording } from '@/lib/storage';
 import { rateLimit } from '@/lib/rate-limit';
 import { db } from '@/lib/db';
+import { CUSTOM_EXERCISE_ID } from '@/lib/exercises';
 export const runtime = 'nodejs';
 const formats: Record<string, string> = {
   'video/webm': 'webm',
@@ -61,9 +62,17 @@ export async function POST(request: Request) {
       if (!b || !AUDIENCES.some((x) => x.id === audience)) throw new ApiError(400, 'Choose a topic to explain.');
       briefing = { id: b.id, audience };
     }
+    // one of the user's own questions (Pro): the coach judges the answer against that prompt
+    let customQuestionId: string | undefined;
+    if (form.get('customQuestionId')) {
+      const q = await db.customQuestion.findFirst({ where: { id: String(form.get('customQuestionId')), userId: user.id }, select: { id: true } });
+      if (!q) throw new ApiError(400, 'That question is no longer available.');
+      customQuestionId = q.id;
+    }
     key = randomUUID() + '.' + formats[mime];
     const session = await reserveSession(user.id, {
-      exerciseId: String(form.get('exerciseId')),
+      exerciseId: customQuestionId ? CUSTOM_EXERCISE_ID : String(form.get('exerciseId')),
+      customQuestionId,
       mimeType: mime,
       audioOnly: form.get('audioOnly') === 'true',
       visual,
@@ -80,7 +89,7 @@ export async function POST(request: Request) {
     });
     // attempt number on this question (1 = first answer, 2 = the retry the free plan is built around)
     const q = questionKey(session);
-    const attempts = (await db.session.findMany({ where: { userId: user.id, exerciseId: session.exerciseId, reserved: true }, select: { exerciseId: true, briefing: true } })).filter((s) => questionKey(s) === q).length;
+    const attempts = (await db.session.findMany({ where: { userId: user.id, exerciseId: session.exerciseId, reserved: true }, select: { exerciseId: true, briefing: true, customQuestionId: true } })).filter((s) => questionKey(s) === q).length;
     await track('analysis_submitted', user.id, { question: q, attempt: attempts, plan: session.usageBucketId && (await db.usageBucket.findUnique({ where: { id: session.usageBucketId } }))?.period === 'free' ? 'free' : 'pro' });
     return NextResponse.json({ id }, { status: 202 });
   } catch (error) {

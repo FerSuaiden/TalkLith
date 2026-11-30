@@ -22,7 +22,8 @@
     "test:python": "python3 -m unittest discover -s analysis/python -p 'test_*.py'",
     "stripe:setup": "tsx scripts/stripe-setup.ts",
     "feedback:report": "tsx scripts/feedback-report.ts",
-    "funnel:report": "tsx scripts/funnel-report.ts"
+    "funnel:report": "tsx scripts/funnel-report.ts",
+    "admin:grant-pro": "tsx scripts/grant-pro.ts"
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.922.0",

@@ -33,6 +33,24 @@ model User {
   passwordResets     PasswordReset[]
   emailVerifications EmailVerification[]
   events             Event[]
+  customQuestions    CustomQuestion[]
+}
+
+/// A question the user practices that isn't in the built-in list: typed in, suggested from a job posting, or the
+/// follow-up an interviewer might ask after one of their answers (Pro)
+model CustomQuestion {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  prompt    String
+  /// "own" | "job_posting" | "follow_up"
+  source    String
+  /// job posting: the role; follow-up: the original question
+  context   String?
+  createdAt DateTime  @default(now())
+  sessions  Session[]
+
+  @@index([userId, createdAt])
 }
 
 model EmailVerification {
@@ -92,31 +110,34 @@ model PasswordReset {
 }
 
 model Session {
-  id              String         @id @default(cuid())
-  userId          String
-  user            User           @relation(fields: [userId], references: [id], onDelete: Cascade)
-  exerciseId      String
-  status          String         @default("uploading")
-  stage           String         @default("Waiting for upload")
-  storageKey      String?
-  mimeType        String
-  audioOnly       Boolean        @default(false)
-  duration        Float?
-  visual          Json?
+  id               String          @id @default(cuid())
+  userId           String
+  user             User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exerciseId       String
+  status           String          @default("uploading")
+  stage            String          @default("Waiting for upload")
+  storageKey       String?
+  mimeType         String
+  audioOnly        Boolean         @default(false)
+  duration         Float?
+  visual           Json?
   /// Read & explain: { id, audience } of the reading the speaker explained
-  briefing        Json?
-  report          Json?
-  error           String?
-  analysisVersion String         @default("1.0")
-  usageBucketId   String
-  usageBucket     UsageBucket    @relation(fields: [usageBucketId], references: [id])
-  reserved        Boolean        @default(true)
-  consentAt       DateTime       @default(now())
-  expiresAt       DateTime
-  createdAt       DateTime       @default(now())
-  completedAt     DateTime?
-  leaseAt         DateTime?
-  votes           FeedbackVote[]
+  briefing         Json?
+  /// The user's own question (exerciseId "your-question"); kept null if the question is deleted later
+  customQuestionId String?
+  customQuestion   CustomQuestion? @relation(fields: [customQuestionId], references: [id], onDelete: SetNull)
+  report           Json?
+  error            String?
+  analysisVersion  String          @default("1.0")
+  usageBucketId    String
+  usageBucket      UsageBucket     @relation(fields: [usageBucketId], references: [id])
+  reserved         Boolean         @default(true)
+  consentAt        DateTime        @default(now())
+  expiresAt        DateTime
+  createdAt        DateTime        @default(now())
+  completedAt      DateTime?
+  leaseAt          DateTime?
+  votes            FeedbackVote[]
 
   @@index([userId, createdAt])
   @@index([status, createdAt])

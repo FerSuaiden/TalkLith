@@ -21,7 +21,7 @@ Baixe em https://www.docker.com/products/docker-desktop/ e abra o programa uma v
    GEMINI_API_KEY=sua-chave-do-gemini
    FREE_LIFETIME_ANALYSES=100
    ```
-   - A última linha libera 100 análises gratuitas para vocês testarem; o padrão do produto é 2.
+   - A última linha libera 100 análises gratuitas, em qualquer pergunta, para vocês testarem. O padrão do produto é o plano grátis de verdade: **uma pergunta, respondida duas vezes**. Para testar exatamente o que um cliente novo vê, apague essa linha (ou use `FREE_LIFETIME_ANALYSES=2`).
    - As outras linhas podem ficar como estão. Não envie esse arquivo para ninguém, porque ele contém a sua chave.
 
 ## 3. Subir o app
@@ -40,11 +40,18 @@ docker compose --profile full up --build
 
 1. Abra **http://localhost:3000** no Chrome ou no Edge. Use `localhost`, não `127.0.0.1`.
 2. Crie uma conta em **Start free**. A tela inicial (Home) já mostra a primeira pergunta; clique em **Start my first practice**.
+   - Se você já tinha uma conta, aparece uma vez a tela para aceitar os termos atualizados (a política de privacidade mudou).
+   - Sem e-mail configurado (o normal no seu computador), não é preciso confirmar o e-mail. No servidor de produção, com o Resend, a confirmação passa a ser exigida antes da análise.
 3. Teste pelo menu lateral:
    - **Practice:** as perguntas de entrevista (1, 2, 3) e os outros exercícios. Escolha "Camera + audio" e deixe "Measure eye contact" ligado.
    - **Read & explain:** sorteie um tema, leia por 5 minutos e explique.
    - **Progress:** a lista de sessões (Sessions) e os gráficos (Trends).
-   - Em cada relatório há polegares (👍/👎) no foco, nos momentos, no checklist e na reescrita. Peça para quem testar clicar neles; depois, com o app ligado, rode num segundo terminal `docker compose exec app npm run feedback:report` para ver o que foi útil ou errado.
+   - **No relatório:** "Compared with last time" mostra o que passou a passar ("Now passing") quando você responde a mesma pergunta de novo, e o botão **Show me the follow-up** mostra a pergunta que um entrevistador provavelmente faria em seguida.
+   - **Recursos do Pro sem pagar:** para testar "Questions for your job" (colar uma vaga e receber as perguntas dela), rode num segundo terminal, com o app ligado:
+     `docker compose --profile full exec app npm run admin:grant-pro -- seu-email@exemplo.com 30`
+     Isso dá Pro por 30 dias sem cobrança. Serve também para dar acesso Pro a quem for testar. Para tirar: `... admin:grant-pro -- seu-email@exemplo.com --revoke`.
+   - Em cada relatório há polegares (👍/👎) no foco, nos momentos, no checklist, na reescrita e na pergunta de acompanhamento. Peça para quem testar clicar neles; depois, com o app ligado, rode num segundo terminal `docker compose --profile full exec app npm run feedback:report` para ver o que foi útil ou errado.
+   - `docker compose --profile full exec app npm run funnel:report` mostra o funil: cadastros, primeira resposta, segunda tentativa, quem bateu no limite do grátis e quem abriu o checkout.
 4. **A primeira análise demora mais**, uns 2 a 4 minutos, porque o worker baixa o modelo de transcrição (cerca de 1,6 GB). As seguintes levam de 30 s a 2 min, dependendo do seu computador.
 
 ## 5. Testar pagamentos (opcional, modo de teste do Stripe; nenhum dinheiro real)
@@ -60,7 +67,11 @@ docker compose --profile full up --build
 
 Coloque `EMAIL_LOG_LINKS=true` no `.env`. O link de redefinição aparece no terminal, numa linha `[email not configured]`.
 
-## 7. Outras pessoas
+## 7. Colocar no ar
+
+Quando quiser publicar, siga o `COMO_COLOCAR_NO_AR.md`.
+
+## 8. Outras pessoas
 
 - **No mesmo computador:** cada pessoa cria a própria conta em Sign up.
 - **Em outro computador:** o navegador só libera câmera e microfone em `localhost` ou HTTPS. Abrir pelo IP da sua rede não funciona para gravar. Para isso dá para usar um túnel gratuito (Cloudflare Tunnel); peça que eu explico.

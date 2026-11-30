@@ -12,11 +12,13 @@ import {
   YAxis,
 } from 'recharts';
 import { ChartNoAxesCombined } from 'lucide-react';
-import { exercises, getExercise } from '@/lib/exercises';
+import { listedExercises as exercises, getExercise } from '@/lib/exercises';
 import { EmptyState } from './ui';
 type Point = {
   id: string;
   exerciseId: string;
+  title: string;
+  href: string;
   date: string;
   pace: number;
   fillers: number;
@@ -27,7 +29,7 @@ type Point = {
 export function ProgressCharts({ points }: { points: Point[] }) {
   // only questions the user has actually practiced, most-practiced first (that one has a trend to show)
   const practiced = [...new Set(points.map((p) => p.exerciseId))]
-    .map((id) => ({ id, title: getExercise(id)?.title ?? id, count: points.filter((p) => p.exerciseId === id).length }))
+    .map((id) => ({ id, title: points.find((p) => p.exerciseId === id)?.title ?? getExercise(id)?.title ?? id, count: points.filter((p) => p.exerciseId === id).length }))
     .sort((a, b) => b.count - a.count);
   const [exerciseId, setExerciseId] = useState(practiced[0]?.id || exercises[0].id);
   const [metric, setMetric] = useState('pace');
@@ -53,7 +55,7 @@ export function ProgressCharts({ points }: { points: Point[] }) {
       </div>
       <section className="panel trend-panel">
         <div className="panel-heading">
-          <h2>{getExercise(exerciseId)?.title}</h2>
+          <h2>{practiced.find((p) => p.id === exerciseId)?.title ?? getExercise(exerciseId)?.title}</h2>
           <span className="quiet-note">
             {filtered.length} {filtered.length === 1 ? 'attempt' : 'attempts'}
           </span>
@@ -141,7 +143,7 @@ export function ProgressCharts({ points }: { points: Point[] }) {
           <EmptyState
             title="Answer this question once more to see a trend."
             description="Trends compare attempts at the same question, so you need at least two."
-            href={exerciseId === 'read-and-explain' ? '/explain' : '/practice/' + exerciseId}
+            href={points.find((p) => p.exerciseId === exerciseId)?.href ?? '/practice/' + exerciseId}
             label="Practice it again"
             icon={ChartNoAxesCombined}
           />

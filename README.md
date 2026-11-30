@@ -64,13 +64,29 @@ How it behaves:
 - **Failed renewal** (`invoice.payment_failed`, status `past_due`) pauses Pro and Settings asks the user to update the card; `invoice.paid` restores it.
 - Webhooks are signature-verified, serialized with a database lock and de-duplicated by event id. Account deletion cancels the subscription.
 - **US sales tax:** set `STRIPE_AUTOMATIC_TAX=true` after enabling Stripe Tax and registering where required; Checkout then collects the billing address and adds tax. Promotion codes: `STRIPE_PROMOTION_CODES=true`.
-- Free gives `FREE_LIFETIME_ANALYSES` (default 2); Pro gives `PRO_MONTHLY_ANALYSES` (default 30) per verified billing period. Failed or partial analyses return their credit once; deleting a session does not.
+- Free gives `FREE_LIFETIME_ANALYSES` (default 2) on `FREE_QUESTION_LIMIT` questions (default 1): **one question, answered twice**, so the free experience is the practice loop itself (answer, feedback, answer again, see what changed). A Read & explain topic counts as one question. Raising `FREE_LIFETIME_ANALYSES` above 2 for local testing also lifts the question limit unless `FREE_QUESTION_LIMIT` is set. Pro gives `PRO_MONTHLY_ANALYSES` (default 30) per verified billing period. Failed or partial analyses return their credit once; deleting a session does not.
+- `npm run admin:grant-pro -- email [days | --revoke]` gives an account Pro without Stripe (testers, comped customers).
 
 ### Accounts, consent and email
 
 - Users accept the Terms and Privacy Notice **once, at sign-up** (checkbox with a short summary). The accepted version is stored (`lib/legal.ts`, `TERMS_VERSION`); bumping it shows a single re-acceptance screen to signed-in users and blocks uploads until they accept. There is no per-recording consent step; the browser's own camera/microphone permission prompt still applies.
 - **Forgot password** sends a single-use link (1 hour, only its SHA-256 is stored). Changing or resetting a password signs out every other session.
 - Email uses Resend when `RESEND_API_KEY` and a verified `EMAIL_FROM` are set. For local testing without email, `EMAIL_LOG_LINKS=true` prints reset links to the server log.
+- **Email confirmation:** with email configured, sign-up sends a single-use link (48 hours, only its SHA-256 is stored) and analyses are refused until it is opened; users can record meanwhile and resend the link from a banner. A link already opened by a mail scanner still shows success. Without email configured (local testing) confirmation is not required; `REQUIRE_EMAIL_VERIFICATION=false` turns it off explicitly.
+
+### Your own questions and follow-ups (Pro)
+
+- **From a job posting:** the posting is sent to the language model, which suggests up to 6 likely questions (behavioral, role, motivation). Each must quote the posting line it comes from (checked verbatim), names not in the posting are rejected, and the posting itself is not stored.
+- **Typed questions** and **follow-ups**: after an answer, "Show me the follow-up" asks for the one question an interviewer would most likely ask next, grounded in an exact quote from the answer. Pro users can practice it like any question (`/practice/q/:id`); the coach judges the answer against that prompt.
+- Comparing attempts now also lists the content checks that flipped ("Now passing", "Slipped") and links to the previous attempt; Read & explain compares attempts at the same topic.
+
+### Operations
+
+- **Funnel:** first-party events (`lib/events.ts`): anonymous landing and sign-up page views (no cookies, no IP stored, bots skipped) with a first-touch source (`?utm_source=` or the referrer), then sign-up, email confirmed, analysis submitted (attempt number), limit reached, plan opened, checkout, subscribed. `npm run funnel:report -- --days 30`.
+- **Health:** `GET /api/health` is 200 when the database answers, the worker checked in within 3 minutes and nothing has been queued for over 10 minutes; 503 otherwise. Point an uptime monitor at it.
+- **Alerts:** `ALERT_WEBHOOK_URL` (Slack or Discord incoming webhook) receives analysis failures on our side, language-model errors, budget at 80%/100%, billing webhook and API errors, and backup failures, at most one per kind every 15 minutes. No user content is included.
+- **Spend cap:** `LLM_DAILY_BUDGET_USD` (default 10) from recorded token usage and per-model prices (`LLM_PRICE_INPUT_PER_M`, `LLM_PRICE_OUTPUT_PER_M`; defaults are Gemini 3.5 Flash-Lite, $0.30/$2.50 per 1M tokens). When reached, content feedback pauses until 00:00 UTC and the analysis is returned to the allowance. Also set a Project spend cap in Google AI Studio.
+- **Production:** `docker-compose.prod.yml` runs Caddy (automatic HTTPS, 25 MB request limit), app, worker, PostgreSQL and a daily `pg_dump` backup kept 14 days (`deploy/`). Step-by-step guide in Portuguese: `COMO_COLOCAR_NO_AR.md`.
 
 ## Capabilities and verification status
 
@@ -85,7 +101,7 @@ How it behaves:
 | Content coaching                   | Gemini or OpenAI structured output; interview/general checklists with verbatim evidence, one prioritized fix, drill, claim-checked rewrite     | Planted-flaw answers: correct priority 31 of 36 runs; claim check flagged all invented rewrites; providers mocked in automated tests          |
 | Eye contact                        | Browser MediaPipe Face Landmarker, calibration during the countdown, away/down intervals; summary only leaves the device                         | Real 720p webcam: away AUC 0.99, looking down AUC 0.98; camera vs. screen centre not separable (not claimed)                                  |
 | History, goals and deletion        | Persistent history, goal/focus preferences, per-session and password-confirmed account deletion                                                   | Browser preference persistence and database ownership/deletion tests                                                                                       |
-| Progress                           | Sessions list, actual activity, same-exercise/version comparisons and Recharts trends; Pro gated                                             | Deterministic trend/streak/version tests; no seeded user improvement                                                                                       |
+| Progress                           | Sessions list, actual activity, same-question/version comparisons with flipped checks, Recharts trends; Pro gated                            | Deterministic trend/streak/version tests; no seeded user improvement                                                                                       |
 | Billing                            | Verified webhooks, event deduplication, canonical status, price verification, server entitlements, portal, reservation concurrency                | Local entitlement, raw signature verification and duplicate event tests; **live Stripe Checkout/subscription lifecycle needs configured test credentials** |
 | Storage                            | Private disk by default; optional private S3-compatible driver and 60-second playback URLs                                                        | Disk, owner checks, and raw media expiry in an independent worker process tested; S3 must be tested against your selected bucket                           |
 
@@ -140,10 +156,10 @@ This server application uses subprocesses and cannot run as a static export or a
 
 ## Remaining production work
 
-- Add email verification, account recovery and an operational support channel before public customer acquisition. Registration is rate-limited, but account-based free credits do not prevent all multi-account abuse.
-- Validate Stripe's full test-mode lifecycle, selected S3 provider, reverse-proxy limits, backups and restore, and failure recovery in the target host.
+- Add an operational support channel before public customer acquisition. Email confirmation and registration rate limits reduce, but do not prevent, multi-account abuse of the free analyses.
+- Validate on the target host: `docker-compose.prod.yml`, HTTPS issuance, the backup script and a restore, Stripe's full test-mode lifecycle and the selected S3 provider. Caddy's proxying, health check and 413 on oversized uploads were tested locally against the app.
 - Run representative speech, accent, accessibility, noise, lighting, and mobile-device evaluations; calibrate human/LLM rubric agreement before making performance claims.
 - Replace the MVP legal notices with operating-business identity, contact information, refund policy, vendor/backup retention terms and jurisdiction-specific review.
-- Add operational alerting and provider spend caps, tune the monthly allowance from measured inference costs, and review model/version changes.
+- Tune the monthly allowance and the daily budget from measured inference costs (`funnel:report` shows the estimate), and review model/version changes.
 
 See [RESEARCH.md](RESEARCH.md) for the source and license comparison and [ARCHITECTURE.md](ARCHITECTURE.md) for boundaries, data model and pipeline behavior. No claim of legal compliance, psychological inference, or guaranteed communication improvement is made.

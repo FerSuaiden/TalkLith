@@ -30,6 +30,8 @@ export type AttemptComparison = {
   resolved: boolean | null;
   metrics: AttemptMetric[];
   checksPassed: { previous: number; current: number; total: number } | null;
+  /** Content checks (or key ideas) that flipped since the previous attempt: what got fixed and what slipped. */
+  changes: { label: string; now: 'pass' | 'fail' }[];
 };
 
 const offCamera = (r: ReportV2) => (r.gaze && !r.gaze.reason ? r.gaze.awayShare + r.gaze.downShare : null);
@@ -94,9 +96,21 @@ export function comparison(current: ReportV2, previous: unknown): AttemptCompari
     metrics.push({ label: 'Key ideas covered', previous: covered(previous), current: covered(current), unit: 'of ' + current.explain.keyPoints.length, better: 'higher' });
   const passed = (r: ReportV2) => r.content?.checks.filter((k) => k.status === 'pass').length ?? 0;
   const applicable = (r: ReportV2) => r.content?.checks.filter((k) => k.status !== 'not_applicable').length ?? 0;
+  const changes: AttemptComparison['changes'] = [];
+  const flip = (label: string, was: string | undefined, now: string | undefined) => {
+    if (was && now && was !== now && (now === 'pass' || now === 'fail') && (was === 'pass' || was === 'fail')) changes.push({ label, now });
+  };
+  for (const k of current.content?.checks ?? []) flip(k.label, previous.content?.checks.find((p) => p.check === k.check)?.status, k.status);
+  for (const k of current.explain?.checks ?? []) flip(k.label, previous.explain?.checks.find((p) => p.check === k.check)?.status, k.status);
+  if (current.explain && previous.explain) {
+    const st = (s: string) => (s === 'captured' ? 'pass' : s === 'missed' ? 'fail' : undefined);
+    flip('Main idea', st(previous.explain.mainIdea.status), st(current.explain.mainIdea.status));
+  }
+  changes.sort((a, b) => (a.now === b.now ? 0 : a.now === 'pass' ? -1 : 1));
   return {
     previousFocus: { key: f.key, title: f.title, source: f.source },
     resolved,
+    changes,
     metrics,
     checksPassed:
       current.content && previous.content ? { previous: passed(previous), current: passed(current), total: Math.max(applicable(current), 1) } : null,

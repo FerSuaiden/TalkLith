@@ -7,12 +7,19 @@ export default function Privacy() {
       <Brand />
       <span className="eyebrow">YOUR DATA, WITH INTENTION</span>
       <h1>Privacy notice</h1>
-      <p>Product implementation notice · November 8, 2026</p>
+      <p>Product implementation notice · November 30, 2026</p>
       <h2>What Talklith stores</h2>
       <p>
         Account email, name, a one-way password hash, training preferences, usage counters, exercise
         history, transcripts, analysis reports, and subscription identifiers. We do not store card
-        details; Stripe processes payment information. If email is configured, our email provider (Resend) delivers account emails such as password resets.
+        details; Stripe processes payment information. If email is configured, our email provider (Resend) delivers account emails
+        such as email confirmation and password resets.
+      </p>
+      <p>
+        We also store the questions you add, the thumbs up or down you give to parts of a report, and product usage events tied to
+        your account (for example: signed up, confirmed email, submitted an answer, opened the plan, started checkout). We use them
+        to see which parts of Talklith help and where people get stuck. Visits to our public pages are counted without cookies and
+        without storing your IP address. We don’t use third-party analytics or advertising trackers.
       </p>
       <h2>Recording and AI processing</h2>
       <p>
@@ -37,6 +44,10 @@ export default function Privacy() {
         </a>{' '}
         before submitting sensitive information.
       </p>
+      <p>
+        If you paste a job posting to get suggested questions, its text is sent to the AI provider to write the questions and is not
+        stored by Talklith; the questions and the role title are.
+      </p>
       <h2>Optional eye-contact estimate</h2>
       <p>
         When you choose to measure eye contact, MediaPipe Face Landmarker runs locally in your
@@ -53,8 +64,9 @@ export default function Privacy() {
         running worker deletes stored media. Transcripts and feedback persist until you delete a
         session or your account. Deleting a completed session removes its recording and report;
         consumed usage counters remain until account deletion. Account deletion cancels active
-        subscriptions and removes your account, recordings, reports, and preferences. Payment
-        processors may retain transaction records under their own policies.
+        subscriptions and removes your account, recordings, reports, questions, usage events and preferences. Database backups,
+        when the operator runs them, keep copies for up to 14 days before they are overwritten. Payment processors may retain
+        transaction records under their own policies.
       </p>
       <h2>Access and hosting</h2>
       <p>

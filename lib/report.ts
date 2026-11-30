@@ -125,6 +125,8 @@ export type ReportV2 = {
   focus: Focus;
   nextExerciseId: string;
   limitations: string[];
+  /** The follow-up an interviewer would likely ask next, generated on request (questionId: saved for Pro practice). */
+  followUp?: { question: string; basis: string; why: string; questionId: string | null; createdAt: string } | null;
 };
 
 export type AnyReport = ReportV2 | { version: string; transcript?: string };

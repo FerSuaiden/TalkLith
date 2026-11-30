@@ -13,6 +13,7 @@ import {
   Focus,
   Gauge,
   LoaderCircle,
+  MessageCircleQuestion,
   Minus,
   Play,
   ShieldCheck,
@@ -68,10 +69,16 @@ export function SessionFeedback({
   pro,
   remaining,
   votes = {},
+  previousId = null,
+  practiceHref,
 }: {
   initial: SessionData;
   exercise: Exercise;
   previous: unknown;
+  /** The previous attempt at the same question, for "open your last attempt". */
+  previousId?: string | null;
+  /** Where "answer it again" goes (own questions live at /practice/q/:id). */
+  practiceHref?: string;
   pro: boolean;
   /** Analyses left on the plan; drives the upgrade nudge for free users. */
   remaining: number;
@@ -144,7 +151,7 @@ export function SessionFeedback({
   const mediaAvailable = new Date(session.expiresAt) > new Date();
   const again = report?.briefing
     ? { href: `/explain?topic=${report.briefing.id}&audience=${report.briefing.audience}`, label: 'Explain it again' }
-    : { href: '/practice/' + exercise.id, label: 'Answer it again' };
+    : { href: practiceHref ?? '/practice/' + exercise.id, label: 'Answer it again' };
   return (
     <VoteProvider sessionId={session.id} votes={votes}>
       <Link className="rec-back" href="/history">
@@ -256,6 +263,22 @@ export function SessionFeedback({
                   </div>
                 )}
               </div>
+              {(delta.changes.length > 0 || previousId) && (
+                <div className="attempt-changes">
+                  {delta.changes.map((c) => (
+                    <span key={c.label} className={'change-chip ' + c.now}>
+                      {c.now === 'pass' ? <Check size={13} /> : <X size={13} />}
+                      {c.now === 'pass' ? 'Now passing: ' : 'Slipped: '}
+                      {c.label}
+                    </span>
+                  ))}
+                  {previousId && (
+                    <Link className="text-link" href={'/sessions/' + previousId}>
+                      Open your last attempt <ArrowUpRight size={14} />
+                    </Link>
+                  )}
+                </div>
+              )}
             </section>
           )}
           <div className="report-tabs" role="tablist">
@@ -367,6 +390,9 @@ export function SessionFeedback({
                   </Link>
                 </div>
               </div>
+              {report.content && !report.briefing && session.status === 'completed' && (
+                <FollowUpCard sessionId={session.id} initial={report.followUp ?? null} pro={pro} />
+              )}
               {!pro && remaining <= 1 && (
                 <div className="upgrade-banner report-upgrade">
                   <div>
@@ -495,6 +521,72 @@ export function SessionFeedback({
         </div>
       )}
     </VoteProvider>
+  );
+}
+
+/** "What an interviewer might ask next": one follow-up grounded in a quote from the answer (Yoodli-style realism, offline). */
+function FollowUpCard({ sessionId, initial, pro }: { sessionId: string; initial: NonNullable<ReportV2['followUp']> | null; pro: boolean }) {
+  const [followUp, setFollowUp] = useState(initial);
+  const [busy, setBusy] = useState(false);
+  const [err, setErr] = useState('');
+  async function load() {
+    setBusy(true);
+    setErr('');
+    try {
+      const r = await fetch(`/api/sessions/${sessionId}/follow-up`, { method: 'POST' });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data.error);
+      setFollowUp(data.followUp);
+    } catch (e) {
+      setErr(e instanceof Error && e.message ? e.message : 'Please try again.');
+    } finally {
+      setBusy(false);
+    }
+  }
+  return (
+    <section className="follow-up">
+      <div className="follow-up-head">
+        <MessageCircleQuestion size={20} />
+        <div>
+          <h2>What an interviewer might ask next</h2>
+          <p>Real interviews don’t stop at your first answer. Practice the follow-up they’re most likely to ask.</p>
+        </div>
+      </div>
+      {followUp ? (
+        <div className="follow-up-body">
+          <p className="follow-up-q">“{followUp.question}”</p>
+          <p className="follow-up-basis">
+            Because you said: <q>{followUp.basis}</q>
+          </p>
+          {followUp.why && <p className="quiet-note">{followUp.why}</p>}
+          <div className="follow-up-actions">
+            {pro && followUp.questionId ? (
+              <Link className="button secondary" href={'/practice/q/' + followUp.questionId}>
+                Practice this follow-up <ArrowRight size={16} />
+              </Link>
+            ) : !pro ? (
+              <Link className="button secondary" href="/settings?upgrade=question#plan">
+                Practice follow-ups with Pro <ArrowRight size={16} />
+              </Link>
+            ) : null}
+            <Vote target="follow_up" context={{ title: followUp.question.slice(0, 200) }} label="Is this a realistic follow-up?" />
+          </div>
+        </div>
+      ) : (
+        <div className="follow-up-actions">
+          <button className="button secondary" onClick={load} disabled={busy}>
+            {busy ? (
+              <>
+                <LoaderCircle className="spin" size={16} /> Thinking like an interviewer…
+              </>
+            ) : (
+              'Show me the follow-up'
+            )}
+          </button>
+          {err && <span className="error-message inline">{err}</span>}
+        </div>
+      )}
+    </section>
   );
 }
 

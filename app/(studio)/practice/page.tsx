@@ -3,24 +3,47 @@ import { ArrowRight, Check, LockKeyhole, Shuffle } from 'lucide-react';
 import { requirePageUser } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { canAnswer, getPlan } from '@/lib/entitlement';
-import { exercises, type Exercise } from '@/lib/exercises';
+import { listedExercises, type Exercise } from '@/lib/exercises';
 import { PageHeading } from '@/components/ui';
+import { CustomQuestions } from '@/components/custom-questions';
+import { Fragment } from 'react';
 export const metadata = { title: 'Practice' };
 
 /** Three groups instead of seven filters: interviews first (the core use), then work speaking, then everyday. */
 const GROUPS: { title: string; note: string; categories: string[] }[] = [
-  { title: 'Job interviews', note: 'Start with these three, in order.', categories: ['Job Interviews'] },
-  { title: 'Speaking at work', note: 'Openings, updates, recommendations and pitches.', categories: ['Public Speaking', 'Presentations', 'Leadership Communication', 'Sales Pitches'] },
-  { title: 'Explaining and everyday', note: 'Make complex ideas simple and requests clear.', categories: ['Explaining Complex Topics', 'Everyday Communication'] },
+  {
+    title: 'Job interviews',
+    note: 'Start with these three, in order.',
+    categories: ['Job Interviews'],
+  },
+  {
+    title: 'Speaking at work',
+    note: 'Openings, updates, recommendations and pitches.',
+    categories: ['Public Speaking', 'Presentations', 'Leadership Communication', 'Sales Pitches'],
+  },
+  {
+    title: 'Explaining and everyday',
+    note: 'Make complex ideas simple and requests clear.',
+    categories: ['Explaining Complex Topics', 'Everyday Communication'],
+  },
 ];
 
 export default async function Practice() {
   const user = await requirePageUser();
   const plan = await getPlan(user);
   const pro = plan.pro;
-  const practiced = new Set(
-    (await db.session.findMany({ where: { userId: user.id, status: { in: ['completed', 'partial'] } }, select: { exerciseId: true } })).map((s) => s.exerciseId),
-  );
+  const done = await db.session.findMany({
+    where: { userId: user.id, status: { in: ['completed', 'partial'] } },
+    select: { exerciseId: true, customQuestionId: true },
+  });
+  const practiced = new Set(done.map((s) => s.exerciseId));
+  const practicedCustom = new Set(done.map((s) => s.customQuestionId).filter(Boolean));
+  const custom = pro
+    ? await db.customQuestion.findMany({
+        where: { userId: user.id },
+        orderBy: { createdAt: 'desc' },
+      })
+    : [];
   const freeQuestion = !pro && plan.questions.length > 0;
   const card = (e: Exercise, step?: number) => {
     const proOnly = !e.free && !pro;
@@ -28,12 +51,21 @@ export default async function Practice() {
     const locked = proOnly || !canAnswer(plan, e.id);
     const isFreeQuestion = freeQuestion && plan.questions.includes(e.id);
     return (
-      <Link key={e.id} href={proOnly ? '/settings?upgrade=exercise#plan' : '/practice/' + e.id} className={'q-card' + (locked ? ' locked' : '') + (isFreeQuestion ? ' current' : '')}>
+      <Link
+        key={e.id}
+        href={proOnly ? '/settings?upgrade=exercise#plan' : '/practice/' + e.id}
+        className={'q-card' + (locked ? ' locked' : '') + (isFreeQuestion ? ' current' : '')}
+      >
         <span className="q-top">
-          {step ? <span className="q-step">{step}</span> : <span className="q-cat">{e.category}</span>}
+          {step ? (
+            <span className="q-step">{step}</span>
+          ) : (
+            <span className="q-cat">{e.category}</span>
+          )}
           {isFreeQuestion && plan.left > 0 ? (
             <span className="q-done">
-              <Check size={13} /> {plan.left === 1 ? '1 free try left' : `${plan.left} free tries left`}
+              <Check size={13} />{' '}
+              {plan.left === 1 ? '1 free try left' : `${plan.left} free tries left`}
             </span>
           ) : practiced.has(e.id) ? (
             <span className="q-done">
@@ -65,27 +97,51 @@ export default async function Practice() {
         }
       />
       {GROUPS.map((g, gi) => (
-        <section className="q-group" key={g.title}>
-          <div className="q-group-head">
-            <h2>{g.title}</h2>
-            <p>{g.note}</p>
-          </div>
-          <div className="q-grid">
-            {exercises
-              .filter((e) => g.categories.includes(e.category) && e.id !== 'read-and-explain')
-              .map((e, i) => card(e, gi === 0 ? i + 1 : undefined))}
-          </div>
+        <Fragment key={g.title}>
+          <section className="q-group">
+            <div className="q-group-head">
+              <h2>{g.title}</h2>
+              <p>{g.note}</p>
+            </div>
+            <div className="q-grid">
+              {listedExercises
+                .filter((e) => g.categories.includes(e.category))
+                .map((e, i) => card(e, gi === 0 ? i + 1 : undefined))}
+            </div>
+            {gi === 0 && (
+              <Link
+                href="/explain"
+                className={
+                  'explain-promo' +
+                  (!pro && freeQuestion && !plan.questions.some((q) => q.startsWith('explain:'))
+                    ? ' locked'
+                    : '')
+                }
+              >
+                <Shuffle size={20} />
+                <span>
+                  <strong>Read &amp; explain</strong>
+                  <span>
+                    Spin a real topic, read it for five minutes, then explain it from memory.
+                  </span>
+                </span>
+                <ArrowRight size={17} />
+              </Link>
+            )}
+          </section>
           {gi === 0 && (
-            <Link href="/explain" className={'explain-promo' + (!pro && freeQuestion && !plan.questions.some((q) => q.startsWith('explain:')) ? ' locked' : '')}>
-              <Shuffle size={20} />
-              <span>
-                <strong>Read &amp; explain</strong>
-                <span>Spin a real topic, read it for five minutes, then explain it from memory.</span>
-              </span>
-              <ArrowRight size={17} />
-            </Link>
+            <CustomQuestions
+              pro={pro}
+              questions={custom.map((q) => ({
+                id: q.id,
+                prompt: q.prompt,
+                source: q.source,
+                context: q.context,
+                practiced: practicedCustom.has(q.id),
+              }))}
+            />
           )}
-        </section>
+        </Fragment>
       ))}
     </>
   );

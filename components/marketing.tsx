@@ -42,14 +42,14 @@ export function MarketingNav() {
     </header>
   );
 }
-const faqs = (free: number) => [
+const faqs = (free: string) => [
   [
     'What does Talklith actually analyze?',
     'It transcribes every word you say, fillers included, and measures pace, pauses and how much your voice varies compared with your own recordings. An interview checklist reviews what you said and quotes your exact words. Eye contact is optional and runs on your device. You get one focus for your next attempt and the exact moments to replay.',
   ],
   [
     'How does the free plan work?',
-    `You get ${free} analyses with the full report, the free exercises and Read & explain. No card is needed. Recording and playing back an answer on your device does not use an analysis.`,
+    `Free is ${free}, with the full report both times: pick any free interview question or a Read & explain topic, get your feedback, then answer again and see what changed. No card is needed. Recording and playing back an answer on your device does not use an analysis.`,
   ],
   [
     'Can I practice without a camera?',
@@ -68,7 +68,7 @@ const faqs = (free: number) => [
     'Yes. Cancel from Settings in a couple of clicks. Pro costs $19.99 USD per month and you keep it until the end of the month you paid for.',
   ],
 ];
-export function FAQ({ free = 2 }: { free?: number }) {
+export function FAQ({ free = 'one question, answered twice' }: { free?: string }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <div className="faq-list">

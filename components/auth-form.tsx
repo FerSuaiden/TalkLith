@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowUpRight, LoaderCircle } from 'lucide-react';
 import { CONSENT_POINTS } from '@/lib/legal';
+import { firstTouchSource } from './page-beacon';
 export function AuthForm({ register = false, next = '/dashboard' }: { register?: boolean; next?: string }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -21,7 +22,7 @@ export function AuthForm({ register = false, next = '/dashboard' }: { register?:
         const response = await fetch('/api/register', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password, name: form.get('name'), acceptTerms: form.get('acceptTerms') === 'on' }),
+          body: JSON.stringify({ email, password, name: form.get('name'), acceptTerms: form.get('acceptTerms') === 'on', source: firstTouchSource() }),
         });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error);

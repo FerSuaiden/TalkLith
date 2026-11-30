@@ -18,4 +18,6 @@ export const passwordSchema = z
 export const registerSchema = credentialsSchema.extend({
   name: z.string().trim().min(2).max(60),
   acceptTerms: z.literal(true, { message: 'Please accept the Terms and Privacy Notice to continue.' }),
+  /** first-touch traffic source from the landing page (normalized again on the server) */
+  source: z.string().max(200).optional(),
 });

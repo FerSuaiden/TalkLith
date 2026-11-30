@@ -16,9 +16,11 @@ import {
 } from 'lucide-react';
 import { MarketingNav, FAQ, PlanFeatures } from '@/components/marketing';
 import { ProductDemo } from '@/components/demo';
+import { PageBeacon } from '@/components/page-beacon';
 import { Brand } from '@/components/brand';
 import { exercises } from '@/lib/exercises';
-import { freeLimit, proLimit } from '@/lib/config';
+import { briefings } from '@/lib/briefings';
+import { freeOffer, proLimit } from '@/lib/config';
 export const dynamic = 'force-dynamic';
 
 const FEATURES = [
@@ -57,13 +59,14 @@ const FEATURES = [
 export default function Home() {
   const interview = exercises.filter((e) => e.category === 'Job Interviews');
   const others = exercises.filter((e) => e.category !== 'Job Interviews' && e.id !== 'read-and-explain');
-  const free = freeLimit();
+  const offer = freeOffer();
   const practice = exercises.filter((e) => e.id !== 'read-and-explain');
   const freeCount = practice.filter((e) => e.free).length;
   const freeInterview = interview.filter((e) => e.free).length;
   return (
     <>
       <MarketingNav />
+      <PageBeacon name="landing_view" />
       <main id="main">
         <section className="lp-hero container">
           <span className="lp-kicker">
@@ -86,7 +89,7 @@ export default function Home() {
             </a>
           </div>
           <p className="lp-note">
-            <Check size={15} /> {free} free analyses with the full report <span aria-hidden="true">·</span> No credit card
+            <Check size={15} /> Free: {offer.short}, with the full report <span aria-hidden="true">·</span> No credit card
           </p>
         </section>
 
@@ -191,15 +194,15 @@ export default function Home() {
               <div className="price">
                 $0<span>no card needed</span>
               </div>
-              <p>Try the full feedback on your own answers.</p>
+              <p>See the whole practice loop on your own answer.</p>
               <Link href="/signup" className="button secondary full">
                 Start free
               </Link>
               <PlanFeatures
                 items={[
-                  `${free} analyses with the full report`,
-                  `${freeCount} exercises, including ${freeInterview} interview questions`,
-                  'Read & explain',
+                  `${offer.line}`,
+                  `Pick from ${freeCount} exercises, including ${freeInterview} interview questions, or a Read & explain topic`,
+                  'See what changed on your second try',
                   'Camera or audio-only recording',
                 ]}
               />
@@ -216,7 +219,7 @@ export default function Home() {
               <PlanFeatures
                 items={[
                   `${proLimit()} analyses every month`,
-                  `All ${practice.length} exercises`,
+                  `Every question: all ${practice.length} exercises and ${briefings.length} Read & explain topics`,
                   'Progress trends across your attempts',
                   'Compare each retry with the last one',
                   'Cancel anytime in a couple of clicks',
@@ -229,7 +232,7 @@ export default function Home() {
 
         <section className="container lp-section lp-faq" id="faq">
           <h2 className="lp-h2">Questions</h2>
-          <FAQ free={free} />
+          <FAQ free={offer.short} />
         </section>
 
         <section className="container lp-final">

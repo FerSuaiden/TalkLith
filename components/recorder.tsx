@@ -24,6 +24,7 @@ import type { Exercise } from '@/lib/exercises';
 import { MAX_BYTES, MAX_SECONDS } from '@/lib/config';
 import { faceFeatures, summarizeGaze, type FaceSample } from '@/analysis/gaze';
 import { formatDuration, Steps } from './ui';
+import { ResendVerification } from './verify-banner';
 type Stage = 'learn' | 'prepare' | 'ready' | 'countdown' | 'recording' | 'review' | 'uploading';
 export function Recorder({
   exercise,
@@ -33,6 +34,7 @@ export function Recorder({
   extraForm,
   prepSeconds = 30,
   pro = false,
+  emailVerified = true,
 }: {
   exercise: Exercise;
   analysisAvailable: boolean;
@@ -45,6 +47,8 @@ export function Recorder({
   prepSeconds?: number;
   /** Pro users who run out see "renews next month" instead of an upgrade offer. */
   pro?: boolean;
+  /** False until the emailed confirmation link is opened (when confirmation is required). */
+  emailVerified?: boolean;
 }) {
   const router = useRouter();
   const [stage, setStage] = useState<Stage>('learn');
@@ -646,7 +650,7 @@ export function Recorder({
                         <p>
                           {pro
                             ? 'Feedback is available again when your billing month renews. You can still save this recording.'
-                            : 'Pro adds 30 analyses a month and every exercise. You can still save this recording.'}
+                            : 'Pro gives you every question and 30 analyses a month. You can still save this recording.'}
                         </p>
                         {!pro && (
                           <Link href="/settings#plan" className="button primary small">
@@ -657,6 +661,19 @@ export function Recorder({
                     </div>
                   ) : (
                     <>
+                      {!emailVerified && (
+                        <div className="notice warning">
+                          <ShieldCheck size={17} />
+                          <div>
+                            <strong>Confirm your email first.</strong>
+                            <p>
+                              Open the link we emailed you, then come back to this tab and press Get my feedback. Your recording stays
+                              here.
+                            </p>
+                            <ResendVerification />
+                          </div>
+                        </div>
+                      )}
                       <button
                         className="button primary"
                         disabled={!blob || blob.size > MAX_BYTES || seconds < 3}
@@ -665,7 +682,11 @@ export function Recorder({
                         Get my feedback <ArrowUpRightIcon />
                       </button>
                       <span className="quiet-note credit-note">
-                        Uses 1 analysis · {remaining} remaining
+                        {pro
+                          ? `Uses 1 analysis · ${remaining} left this month`
+                          : remaining === 1
+                            ? 'This uses your last free analysis'
+                            : `Uses 1 free analysis · ${remaining} left`}
                       </span>
                       <p className="quiet-note upload-note">
                         Stored privately and deleted within 24 hours. Only your transcript goes to our AI provider.{' '}

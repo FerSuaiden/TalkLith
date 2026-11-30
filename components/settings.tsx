@@ -22,6 +22,7 @@ export function Settings({
   billing,
   analysis,
   proAllowance,
+  freeOfferLine,
 }: {
   user: {
     name: string;
@@ -38,6 +39,8 @@ export function Settings({
   billing: boolean;
   analysis: boolean;
   proAllowance: number;
+  /** e.g. "Answer one question twice, with the full report" */
+  freeOfferLine: string;
 }) {
   const [goal, setGoal] = useState(user.weeklyGoal);
   const [focus, setFocus] = useState(user.focus);
@@ -326,7 +329,7 @@ export function Settings({
           <p>
             {usage.pro
               ? `${proAllowance} analyses each billing month, every exercise and your trends.`
-              : `${usage.limit} analyses with the full feedback. Upgrade to keep practicing.`}
+              : `${freeOfferLine}. Upgrade to practice every question.`}
           </p>
           <div className="usage-detail">
             <strong>
@@ -395,7 +398,7 @@ export function Settings({
               <PlanFeatures
                 items={[
                   `${proAllowance} analyses per billing month`,
-                  'Every question and exercise',
+                  'Every question, exercise and Read & explain topic',
                   'Progress trends across your attempts',
                   'Cancel anytime',
                 ]}

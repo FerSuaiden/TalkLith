@@ -25,6 +25,7 @@ export function apiError(error: unknown) {
       { status: 400 },
     );
   console.error('API operation failed:', error instanceof Error ? error.name : 'UnknownError');
+  void import('./alert').then(({ alert }) => alert('api_error', `A request failed with ${error instanceof Error ? error.name : 'UnknownError'}.`)).catch(() => {});
   return NextResponse.json(
     { error: 'We couldn’t complete this request. Please try again.' },
     { status: 500 },

@@ -2,12 +2,12 @@ import { Brand } from './brand';
 import { AuthForm } from './auth-form';
 import { ArrowLeft, Check } from 'lucide-react';
 import Link from 'next/link';
-import { freeLimit } from '@/lib/config';
+import { freeOffer } from '@/lib/config';
 export function AuthPage({ register = false, notice, next }: { register?: boolean; notice?: string; next?: string }) {
   return (
     <AuthShell
       title={register ? 'Create your free account' : 'Log in'}
-      subtitle={register ? `${freeLimit()} analyses with the full report. No card needed.` : 'Pick up where you left off.'}
+      subtitle={register ? `${freeOffer().line}. No card needed.` : 'Pick up where you left off.'}
       perks={register}
     >
       {notice && <div className="notice success">{notice}</div>}

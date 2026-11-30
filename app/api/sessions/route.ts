@@ -7,7 +7,9 @@ import { sameOrigin, apiError, ApiError } from '@/lib/http';
 import { gazeSchema } from '@/lib/report';
 import { hasAcceptedTerms } from '@/lib/legal';
 import { AUDIENCES, EXPLAIN_EXERCISE_ID, getBriefing } from '@/lib/briefings';
-import { reserveSession, failSession } from '@/lib/entitlement';
+import { reserveSession, failSession, LimitError, questionKey } from '@/lib/entitlement';
+import { isEmailVerified } from '@/lib/email-verification';
+import { track } from '@/lib/events';
 import { storeRecording, deleteRecording } from '@/lib/storage';
 import { rateLimit } from '@/lib/rate-limit';
 import { db } from '@/lib/db';
@@ -24,9 +26,11 @@ const formats: Record<string, string> = {
 export async function POST(request: Request) {
   let id: string | undefined;
   let key: string | undefined;
+  let userId: string | undefined;
   try {
     sameOrigin(request);
     const user = await requireUser();
+    userId = user.id;
     await rateLimit('upload:' + user.id, 12, 3600);
     if (!analysisReady())
       throw new ApiError(
@@ -40,6 +44,8 @@ export async function POST(request: Request) {
     // consent is given once, at sign-up (or on the re-acceptance screen after a policy update)
     if (!hasAcceptedTerms(user))
       throw new ApiError(403, 'Please review and accept the updated Terms and Privacy Notice to continue.');
+    if (!isEmailVerified(user))
+      throw new ApiError(403, `Confirm your email to get feedback: open the link we sent to ${user.email}. Your recording is still here.`);
     const file = form.get('recording');
     if (!(file instanceof File) || file.size === 0 || file.size > MAX_BYTES)
       throw new ApiError(400, 'Choose a recording smaller than 24 MB.');
@@ -72,8 +78,13 @@ export async function POST(request: Request) {
       where: { id },
       data: { status: 'queued', stage: 'Waiting for analysis' },
     });
+    // attempt number on this question (1 = first answer, 2 = the retry the free plan is built around)
+    const q = questionKey(session);
+    const attempts = (await db.session.findMany({ where: { userId: user.id, exerciseId: session.exerciseId, reserved: true }, select: { exerciseId: true, briefing: true } })).filter((s) => questionKey(s) === q).length;
+    await track('analysis_submitted', user.id, { question: q, attempt: attempts, plan: session.usageBucketId && (await db.usageBucket.findUnique({ where: { id: session.usageBucketId } }))?.period === 'free' ? 'free' : 'pro' });
     return NextResponse.json({ id }, { status: 202 });
   } catch (error) {
+    if (error instanceof LimitError && userId) await track('limit_reached', userId, { reason: error.reason });
     if (id)
       await failSession(id, 'The upload could not be saved. Your analysis credit was returned.');
     if (key) await deleteRecording(key).catch(() => {});

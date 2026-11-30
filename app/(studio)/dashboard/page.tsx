@@ -3,7 +3,7 @@ import { ArrowRight, Check, ChevronRight, Clock3, LockKeyhole, Mic, Shuffle, Spa
 import { requirePageUser } from '@/lib/auth';
 import { db } from '@/lib/db';
 import { exercises, getExercise } from '@/lib/exercises';
-import { getUsage } from '@/lib/entitlement';
+import { canAnswer, getPlan } from '@/lib/entitlement';
 import { practiceStats } from '@/lib/progress';
 import { isReportV2 } from '@/lib/report';
 import { formatDuration } from '@/components/ui';
@@ -15,19 +15,22 @@ export default async function Dashboard() {
   const user = await requirePageUser();
   const [sessions, usage] = await Promise.all([
     db.session.findMany({ where: { userId: user.id }, orderBy: { createdAt: 'desc' }, take: 40 }),
-    getUsage(user),
+    getPlan(user),
   ]);
   const first = user.name.split(' ')[0];
   const done = sessions.filter((s) => ['completed', 'partial'].includes(s.status));
-  const left = Math.max(0, usage.limit - usage.used);
+  const left = usage.left;
   const outOfFree = !usage.pro && left === 0;
+  const freeRetry = !usage.pro && left > 0;
 
   if (!sessions.length) {
     const start = getExercise('tell-your-story')!;
     return (
       <div className="home">
         <h1 className="home-title">Welcome, {first}.</h1>
-        <p className="home-sub">Your first practice takes about three minutes.</p>
+        <p className="home-sub">
+          {usage.pro ? 'Your first practice takes about three minutes.' : 'Your free practice: one question, answered twice. About three minutes each.'}
+        </p>
         <section className="start-card">
           <span className="start-badge">Start here</span>
           <h2>“{start.prompt}”</h2>
@@ -88,8 +91,8 @@ export default async function Dashboard() {
       {outOfFree && (
         <div className="upgrade-banner">
           <div>
-            <strong>You’ve used your free analyses.</strong>
-            <span> Pro gives you 30 a month, every exercise and your progress over time.</span>
+            <strong>You’ve finished your free practice.</strong>
+            <span> Pro gives you every question, 30 analyses a month and your progress over time.</span>
           </div>
           <Link className="button primary small" href="/settings#plan">
             Upgrade to Pro · $19.99/mo
@@ -104,12 +107,20 @@ export default async function Dashboard() {
           <h2>{report.focus.title}</h2>
           <p>{report.focus.drill}</p>
           <div className="next-actions">
-            <Link className="button primary" href={again}>
-              Try {report.briefing ? 'this topic' : '“' + (latestExercise?.title ?? 'it') + '”'} again <ArrowRight size={16} />
-            </Link>
-            <Link className="text-link" href={'/sessions/' + latest.id}>
-              Open last feedback
-            </Link>
+            {outOfFree ? (
+              <Link className="button secondary" href={'/sessions/' + latest.id}>
+                Open last feedback
+              </Link>
+            ) : (
+              <>
+                <Link className="button primary" href={again}>
+                  Try {report.briefing ? 'this topic' : '“' + (latestExercise?.title ?? 'it') + '”'} again{freeRetry ? ' (free)' : ''} <ArrowRight size={16} />
+                </Link>
+                <Link className="text-link" href={'/sessions/' + latest.id}>
+                  Open last feedback
+                </Link>
+              </>
+            )}
           </div>
         </section>
       )}
@@ -168,9 +179,9 @@ export default async function Dashboard() {
           <h2>Try next</h2>
           <div className="suggest-grid">
             {suggestions.map((e) => {
-              const locked = !e.free && !usage.pro;
+              const locked = (!e.free && !usage.pro) || !canAnswer(usage, e.id);
               return (
-                <Link key={e.id} className="suggest-card" href={locked ? '/settings?upgrade=exercise#plan' : '/practice/' + e.id}>
+                <Link key={e.id} className="suggest-card" href={locked ? '/settings?upgrade=question#plan' : '/practice/' + e.id}>
                   <span className="suggest-cat">{e.category}</span>
                   <strong>{e.title}</strong>
                   <span className="suggest-prompt">{e.prompt}</span>

@@ -6,6 +6,7 @@ import { stripe, verifyPrice } from '@/lib/billing';
 import { isPro } from '@/lib/entitlement';
 import { db } from '@/lib/db';
 import { rateLimit } from '@/lib/rate-limit';
+import { track } from '@/lib/events';
 export async function POST(request: Request) {
   try {
     sameOrigin(request);
@@ -69,6 +70,7 @@ export async function POST(request: Request) {
       },
       { timeout: 60000 },
     );
+    await track('checkout_started', account.id);
     return NextResponse.json(result);
   } catch (error) {
     return apiError(error);

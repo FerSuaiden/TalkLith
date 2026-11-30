@@ -145,6 +145,7 @@ export function ExplainSession({
   analysisAvailable,
   remaining,
   pro = false,
+  emailVerified = true,
 }: {
   briefing: Briefing;
   audience: BriefingAudience;
@@ -152,6 +153,7 @@ export function ExplainSession({
   analysisAvailable: boolean;
   remaining: number;
   pro?: boolean;
+  emailVerified?: boolean;
 }) {
   const [stage, setStage] = useState<'read' | 'explain'>('read');
   const [left, setLeft] = useState(READING_SECONDS);
@@ -180,6 +182,7 @@ export function ExplainSession({
         analysisAvailable={analysisAvailable}
         remaining={remaining}
         pro={pro}
+        emailVerified={emailVerified}
         prepSeconds={0}
         extraForm={{ briefingId: briefing.id, audience }}
       />

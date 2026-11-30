@@ -1,6 +1,9 @@
 import { notFound, redirect } from 'next/navigation';
 import { requirePageUser } from '@/lib/auth';
-import { getUsage } from '@/lib/entitlement';
+import { canAnswer, getPlan } from '@/lib/entitlement';
+import { FreeGate } from '@/components/free-gate';
+import { isEmailVerified } from '@/lib/email-verification';
+import { track } from '@/lib/events';
 import { getExercise } from '@/lib/exercises';
 import { analysisReady } from '@/lib/config';
 import { Recorder } from '@/components/recorder';
@@ -14,8 +17,12 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
   if (!exercise) notFound();
   if (exercise.id === EXPLAIN_EXERCISE_ID) redirect('/explain');
   const user = await requirePageUser();
-  const usage = await getUsage(user);
+  const usage = await getPlan(user);
   if (!exercise.free && !usage.pro) redirect('/settings?upgrade=exercise#plan');
+  if (!canAnswer(usage, exercise.id)) {
+    await track('gate_view', user.id, { question: exercise.id });
+    return <FreeGate plan={usage} />;
+  }
   // deliberate practice: remind the speaker what their last attempt at this exercise asked them to work on
   const last = await db.session.findFirst({
     where: { userId: user.id, exerciseId: exercise.id, status: { in: ['completed', 'partial'] } },
@@ -27,9 +34,10 @@ export default async function ExercisePage({ params }: { params: Promise<{ id: s
     <Recorder
       exercise={exercise}
       analysisAvailable={analysisReady()}
-      remaining={Math.max(0, usage.limit - usage.used)}
+      remaining={usage.left}
       focus={focus}
       pro={usage.pro}
+      emailVerified={isEmailVerified(user)}
     />
   );
 }

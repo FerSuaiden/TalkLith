@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { assertBudget, recordUsage } from './llm-budget';
 
 /**
  * Structured-output calls to the configured language model (server only).
@@ -65,7 +66,12 @@ async function gemini<T extends z.ZodType>(o: Options<T>): Promise<z.infer<T>> {
       signal: AbortSignal.timeout(90000),
     });
     if (res.ok) {
-      const data = (await res.json()) as { candidates?: { content?: { parts?: { text?: string }[] }; finishReason?: string }[] };
+      const data = (await res.json()) as {
+        candidates?: { content?: { parts?: { text?: string }[] }; finishReason?: string }[];
+        usageMetadata?: { promptTokenCount?: number; candidatesTokenCount?: number; thoughtsTokenCount?: number };
+      };
+      const u = data.usageMetadata;
+      await recordUsage(u?.promptTokenCount ?? 0, (u?.candidatesTokenCount ?? 0) + (u?.thoughtsTokenCount ?? 0));
       const text = data.candidates?.[0]?.content?.parts?.map((p) => p.text ?? '').join('') ?? '';
       if (!text) throw new LlmError('The language model returned no content (' + (data.candidates?.[0]?.finishReason ?? 'unknown') + ').');
       return o.schema.parse(JSON.parse(text));
@@ -96,6 +102,7 @@ async function openai<T extends z.ZodType>(o: Options<T>): Promise<z.infer<T>> {
       { role: 'user', content: o.user },
     ],
   });
+  await recordUsage(response.usage?.input_tokens ?? 0, response.usage?.output_tokens ?? 0);
   if (response.status !== 'completed' || !response.output_parsed) throw new LlmError('The language model response was incomplete.');
   return o.schema.parse(response.output_parsed);
 }
@@ -103,5 +110,6 @@ async function openai<T extends z.ZodType>(o: Options<T>): Promise<z.infer<T>> {
 export async function generateStructured<T extends z.ZodType>(o: Options<T>): Promise<z.infer<T>> {
   const provider = llmProvider();
   if (!provider) throw new LlmError('No language model is configured.');
+  await assertBudget();
   return provider === 'gemini' ? gemini(o) : openai(o);
 }

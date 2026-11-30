@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import type Stripe from 'stripe';
 import { stripe, subscriptionIdFromEvent, syncSubscription } from '@/lib/billing';
 import { db } from '@/lib/db';
+import { alert } from '@/lib/alert';
 export const runtime = 'nodejs';
 export async function POST(request: Request) {
   if (!process.env.STRIPE_WEBHOOK_SECRET || !process.env.STRIPE_SECRET_KEY)
@@ -30,8 +31,8 @@ export async function POST(request: Request) {
       { timeout: 30000 },
     );
     return NextResponse.json({ received: true });
-  } catch {
-    console.error('Billing webhook processing failed');
+  } catch (error) {
+    await alert('billing_webhook', `Processing ${event.type} failed: ${error instanceof Error ? error.name + ' ' + error.message.slice(0, 200) : 'unknown'}`);
     return NextResponse.json({ error: 'Webhook processing failed' }, { status: 500 });
   }
 }

@@ -2,6 +2,7 @@ import Stripe from 'stripe';
 import type { Prisma, User } from '@prisma/client';
 import { db } from './db';
 import { ApiError } from './http';
+import { track } from './events';
 export const stripe = () => {
   if (!process.env.STRIPE_SECRET_KEY)
     throw new ApiError(503, 'Billing is not available yet. No payment has been made.');
@@ -28,16 +29,14 @@ export async function syncSubscription(id: string, tx: Prisma.TransactionClient 
   const start = item?.current_period_start;
   const end = item?.current_period_end;
   // Trialing and past_due never grant paid access; only a recognized paid plan does.
+  const status = item && sub.status === 'active' ? 'active' : sub.status === 'active' ? 'unrecognized' : sub.status;
+  if (status === 'active' && user.subscriptionStatus !== 'active') await track('subscribed', user.id);
+  if (sub.cancel_at_period_end && !user.cancelAtPeriodEnd) await track('subscription_canceled', user.id);
   await tx.user.update({
     where: { id: user.id },
     data: {
       subscriptionId: sub.id,
-      subscriptionStatus:
-        item && sub.status === 'active'
-          ? 'active'
-          : sub.status === 'active'
-            ? 'unrecognized'
-            : sub.status,
+      subscriptionStatus: status,
       periodStart: start ? new Date(start * 1000) : null,
       periodEnd: end ? new Date(end * 1000) : null,
       cancelAtPeriodEnd: sub.cancel_at_period_end,

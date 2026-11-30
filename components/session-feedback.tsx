@@ -370,8 +370,8 @@ export function SessionFeedback({
               {!pro && remaining <= 1 && (
                 <div className="upgrade-banner report-upgrade">
                   <div>
-                    <strong>{remaining === 0 ? 'You’ve used your free analyses.' : 'You have 1 free analysis left.'}</strong>
-                    <span> Pro gives you 30 a month, every exercise and your progress over time.</span>
+                    <strong>{remaining === 0 ? 'You’ve finished your free practice.' : 'You have one free try left: answer it again and see what changed.'}</strong>
+                    <span> Pro gives you every question, 30 analyses a month and your progress over time.</span>
                   </div>
                   <Link className="button primary small" href="/settings#plan">
                     Upgrade to Pro · $19.99/mo

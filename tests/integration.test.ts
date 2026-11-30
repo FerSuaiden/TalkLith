@@ -443,3 +443,129 @@ describe('independent worker and media retention', () => {
     await expect(readRecording(data.storageKey)).rejects.toThrow();
   });
 });
+
+describe('free plan: one question, answered twice', () => {
+  it('lets a free user retry the chosen question but not start another, and counts a Read & explain topic as a question', async () => {
+    const { reserveSession, LimitError } = await import('@/lib/entitlement');
+    const first = await reserveSession(userId, input());
+    await db.session.update({ where: { id: first.id }, data: { status: 'completed' } });
+    const other = reserveSession(userId, { ...input(), exerciseId: 'a-challenge-you-solved' });
+    await expect(other).rejects.toBeInstanceOf(LimitError);
+    await expect(other).rejects.toMatchObject({ reason: 'question' });
+    await expect(reserveSession(userId, { ...input(), exerciseId: 'read-and-explain', briefing: { id: 'network-effect', audience: 'kid' } })).rejects.toMatchObject({ reason: 'question' });
+    // the retry of the same question is the second free analysis
+    await expect(reserveSession(userId, input())).resolves.toBeTruthy();
+    await expect(reserveSession(userId, input())).rejects.toMatchObject({ reason: 'analyses' });
+  });
+  it('does not count a refunded attempt against the question', async () => {
+    const { reserveSession, failSession } = await import('@/lib/entitlement');
+    const s = await reserveSession(userId, input());
+    await failSession(s.id, 'Failed');
+    await expect(reserveSession(userId, { ...input(), exerciseId: 'a-challenge-you-solved' })).resolves.toBeTruthy();
+  });
+  it('lifts the question limit when free analyses are raised for testing', async () => {
+    process.env.FREE_LIFETIME_ANALYSES = '100';
+    try {
+      const { reserveSession } = await import('@/lib/entitlement');
+      await reserveSession(userId, input());
+      await expect(reserveSession(userId, { ...input(), exerciseId: 'a-challenge-you-solved' })).resolves.toBeTruthy();
+    } finally {
+      delete process.env.FREE_LIFETIME_ANALYSES;
+    }
+  });
+});
+
+describe('email confirmation, funnel events, spend cap and health', () => {
+  const json = (url: string, body: unknown, headers: Record<string, string> = {}) =>
+    new Request('http://localhost:3000' + url, { method: 'POST', headers: { origin: 'http://localhost:3000', 'content-type': 'application/json', ...headers }, body: JSON.stringify(body) });
+  it('emails a link at sign-up, refuses analyses until it is opened, and tolerates a second open', async () => {
+    const sent: { to: string[]; text: string }[] = [];
+    vi.stubGlobal('fetch', async (url: string, init: { body: string }) => {
+      if (String(url).includes('api.resend.com')) sent.push(JSON.parse(init.body));
+      return new Response('{}', { status: 200 });
+    });
+    process.env.RESEND_API_KEY = 'test-only';
+    const email = 'verify-' + randomUUID() + '@test.example';
+    try {
+      const { POST: register } = await import('@/app/api/register/route');
+      expect((await register(json('/api/register', { email, name: 'Verify Me', password: 'long-password-1', acceptTerms: true, source: 'utm:newsletter' }))).status).toBe(201);
+      const user = await db.user.findUniqueOrThrow({ where: { email } });
+      expect(user.emailVerifiedAt).toBeNull();
+      expect(sent).toHaveLength(1);
+      expect(await db.event.findFirst({ where: { userId: user.id, name: 'signup' } })).toMatchObject({ props: { source: 'utm:newsletter' } });
+      // upload is refused before confirmation, and no credit is reserved
+      auth.id = user.id;
+      const recording = await readFile(path.join(dir, 'input.wav'));
+      const upload = () => {
+        const form = new FormData();
+        form.append('recording', new File([recording], 'recording.wav', { type: 'audio/wav' }));
+        form.append('exerciseId', 'tell-your-story');
+        form.append('audioOnly', 'true');
+        return new Request('http://localhost:3000/api/sessions', { method: 'POST', headers: { origin: 'http://localhost:3000', 'content-length': String(recording.length + 2048) }, body: form });
+      };
+      const { POST } = await import('@/app/api/sessions/route');
+      const refused = await POST(upload());
+      expect(refused.status).toBe(403);
+      expect((await refused.json()).error).toContain('Confirm your email');
+      expect(await db.usageBucket.count({ where: { userId: user.id } })).toBe(0);
+      const token = /verify-email\?token=([\w-]+)/.exec(sent[0].text)?.[1];
+      const { confirmEmail } = await import('@/lib/email-verification');
+      expect(await confirmEmail('x'.repeat(43))).toBe('invalid');
+      expect(await confirmEmail(token!)).toBe('confirmed');
+      expect(await confirmEmail(token!)).toBe('already'); // a mail scanner opened it first
+      expect(await db.event.count({ where: { userId: user.id, name: 'email_verified' } })).toBe(1);
+      const accepted = await POST(upload());
+      expect(accepted.status).toBe(202);
+      expect(await db.event.findFirst({ where: { userId: user.id, name: 'analysis_submitted' } })).toMatchObject({ props: { question: 'tell-your-story', attempt: 1, plan: 'free' } });
+      // a free user trying a second question is recorded as a limit, for the funnel
+      const form = new FormData();
+      form.append('recording', new File([recording], 'recording.wav', { type: 'audio/wav' }));
+      form.append('exerciseId', 'a-challenge-you-solved');
+      form.append('audioOnly', 'true');
+      const second = await POST(new Request('http://localhost:3000/api/sessions', { method: 'POST', headers: { origin: 'http://localhost:3000', 'content-length': String(recording.length + 2048) }, body: form }));
+      expect(second.status).toBe(403);
+      expect(await db.event.findFirst({ where: { userId: user.id, name: 'limit_reached' } })).toMatchObject({ props: { reason: 'question' } });
+    } finally {
+      delete process.env.RESEND_API_KEY;
+      vi.unstubAllGlobals();
+      auth.id = userId;
+      await db.session.deleteMany({ where: { user: { email } } });
+      await db.user.deleteMany({ where: { email } });
+    }
+  });
+  it('stops language-model calls once the daily budget estimate is reached', async () => {
+    const { recordUsage, assertBudget, BudgetError, utcDay } = await import('@/lib/llm-budget');
+    await db.llmUsage.deleteMany({ where: { day: utcDay() } });
+    process.env.LLM_DAILY_BUDGET_USD = '0.01';
+    try {
+      await expect(assertBudget()).resolves.toBeUndefined();
+      await recordUsage(10000, 4000); // about 1.3 cents
+      expect((await db.llmUsage.findUniqueOrThrow({ where: { day: utcDay() } })).calls).toBe(1);
+      await expect(assertBudget()).rejects.toBeInstanceOf(BudgetError);
+    } finally {
+      delete process.env.LLM_DAILY_BUDGET_USD;
+      await db.llmUsage.deleteMany({ where: { day: utcDay() } });
+    }
+  });
+  it('reports health from the database, the worker heartbeat and the queue', async () => {
+    const { GET } = await import('@/app/api/health/route');
+    await db.heartbeat.deleteMany({ where: { name: 'worker' } });
+    expect((await GET()).status).toBe(503);
+    await db.heartbeat.create({ data: { name: 'worker', at: new Date() } });
+    const ok = await GET();
+    expect(ok.status).toBe(200);
+    expect((await ok.json()).checks).toEqual({ database: true, worker: true, queue: true });
+    await db.heartbeat.deleteMany({ where: { name: 'worker' } });
+  });
+  it('counts anonymous page views, skipping bots and foreign origins', async () => {
+    const { POST } = await import('@/app/api/events/route');
+    const before = await db.event.count({ where: { name: 'landing_view' } });
+    expect((await POST(json('/api/events', { name: 'landing_view', source: 'google' }, { 'user-agent': 'Mozilla/5.0 Chrome/140' }))).status).toBe(200);
+    expect((await POST(json('/api/events', { name: 'landing_view' }, { 'user-agent': 'Googlebot/2.1' }))).status).toBe(200);
+    expect((await POST(json('/api/events', { name: 'signup' }, { 'user-agent': 'Mozilla/5.0' }))).status).toBe(400);
+    const forged = new Request('http://localhost:3000/api/events', { method: 'POST', headers: { origin: 'https://attacker.example', 'user-agent': 'Mozilla/5.0' }, body: '{"name":"landing_view"}' });
+    expect((await POST(forged)).status).toBe(403);
+    expect(await db.event.count({ where: { name: 'landing_view' } })).toBe(before + 1);
+    await db.event.deleteMany({ where: { name: 'landing_view', userId: null } });
+  });
+});

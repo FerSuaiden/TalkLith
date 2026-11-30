@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight, Check, LockKeyhole, Shuffle } from 'lucide-react';
 import { requirePageUser } from '@/lib/auth';
 import { db } from '@/lib/db';
-import { isPro } from '@/lib/entitlement';
+import { canAnswer, getPlan } from '@/lib/entitlement';
 import { exercises, type Exercise } from '@/lib/exercises';
 import { PageHeading } from '@/components/ui';
 export const metadata = { title: 'Practice' };
@@ -16,17 +16,26 @@ const GROUPS: { title: string; note: string; categories: string[] }[] = [
 
 export default async function Practice() {
   const user = await requirePageUser();
-  const pro = isPro(user);
+  const plan = await getPlan(user);
+  const pro = plan.pro;
   const practiced = new Set(
     (await db.session.findMany({ where: { userId: user.id, status: { in: ['completed', 'partial'] } }, select: { exerciseId: true } })).map((s) => s.exerciseId),
   );
+  const freeQuestion = !pro && plan.questions.length > 0;
   const card = (e: Exercise, step?: number) => {
-    const locked = !e.free && !pro;
+    const proOnly = !e.free && !pro;
+    // free plan: one question, so the others are shown as Pro once it's chosen
+    const locked = proOnly || !canAnswer(plan, e.id);
+    const isFreeQuestion = freeQuestion && plan.questions.includes(e.id);
     return (
-      <Link key={e.id} href={locked ? '/settings?upgrade=exercise#plan' : '/practice/' + e.id} className={'q-card' + (locked ? ' locked' : '')}>
+      <Link key={e.id} href={proOnly ? '/settings?upgrade=exercise#plan' : '/practice/' + e.id} className={'q-card' + (locked ? ' locked' : '') + (isFreeQuestion ? ' current' : '')}>
         <span className="q-top">
           {step ? <span className="q-step">{step}</span> : <span className="q-cat">{e.category}</span>}
-          {practiced.has(e.id) ? (
+          {isFreeQuestion && plan.left > 0 ? (
+            <span className="q-done">
+              <Check size={13} /> {plan.left === 1 ? '1 free try left' : `${plan.left} free tries left`}
+            </span>
+          ) : practiced.has(e.id) ? (
             <span className="q-done">
               <Check size={13} /> Practiced
             </span>
@@ -47,7 +56,14 @@ export default async function Practice() {
   };
   return (
     <>
-      <PageHeading title="Practice" description="Pick a question, answer it out loud and get feedback in about a minute." />
+      <PageHeading
+        title="Practice"
+        description={
+          !pro && !freeQuestion
+            ? 'Pick one question for your free practice. You can answer it twice and see what improved.'
+            : 'Pick a question, answer it out loud and get feedback in about a minute.'
+        }
+      />
       {GROUPS.map((g, gi) => (
         <section className="q-group" key={g.title}>
           <div className="q-group-head">
@@ -60,7 +76,7 @@ export default async function Practice() {
               .map((e, i) => card(e, gi === 0 ? i + 1 : undefined))}
           </div>
           {gi === 0 && (
-            <Link href="/explain" className="explain-promo">
+            <Link href="/explain" className={'explain-promo' + (!pro && freeQuestion && !plan.questions.some((q) => q.startsWith('explain:')) ? ' locked' : '')}>
               <Shuffle size={20} />
               <span>
                 <strong>Read &amp; explain</strong>

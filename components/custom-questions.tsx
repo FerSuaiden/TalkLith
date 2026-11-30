@@ -5,7 +5,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowRight, BriefcaseBusiness, Check, LoaderCircle, LockKeyhole, MessageCircleQuestion, PenLine, Trash2 } from 'lucide-react';
 
 type Q = { id: string; prompt: string; source: string; context: string | null; practiced: boolean };
-const SOURCE: Record<string, string> = { own: 'Your question', job_posting: 'From a job posting', follow_up: 'Follow-up' };
+const SOURCE: Record<string, string> = { own: 'Your question', job_posting: 'Job posting', follow_up: 'Follow-up' };
 
 /** Practice page: questions for the user's own job (pasted posting, typed question, saved follow-ups). Pro. */
 export function CustomQuestions({ pro, questions }: { pro: boolean; questions: Q[] }) {

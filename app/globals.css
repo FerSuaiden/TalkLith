@@ -294,7 +294,7 @@ button {
   color: #111;
   padding: 10px;
 }
-.skip-link:focus {
+.skip-link:focus-visible {
   top: 10px;
 }
 .tiny-mark {

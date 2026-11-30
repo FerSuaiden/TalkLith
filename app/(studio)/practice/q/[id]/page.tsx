@@ -25,7 +25,11 @@ export default async function CustomQuestionPage({ params }: { params: Promise<{
   const focus = isReportV2(last?.report) ? { title: last.report.focus.title, drill: last.report.focus.drill } : null;
   return (
     <Recorder
-      exercise={customExercise(question)}
+      exercise={{
+        ...customExercise(question),
+        // the full question is shown right below, so the heading names what kind of question it is
+        title: question.source === 'job_posting' ? 'A question for your job' : question.source === 'follow_up' ? 'Follow-up question' : 'Your question',
+      }}
       analysisAvailable={analysisReady()}
       remaining={plan.left}
       focus={focus}

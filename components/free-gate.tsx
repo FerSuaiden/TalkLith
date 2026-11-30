@@ -12,16 +12,16 @@ export function FreeGate({ plan, what = 'question' }: { plan: Plan; what?: 'ques
   return (
     <section className="free-gate">
       <LockKeyhole size={26} strokeWidth={1.6} />
-      <h1>{what === 'topic' ? 'New topics are included with Pro' : 'This question is included with Pro'}</h1>
+      <h1>{what === 'topic' ? 'More Read & explain topics come with Pro' : 'More questions come with Pro'}</h1>
       <p>
-        Your free practice is one question, answered twice
+        Your free practice is one question, answered twice.
         {title ? (
           <>
             {' '}
-            and you chose <strong>“{title}”</strong>
+            You chose <strong>“{title}”</strong>.
           </>
-        ) : null}
-        . Pro unlocks every question and Read &amp; explain topic, with 30 analyses a month.
+        ) : null}{' '}
+        Pro unlocks every question and Read &amp; explain topic, with 30 analyses a month.
       </p>
       <div className="free-gate-actions">
         <Link className="button primary" href="/settings?upgrade=question#plan">

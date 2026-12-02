@@ -1,6 +1,6 @@
 /**
  * Summarizes thumbs up/down on reports: which parts of the feedback users find useful or wrong.
- * Usage: npx tsx scripts/feedback-report.ts [--csv]
+ * Usage: npx tsx scripts/feedback-report.mts [--csv]
  */
 import 'dotenv/config';
 import { db } from '../lib/db';

@@ -6,6 +6,7 @@ import { useRouter } from 'next/navigation';
 import { ArrowUpRight, LoaderCircle } from 'lucide-react';
 import { CONSENT_POINTS } from '@/lib/legal';
 import { firstTouchSource } from './page-beacon';
+import { PasswordField } from './password-field';
 export function AuthForm({ register = false, next = '/dashboard' }: { register?: boolean; next?: string }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
@@ -65,18 +66,15 @@ export function AuthForm({ register = false, next = '/dashboard' }: { register?:
           required
         />
       </label>
-      <label>
-        Password
-        <input
-          name="password"
-          type="password"
-          autoComplete={register ? 'new-password' : 'current-password'}
-          minLength={10}
-          maxLength={72}
-          placeholder={register ? 'At least 10 characters' : 'Your password'}
-          required
-        />
-      </label>
+      <PasswordField
+        label="Password"
+        name="password"
+        autoComplete={register ? 'new-password' : 'current-password'}
+        minLength={10}
+        maxLength={72}
+        placeholder={register ? 'At least 10 characters' : 'Your password'}
+        required
+      />
       {register && (
         <div className="terms-consent">
           <label className="checkbox-label">

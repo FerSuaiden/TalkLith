@@ -1,7 +1,7 @@
 # Reading material for Read & explain
 
 `briefings.json` holds verbatim excerpts of English Wikipedia articles, cut at section boundaries to about five minutes of
-reading (550–850 words). Built by `scripts/build-briefings.ts`.
+reading (550–850 words). Built by `scripts/build-briefings.mts`.
 
 - **License:** the article text is © Wikipedia contributors and licensed under
   [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). Each briefing stores the article URL, revision id and

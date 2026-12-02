@@ -103,6 +103,9 @@ No Resend, adicione o seu domínio e crie os registros DNS que ele mostra (SPF, 
 - **Qualidade do feedback** (os 👍/👎 dos relatórios):
   `docker compose -f docker-compose.prod.yml exec app npm run feedback:report`
 - Para saber de onde vem cada cadastro, use links com `?utm_source=` nos seus posts e anúncios, por exemplo `https://talklith.com/?utm_source=reddit`.
+- **Dar Pro a você ou a um testador, sem cobrança** (a pessoa cria a conta antes):
+  `docker compose -f docker-compose.prod.yml exec app npm run admin:grant-pro -- email@exemplo.com 366`
+  São 366 dias (o máximo) com as 30 análises do Pro. Quando acabarem, rode de novo para zerar o contador. Para tirar: `... -- email@exemplo.com --revoke`. Não aumente `PRO_MONTHLY_ANALYSES` em produção só para isso: muda o plano de todos os clientes.
 
 ## 10. Atualizar o app
 

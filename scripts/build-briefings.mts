@@ -5,7 +5,7 @@
  * The text is never rewritten by a model (no invented facts). A language model only proposes the main idea and
  * 4-5 key points, each tied to an exact quote that is verified against the excerpt; topics that fail are skipped.
  *
- * Usage: npx tsx scripts/build-briefings.ts   (needs GEMINI_API_KEY or OPENAI_API_KEY)
+ * Usage: npx tsx scripts/build-briefings.mts   (needs GEMINI_API_KEY or OPENAI_API_KEY)
  */
 import 'dotenv/config';
 import { readFile, writeFile } from 'node:fs/promises';

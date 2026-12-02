@@ -3,6 +3,7 @@ import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowUpRight, CheckCircle2, LoaderCircle } from 'lucide-react';
+import { PasswordField } from './password-field';
 
 async function post(url: string, body: unknown) {
   const r = await fetch(url, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(body) });
@@ -88,14 +89,23 @@ export function ResetPasswordForm({ token }: { token: string }) {
     );
   return (
     <form onSubmit={submit} className="auth-form">
-      <label>
-        New password
-        <input name="password" type="password" autoComplete="new-password" minLength={10} maxLength={72} placeholder="At least 10 characters" required />
-      </label>
-      <label>
-        Confirm new password
-        <input name="confirm" type="password" autoComplete="new-password" minLength={10} maxLength={72} required />
-      </label>
+      <PasswordField
+        label="New password"
+        name="password"
+        autoComplete="new-password"
+        minLength={10}
+        maxLength={72}
+        placeholder="At least 10 characters"
+        required
+      />
+      <PasswordField
+        label="Confirm new password"
+        name="confirm"
+        autoComplete="new-password"
+        minLength={10}
+        maxLength={72}
+        required
+      />
       {error && <div className="error-message" role="alert">{error}</div>}
       <button disabled={busy} className="button primary full" type="submit">
         {busy ? <LoaderCircle size={17} className="spin" /> : 'Save new password'}

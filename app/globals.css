@@ -1407,6 +1407,47 @@ button {
   font-size: 15px;
   min-height: 45px;
 }
+/* Password field with a show/hide button (components/password-field.tsx) */
+.password-field {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+.settings-form .password-field,
+.deletion-confirm .password-field {
+  margin-bottom: 20px;
+}
+.settings-form .password-field > label,
+.deletion-confirm .password-field > label {
+  margin-bottom: 0;
+}
+.password-input {
+  position: relative;
+}
+.password-input input {
+  padding-right: 48px;
+}
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 6px;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 0;
+  border-radius: 6px;
+  background: none;
+  color: #9aa5b1;
+}
+.password-toggle:hover {
+  color: var(--text);
+  background: rgba(255, 255, 255, 0.05);
+}
+.password-toggle:focus-visible {
+  outline-offset: 0;
+}
 .auth-form .form-note {
   font-size: 13px;
 }

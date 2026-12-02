@@ -47,9 +47,12 @@ docker compose --profile full up --build
    - **Read & explain:** sorteie um tema, leia por 5 minutos e explique.
    - **Progress:** a lista de sessões (Sessions) e os gráficos (Trends).
    - **No relatório:** "Compared with last time" mostra o que passou a passar ("Now passing") quando você responde a mesma pergunta de novo, e o botão **Show me the follow-up** mostra a pergunta que um entrevistador provavelmente faria em seguida.
-   - **Recursos do Pro sem pagar:** para testar "Questions for your job" (colar uma vaga e receber as perguntas dela), rode num segundo terminal, com o app ligado:
-     `docker compose --profile full exec app npm run admin:grant-pro -- seu-email@exemplo.com 30`
-     Isso dá Pro por 30 dias sem cobrança. Serve também para dar acesso Pro a quem for testar. Para tirar: `... admin:grant-pro -- seu-email@exemplo.com --revoke`.
+   - **Uma conta de teste com Pro e praticamente sem limite:** crie a conta normalmente e, com o app ligado, rode num segundo terminal:
+     `docker compose --profile full exec app npm run admin:grant-pro -- seu-email@exemplo.com 366`
+     - A conta passa a ter Pro por 366 dias (o máximo), sem cobrança e sem mexer nas outras contas. Libera todas as perguntas, "Questions for your job" (colar uma vaga e receber as perguntas dela) e as perguntas de acompanhamento.
+     - O Pro tem 30 análises por período. **Quando acabarem, rode o mesmo comando de novo:** ele começa um período novo, com o contador zerado.
+     - Para ter mais análises por vez no seu computador, ponha `PRO_MONTHLY_ANALYSES=200` (o máximo) no `.env` e reinicie o app. Isso vale para todas as contas Pro daquele ambiente: não use no servidor de produção, porque muda o plano de quem paga.
+     - Para tirar o Pro: `... admin:grant-pro -- seu-email@exemplo.com --revoke`.
    - Em cada relatório há polegares (👍/👎) no foco, nos momentos, no checklist, na reescrita e na pergunta de acompanhamento. Peça para quem testar clicar neles; depois, com o app ligado, rode num segundo terminal `docker compose --profile full exec app npm run feedback:report` para ver o que foi útil ou errado.
    - `docker compose --profile full exec app npm run funnel:report` mostra o funil: cadastros, primeira resposta, segunda tentativa, quem bateu no limite do grátis e quem abriu o checkout.
 4. **A primeira análise demora mais**, uns 2 a 4 minutos, porque o worker baixa o modelo de transcrição (cerca de 1,6 GB). As seguintes levam de 30 s a 2 min, dependendo do seu computador.

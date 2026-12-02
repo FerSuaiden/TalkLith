@@ -16,6 +16,7 @@ import {
 } from 'lucide-react';
 import { categories } from '@/lib/exercises';
 import { PlanFeatures } from './marketing';
+import { PasswordField } from './password-field';
 export function Settings({
   user,
   usage,
@@ -233,42 +234,33 @@ export function Settings({
             <KeyRound size={17} />
           </div>
           <form className="settings-form" onSubmit={changePassword}>
-            <label>
-              Current password
-              <input
-                type="password"
-                autoComplete="current-password"
-                maxLength={72}
-                required
-                value={pw.current}
-                onChange={(e) => setPw({ ...pw, current: e.target.value })}
-              />
-            </label>
-            <label>
-              New password
-              <input
-                type="password"
-                autoComplete="new-password"
-                minLength={10}
-                maxLength={72}
-                required
-                placeholder="At least 10 characters"
-                value={pw.next}
-                onChange={(e) => setPw({ ...pw, next: e.target.value })}
-              />
-            </label>
-            <label>
-              Confirm new password
-              <input
-                type="password"
-                autoComplete="new-password"
-                minLength={10}
-                maxLength={72}
-                required
-                value={pw.confirm}
-                onChange={(e) => setPw({ ...pw, confirm: e.target.value })}
-              />
-            </label>
+            <PasswordField
+              label="Current password"
+              autoComplete="current-password"
+              maxLength={72}
+              required
+              value={pw.current}
+              onChange={(e) => setPw({ ...pw, current: e.target.value })}
+            />
+            <PasswordField
+              label="New password"
+              autoComplete="new-password"
+              minLength={10}
+              maxLength={72}
+              required
+              placeholder="At least 10 characters"
+              value={pw.next}
+              onChange={(e) => setPw({ ...pw, next: e.target.value })}
+            />
+            <PasswordField
+              label="Confirm new password"
+              autoComplete="new-password"
+              minLength={10}
+              maxLength={72}
+              required
+              value={pw.confirm}
+              onChange={(e) => setPw({ ...pw, confirm: e.target.value })}
+            />
             <div className="form-actions">
               <button disabled={!!busy} className="button secondary small">
                 {busy === 'password' ? (
@@ -299,16 +291,13 @@ export function Settings({
                 immediately cancels any active subscription. This cannot be undone. Your payment
                 provider may retain transaction records.
               </p>
-              <label>
-                Confirm your password
-                <input
-                  type="password"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  autoComplete="current-password"
-                  maxLength={72}
-                />
-              </label>
+              <PasswordField
+                label="Confirm your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="current-password"
+                maxLength={72}
+              />
               <button
                 onClick={remove}
                 disabled={!password || !!busy}

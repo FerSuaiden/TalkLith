@@ -1,5 +1,6 @@
 import type { AudioFeatures } from './audio-features';
 import type { Baseline, Coach, Delivery, ExplainFeedback, Focus, GazeSummary, Moment, Pause, Word } from '@/lib/report';
+import { findRestarts, pauseContext, wordBeforePause } from '@/lib/disfluency';
 
 /**
  * Delivery measurements and feedback rules. Every threshold is relative to the speaker (their own recording or
@@ -52,6 +53,8 @@ export function measureDelivery(f: AudioFeatures, baseline: Baseline | null): { 
       prev.t1 = t1;
     } else words.push({ w, t0, t1, filler });
   }
+  const restarts = findRestarts(words);
+  for (const [a, b] of restarts) for (let k = a; k <= b; k++) words[k].restart = true;
   const lexical = words.filter((w) => !w.filler);
   const fillers = words.filter((w) => w.filler);
   const speechSeconds = f.speech.reduce((a, [s, e]) => a + (e - s), 0);
@@ -60,8 +63,7 @@ export function measureDelivery(f: AudioFeatures, baseline: Baseline | null): { 
     const start = f.speech[i][1];
     const duration = f.speech[i + 1][0] - start;
     if (duration < 0.5) continue;
-    let idx = -1;
-    for (let k = 0; k < words.length; k++) if (words[k].t1 <= start + 0.3) idx = k;
+    const idx = wordBeforePause(words, start);
     const after = idx >= 0 ? words[idx].w : '';
     const before = idx + 1 < words.length ? words[idx + 1].w : '';
     pauses.push({ start: round(start, 2), duration: round(duration, 2), hesitation: isHesitation(after, before), after, before });
@@ -87,6 +89,7 @@ export function measureDelivery(f: AudioFeatures, baseline: Baseline | null): { 
     fillerCount: fillers.length,
     fillersPerMin: round(fillers.length / minutes, 1),
     fillerWords: [...counts].map(([word, count]) => ({ word, count })).sort((a, b) => b.count - a.count),
+    restartCount: restarts.length,
     pauses,
     hesitationCount: pauses.filter((p) => p.hesitation).length,
     longestPause: pauses.length ? Math.max(...pauses.map((p) => p.duration)) : 0,
@@ -95,7 +98,8 @@ export function measureDelivery(f: AudioFeatures, baseline: Baseline | null): { 
     windows,
     baseline,
     method:
-      'Verbatim Whisper transcript with filled pauses kept; voice activity from Silero VAD (pauses of 0.5 s or more); ' +
+      'Verbatim Whisper transcript with filled pauses kept; restarts are words said again right away or a phrase cut off and ' +
+      'started over ("in the, in college"), found by rule on that transcript; voice activity from Silero VAD (pauses of 0.5 s or more); ' +
       'pitch variation is the standard deviation of your voice pitch in semitones around your own median, so it does not ' +
       'depend on how high or low your voice is. Comparisons use your own previous recordings, not a universal norm.',
   };
@@ -125,8 +129,12 @@ export function findMoments(d: Delivery, words: Word[], gaze: GazeSummary | null
   }
   // at most one hesitation pause (the longest), since the rule is conservative but not perfect
   const hes = d.pauses.filter((p) => p.hesitation && p.duration >= 0.6).sort((a, b) => b.duration - a.duration)[0];
-  if (hes)
-    out.push({ start: Math.max(0, hes.start - 2), end: hes.start + hes.duration + 1, kind: 'hesitation_pause', title: `${hes.duration.toFixed(1)} s pause in the middle of a sentence`, detail: `You paused after "${hes.after}" before finishing the thought. Pauses land better between sentences.`, severity: 2 + hes.duration });
+  if (hes) {
+    const c = pauseContext(words, hes, 4);
+    const quote = `${c.cutBefore ? '…' : ''}${c.before.map((w) => w.w).join(' ')} ⏸ ${c.after.map((w) => w.w).join(' ')}${c.cutAfter ? '…' : ''}`;
+    const where = c.before.length ? `You paused here before finishing the thought: "${quote}".` : `You paused after "${hes.after}" before finishing the thought.`;
+    out.push({ start: Math.max(0, hes.start - 2), end: hes.start + hes.duration + 1, kind: 'hesitation_pause', title: `${hes.duration.toFixed(1)} s pause in the middle of a sentence`, detail: `${where} Pauses land better between sentences.`, severity: 2 + hes.duration });
+  }
   const rates = d.windows.map((w) => w.wpmSpeaking).filter((v): v is number => v != null);
   const medRate = median(rates);
   if (medRate && rates.length >= 3) {

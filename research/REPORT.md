@@ -461,3 +461,40 @@ Como o ajuste foi feito olhando esses mesmos dados, os números da rodada 2 são
 - **Todas as "ruins" são de palestrantes profissionais.** O teste mostra a capacidade de separar o bom do mediano, não do amador.
 - **Época das gravações:** as "ruins" são mais antigas (2002–2014), e a qualidade do áudio pode influenciar.
 - **Avaliação do público:** os votos valem para a palestra inteira; o app analisou só os 3 primeiros minutos.
+
+## Checklist de conteúdo mais exigente (`scripts/checklist_strictness.mts`)
+
+**Problema:** na resposta real de "Tell me about yourself" do fundador, o checklist aprovou "Your own actions are clear" com "There I became vice president" (um cargo, não uma ação) e "Relevant to the role" com "it's time for gaining market experience by joining this company" (o que a pessoa ganha, não o que ela traz).
+
+**Conjunto de teste, medido nas duas direções:**
+- **Armadilhas lenientes** (`data/checklist_strictness.json`, s01–s04): respostas que soam bem mas deveriam reprovar um item. s01 é a resposta real, com o nome trocado.
+- **Falhas plantadas:** as 9 respostas com uma falha conhecida do Experimento 5 (`data/exp5_answers.json`).
+- **Respostas fortes:** as 3 boas do Experimento 5 mais s05–s07. Nenhum item deveria reprovar.
+
+**O que mudou em `analysis/coach.ts`:**
+- **Definições com exemplos de reprovação:** cargo, responsabilidade ou "fiz parte do time" não é ação; "me fez crescer" não é resultado; "vou ganhar experiência" ou "vou ser muito útil" sem dizer como não é relevância.
+- **Ordem do esquema:** citação, depois nota, depois decisão (antes a decisão vinha primeiro). O resumo agora vem por último.
+- **Instrução:** julgar como um gestor exigente mas justo e não aprovar nada que precise ser suposto.
+- **Relevância depende da pergunta:** uma história sobre uma situação passada não precisa dizer o que a pessoa traria para a vaga. Na primeira versão, isso reprovou 1 de 3 histórias fortes.
+- **Fronteiras entre itens:** "it helped" conta como resultado declarado (vago, então reprova só em "Specific result"); responder a uma pergunta de "a time" só com opiniões gerais reprova "Answers the question".
+
+**Resultados (2 rodadas cada, Gemini 3.5 Flash-Lite):**
+
+| Medida | Antes (`before-full`) | Depois (`after-E`) |
+|---|---|---|
+| Armadilhas lenientes pegas | 10/16 (63%) | **16/16 (100%)** |
+| Aprovações corretas mantidas nas armadilhas | 4/4 | 4/4 |
+| Falha plantada reprovada | 17/18 | **18/18** |
+| Falha plantada como correção principal | 15/18 | 16/18 |
+| Respostas fortes sem nenhum item reprovado | 12/12 | 12/12 |
+| Reprovações indevidas em respostas fortes | 0/102 | 0/102 |
+
+Na correção principal, "Answers the question" também conta como certa para "sem exemplo" e "falsa fraqueza", porque esse item reprova por definição nesses casos e vem antes na ordem de prioridade.
+
+**Resposta real (s01), depois:** reprova "Your own actions are clear" ("você disse um cargo, não uma ação"), "States the result" ("crescimento pessoal, não um resultado") e "Relevant to the role". Antes, só os dois últimos reprovavam.
+
+**Limitações:**
+- **Ajuste feito nos mesmos casos:** as versões intermediárias (A a D, em `results/`) foram ajustadas olhando estes casos, então os números do "depois" são otimistas.
+- **Respostas escritas:** fora s01, as respostas foram escritas para o teste.
+- **Amostra pequena:** 21 respostas.
+- **Ordem de prioridade nem sempre seguida:** em "setup longo" (a05), o modelo às vezes escolhe "Specific result" como correção principal em vez de "Short setup".

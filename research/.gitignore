@@ -5,3 +5,4 @@ __pycache__/
 data/*
 !data/exp5_answers.json
 !data/script_answer_key.json
+!data/checklist_strictness.json

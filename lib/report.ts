@@ -25,7 +25,8 @@ export const gazeSchema = z.object({
 });
 export type GazeSummary = z.infer<typeof gazeSchema>;
 
-export type Word = { w: string; t0: number; t1: number; filler: boolean };
+/** `restart`: part of a phrase the speaker restarted or repeated (lib/disfluency.ts); absent on older reports. */
+export type Word = { w: string; t0: number; t1: number; filler: boolean; restart?: boolean };
 
 export type Pause = { start: number; duration: number; hesitation: boolean; after: string; before: string };
 
@@ -43,6 +44,8 @@ export type Delivery = {
   fillerCount: number;
   fillersPerMin: number;
   fillerWords: { word: string; count: number }[];
+  /** Phrases restarted or repeated ("in the, in college"); absent on reports written before it was measured. */
+  restartCount?: number;
   pauses: Pause[];
   hesitationCount: number;
   longestPause: number;

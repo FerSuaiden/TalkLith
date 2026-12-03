@@ -15,6 +15,7 @@ import {
   LoaderCircle,
   MessageCircleQuestion,
   Minus,
+  Pause,
   Play,
   ShieldCheck,
   Sparkles,
@@ -32,6 +33,7 @@ import {
   type ReportV2,
 } from '@/lib/report';
 import { comparison } from '@/lib/progress';
+import { findRestarts, pauseContext, wordBeforePause } from '@/lib/disfluency';
 import { formatDuration } from './ui';
 import { Vote, VoteProvider } from './vote';
 
@@ -148,6 +150,7 @@ export function SessionFeedback({
   const report = isReportV2(session.report) ? session.report : null;
   const legacy = !report && session.report ? (session.report as { transcript?: string }) : null;
   const delta = report ? comparison(report, previous) : null;
+  const marks = transcriptMarks(report);
   const mediaAvailable = new Date(session.expiresAt) > new Date();
   const again = report?.briefing
     ? { href: `/explain?topic=${report.briefing.id}&audience=${report.briefing.audience}`, label: 'Explain it again' }
@@ -416,27 +419,49 @@ export function SessionFeedback({
                   {report.words.map((w, i) => (
                     <span key={i}>
                       <button
-                        className={w.filler ? 'word filler' : 'word'}
+                        className={'word' + (w.filler ? ' filler' : '') + (marks.restart.has(i) ? ' restart' : '')}
                         onClick={() => seek(w.t0)}
                         disabled={!mediaAvailable}
                         title={clock(w.t0)}
                       >
                         {w.w}
-                      </button>{' '}
+                      </button>
+                      {marks.pauseAfter.has(i) && (
+                        <span className="pause-mark" title={`${marks.pauseAfter.get(i)!.toFixed(1)} s pause inside a sentence`}>
+                          <Pause size={10} aria-hidden />
+                          {marks.pauseAfter.get(i)!.toFixed(1)} s
+                        </span>
+                      )}{' '}
                     </span>
                   ))}
                 </p>
+                <ul className="transcript-legend" aria-label="What the colors mean">
+                  <li>
+                    <span className="swatch filler" /> “um” and “uh”
+                  </li>
+                  <li>
+                    <span className="swatch restart" /> a phrase you repeated or restarted
+                  </li>
+                  <li>
+                    <span className="pause-mark" aria-hidden>
+                      <Pause size={10} />
+                    </span>{' '}
+                    a pause inside a sentence
+                  </li>
+                </ul>
                 <div className="notice">
                   <ShieldCheck size={16} />
                   <span>
-                    Filled pauses like “um” and “uh” are kept and highlighted. Click any word to
-                    hear it. Speech recognition can still mishear a few words.
+                    Click any word to hear it. Speech recognition can still mishear a few words, and it
+                    sometimes drops a repeated word.
                   </span>
                 </div>
-                {!!report.delivery.fillerWords.length && (
+                {(!!report.delivery.fillerWords.length || marks.restartCount > 0) && (
                   <p className="quiet-note">
-                    Filler words:{' '}
-                    {report.delivery.fillerWords.map((f) => `${f.word} (${f.count})`).join(', ')}
+                    {!!report.delivery.fillerWords.length &&
+                      'Filler words: ' + report.delivery.fillerWords.map((f) => `${f.word} (${f.count})`).join(', ')}
+                    {!!report.delivery.fillerWords.length && marks.restartCount > 0 && ' · '}
+                    {marks.restartCount > 0 && `Restarts: ${marks.restartCount}`}
                   </p>
                 )}
               </div>
@@ -450,19 +475,7 @@ export function SessionFeedback({
               <div className="panel-body">
                 <h3>Voice and pace</h3>
                 <p>{report.delivery.method}</p>
-                <h3>Pauses of half a second or longer</h3>
-                {report.delivery.pauses.length ? (
-                  <ul>
-                    {report.delivery.pauses.map((p) => (
-                      <li key={p.start}>
-                        {clock(p.start)} · {p.duration.toFixed(1)} s
-                        {p.hesitation ? ' · inside a sentence' : ''}
-                      </li>
-                    ))}
-                  </ul>
-                ) : (
-                  <p>No pauses of half a second or longer.</p>
-                )}
+                <PauseList report={report} seek={seek} mediaAvailable={mediaAvailable} />
                 <h3>Eye contact</h3>
                 <p>
                   {report.gaze
@@ -622,6 +635,87 @@ function FocusCard({ report, again }: { report: ReportV2; again: { href: string;
   );
 }
 
+/** Restarts (stored on new reports, found by the same rule on older ones) and where the mid-sentence pauses fall. */
+function transcriptMarks(report: ReportV2 | null) {
+  const restart = new Set<number>();
+  const pauseAfter = new Map<number, number>();
+  if (!report) return { restart, pauseAfter, restartCount: 0 };
+  const stored = report.delivery.restartCount !== undefined;
+  const ranges = stored ? [] : findRestarts(report.words);
+  if (stored) report.words.forEach((w, i) => w.restart && restart.add(i));
+  else for (const [a, b] of ranges) for (let k = a; k <= b; k++) restart.add(k);
+  for (const p of report.delivery.pauses) {
+    if (!p.hesitation) continue;
+    const i = wordBeforePause(report.words, p.start);
+    if (i >= 0) pauseAfter.set(i, p.duration);
+  }
+  return { restart, pauseAfter, restartCount: stored ? report.delivery.restartCount! : ranges.length };
+}
+
+/** Mid-sentence pauses with the words around them; pauses between sentences are only counted (they are fine). */
+function PauseList({ report, seek, mediaAvailable }: { report: ReportV2; seek: (t: number) => void; mediaAvailable: boolean }) {
+  const pauses = report.delivery.pauses;
+  const inside = pauses.filter((p) => p.hesitation);
+  const between = pauses.length - inside.length;
+  const words = (ws: ReportV2['words']) =>
+    ws.map((w, i) => (
+      <span key={i} className={w.filler ? 'filler' : undefined}>
+        {i ? ' ' : ''}
+        {w.w}
+      </span>
+    ));
+  return (
+    <>
+      <h3>Pauses inside a sentence</h3>
+      {inside.length ? (
+        <ul className="pause-list">
+          {inside.map((p) => {
+            const c = pauseContext(report.words, p);
+            return (
+              <li key={p.start}>
+                <button type="button" onClick={() => seek(Math.max(0, p.start - 2))} disabled={!mediaAvailable}>
+                  <span className="pause-time">
+                    {clock(p.start)} · {p.duration.toFixed(1)} s
+                  </span>
+                  <span className="pause-snippet">
+                    {c.cutBefore && '… '}
+                    {words(c.before)}
+                    <span className="pause-mark" aria-label={`${p.duration.toFixed(1)} second pause`}>
+                      <Pause size={10} aria-hidden />
+                      {p.duration.toFixed(1)} s
+                    </span>
+                    {words(c.after)}
+                    {c.cutAfter && ' …'}
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p>No pauses inside a sentence.</p>
+      )}
+      <p>
+        {between
+          ? `${between} ${between === 1 ? 'pause' : 'pauses'} of half a second or longer between sentences. Pausing between sentences sounds confident, so ${between === 1 ? 'it is' : 'these are'} fine.`
+          : 'No pauses of half a second or longer between sentences.'}
+      </p>
+      {!!pauses.length && (
+        <details className="pause-all">
+          <summary>All pauses of half a second or longer ({pauses.length})</summary>
+          <ul>
+            {pauses.map((p) => (
+              <li key={p.start}>
+                {clock(p.start)} · {p.duration.toFixed(1)} s{p.hesitation ? ' · inside a sentence' : ''}
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </>
+  );
+}
+
 function DeliveryCards({ report }: { report: ReportV2 }) {
   const d = report.delivery;
   const b = d.baseline;
@@ -639,7 +733,9 @@ function DeliveryCards({ report }: { report: ReportV2 }) {
       label: 'Filler words',
       value: d.fillerCount,
       unit: d.fillerCount === 1 ? 'filler' : 'fillers',
-      note: `${d.fillersPerMin} per minute${b?.fillersPerMin != null ? ` · your usual ${b.fillersPerMin}` : ''}`,
+      note:
+        `${d.fillersPerMin} per minute${b?.fillersPerMin != null ? ` · your usual ${b.fillersPerMin}` : ''}` +
+        (d.restartCount ? ` · ${d.restartCount} ${d.restartCount === 1 ? 'restart' : 'restarts'}` : ''),
     },
     {
       label: 'Voice variety',

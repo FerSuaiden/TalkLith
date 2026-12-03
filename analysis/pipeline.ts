@@ -20,6 +20,7 @@ import { BudgetError } from '@/lib/llm-budget';
 
 const LIMITATIONS = [
   'Filler words come from a verbatim transcript. Speech recognition can still miss or mishear a few; check the transcript before acting on a count.',
+  'Restarts are found by rule in that transcript: repeated words and phrases started over with the same word. A restart that begins with a different word is not counted.',
   'Pauses are periods without detected voice. Pitch variation is measured relative to your own voice and is most useful compared with your earlier recordings.',
   'Eye contact is estimated on your device from your eyes and head position. At normal webcam distance it can tell looking away or down from looking at the screen area, but not the lens from the centre of the screen.',
   'Content checks are coaching indicators from a language model with quoted evidence, not hiring predictions or scientific diagnoses.',

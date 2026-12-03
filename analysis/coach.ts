@@ -13,13 +13,13 @@ import type { Exercise } from '@/lib/exercises';
 type CheckDef = { id: string; label: string; definition: string };
 
 export const INTERVIEW_CHECKS: CheckDef[] = [
-  { id: 'answers_question', label: 'Answers the question', definition: 'The answer directly addresses the question that was asked.' },
+  { id: 'answers_question', label: 'Answers the question', definition: "The answer does what the question asks. FAIL when it is about a different topic, or when a question about a past time gets only general views or habits. For 'tell me about yourself', a short summary of who the speaker is, what they have done and why they want this role PASSES. Missing detail or a vague result does not fail this check; the other checks judge those." },
   { id: 'specific_example', label: 'One specific example', definition: 'Describes ONE concrete past situation (who/when/what) rather than general habits, opinions or hypotheticals. FAIL only when no real situation is described at all; a real situation told vaguely PASSES here (vagueness is judged by result_specific and concise_setup).' },
-  { id: 'personal_ownership', label: 'Your own actions are clear', definition: "Makes the speaker's OWN actions and decisions clear, not only what 'we' did." },
-  { id: 'result_stated', label: 'States the result', definition: 'Says what happened in the end because of the actions.' },
-  { id: 'result_specific', label: 'Specific result', definition: "The result or proof is specific (a number, a concrete outcome or consequence), not 'it went well'." },
+  { id: 'personal_ownership', label: 'Your own actions are clear', definition: "Names at least one concrete action or decision the speaker personally took, in their own words ('I built', 'I convinced', 'I cut', 'I set up'). A job title, role, responsibility or membership is NOT an action: 'I became vice president', 'I was responsible for the project', 'I was part of the team' FAIL unless the speaker also says what they did. Saying only what 'we' did FAILS." },
+  { id: 'result_stated', label: 'States the result', definition: "Says what happened in the end because of the speaker's actions: an outcome for the team, project, customer or company. Personal growth is NOT a result: 'it made me grow', 'I learned a lot', 'I gained experience' FAIL, unless the question asks what the speaker learned. The goal or plan ('so we could review it') is not the result either. A vague outcome ('it helped', 'it went well') still PASSES here; how specific it is, is judged by result_specific." },
+  { id: 'result_specific', label: 'Specific result', definition: "The result is specific: a number, a concrete outcome or a visible consequence ('cut from nine days to four', 'the client signed a second contract'). 'It went well', 'it was a big success', 'the client was happy', 'it made me grow' FAIL." },
   { id: 'concise_setup', label: 'Short setup', definition: 'Background takes a small share of the answer; most of the time goes to actions and results.' },
-  { id: 'relevance_to_role', label: 'Relevant to the role', definition: "Content is relevant to a professional interview and the role: no long irrelevant personal history; company-specific reasons for 'why here'." },
+  { id: 'relevance_to_role', label: 'Relevant to the role', definition: "Shows what the speaker would bring to the employer: connects their experience or skills to the role, the team or the company's needs. Reasons about what the speaker gets (to learn, to grow, to gain experience, a great brand or culture) FAIL on their own, and so does 'I'll be very useful' without saying how. For 'why here' questions the reason must be specific to this company or team. Naming a need of the role or team and the experience that meets it PASSES: do not ask for inside knowledge of the team's current priorities or scale. Long irrelevant personal history FAILS." },
   { id: 'constructive_tone', label: 'Constructive tone', definition: "Discusses others fairly and shows the speaker's own learning; no blaming or disparaging." },
   { id: 'genuine_reflection', label: 'Real reflection', definition: 'Names a real failure, mistake or weakness and what changed afterwards, not a disguised strength.' },
   { id: 'clear_language', label: 'Plain language', definition: 'Understandable to a non-specialist interviewer. FAIL if the answer relies on three or more technical terms or acronyms a recruiter or hiring manager outside the specialty may not know (for example ETL, Kafka, SLA, identity resolution) without explaining them, or never says in plain terms why the work mattered.' },
@@ -45,24 +45,34 @@ export const isBehavioral = (prompt: string) =>
 /** Failure / weakness questions, where a genuine reflection is the point of the answer. */
 export const asksForReflection = (prompt: string) => /\b(fail|failed|failure|mistake|weakness|regret|went wrong|setback|criticism)\b/i.test(prompt);
 /**
+ * Relevance for a story about a past situation: the story shows the skill and does not have to pitch the role. Asking for
+ * "what you would bring" there failed 1 of 3 strong stories (research/results/checklist_strictness_after-A-r1.json).
+ */
+const STORY_RELEVANCE =
+  'The story is a work, school or volunteer situation that shows a skill an employer would value. A story about a past situation ' +
+  'does not need to say what the speaker would bring to this role. FAIL only when the content has no bearing on work, such as a ' +
+  'long personal history unrelated to the question.';
+/**
  * The checklist is tailored to the question: checks that cannot apply are left out instead of shown as "n/a"
  * (an example story is not required for "Why this role?", a reflection only for failure questions).
  */
 export const checkSet = (e: Exercise) => {
   if (!isInterview(e)) return GENERAL_CHECKS;
+  const behavioral = isBehavioral(e.prompt);
   return INTERVIEW_CHECKS.filter(
-    (c) => (c.id !== 'specific_example' || isBehavioral(e.prompt)) && (c.id !== 'genuine_reflection' || asksForReflection(e.prompt)),
-  );
+    (c) => (c.id !== 'specific_example' || behavioral) && (c.id !== 'genuine_reflection' || asksForReflection(e.prompt)),
+  ).map((c) => (behavioral && c.id === 'relevance_to_role' ? { ...c, definition: STORY_RELEVANCE } : c));
 };
 const labelOf = (id: string) => [...INTERVIEW_CHECKS, ...GENERAL_CHECKS].find((c) => c.id === id)?.label ?? id;
 
 const evidence = z.string().describe('An exact verbatim substring of the transcript, or empty if the problem is that something is missing.');
+const checkNote = z.string().describe('One sentence to the speaker, written before deciding: what the quote shows, or what is missing.');
 
 function coachSchema(ids: string[]) {
   const ids1 = ids as [string, ...string[]];
   return z.object({
-    summary: z.string().describe('One or two sentences: what works and the single most important improvement.'),
-    checks: z.array(z.object({ check: z.enum(ids1), status: z.enum(['pass', 'fail', 'not_applicable']), evidence, note: z.string() })),
+    // evidence and the note come before the status, and the summary comes last, so the model justifies before it decides
+    checks: z.array(z.object({ check: z.enum(ids1), evidence, note: checkNote, status: z.enum(['pass', 'fail', 'not_applicable']) })),
     top_fix: z.object({
       check: z.enum([...ids1, 'polish']),
       title: z.string(),
@@ -73,6 +83,7 @@ function coachSchema(ids: string[]) {
     }),
     fact_questions: z.array(z.string()).max(3).describe('Questions to ask the speaker for facts a truthful rewrite would need; empty if none.'),
     strengths: z.array(z.object({ title: z.string(), evidence })).max(2),
+    summary: z.string().describe('One or two sentences: what works and the single most important improvement (the top fix).'),
   });
 }
 
@@ -90,11 +101,14 @@ function systemPrompt(e: Exercise) {
     'Delivery (filler words, pace, pauses, voice, eye contact) is measured separately: do NOT comment on it, and do not point out or ' +
     'correct words that look like speech-recognition errors: a phrase that does not fit the context was probably misheard, so ignore it. ' +
     'Never mention filler words, "filler speech", misspoken words or pronunciation. Judge the content the speaker evidently meant.\n\n' +
-    'Step 1. For each check below, decide pass / fail / not_applicable and quote the exact transcript words that justify the decision ' +
-    '(an exact substring; empty only if the problem is that something is missing).\n' +
+    'Step 1. For each check below, quote the exact transcript words that matter (an exact substring; empty only if the problem is that ' +
+    'something is missing), write the note, then decide pass / fail / not_applicable. Judge like a demanding but fair US hiring manager: ' +
+    'a check passes only when the speaker\'s own words clearly show it. Never pass a check on something you have to assume or read between ' +
+    'the lines, and the quote itself must show what the check asks (a quote with a job title does not show an action). When the evidence ' +
+    'is weak, fail the check and say in the note what is missing.\n' +
     defs.map((c) => `- ${c.id}: ${c.definition}`).join('\n') +
     `\n\nStep 2. Pick the ONE failed check that would most improve how ${isInterview(e) ? 'an interviewer' : 'the audience'} judges this response. ` +
-    `Priority order when several fail: ${priority.join(' > ')}. If nothing fails, use "polish" and choose the most valuable content refinement (never delivery).\n` +
+    `Priority order when several fail: ${priority.join(' > ')}; the top fix is the first failed check in this order. If nothing fails, use "polish" and choose the most valuable content refinement (never delivery).\n` +
     'Step 3. Write top_fix: what to change, why it matters (one sentence), and a 30-second drill. Then write a rewrite of ONLY the part ' +
     "the fix concerns, in the speaker's voice and spoken style, keeping their facts. Where a fact is missing, insert a bracketed " +
     'placeholder like [number] or [what you did] instead of inventing it.\n' +

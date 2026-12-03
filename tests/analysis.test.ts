@@ -9,6 +9,7 @@ import { credentialsSchema } from '@/lib/schemas';
 import { reportForPlan } from '@/lib/report-access';
 import type { Coach, Delivery, ReportV2 } from '@/lib/report';
 import { getExercise } from '@/lib/exercises';
+import { findRestarts, pauseContext } from '@/lib/disfluency';
 
 const llm = vi.hoisted(() => ({ generateStructured: vi.fn() }));
 vi.mock('@/lib/llm', () => ({ generateStructured: llm.generateStructured }));
@@ -75,6 +76,32 @@ describe('delivery measurements', () => {
     expect(delivery.pauses[0]).toMatchObject({ after: 'from', before: 'channels', hesitation: true });
     expect(delivery.pauses[1]).toMatchObject({ after: 'done.', hesitation: false });
     expect(out.map((w) => w.filler)).toEqual([false, true, false, false, false, false, true, false]);
+  });
+  // words 0.35 s apart with no silence between them, so only punctuation and fillers mark a break
+  const say = (text: string) => text.split(' ').map((w, i) => word(w, i * 0.35, /^(um|uh)\W*$/i.test(w)));
+  const spans = (ws: ReturnType<typeof say>) => findRestarts(ws).map(([a, b]) => ws.slice(a, b + 1).map((w) => w.w).join(' '));
+  it('finds restarts and repetitions, but not emphasis or grammatical doubles', () => {
+    const ws = say("When I, when I started in the, in college I joined, uh, I joined two clubs. I'll, I'll be very, very useful, for example, for the team. I had had that that idea");
+    expect(spans(ws)).toEqual(['When I,', 'in the,', 'I joined,', "I'll,"]);
+    expect(spans(say('as a person, as a student, no, no, I did it'))).toEqual([]);
+  });
+  it('marks restarts in the transcript and counts them apart from fillers', () => {
+    const words = say('I was, um, I was the lead. We cut it to, to four days.');
+    const { delivery, words: out } = measureDelivery(features({ duration: 30, words }), null);
+    expect(delivery.restartCount).toBe(2);
+    expect(delivery.fillerCount).toBe(1);
+    expect(out.filter((w) => w.restart).map((w) => w.w)).toEqual(['I', 'was,', 'to,']);
+  });
+  it('shows the words around a pause, with the pause position', () => {
+    // a 1.5 s silence after "mapped"
+    const ws = say('At my internship I mapped why returns took nine days').map((w, i) => (i > 4 ? { ...w, t0: w.t0 + 1.5, t1: w.t1 + 1.5 } : w));
+    const c = pauseContext(ws, { start: ws[4].t1 + 0.05 }, 3);
+    expect(c.before.map((w) => w.w)).toEqual(['internship', 'I', 'mapped']);
+    expect(c.after.map((w) => w.w)).toEqual(['why', 'returns', 'took']);
+    expect([c.cutBefore, c.cutAfter]).toEqual([true, true]);
+    const words = [word('So', 0.5), word('I', 1.5), word('moved', 2), word('from', 2.5), word('channels', 4.2), word('done.', 5.5)];
+    const { delivery, words: out } = measureDelivery(features({ duration: 30, words, speech: [[0.4, 2.8], [4.1, 6], [7, 30]] }), null);
+    expect(findMoments(delivery, out, null).find((m) => m.kind === 'hesitation_pause')!.detail).toContain('"So I moved from ⏸ channels done."');
   });
   it('needs at least two earlier recordings for a personal baseline', () => {
     const d = (pitchSd: number) => ({ pitchSd, wpm: 150, fillersPerMin: 2 }) as Delivery;
@@ -198,6 +225,12 @@ describe('content coaching', () => {
     expect(ids("Tell me about a project you're proud of.")).toContain('specific_example');
     expect(ids('Tell me about a time you failed.')).toEqual(expect.arrayContaining(['specific_example', 'genuine_reflection']));
     expect(ids('Tell me about a time you led a team.')).not.toContain('genuine_reflection');
+  });
+  it('asks "tell me about yourself" for what you would bring, but not a story about a past situation', async () => {
+    const { checkSet } = await import('@/analysis/coach');
+    const relevance = (prompt: string) => checkSet({ ...getExercise('tell-your-story')!, prompt }).find((c) => c.id === 'relevance_to_role')!.definition;
+    expect(relevance('Tell me about yourself.')).toMatch(/what the speaker would bring/);
+    expect(relevance('Tell me about a time you had to meet a tight deadline.')).toMatch(/does not need to say what the speaker would bring/);
   });
   it('uses the general checklist outside job interviews', async () => {
     const { checkSet } = await import('@/analysis/coach');

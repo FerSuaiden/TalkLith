@@ -491,6 +491,15 @@ Como o ajuste foi feito olhando esses mesmos dados, os números da rodada 2 são
 
 Na correção principal, "Answers the question" também conta como certa para "sem exemplo" e "falsa fraqueza", porque esse item reprova por definição nesses casos e vem antes na ordem de prioridade.
 
+**Exercícios que não são entrevista (checklist geral):** a instrução de exigência vale só para entrevistas, porque só foi medida lá. O checklist geral recebeu apenas a nova ordem do esquema (citação, nota, decisão; resumo no fim). Conferi nas 12 palestras TED de confirmação, rodando as duas versões no mesmo dia:
+
+| Versão | Itens reprovados, boas (média) | Ruins (média) | AUC |
+|---|---|---|---|
+| Anterior (`results/ted_results_holdout_before-rerun.json`) | 0,67 | 1,33 | 0,78 |
+| Atual (`results/ted_results_holdout_after.json`) | 0,83 | 1,67 | 0,79 |
+
+A separação entre boas e ruins ficou igual. A diferença para a rodada original (AUC 0,83) é variação entre rodadas do modelo: a versão anterior, rodada de novo, também caiu para 0,78.
+
 **Resposta real (s01), depois:** reprova "Your own actions are clear" ("você disse um cargo, não uma ação"), "States the result" ("crescimento pessoal, não um resultado") e "Relevant to the role". Antes, só os dois últimos reprovavam.
 
 **Limitações:**

@@ -102,10 +102,16 @@ function systemPrompt(e: Exercise) {
     'correct words that look like speech-recognition errors: a phrase that does not fit the context was probably misheard, so ignore it. ' +
     'Never mention filler words, "filler speech", misspoken words or pronunciation. Judge the content the speaker evidently meant.\n\n' +
     'Step 1. For each check below, quote the exact transcript words that matter (an exact substring; empty only if the problem is that ' +
-    'something is missing), write the note, then decide pass / fail / not_applicable. Judge like a demanding but fair US hiring manager: ' +
-    'a check passes only when the speaker\'s own words clearly show it. Never pass a check on something you have to assume or read between ' +
-    'the lines, and the quote itself must show what the check asks (a quote with a job title does not show an action). When the evidence ' +
-    'is weak, fail the check and say in the note what is missing.\n' +
+    'something is missing), write the note, then decide pass / fail / not_applicable.' +
+    // measured on interview answers only (research/scripts/checklist_strictness.mts); the general checklist keeps the
+    // calibration validated on TED openings
+    (isInterview(e)
+      ? ' Judge like a demanding but fair US hiring manager: a check passes only when the speaker\'s own words clearly show it. ' +
+        'Never pass a check on something you have to assume or read between the lines, and the quote itself must show what the ' +
+        'check asks (a quote with a job title does not show an action). When the evidence is weak, fail the check and say in the ' +
+        'note what is missing.'
+      : '') +
+    '\n' +
     defs.map((c) => `- ${c.id}: ${c.definition}`).join('\n') +
     `\n\nStep 2. Pick the ONE failed check that would most improve how ${isInterview(e) ? 'an interviewer' : 'the audience'} judges this response. ` +
     `Priority order when several fail: ${priority.join(' > ')}; the top fix is the first failed check in this order. If nothing fails, use "polish" and choose the most valuable content refinement (never delivery).\n` +

@@ -6601,6 +6601,22 @@ button {
   color: #e6a08a;
   margin-top: 3px;
 }
+.check-list li.partial > svg {
+  color: #e8c37a;
+  margin-top: 3px;
+}
+.check-level {
+  display: inline-block;
+  margin-left: 8px;
+  padding: 0 7px;
+  border: 1px solid rgba(232, 195, 122, 0.45);
+  border-radius: 999px;
+  color: #e8c37a;
+  font-size: 12px;
+  line-height: 1.6;
+  white-space: nowrap;
+  vertical-align: 1px;
+}
 .check-list li.not_applicable {
   opacity: 0.55;
 }

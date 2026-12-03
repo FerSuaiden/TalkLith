@@ -13,11 +13,11 @@ import type { Exercise } from '@/lib/exercises';
 type CheckDef = { id: string; label: string; definition: string };
 
 export const INTERVIEW_CHECKS: CheckDef[] = [
-  { id: 'answers_question', label: 'Answers the question', definition: "The answer does what the question asks. FAIL when it is about a different topic, or when a question about a past time gets only general views or habits. For 'tell me about yourself', a short summary of who the speaker is, what they have done and why they want this role PASSES. Missing detail or a vague result does not fail this check; the other checks judge those." },
+  { id: 'answers_question', label: 'Answers the question', definition: "The answer does what the question asks, every part of it. FAIL when it is about a different topic, or when a question about a past time gets only general views or habits. For 'tell me about yourself', a short summary of who the speaker is, what they have done and why they want this role PASSES. When the question has two parts and one gets only a passing or generic answer, it passes with could_be_stronger. Missing detail or a vague result does not fail this check; the other checks judge those." },
   { id: 'specific_example', label: 'One specific example', definition: 'Describes ONE concrete past situation (who/when/what) rather than general habits, opinions or hypotheticals. FAIL only when no real situation is described at all; a real situation told vaguely PASSES here (vagueness is judged by result_specific and concise_setup).' },
   { id: 'personal_ownership', label: 'Your own actions are clear', definition: "Names at least one concrete action or decision the speaker personally took, in their own words ('I built', 'I convinced', 'I cut', 'I set up'). A job title, role, responsibility or membership is NOT an action: 'I became vice president', 'I was responsible for the project', 'I was part of the team' FAIL unless the speaker also says what they did. Saying only what 'we' did FAILS." },
-  { id: 'result_stated', label: 'States the result', definition: "Says what happened in the end because of the speaker's actions: an outcome for the team, project, customer or company. Personal growth is NOT a result: 'it made me grow', 'I learned a lot', 'I gained experience' FAIL, unless the question asks what the speaker learned. The goal or plan ('so we could review it') is not the result either. A vague outcome ('it helped', 'it went well') still PASSES here; how specific it is, is judged by result_specific." },
-  { id: 'result_specific', label: 'Specific result', definition: "The result is specific: a number, a concrete outcome or a visible consequence ('cut from nine days to four', 'the client signed a second contract'). 'It went well', 'it was a big success', 'the client was happy', 'it made me grow' FAIL." },
+  { id: 'result_stated', label: 'States the result', definition: "Says what happened in the end because of the speaker's actions: an outcome for the team, project, customer or company. Personal growth is NOT a result: 'it made me grow', 'I learned a lot', 'I gained experience' FAIL, unless the question asks what the speaker learned. The goal or plan ('so we could review it') is not the result either. For 'tell me about yourself', at least one accomplishment and what came of it is expected. A vague outcome ('it helped', 'it went well') still PASSES here; how specific it is, is judged by result_specific." },
+  { id: 'result_specific', label: 'Specific result', definition: "The result is specific: a number, a concrete outcome or a visible consequence ('cut from nine days to four', 'the client signed a second contract'). 'It went well', 'it was a big success', 'the client was happy', 'it made me grow' FAIL, and so does an answer with no result at all." },
   { id: 'concise_setup', label: 'Short setup', definition: 'Background takes a small share of the answer; most of the time goes to actions and results.' },
   { id: 'relevance_to_role', label: 'Relevant to the role', definition: "Shows what the speaker would bring to the employer: connects their experience or skills to the role, the team or the company's needs. Reasons about what the speaker gets (to learn, to grow, to gain experience, a great brand or culture) FAIL on their own, and so does 'I'll be very useful' without saying how. For 'why here' questions the reason must be specific to this company or team. Naming a need of the role or team and the experience that meets it PASSES: do not ask for inside knowledge of the team's current priorities or scale. Long irrelevant personal history FAILS." },
   { id: 'constructive_tone', label: 'Constructive tone', definition: "Discusses others fairly and shows the speaker's own learning; no blaming or disparaging." },
@@ -65,14 +65,33 @@ export const checkSet = (e: Exercise) => {
 };
 const labelOf = (id: string) => [...INTERVIEW_CHECKS, ...GENERAL_CHECKS].find((c) => c.id === id)?.label ?? id;
 
-const evidence = z.string().describe('An exact verbatim substring of the transcript, or empty if the problem is that something is missing.');
-const checkNote = z.string().describe('One sentence to the speaker, written before deciding: what the quote shows, or what is missing.');
+const evidence = z.string().describe('An exact verbatim substring of the transcript.');
+const checkNote = z.string().describe('One or two sentences to the speaker, written before the decision.');
+const basis = z
+  .string()
+  .describe('The exact transcript words this decision rests on (an exact substring), or empty when the point is that something is missing. Not shown to the speaker.');
 
 function coachSchema(ids: string[]) {
   const ids1 = ids as [string, ...string[]];
   return z.object({
-    // evidence and the note come before the status, and the summary comes last, so the model justifies before it decides
-    checks: z.array(z.object({ check: z.enum(ids1), evidence, note: checkNote, status: z.enum(['pass', 'fail', 'not_applicable']) })),
+    // the words, then the note, then the status, and the summary last: the model justifies before it decides. Quoting the
+    // words first is what catches a job title passed off as an action (research/REPORT.md)
+    checks: z.array(
+      z.object({
+        check: z.enum(ids1),
+        basis,
+        note: checkNote,
+        status: z.enum(['pass', 'fail', 'not_applicable']),
+        // asked after the pass/fail decision, so the middle level cannot pull fails up: as a third status, it turned
+        // explicit fails (a job title for an action, only "we") into "partial" (results/checklist_strictness_after-I.json)
+        could_be_stronger: z.boolean().describe('Only for a pass (see Step 1); false for fail and not_applicable.'),
+      }),
+    ),
+    // the quotes shown to the speaker are a separate, optional list: when every check had to carry one, checks no passage can
+    // show (plain language, tone) got the opening line; see research/REPORT.md
+    quotes: z
+      .array(z.object({ check: z.enum(ids1), words: evidence }))
+      .describe('Only for checks where one passage shows the strength or the weak point the note describes (see Step 1).'),
     top_fix: z.object({
       check: z.enum([...ids1, 'polish']),
       title: z.string(),
@@ -101,20 +120,33 @@ function systemPrompt(e: Exercise) {
     'Delivery (filler words, pace, pauses, voice, eye contact) is measured separately: do NOT comment on it, and do not point out or ' +
     'correct words that look like speech-recognition errors: a phrase that does not fit the context was probably misheard, so ignore it. ' +
     'Never mention filler words, "filler speech", misspoken words or pronunciation. Judge the content the speaker evidently meant.\n\n' +
-    'Step 1. For each check below, quote the exact transcript words that matter (an exact substring; empty only if the problem is that ' +
-    'something is missing), write the note, then decide pass / fail / not_applicable.' +
+    'Step 1. For each check below, write the basis, the note, the status and could_be_stronger.\n' +
+    '- basis: the exact transcript words that matter for this check (an exact substring); empty only if the point is that something ' +
+    'is missing. Compare these words with the definition before writing the note.\n' +
+    '- note: one or two sentences to the speaker. For a pass, what shows it; otherwise what is weak or missing and what would make it a pass.\n' +
+    '- status: pass / fail / not_applicable.' +
     // measured on interview answers only (research/scripts/checklist_strictness.mts); the general checklist keeps the
     // calibration validated on TED openings
     (isInterview(e)
-      ? ' Judge like a demanding but fair US hiring manager: a check passes only when the speaker\'s own words clearly show it. ' +
-        'Never pass a check on something you have to assume or read between the lines, and the quote itself must show what the ' +
-        'check asks (a quote with a job title does not show an action). When the evidence is weak, fail the check and say in the ' +
-        'note what is missing.'
+      ? ' Use not_applicable only when this question does not call for the check at all; when the answer should have done it and ' +
+        'did not, that is a fail, not not_applicable. Judge like a demanding but fair US hiring manager: a check passes only when ' +
+        "the speaker's own words clearly show it. " +
+        'Never pass a check on something you have to assume or read between the lines, and the basis words themselves must show ' +
+        'what the check asks (a job title does not show an action). When the evidence is weak, fail the check and say in the note ' +
+        'what is missing.'
       : '') +
     '\n' +
+    '- could_be_stronger: for a pass, true when it passes only just: the words show the check in a generic way or without proof ' +
+    '(a skill named with no example; one part of the question answered only in passing), so a demanding listener would want more. ' +
+    'The note then says what would make it strong. False for a clear pass, and always false for fail and not_applicable.\n' +
+    '- quotes (a separate list, after all checks): for a check whose note points at something specific the speaker said, the exact ' +
+    'transcript words (an exact substring) so the reader sees the strength or the weak point in the quote itself; for a weak point, ' +
+    'quote the weak words. Most checks need no quote: skip checks whose note is about something absent (no jargon, no blaming), ' +
+    'something missing, or the answer as a whole. Never quote the opening line or another sentence just to have a quote.\n' +
     defs.map((c) => `- ${c.id}: ${c.definition}`).join('\n') +
-    `\n\nStep 2. Pick the ONE failed check that would most improve how ${isInterview(e) ? 'an interviewer' : 'the audience'} judges this response. ` +
-    `Priority order when several fail: ${priority.join(' > ')}; the top fix is the first failed check in this order. If nothing fails, use "polish" and choose the most valuable content refinement (never delivery).\n` +
+    `\n\nStep 2. Pick the ONE check whose fix would most improve how ${isInterview(e) ? 'an interviewer' : 'the audience'} judges this response: ` +
+    `the first failed check in this priority order: ${priority.join(' > ')}. If no check failed, the first pass marked could_be_stronger ` +
+    'in the same order. If there is neither, use "polish" and choose the most valuable content refinement (never delivery).\n' +
     'Step 3. Write top_fix: what to change, why it matters (one sentence), and a 30-second drill. Then write a rewrite of ONLY the part ' +
     "the fix concerns, in the speaker's voice and spoken style, keeping their facts. Where a fact is missing, insert a bracketed " +
     'placeholder like [number] or [what you did] instead of inventing it.\n' +
@@ -156,10 +188,13 @@ export async function coachResponse(transcript: string, e: Exercise): Promise<Co
   });
   const seen = new Set<string>();
   const checks: CoachCheck[] = [];
+  const quote = new Map<string, string>();
+  for (const q of raw.quotes) if (!quote.has(q.check) && validQuote(q.words, transcript)) quote.set(q.check, q.words);
   for (const c of raw.checks) {
     if (seen.has(c.check) || !ids.includes(c.check)) continue;
     seen.add(c.check);
-    checks.push({ check: c.check, label: labelOf(c.check), status: c.status, evidence: validQuote(c.evidence, transcript) ? c.evidence : '', note: c.note });
+    const status = c.status === 'pass' && c.could_be_stronger ? 'partial' : c.status;
+    checks.push({ check: c.check, label: labelOf(c.check), status, evidence: quote.get(c.check) ?? '', note: c.note });
   }
   checks.sort((a, b) => ids.indexOf(a.check) - ids.indexOf(b.check));
   const top = raw.top_fix;

@@ -214,7 +214,10 @@ export function coachFix(content: Coach | null): ContentFix | null {
   // the model's fix did not target a failed high-priority check: build the focus from that check instead
   const missed = content.checks.find((k) => k.status === 'fail' && HIGH_PRIORITY_CHECKS.has(k.check) && k.check !== t.check);
   if (missed) return { key: missed.check, title: missed.label, why: missed.note, drill: `Answer again and focus only on this: ${missed.label.toLowerCase()}.`, high: true };
-  return { key: failed(t.check) ? t.check : 'polish', title: t.title, why: t.whyItMatters, drill: t.drill, high: false };
+  // a fix on a "could be stronger" check keeps its check (so the next attempt can tell whether it improved), but never
+  // outranks a clear delivery issue
+  const partial = content.checks.some((k) => k.check === t.check && k.status === 'partial');
+  return { key: failed(t.check) || partial ? t.check : 'polish', title: t.title, why: t.whyItMatters, drill: t.drill, high: false };
 }
 
 const EXPLAIN_HIGH = new Set(['accuracy', 'main_idea', 'coverage']);

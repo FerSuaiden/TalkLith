@@ -90,5 +90,23 @@
       "result_specific",
       "specific_example"
     ]
+  },
+  {
+    "id": "s08",
+    "kind": "lenient_trap",
+    "question": "Tell me about yourself and what makes this next step the right one for you.",
+    "transcript": "Hello, my name is Fernando. I'm 19 years old. I study at the University of Sao Paulo. I study computer science, and I am on my fourth year of college. In college I joined the junior enterprise, and I also take part in programming competitions. So, I think it would be very valuable to this next step, this, this company, since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+    "note": "Second real test answer. The first, middle and last sentences are quoted from the report the founder shared; the sentence about the junior enterprise and competitions is reconstructed from the report's notes. Says who he is, but the reason for the step is a generic skill claim with no proof, and there is no result.",
+    "expect_fail": [
+      "result_stated"
+    ],
+    "expect_not_pass": [
+      "relevance_to_role",
+      "answers_question"
+    ],
+    "expect_pass": [
+      "clear_language",
+      "constructive_tone"
+    ]
   }
 ]

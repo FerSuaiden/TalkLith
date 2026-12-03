@@ -507,3 +507,48 @@ A separação entre boas e ruins ficou igual. A diferença para a rodada origina
 - **Respostas escritas:** fora s01, as respostas foram escritas para o teste.
 - **Amostra pequena:** 21 respostas.
 - **Ordem de prioridade nem sempre seguida:** em "setup longo" (a05), o modelo às vezes escolhe "Specific result" como correção principal em vez de "Short setup".
+
+## Checklist: "could be stronger" e citações que mostram algo
+
+**Problemas vistos na segunda resposta real do fundador** (s08, "Tell me about yourself and what makes this next step the right one for you"):
+- **Citações arbitrárias:** "Plain language" e "Constructive tone" mostravam a frase de abertura ("Hello, my name is Fernando…"), que não prova nada.
+- **Aprovações fracas:** "Relevant to the role" passava com "very good computer knowledge and programming knowledge", uma afirmação genérica e sem prova. "Answers the question" também passava, embora o porquê do próximo passo fosse só de passagem.
+
+**Causas:**
+- **Citação obrigatória:** a citação era um campo obrigatório de cada item. Em itens que não dependem de um trecho (ausência de jargão, tom), o modelo preenchia o campo com a abertura.
+- **Só dois níveis:** com "passou" e "reprovou", uma resposta fraca mas tecnicamente certa só podia passar.
+
+**O que mudou em `analysis/coach.ts`:** as regras são gerais, então qualquer item novo herda tudo sem trabalho manual.
+- **Trecho interno de cada item (`basis`):** o modelo cita as palavras, compara com a definição, escreve a nota e decide. Esse trecho não é mostrado ao usuário. Citar antes de decidir é o que faz um cargo ou só "we" reprovarem: sem esse passo, s02 passou "Your own actions are clear" com "I was responsible for the whole thing" (`results/checklist_strictness_H-traps.json`).
+- **Citações mostradas numa lista separada e opcional:** só para itens cuja nota aponta algo específico que a pessoa disse. Itens de ausência, de algo que falta ou da resposta como um todo ficam sem citação.
+- **"Could be stronger" vem depois da decisão:** é uma marca em itens aprovados, decidida só depois de passou/reprovou. Como terceiro status no mesmo campo, ele virou o meio-termo fácil: a04 ("só we") e s02 ("responsável por tudo") caíram de reprovado para "partial", embora a definição diga que reprovam (`results/checklist_strictness_after-I.json`).
+- **"Não se aplica" mais restrito (só em entrevistas):** vale só quando a pergunta não pede aquilo. Se a resposta devia ter feito e não fez, reprova. Antes, em "tell me about yourself", o resultado ausente às vezes virava "não se aplica".
+- **Duas definições esclarecidas:** "Answers the question" agora exige todas as partes da pergunta, e uma parte respondida só de passagem conta como "could be stronger". Em "tell me about yourself", espera-se uma conquista com o que resultou dela.
+- **Correção principal:** é o primeiro item reprovado na ordem de prioridade. Se nada reprovou, é o primeiro "could be stronger". Um "could be stronger" nunca passa à frente de um problema claro de entrega.
+- **Interface:** ícone "–" âmbar com a etiqueta "could be stronger". Ele conta como aprovado em "Content checks passed" e no progresso. Ir de "could be stronger" para passou, ou o contrário, não aparece em "o que mudou", porque essa diferença varia entre análises da mesma resposta.
+
+**Resultados** (2 rodadas cada; "antes" é a versão do commit `2f563c0`, "depois" é `results/checklist_strictness_after-K.json`):
+
+| Medida | Antes | Depois |
+|---|---|---|
+| s08: pontos fracos sinalizados (relevância, responde à pergunta) | 0/6 (3 rodadas) | **4/4** |
+| Armadilhas s01–s04 reprovadas | 16/16 | 14/16 (as outras 2 ficaram "could be stronger") |
+| Falha plantada reprovada | 18/18 | 17/18 (a08, resultado vago, ficou "could be stronger" numa rodada) |
+| Respostas fortes: reprovações indevidas | 0/102 | 0/102 |
+| Respostas fortes: "could be stronger" | (não existia) | 2/102 |
+| Itens com citação (s01–s07 e a01–a12) | 254/304 (83%) | 63/314 (20%) |
+| "Plain language" e "Constructive tone" aprovados com citação | 62/73 | 10/74 |
+| Itens de ação e resultado aprovados com citação | 71/77 | 18/68 |
+| Mesmo status entre duas rodadas | 154/165 (93%) | 148/173 (86%) |
+| Troca entre passou e reprovou entre rodadas | 3/165 (2%) | 1/173 (1%) |
+
+**Como ler:**
+- **Pior ou melhor:** o "depois" erra para o lado de "could be stronger" em vez de aprovar. Antes, os erros eram aprovações.
+- **Concordância entre rodadas:** caiu porque agora há mais níveis. A maior parte das diferenças é entre passou e "could be stronger" (9) ou entre reprovou e "could be stronger" (8). A troca grave, de passou para reprovou, ficou em 1 de 173.
+- **Analisar duas vezes e combinar:** não adotei. Dobraria as chamadas ao modelo para reduzir uma troca grave que já é rara, e o novo nível já absorve os casos limítrofes.
+- **Custo das citações:** agora há menos citações em aprovações úteis (uma ação ou um resultado). A nota continua explicando, mas a prova visual aparece menos.
+
+**Limitações:**
+- **Rodadas e casos:** 2 rodadas e 22 respostas. A rodada de confirmação parou na cota diária gratuita do Gemini (500 pedidos por dia).
+- **s08 reconstruído em parte:** a frase do meio veio das notas do relatório.
+- **Checklist geral não remedido:** o checklist geral (apresentações, pitches) recebeu as mudanças de citação e de "could be stronger", mas não foi remedido nas palestras TED por causa da cota. A decisão passou/reprovou desse checklist não mudou de regra.

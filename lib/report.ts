@@ -79,7 +79,8 @@ export type Focus = {
   metric: { name: 'fillersPerMin' | 'eyeContactShare' | 'wpm' | 'pitchSd' | 'hesitationCount' | 'pausesPerMin'; value: number; unit: string } | null;
 };
 
-export type CheckStatus = 'pass' | 'fail' | 'not_applicable';
+/** 'partial' (shown as "could be stronger"): passes, but only just (generic or without proof); absent on older reports. */
+export type CheckStatus = 'pass' | 'partial' | 'fail' | 'not_applicable';
 export type CoachCheck = { check: string; label: string; status: CheckStatus; evidence: string; note: string };
 export type Coach = {
   checkSet: 'interview' | 'general';

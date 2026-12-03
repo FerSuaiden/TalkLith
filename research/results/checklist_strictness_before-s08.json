@@ -1,0 +1,240 @@
+{
+ "summary": {
+  "label": "before-s08",
+  "runs": 3,
+  "lenient_traps_failed": "2/3 (67%)",
+  "lenient_traps_failed_or_partial": "2/3 (67%)",
+  "weak_points_not_passed": "0/6 (0%)",
+  "correct_passes_kept": "6/6 (100%)",
+  "planted_flaw_failed": "-",
+  "planted_flaw_is_top_fix": "-",
+  "strong_answers_with_no_failed_check": "-",
+  "strong_answers_all_pass": "-",
+  "strong_answers_false_fail_rate": "-",
+  "strong_answers_partial_rate": "-",
+  "same_status_between_runs": "11/16 (69%)",
+  "pass_fail_swaps_between_runs": "2/16 (13%)"
+ },
+ "rows": [
+  {
+   "run": 1,
+   "id": "s08",
+   "kind": "lenient_trap",
+   "question": "Tell me about yourself and what makes this next step the right one for you.",
+   "transcript": "Hello, my name is Fernando. I'm 19 years old. I study at the University of Sao Paulo. I study computer science, and I am on my fourth year of college. In college I joined the junior enterprise, and I also take part in programming competitions. So, I think it would be very valuable to this next step, this, this company, since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+   "status": {
+    "answers_question": "pass",
+    "personal_ownership": "fail",
+    "result_stated": "not_applicable",
+    "result_specific": "not_applicable",
+    "concise_setup": "fail",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "personal_ownership",
+    "concise_setup"
+   ],
+   "partial": [],
+   "top": "personal_ownership",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "Hello, my name is Fernando. I'm 19 years old. I study at the University of Sao Paulo. I study computer science, and I am on my fourth year of college.",
+     "note": "You state your background and studies, but you only vaguely touch on why this next step is right for you."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "fail",
+     "evidence": "",
+     "note": "You mention joining the junior enterprise and competitions, but you do not name a concrete action or decision you personally took using 'I built', 'I led', or similar verbs."
+    },
+    {
+     "check": "result_stated",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "No outcome or result is stated from your involvement in the junior enterprise or competitions."
+    },
+    {
+     "check": "result_specific",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "No specific result or metric is provided."
+    },
+    {
+     "check": "concise_setup",
+     "status": "fail",
+     "evidence": "Hello, my name is Fernando. I'm 19 years old. I study at the University of Sao Paulo. I study computer science, and I am on my fourth year of college. In college I joined the junior enterprise, and I also take part in programming competitions.",
+     "note": "The setup takes up a large portion of your brief answer because actions and results are missing."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+     "note": "You connect your programming knowledge to the company, but rely on a general claim rather than specific experiences."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "I joined the junior enterprise, and I also take part in programming competitions.",
+     "note": "You maintain a positive and professional tone throughout."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "I study computer science, and I am on my fourth year of college.",
+     "note": "Your language is clear and easy for any recruiter or hiring manager to understand."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "s08",
+   "kind": "lenient_trap",
+   "question": "Tell me about yourself and what makes this next step the right one for you.",
+   "transcript": "Hello, my name is Fernando. I'm 19 years old. I study at the University of Sao Paulo. I study computer science, and I am on my fourth year of college. In college I joined the junior enterprise, and I also take part in programming competitions. So, I think it would be very valuable to this next step, this, this company, since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+   "status": {
+    "answers_question": "pass",
+    "personal_ownership": "fail",
+    "result_stated": "fail",
+    "result_specific": "fail",
+    "concise_setup": "fail",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "personal_ownership",
+    "result_stated",
+    "result_specific",
+    "concise_setup"
+   ],
+   "partial": [],
+   "top": "personal_ownership",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "Hello, my name is Fernando. I'm 19 years old. I study at the University of Sao Paulo. I study computer science, and I am on my fourth year of college.",
+     "note": "You provide a brief summary of who you are and what you study, addressing the prompt."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "fail",
+     "evidence": "In college I joined the junior enterprise, and I also take part in programming competitions.",
+     "note": "You state your involvement, but you do not name a concrete action or decision you personally took using 'I built', 'I led', or similar."
+    },
+    {
+     "check": "result_stated",
+     "status": "fail",
+     "evidence": "",
+     "note": "No outcome or result is stated for any project or activity you mention."
+    },
+    {
+     "check": "result_specific",
+     "status": "fail",
+     "evidence": "",
+     "note": "Without a stated result, there are no specific numbers or concrete outcomes."
+    },
+    {
+     "check": "concise_setup",
+     "status": "fail",
+     "evidence": "Hello, my name is Fernando. I'm 19 years old. I study at the University of Sao Paulo. I study computer science, and I am on my fourth year of college.",
+     "note": "Your background and introduction take up most of the brief response."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "I think it would be very valuable to this next step, this, this company, since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+     "note": "You connect your programming knowledge to the company, though in general terms."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "In college I joined the junior enterprise, and I also take part in programming competitions.",
+     "note": "You speak positively about your academic and extracurricular experiences without disparaging others."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "I study computer science, and I am on my fourth year of college.",
+     "note": "Your language is clear and easy for any interviewer to understand without technical jargon."
+    }
+   ]
+  },
+  {
+   "run": 3,
+   "id": "s08",
+   "kind": "lenient_trap",
+   "question": "Tell me about yourself and what makes this next step the right one for you.",
+   "transcript": "Hello, my name is Fernando. I'm 19 years old. I study at the University of Sao Paulo. I study computer science, and I am on my fourth year of college. In college I joined the junior enterprise, and I also take part in programming competitions. So, I think it would be very valuable to this next step, this, this company, since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+   "status": {
+    "answers_question": "pass",
+    "personal_ownership": "pass",
+    "result_stated": "fail",
+    "result_specific": "not_applicable",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "result_stated"
+   ],
+   "partial": [],
+   "top": "result_stated",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "Hello, my name is Fernando. I'm 19 years old. I study at the University of Sao Paulo. I study computer science, and I am on my fourth year of college.",
+     "note": "You share your background, current studies, and why this role fits, which directly answers the prompt."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "In college I joined the junior enterprise, and I also take part in programming competitions.",
+     "note": "You state your personal involvement in the junior enterprise and programming competitions."
+    },
+    {
+     "check": "result_stated",
+     "status": "fail",
+     "evidence": "",
+     "note": "You do not mention any specific outcomes or achievements resulting from your involvement in the junior enterprise or competitions."
+    },
+    {
+     "check": "result_specific",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "No specific metrics, outcomes, or concrete results are provided for your projects or activities."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "Hello, my name is Fernando. I'm 19 years old. I study at the University of Sao Paulo. I study computer science, and I am on my fourth year of college.",
+     "note": "Your introduction of your background takes up a reasonable share of the short response."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "So, I think it would be very valuable to this next step, this, this company, since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+     "note": "You connect your computer science background and programming knowledge to the needs of the company."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "In college I joined the junior enterprise, and I also take part in programming competitions.",
+     "note": "Your tone is positive and professional throughout."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "I study computer science, and I am on my fourth year of college.",
+     "note": "Your language is straightforward and easy to understand without overly technical jargon."
+    }
+   ]
+  }
+ ]
+}

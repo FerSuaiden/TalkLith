@@ -153,6 +153,14 @@ describe('moments and focus', () => {
     const c = coach({}, [{ check: 'answers_question', label: 'Answers the question', status: 'fail', evidence: '', note: 'You described your hobbies.' }]);
     expect(chooseFocus(coachFix(c), calm, null)).toMatchObject({ source: 'content', key: 'answers_question', why: 'You described your hobbies.' });
   });
+  it('keeps a "could be stronger" fix below a clear delivery issue, but tracks its check', () => {
+    const partial = coach({ check: 'relevance_to_role', title: 'Prove the skill' }, [{ check: 'relevance_to_role', label: 'Relevant to the role', status: 'partial', evidence: '', note: 'Generic claim.' }]);
+    const fix = coachFix(partial)!;
+    expect(fix).toMatchObject({ key: 'relevance_to_role', high: false });
+    expect(chooseFocus(fix, measureDelivery(features(), null).delivery, null)).toMatchObject({ source: 'content', key: 'relevance_to_role' });
+    const fillers = measureDelivery(features({ words: Array.from({ length: 8 }, (_, i) => word('um', i * 5, true)) }), null).delivery;
+    expect(chooseFocus(fix, fillers, null)).toMatchObject({ source: 'delivery', key: 'fillers' });
+  });
 });
 
 describe('eye contact (on-device summary)', () => {
@@ -198,9 +206,13 @@ describe('content coaching', () => {
       .mockResolvedValueOnce({
         summary: 'Clear but not a real failure.',
         checks: [
-          { check: 'genuine_reflection', status: 'fail', evidence: 'I do not fail very often', note: 'Disguised strength.' },
-          { check: 'genuine_reflection', status: 'pass', evidence: '', note: 'duplicate' },
-          { check: 'answers_question', status: 'pass', evidence: 'words never said here', note: 'ok' },
+          { check: 'genuine_reflection', basis: 'I do not fail very often', status: 'fail', note: 'Disguised strength.', could_be_stronger: false },
+          { check: 'genuine_reflection', basis: '', status: 'pass', note: 'duplicate', could_be_stronger: false },
+          { check: 'answers_question', basis: 'Honestly I do not fail', status: 'pass', note: 'ok', could_be_stronger: true },
+        ],
+        quotes: [
+          { check: 'genuine_reflection', words: 'I do not fail very often' },
+          { check: 'answers_question', words: 'words never said here' },
         ],
         top_fix: { check: 'genuine_reflection', title: 'Share a real failure', what_to_change: 'x', why_it_matters: 'y', drill: 'z', rewrite: 'I missed a client deadline at Acme.' },
         fact_questions: ['What went wrong?'],
@@ -209,7 +221,7 @@ describe('content coaching', () => {
       .mockResolvedValueOnce({ unsupported_claims: ['missed a client deadline at Acme'] });
     const c = await coachResponse(transcript, { ...getExercise('a-challenge-you-solved')!, prompt: 'Tell me about a time you failed.' });
     expect(c.checks.map((k) => [k.check, k.status, k.evidence])).toEqual([
-      ['answers_question', 'pass', ''],
+      ['answers_question', 'partial', ''],
       ['genuine_reflection', 'fail', 'I do not fail very often'],
     ]);
     expect(c.topFix.rewriteKind).toBe('example_structure');
@@ -257,14 +269,22 @@ describe('attempt comparison and access', () => {
     const prev = report({}, { source: 'content', key: 'result_stated', title: 'State the result', metric: null });
     const now = report({}, {}, [{ check: 'result_stated', label: 'States the result', status: 'pass', evidence: '', note: '' }]);
     expect(comparison(now, prev)?.resolved).toBe(true);
+    // "could be stronger" passes, so it fixes a failed focus; a focus that was already "could be stronger" needs a clear pass
+    const chk1 = (status: Coach['checks'][number]['status']) => [{ check: 'result_stated', label: 'States the result', status, evidence: '', note: '' }];
+    const prevFail = report({}, { source: 'content', key: 'result_stated', title: 'State the result', metric: null }, chk1('fail'));
+    expect(comparison(report({}, {}, chk1('partial')), prevFail)?.resolved).toBe(true);
+    const prevPartial = report({}, { source: 'content', key: 'result_stated', title: 'State the result', metric: null }, chk1('partial'));
+    expect(comparison(report({}, {}, chk1('partial')), prevPartial)?.resolved).toBe(false);
+    expect(comparison(report({}, {}, chk1('pass')), prevPartial)?.resolved).toBe(true);
   });
-  it('lists the content checks that flipped since the last attempt, fixes first', () => {
-    const chk = (check: string, status: 'pass' | 'fail' | 'not_applicable') => ({ check, label: check, status, evidence: '', note: '' });
-    const prev = report({}, {}, [chk('result_stated', 'fail'), chk('concise_setup', 'pass'), chk('clear_language', 'not_applicable')]);
-    const now = report({}, {}, [chk('result_stated', 'pass'), chk('concise_setup', 'fail'), chk('clear_language', 'pass')]);
+  it('lists the content checks that moved into or out of a fail since the last attempt, improvements first', () => {
+    const chk = (check: string, status: Coach['checks'][number]['status']) => ({ check, label: check, status, evidence: '', note: '' });
+    const prev = report({}, {}, [chk('result_stated', 'fail'), chk('concise_setup', 'pass'), chk('clear_language', 'not_applicable'), chk('personal_ownership', 'fail'), chk('relevance_to_role', 'partial')]);
+    const now = report({}, {}, [chk('result_stated', 'pass'), chk('concise_setup', 'fail'), chk('clear_language', 'pass'), chk('personal_ownership', 'partial'), chk('relevance_to_role', 'pass')]);
     expect(comparison(now, prev)?.changes).toEqual([
-      { label: 'result_stated', now: 'pass' },
-      { label: 'concise_setup', now: 'fail' },
+      { label: 'result_stated', now: 'pass', better: true },
+      { label: 'personal_ownership', now: 'partial', better: true },
+      { label: 'concise_setup', now: 'fail', better: false },
     ]);
   });
   it('shows the full report on every plan', () => {

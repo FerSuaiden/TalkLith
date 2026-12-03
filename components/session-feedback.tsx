@@ -269,9 +269,9 @@ export function SessionFeedback({
               {(delta.changes.length > 0 || previousId) && (
                 <div className="attempt-changes">
                   {delta.changes.map((c) => (
-                    <span key={c.label} className={'change-chip ' + c.now}>
-                      {c.now === 'pass' ? <Check size={13} /> : <X size={13} />}
-                      {c.now === 'pass' ? 'Now passing: ' : 'Slipped: '}
+                    <span key={c.label} className={'change-chip ' + (c.better ? 'pass' : 'fail')}>
+                      {c.better ? <Check size={13} /> : <X size={13} />}
+                      {c.better ? 'Now passing: ' : 'Slipped: '}
                       {c.label}
                     </span>
                   ))}
@@ -902,9 +902,20 @@ function ContentSection({
               .filter((c) => c.status !== 'not_applicable')
               .map((c) => (
                 <li key={c.check} className={c.status}>
-                  {c.status === 'pass' ? <Check size={14} /> : <X size={14} />}
+                  {c.status === 'pass' ? (
+                    <Check size={14} aria-label="Passed" />
+                  ) : c.status === 'partial' ? (
+                    <Minus size={14} aria-label="Could be stronger" />
+                  ) : (
+                    <X size={14} aria-label="Missing" />
+                  )}
                   <details>
-                    <summary>{c.label}</summary>
+                    <summary>
+                      <span>
+                        {c.label}
+                        {c.status === 'partial' && <span className="check-level">could be stronger</span>}
+                      </span>
+                    </summary>
                     <p>{c.note}</p>
                     {c.evidence && <blockquote>“{c.evidence}”</blockquote>}
                     <Vote target={'check:' + c.check} context={{ title: c.label, status: c.status }} label="Is this right?" />

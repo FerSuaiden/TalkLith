@@ -54,7 +54,7 @@ export default async function ProgressPage() {
                 fillers: r.delivery.fillersPerMin,
                 pitch: r.delivery.pitchSd,
                 checks: applicable.length
-                  ? Math.round((applicable.filter((c) => c.status === 'pass').length / applicable.length) * 100)
+                  ? Math.round((applicable.filter((c) => c.status === 'pass' || c.status === 'partial').length / applicable.length) * 100)
                   : null,
                 version: r.version,
               },

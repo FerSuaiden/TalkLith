@@ -30,8 +30,11 @@ export type AttemptComparison = {
   resolved: boolean | null;
   metrics: AttemptMetric[];
   checksPassed: { previous: number; current: number; total: number } | null;
-  /** Content checks (or key ideas) that flipped since the previous attempt: what got fixed and what slipped. */
-  changes: { label: string; now: 'pass' | 'fail' }[];
+  /**
+   * Content checks (or the main idea) that moved into or out of "fail" since the previous attempt. pass <-> partial is
+   * left out: a single re-analysis of the same answer can move a borderline check between those two.
+   */
+  changes: { label: string; now: 'pass' | 'partial' | 'fail'; better: boolean }[];
 };
 
 const offCamera = (r: ReportV2) => (r.gaze && !r.gaze.reason ? r.gaze.awayShare + r.gaze.downShare : null);
@@ -69,8 +72,10 @@ export function comparison(current: ReportV2, previous: unknown): AttemptCompari
               ? covered(current) * 2 >= e.keyPoints.length
               : (e.checks.find((k) => k.check === check)?.status ?? null) === 'pass';
   } else if (f.source === 'content' && f.key !== 'polish') {
-    const check = current.content?.checks.find((k) => k.check === f.key);
-    resolved = check ? check.status !== 'fail' : null;
+    const now = current.content?.checks.find((k) => k.check === f.key)?.status;
+    const was = previous.content?.checks.find((k) => k.check === f.key)?.status;
+    // "could be stronger" is a pass, so it fixes a failed focus; a focus that was already "could be stronger" needs a clear pass
+    resolved = !now ? null : now === 'fail' ? false : now === 'partial' ? was !== 'partial' : true;
   } else if (f.source === 'delivery' && f.metric) {
     const now: Record<string, number | null> = {
       fillersPerMin: c.fillersPerMin,
@@ -94,19 +99,21 @@ export function comparison(current: ReportV2, previous: unknown): AttemptCompari
   }
   if (current.explain && previous.explain)
     metrics.push({ label: 'Key ideas covered', previous: covered(previous), current: covered(current), unit: 'of ' + current.explain.keyPoints.length, better: 'higher' });
-  const passed = (r: ReportV2) => r.content?.checks.filter((k) => k.status === 'pass').length ?? 0;
+  const passed = (r: ReportV2) => r.content?.checks.filter((k) => k.status === 'pass' || k.status === 'partial').length ?? 0;
   const applicable = (r: ReportV2) => r.content?.checks.filter((k) => k.status !== 'not_applicable').length ?? 0;
   const changes: AttemptComparison['changes'] = [];
+  const RANK: Record<string, number> = { fail: 0, partial: 1, pass: 2 };
   const flip = (label: string, was: string | undefined, now: string | undefined) => {
-    if (was && now && was !== now && (now === 'pass' || now === 'fail') && (was === 'pass' || was === 'fail')) changes.push({ label, now });
+    if (!was || !now || !(was in RANK) || !(now in RANK) || was === now || (was !== 'fail' && now !== 'fail')) return;
+    changes.push({ label, now: now as 'pass' | 'partial' | 'fail', better: RANK[now] > RANK[was] });
   };
   for (const k of current.content?.checks ?? []) flip(k.label, previous.content?.checks.find((p) => p.check === k.check)?.status, k.status);
   for (const k of current.explain?.checks ?? []) flip(k.label, previous.explain?.checks.find((p) => p.check === k.check)?.status, k.status);
   if (current.explain && previous.explain) {
-    const st = (s: string) => (s === 'captured' ? 'pass' : s === 'missed' ? 'fail' : undefined);
+    const st = (s: string) => (s === 'captured' ? 'pass' : s === 'missed' ? 'fail' : s === 'partial' ? 'partial' : undefined);
     flip('Main idea', st(previous.explain.mainIdea.status), st(current.explain.mainIdea.status));
   }
-  changes.sort((a, b) => (a.now === b.now ? 0 : a.now === 'pass' ? -1 : 1));
+  changes.sort((a, b) => +b.better - +a.better);
   return {
     previousFocus: { key: f.key, title: f.title, source: f.source },
     resolved,

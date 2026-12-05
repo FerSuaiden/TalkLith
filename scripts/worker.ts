@@ -4,6 +4,7 @@ import { db } from '../lib/db';
 import { failSession } from '../lib/entitlement';
 import { deleteRecording } from '../lib/storage';
 import { processSession } from '../analysis/pipeline';
+import { processMockTurn } from '../analysis/mock-interview';
 import { stopAudioFeatures } from '../analysis/audio-features';
 import { track } from '../lib/events';
 import { alert } from '../lib/alert';
@@ -51,6 +52,48 @@ async function cleanup() {
     }
   }
   await db.rateLimit.deleteMany({ where: { resetAt: { lt: new Date(Date.now() - 3600000) } } });
+  // mock interviews: an interrupted answer can be recorded again; recordings follow the same retention
+  await db.mockTurn.updateMany({
+    where: { status: 'processing', leaseAt: { lt: new Date(Date.now() - 15 * 60000) } },
+    data: { status: 'failed', error: 'Processing was interrupted. Please answer again.' },
+  });
+  const expiredTurns = await db.mockTurn.findMany({
+    where: { storageKey: { not: null }, status: { not: 'processing' }, interview: { expiresAt: { lt: new Date() } } },
+  });
+  for (const t of expiredTurns) {
+    try {
+      await deleteRecording(t.storageKey!);
+      await db.mockTurn.update({ where: { id: t.id }, data: { storageKey: null } });
+    } catch {
+      console.error('Mock recording retention cleanup failed:', t.id);
+    }
+  }
+}
+
+/** One queued mock interview answer, if any (runs only when no practice session is waiting). */
+async function runMockTurn() {
+  const turn = await db.mockTurn.findFirst({ where: { status: 'queued' }, orderBy: { answeredAt: 'asc' } });
+  if (!turn) return false;
+  const claim = await db.mockTurn.updateMany({
+    where: { id: turn.id, status: 'queued' },
+    data: { status: 'processing', leaseAt: new Date() },
+  });
+  if (!claim.count) return true;
+  try {
+    await processMockTurn(turn.id);
+  } catch (error) {
+    await db.mockTurn.update({
+      where: { id: turn.id },
+      data: {
+        status: 'failed',
+        error: error instanceof RecordingError ? error.message : 'We couldn’t process this answer. Please answer again.',
+      },
+    });
+    console.error('Mock interview turn failed:', turn.id, error instanceof Error ? error.name : 'UnknownError');
+    if (!(error instanceof RecordingError))
+      await alert('analysis_failed', `Mock turn ${turn.id} failed with ${error instanceof Error ? error.name + ': ' + error.message.slice(0, 200) : 'UnknownError'}.`);
+  }
+  return true;
 }
 async function main() {
   console.log('Talklith worker started.');
@@ -73,6 +116,10 @@ async function main() {
         orderBy: { createdAt: 'asc' },
       });
       if (!next) {
+        if (await runMockTurn()) {
+          if (once) break;
+          continue;
+        }
         if (once) break;
         await new Promise((r) => setTimeout(r, 1500));
         continue;

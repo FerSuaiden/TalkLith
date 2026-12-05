@@ -31,6 +31,10 @@ services:
     environment:
       DATABASE_URL: postgresql://talklith:talklith_local@db:5432/talklith?schema=public
       STORAGE_PATH: /app/.data/recordings
+      # the image's analysis venv and model cache (override any local-dev paths in .env)
+      TALKLITH_PYTHON: /opt/analysis/bin/python
+      TALKLITH_MODEL_DIR: /app/.data/models
+      HF_HOME: /app/.data/hf
     command: sh -c 'npx prisma migrate deploy && npm run worker'
     volumes: [recordings:/app/.data]
     depends_on:

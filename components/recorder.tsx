@@ -2,13 +2,12 @@
 import { useEffect, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
-import type { PoseLandmarker } from '@mediapipe/tasks-vision';
+import type { FaceLandmarker } from '@mediapipe/tasks-vision';
 import {
   ArrowLeft,
   ArrowRight,
   AudioLines,
   Camera,
-  Check,
   CheckCircle2,
   Clock3,
   Download,
@@ -17,33 +16,45 @@ import {
   Mic,
   RotateCcw,
   ShieldCheck,
+  Sparkles,
   Square,
+  Target,
 } from 'lucide-react';
 import type { Exercise } from '@/lib/exercises';
 import { MAX_BYTES, MAX_SECONDS } from '@/lib/config';
-import { summarizePose, type PoseFrame } from '@/analysis/visual';
-import { formatDuration } from './ui';
-type Stage = 'learn' | 'prepare' | 'ready' | 'countdown' | 'recording' | 'review' | 'uploading';
+import { faceFeatures, summarizeGaze, type FaceSample } from '@/analysis/gaze';
+import { formatDuration, Steps } from './ui';
+import { ResendVerification } from './verify-banner';
+type Stage = 'learn' | 'ready' | 'countdown' | 'recording' | 'review' | 'uploading';
 export function Recorder({
   exercise,
   analysisAvailable,
   remaining,
+  focus = null,
+  extraForm,
+  pro = false,
+  emailVerified = true,
 }: {
   exercise: Exercise;
   analysisAvailable: boolean;
   remaining: number;
+  /** The focus from the last report for this exercise, shown while preparing the next attempt. */
+  focus?: { title: string; drill: string } | null;
+  /** Extra multipart fields sent with the upload (Read & explain: briefingId, audience). */
+  extraForm?: Record<string, string>;
+  /** Pro users who run out see "renews next month" instead of an upgrade offer. */
+  pro?: boolean;
+  /** False until the emailed confirmation link is opened (when confirmation is required). */
+  emailVerified?: boolean;
 }) {
   const router = useRouter();
   const [stage, setStage] = useState<Stage>('learn');
   const [audioOnly, setAudioOnly] = useState(false);
-  const [recordConsent, setRecordConsent] = useState(false);
-  const [processConsent, setProcessConsent] = useState(false);
-  const [visualEnabled, setVisualEnabled] = useState(false);
+  const [visualEnabled, setVisualEnabled] = useState(true);
   const [visualStatus, setVisualStatus] = useState('');
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [seconds, setSeconds] = useState(0);
-  const [prep, setPrep] = useState(30);
   const [count, setCount] = useState(3);
   const [blob, setBlob] = useState<Blob | null>(null);
   const [url, setUrl] = useState('');
@@ -55,11 +66,26 @@ export function Recorder({
   const chunks = useRef<Blob[]>([]);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const poseTimer = useRef<ReturnType<typeof setInterval> | null>(null);
-  const pose = useRef<PoseLandmarker | null>(null);
-  const frames = useRef<(PoseFrame | null)[]>([]);
+  const calibrationTimer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const pose = useRef<FaceLandmarker | null>(null);
+  const frames = useRef<FaceSample[]>([]);
+  const calibration = useRef<FaceSample[]>([]);
   const xhr = useRef<XMLHttpRequest | null>(null);
   const alive = useRef(true);
   const startTime = useRef(0);
+  // remember the camera/audio mode and the eye-contact choice between sessions
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem('talklith.recorder') || '{}');
+      if (typeof saved.audioOnly === 'boolean') setAudioOnly(saved.audioOnly);
+      if (typeof saved.eyeContact === 'boolean') setVisualEnabled(saved.eyeContact);
+    } catch {
+      /* ignore */
+    }
+  }, []);
+  useEffect(() => {
+    localStorage.setItem('talklith.recorder', JSON.stringify({ audioOnly, eyeContact: visualEnabled }));
+  }, [audioOnly, visualEnabled]);
   useEffect(() => {
     alive.current = true;
     return () => {
@@ -68,6 +94,7 @@ export function Recorder({
       if (recorder.current?.state === 'recording') recorder.current.stop();
       if (timer.current) clearInterval(timer.current);
       if (poseTimer.current) clearInterval(poseTimer.current);
+      if (calibrationTimer.current) clearInterval(calibrationTimer.current);
       pose.current?.close();
       xhr.current?.abort();
     };
@@ -85,29 +112,14 @@ export function Recorder({
     if (
       preview.current &&
       stream.current &&
-      ['prepare', 'ready', 'countdown', 'recording'].includes(stage)
+      ['ready', 'countdown', 'recording'].includes(stage)
     ) {
       preview.current.srcObject = stream.current;
       preview.current.play().catch(() => {});
     }
   }, [stage]);
   useEffect(() => {
-    if (stage !== 'prepare') return;
-    const id = setInterval(
-      () =>
-        setPrep((p) => {
-          if (p <= 1) {
-            setStage('ready');
-            return 0;
-          }
-          return p - 1;
-        }),
-      1000,
-    );
-    return () => clearInterval(id);
-  }, [stage]);
-  useEffect(() => {
-    if (!stream.current || !['prepare', 'ready', 'recording', 'countdown'].includes(stage)) return;
+    if (!stream.current || !['ready', 'recording', 'countdown'].includes(stage)) return;
     let context: AudioContext | undefined;
     let raf = 0;
     try {
@@ -154,34 +166,35 @@ export function Recorder({
       }
       stream.current = media;
       if (visualEnabled && !audioOnly) {
-        setVisualStatus('Preparing visual observations…');
+        setVisualStatus('Preparing eye contact…');
         try {
-          const { FilesetResolver, PoseLandmarker } = await import('@mediapipe/tasks-vision');
+          const { FilesetResolver, FaceLandmarker } = await import('@mediapipe/tasks-vision');
           const vision = await FilesetResolver.forVisionTasks('/mediapipe/wasm');
-          const landmarker = await PoseLandmarker.createFromOptions(vision, {
+          const landmarker = await FaceLandmarker.createFromOptions(vision, {
             baseOptions: {
-              modelAssetPath: '/mediapipe/pose_landmarker_lite.task',
+              modelAssetPath: '/mediapipe/face_landmarker.task',
               delegate: 'CPU',
             },
             runningMode: 'VIDEO',
-            numPoses: 1,
-            minPoseDetectionConfidence: 0.7,
-            minTrackingConfidence: 0.7,
+            numFaces: 1,
+            minFaceDetectionConfidence: 0.6,
+            minTrackingConfidence: 0.6,
           });
           if (!alive.current) {
             landmarker.close();
             return;
           }
           pose.current = landmarker;
-          setVisualStatus('Visual observations ready');
+          setVisualStatus('Eye contact ready. Look at the camera during the countdown.');
         } catch {
           setVisualStatus(
-            'Visual observations unavailable. Audio and content analysis are still supported.',
+            'Eye contact unavailable in this browser. Voice and content feedback still work.',
           );
         }
       }
-      setPrep(30);
-      setStage('prepare');
+      // No preparation step: "Start recording" opens the camera and the 3-second countdown begins.
+      setCount(3);
+      setStage('countdown');
     } catch (e) {
       stream.current?.getTracks().forEach((t) => t.stop());
       stream.current = null;
@@ -260,31 +273,9 @@ export function Recorder({
         setSeconds(Math.min(MAX_SECONDS, elapsed));
         if (elapsed >= MAX_SECONDS) stop();
       }, 200);
-      if (pose.current && preview.current) {
-        let lastTime = -1;
-        poseTimer.current = setInterval(() => {
-          const video = preview.current;
-          if (!video || video.readyState < 2 || video.currentTime === lastTime) return;
-          lastTime = video.currentTime;
-          try {
-            const result = pose.current!.detectForVideo(video, performance.now());
-            const p = result.landmarks[0];
-            frames.current.push(
-              p
-                ? {
-                    nose: p[0],
-                    leftShoulder: p[11],
-                    rightShoulder: p[12],
-                    leftWrist: p[15],
-                    rightWrist: p[16],
-                  }
-                : null,
-            );
-          } catch {
-            frames.current.push(null);
-          }
-        }, 500);
-      }
+      if (calibrationTimer.current) clearInterval(calibrationTimer.current);
+      if (pose.current && preview.current)
+        poseTimer.current = sampleFace((s) => frames.current.push(s), () => (Date.now() - startTime.current) / 1000);
     } catch {
       setStage('ready');
       setError(
@@ -292,10 +283,33 @@ export function Recorder({
       );
     }
   }
+  /** Samples face features every 250 ms from the live preview (eye contact; nothing leaves the device but a summary). */
+  function sampleFace(push: (s: FaceSample) => void, now: () => number) {
+    let lastTime = -1;
+    return setInterval(() => {
+      const video = preview.current;
+      if (!pose.current || !video || video.readyState < 2 || video.currentTime === lastTime) return;
+      lastTime = video.currentTime;
+      const t = now();
+      try {
+        const lm = pose.current.detectForVideo(video, performance.now()).faceLandmarks[0];
+        const f = lm ? faceFeatures(lm) : null;
+        push(f ? { t, detected: true, ...f } : { t, detected: false });
+      } catch {
+        push({ t, detected: false });
+      }
+    }, 250);
+  }
   useEffect(() => {
     if (stage !== 'countdown') return;
     const id = setInterval(() => setCount((c) => c - 1), 1000);
-    return () => clearInterval(id);
+    // calibration: the speaker looks at the camera during the countdown
+    calibration.current = [];
+    if (pose.current) calibrationTimer.current = sampleFace((s) => calibration.current.push(s), () => 0);
+    return () => {
+      clearInterval(id);
+      if (calibrationTimer.current) clearInterval(calibrationTimer.current);
+    };
   }, [stage]);
   useEffect(() => {
     if (stage === 'countdown' && count <= 0)
@@ -312,7 +326,7 @@ export function Recorder({
     setStage('learn');
   }
   function upload() {
-    if (!blob || !processConsent) return;
+    if (!blob) return;
     setError('');
     setStage('uploading');
     setProgress(0);
@@ -320,8 +334,9 @@ export function Recorder({
     form.append('recording', blob, 'recording.' + (blob.type.includes('mp4') ? 'mp4' : 'webm'));
     form.append('exerciseId', exercise.id);
     form.append('audioOnly', String(audioOnly));
-    form.append('consent', 'true');
-    if (frames.current.length) form.append('visual', JSON.stringify(summarizePose(frames.current)));
+    for (const [k, v] of Object.entries(extraForm ?? {})) form.append(k, v);
+    if (frames.current.length)
+      form.append('visual', JSON.stringify(summarizeGaze(calibration.current, frames.current)));
     const request = new XMLHttpRequest();
     xhr.current = request;
     request.open('POST', '/api/sessions');
@@ -346,134 +361,97 @@ export function Recorder({
     };
     request.send(form);
   }
-  const isLive = ['prepare', 'ready', 'countdown', 'recording'].includes(stage);
-  const step =
-    stage === 'learn'
-      ? 0
-      : ['prepare', 'ready', 'countdown'].includes(stage)
-        ? 1
-        : stage === 'recording'
-          ? 2
-          : 3;
+  const isLive = ['ready', 'countdown', 'recording'].includes(stage);
+  const isExplain = exercise.id === 'read-and-explain';
+  const back = isExplain ? { href: '/explain', label: 'Read & explain' } : { href: '/practice', label: 'All questions' };
+  const outOfAnalyses = analysisAvailable && remaining <= 0;
   return (
     <>
-      <div className="practice-breadcrumb">
-        <Link href="/practice">
-          <ArrowLeft size={14} />
-          Practice studio
-        </Link>
-        <span>/</span>
-        <span>{exercise.category}</span>
-      </div>
-      <div className="practice-header">
-        <div>
-          <span className="eyebrow">{exercise.category.toUpperCase()}</span>
-          <h1>{exercise.title}.</h1>
-        </div>
-        <span className="tag">{exercise.level}</span>
-      </div>
-      <div className="practice-steps">
-        {['Learn', 'Prepare', 'Record', 'Reflect'].map((s, i) => (
-          <div className={i === step ? 'current' : i < step ? 'done' : ''} key={s}>
-            <span>{i < step ? <Check size={12} /> : String(i + 1).padStart(2, '0')}</span>
-            {s}
-            {i < 3 && <i />}
-          </div>
-        ))}
-      </div>
+      <Link className="rec-back" href={back.href}>
+        <ArrowLeft size={15} />
+        {back.label}
+      </Link>
+      <h1 className="rec-title">{exercise.title}</h1>
       <div className="recording-layout">
         <div className="recording-main">
           {stage === 'learn' ? (
-            <section className="lesson-panel">
-              <div className="lesson-icon">
-                <Focus size={25} strokeWidth={1.3} />
-              </div>
-              <span className="eyebrow">BEFORE YOU PRESS RECORD</span>
-              <h2>Give your answer a direction.</h2>
-              <p className="lesson-intro">{exercise.intro}</p>
-              <div className="framework">
-                <span className="label">A SIMPLE FRAMEWORK</span>
-                <p>{exercise.framework}</p>
-              </div>
-              <div className="concepts">
-                {exercise.concepts.map((c, i) => (
-                  <div key={c}>
-                    <span>0{i + 1}</span>
-                    <p>{c}</p>
-                  </div>
-                ))}
-              </div>
-              <details className="example-details">
-                <summary>See an example response</summary>
-                <p>{exercise.example}</p>
-                <span className="quiet-note">
-                  A starting point, not a script. Use your own experience.
+            <section className="rec-start">
+              <div className="question-card">
+                <span className="question-label">{isExplain ? 'Your task' : 'The question'}</span>
+                <p className="question-text">{isExplain ? exercise.prompt : `“${exercise.prompt}”`}</p>
+                <span className="question-meta">
+                  <Clock3 size={15} />
+                  Aim for about {formatDuration(exercise.seconds)}
                 </span>
-              </details>
-              <div className="record-options">
-                <div className="mode-toggle">
-                  <button
-                    className={!audioOnly ? 'active' : ''}
-                    onClick={() => setAudioOnly(false)}
-                  >
+              </div>
+              {focus && (
+                <div className="focus-strip">
+                  <Target size={18} />
+                  <div>
+                    <strong>Your focus this time: {focus.title}</strong>
+                    <span>{focus.drill}</span>
+                  </div>
+                </div>
+              )}
+              <div className="setup-row">
+                <div className="mode-toggle" role="group" aria-label="Recording mode">
+                  <button className={!audioOnly ? 'active' : ''} aria-pressed={!audioOnly} onClick={() => setAudioOnly(false)}>
                     <Camera size={15} />
                     Camera + audio
                   </button>
-                  <button className={audioOnly ? 'active' : ''} onClick={() => setAudioOnly(true)}>
+                  <button className={audioOnly ? 'active' : ''} aria-pressed={audioOnly} onClick={() => setAudioOnly(true)}>
                     <Mic size={15} />
                     Audio only
                   </button>
                 </div>
-                {audioOnly && (
-                  <p className="form-note">
-                    Audio-only practice includes speech and content feedback. Visual observations
-                    will be unavailable.
-                  </p>
-                )}
-                {!audioOnly && (
+                {audioOnly ? (
+                  <p className="form-note">You still get voice and content feedback. Eye contact is not measured.</p>
+                ) : (
                   <label className="checkbox-label">
-                    <input
-                      type="checkbox"
-                      checked={visualEnabled}
-                      onChange={(e) => setVisualEnabled(e.target.checked)}
-                    />
+                    <input type="checkbox" checked={visualEnabled} onChange={(e) => setVisualEnabled(e.target.checked)} />
                     <span>
-                      Add experimental visual observations
+                      Measure eye contact
                       <small>
-                        Landmark analysis runs locally on your device. It describes visible
-                        movement, without inferring emotion or personality.
+                        Runs on your device. We only receive when you looked away or down, never face measurements. No emotion or
+                        personality is inferred.
                       </small>
                     </span>
                   </label>
                 )}
-                <label className="checkbox-label">
-                  <input
-                    type="checkbox"
-                    checked={recordConsent}
-                    onChange={(e) => setRecordConsent(e.target.checked)}
-                  />
-                  <span>
-                    I agree to record my camera and/or microphone.
-                    <small>
-                      Your recording stays on this device until you choose to submit it.
-                    </small>
-                  </span>
-                </label>
               </div>
-              <button
-                className="button primary"
-                disabled={!recordConsent || busy}
-                onClick={prepare}
-              >
-                {busy ? (
-                  <LoaderCircle className="spin" size={17} />
-                ) : (
-                  <>
-                    Prepare my response
-                    <ArrowRight size={17} />
-                  </>
-                )}
-              </button>
+              {outOfAnalyses && (
+                <div className="notice warning">
+                  <Sparkles size={17} />
+                  <div>
+                    <strong>{pro ? 'You’ve used this month’s analyses.' : 'You’ve used your free analyses.'}</strong>
+                    <p>
+                      You can still record and play it back.{' '}
+                      {pro ? 'Feedback is available again when your billing month renews.' : 'Pro adds 30 analyses a month.'}
+                    </p>
+                    {!pro && (
+                      <Link href="/settings#plan" className="button primary small">
+                        Upgrade to Pro · $19.99/mo
+                      </Link>
+                    )}
+                  </div>
+                </div>
+              )}
+              <div className="start-row">
+                <button className="button primary" disabled={busy} onClick={prepare}>
+                  {busy ? (
+                    <LoaderCircle className="spin" size={17} />
+                  ) : (
+                    <>
+                      <span className="record-button-dot" />
+                      Start recording
+                    </>
+                  )}
+                </button>
+                <span className="form-note">
+                  Your browser will ask for your {audioOnly ? 'microphone' : 'camera and microphone'}. The recording stays on this device until
+                  you ask for feedback.
+                </span>
+              </div>
             </section>
           ) : (
             <>
@@ -504,8 +482,8 @@ export function Recorder({
                         <i />
                         {stage === 'recording'
                           ? 'RECORDING'
-                          : stage === 'prepare'
-                            ? 'PREPARATION'
+                          : stage === 'countdown'
+                            ? 'STARTING'
                             : 'READY WHEN YOU ARE'}
                       </span>
                       <span className="camera-pill">
@@ -521,8 +499,8 @@ export function Recorder({
                         </div>
                       </div>
                       <span className="mono">
-                        {stage === 'prepare' ? formatDuration(prep) : formatDuration(seconds)}
-                        <span> / {stage === 'prepare' ? '0:30' : formatDuration(MAX_SECONDS)}</span>
+                        {formatDuration(seconds)}
+                        <span> / {formatDuration(MAX_SECONDS)}</span>
                       </span>
                     </div>
                   </>
@@ -530,6 +508,7 @@ export function Recorder({
                 {stage === 'countdown' && (
                   <div className="countdown-overlay" role="status" aria-live="assertive">
                     {Math.max(1, count)}
+                    {pose.current && <small className="countdown-hint">Look at the camera</small>}
                   </div>
                 )}
                 {(stage === 'review' || stage === 'uploading') &&
@@ -557,20 +536,9 @@ export function Recorder({
                 )}
               </div>
               <div className="recorder-controls">
-                {stage === 'prepare' ? (
+                {stage === 'ready' ? (
                   <>
-                    <span>
-                      <Clock3 size={15} />
-                      {prep}s to organize your thoughts
-                    </span>
-                    <button className="button secondary small" onClick={() => setStage('ready')}>
-                      I’m ready
-                      <ArrowRight size={15} />
-                    </button>
-                  </>
-                ) : stage === 'ready' ? (
-                  <>
-                    <span>Take a breath. Make it yours.</span>
+                    <span>{pose.current ? 'Look at the camera, then start.' : 'Start when you’re ready.'}</span>
                     <button
                       className="button primary small"
                       onClick={() => {
@@ -631,12 +599,8 @@ export function Recorder({
               )}
               {stage === 'review' && (
                 <section className="submit-panel">
-                  <span className="eyebrow">A MOMENT TO REFLECT</span>
-                  <h2>Ready for another perspective?</h2>
-                  <p>
-                    Watch or listen back first. When you’re ready, get your transcript, speech
-                    measurements, and focused coaching feedback.
-                  </p>
+                  <h2>Get your feedback</h2>
+                  <p>Play it back first if you like. Feedback takes about a minute: the one thing to fix, the moments behind it and a stronger version of your answer.</p>
                   {!analysisAvailable ? (
                     <div className="notice">
                       <ShieldCheck size={17} />
@@ -652,40 +616,52 @@ export function Recorder({
                     <div className="notice">
                       <SparklesIcon />
                       <div>
-                        <strong>Your analysis allowance is complete.</strong>
+                        <strong>{pro ? 'You’ve used this month’s analyses.' : 'You’ve used your free analyses.'}</strong>
                         <p>
-                          <Link href="/settings">Manage your plan</Link> to continue receiving AI
-                          feedback. You can keep recording and reviewing on this device.
+                          {pro
+                            ? 'Feedback is available again when your billing month renews. You can still save this recording.'
+                            : 'Pro gives you every question and 30 analyses a month. You can still save this recording.'}
                         </p>
+                        {!pro && (
+                          <Link href="/settings#plan" className="button primary small">
+                            Upgrade to Pro · $19.99/mo <ArrowUpRightIcon />
+                          </Link>
+                        )}
                       </div>
                     </div>
                   ) : (
                     <>
-                      <label className="checkbox-label">
-                        <input
-                          type="checkbox"
-                          checked={processConsent}
-                          onChange={(e) => setProcessConsent(e.target.checked)}
-                        />
-                        <span>
-                          I agree to private recording storage and external AI processing.
-                          <small>
-                            Talklith will send my audio and transcript to OpenAI for analysis.
-                            Uploaded recordings expire within 24 hours. Feedback stays until I
-                            delete it. <Link href="/privacy">Read the privacy notice.</Link>
-                          </small>
-                        </span>
-                      </label>
+                      {!emailVerified && (
+                        <div className="notice warning">
+                          <ShieldCheck size={17} />
+                          <div>
+                            <strong>Confirm your email first.</strong>
+                            <p>
+                              Open the link we emailed you, then come back to this tab and press Get my feedback. Your recording stays
+                              here.
+                            </p>
+                            <ResendVerification />
+                          </div>
+                        </div>
+                      )}
                       <button
                         className="button primary"
-                        disabled={!processConsent || !blob || blob.size > MAX_BYTES || seconds < 3}
+                        disabled={!blob || blob.size > MAX_BYTES || seconds < 3}
                         onClick={upload}
                       >
                         Get my feedback <ArrowUpRightIcon />
                       </button>
                       <span className="quiet-note credit-note">
-                        Uses 1 analysis · {remaining} remaining
+                        {pro
+                          ? `Uses 1 analysis · ${remaining} left this month`
+                          : remaining === 1
+                            ? 'This uses your last free analysis'
+                            : `Uses 1 free analysis · ${remaining} left`}
                       </span>
+                      <p className="quiet-note upload-note">
+                        Stored privately and deleted within 24 hours. Only your transcript goes to our AI provider.{' '}
+                        <Link href="/privacy">Privacy</Link>
+                      </p>
                     </>
                   )}
                 </section>
@@ -699,25 +675,39 @@ export function Recorder({
           )}
         </div>
         <aside className="prompt-sidebar">
-          <div className="prompt-card">
-            <span className="label">YOUR PROMPT</span>
-            <h2>“{exercise.prompt}”</h2>
-            <div>
-              <Clock3 size={14} />
-              {formatDuration(exercise.seconds)} suggested response
-            </div>
-          </div>
-          <div className="practice-note">
-            <ShieldCheck size={20} strokeWidth={1.3} />
-            <h3>A space to try.</h3>
-            <p>
-              You don’t need a perfect take. Your own experience, in your own words, is the best
-              starting point.
-            </p>
-          </div>
-          <div className="prompt-tip">
-            <span className="label">KEEP IT SIMPLE</span>
-            <p>{exercise.framework}</p>
+          {stage !== 'learn' && (
+            <>
+              <div className="prompt-card">
+                <span className="label">{isExplain ? 'YOUR TASK' : 'THE QUESTION'}</span>
+                <h2>{isExplain ? exercise.prompt : `“${exercise.prompt}”`}</h2>
+                <div>
+                  <Clock3 size={14} />
+                  Aim for about {formatDuration(exercise.seconds)}
+                </div>
+              </div>
+              {focus && (
+                <div className="prompt-card focus-reminder">
+                  <span className="label">YOUR FOCUS THIS TIME</span>
+                  <h3>{focus.title}</h3>
+                  <p>{focus.drill}</p>
+                </div>
+              )}
+            </>
+          )}
+          <div className="how-card">
+            <h2>How to answer</h2>
+            <p>{exercise.intro}</p>
+            <Steps text={exercise.framework} />
+            <ol>
+              {exercise.concepts.map((c) => (
+                <li key={c}>{c}</li>
+              ))}
+            </ol>
+            <details className="example-details">
+              <summary>See an example answer</summary>
+              <p>{exercise.example}</p>
+              <span className="quiet-note">A starting point, not a script. Use your own experience.</span>
+            </details>
           </div>
         </aside>
       </div>

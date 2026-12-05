@@ -1,0 +1,112 @@
+[
+  {
+    "id": "s01",
+    "kind": "lenient_trap",
+    "question": "Tell me about yourself.",
+    "note": "Real test answer (name changed). Lists clubs and a title, no action, 'made me grow' as the result, and 'gain market experience' as the reason for the company.",
+    "transcript": "Hello, my name is Lucas, I'm 24 years old, and I study at the University of Sao Paulo. Umm, I would say that when I, when I started my university, I liked to, to go to lots of groups of, of extensions, for example, the junior enterprise of the students. There I became vice president. Also, I tried many sports in the, in college. And those experiences made me grow as a person, as a student, and made me gain experience. Uh, now I think it's time for gaining market experience by joining this company. I think I'll, I'll be very useful for Amazon.",
+    "expect_fail": [
+      "personal_ownership",
+      "result_stated",
+      "relevance_to_role"
+    ],
+    "expect_pass": []
+  },
+  {
+    "id": "s02",
+    "kind": "lenient_trap",
+    "question": "Tell me about a project you're proud of.",
+    "note": "A title and responsibility, but no action the speaker took; the result is 'a big success'.",
+    "transcript": "Sure. So I was the team lead on our data migration project at Finch. It was a big project, about six months, with eight engineers, and we moved everything from the old warehouse to the cloud. I was responsible for the whole thing, um, from the planning to the delivery. In the end it was a big success and the client was really happy with it.",
+    "expect_fail": [
+      "personal_ownership",
+      "result_specific"
+    ],
+    "expect_pass": []
+  },
+  {
+    "id": "s03",
+    "kind": "lenient_trap",
+    "question": "Why do you want to work here?",
+    "note": "Only what the speaker gets: learning, growth, experience, a brand they like.",
+    "transcript": "I want to work here because it's a great opportunity to learn and grow. I'm at a point in my career where I want more experience with large-scale systems, and a company like yours would give me that. Uh, I also really love the brand, I've used your products since college, and I think the culture would help me develop as a professional.",
+    "expect_fail": [
+      "relevance_to_role"
+    ],
+    "expect_pass": []
+  },
+  {
+    "id": "s04",
+    "kind": "lenient_trap",
+    "question": "Tell me about a time you had to meet a tight deadline.",
+    "note": "Clear actions, but the only result is personal growth.",
+    "transcript": "So last semester our client moved the delivery of a market study one week earlier. I rebuilt the schedule that same day, I split the interviews between me and my colleague, and I wrote the final report over the weekend so we could review it on Monday. In the end, um, I learned a lot about time management and it made me a better professional.",
+    "expect_fail": [
+      "result_stated",
+      "result_specific"
+    ],
+    "expect_pass": [
+      "personal_ownership",
+      "specific_example"
+    ]
+  },
+  {
+    "id": "s05",
+    "kind": "good_control",
+    "question": "Tell me about yourself.",
+    "note": "A student with no full-time job yet, done well: concrete actions, a result, and what they bring.",
+    "transcript": "Sure. I'm a final-year business student at the University of Sao Paulo, and most of my experience comes from our junior consulting firm, where I was vice president last year. I rebuilt how we sold projects: I created a simple pricing sheet and trained the eight people on the sales team to use it, and we went from three to seven paying clients in one semester. Now I want to bring that mix of analysis and getting people on board to an operations role, which is why this analyst position fits.",
+    "expect_fail": [],
+    "expect_pass": [
+      "personal_ownership",
+      "result_stated",
+      "result_specific",
+      "relevance_to_role",
+      "answers_question"
+    ]
+  },
+  {
+    "id": "s06",
+    "kind": "good_control",
+    "question": "Why are you interested in this role, and what would you bring to the team?",
+    "note": "Strong 'why this role': what the speaker would bring, with proof, and a reason tied to this team.",
+    "transcript": "I'm interested because this team owns the returns process, and that's exactly the problem I've been working on. At my internship at Lojas Rio I mapped why returns took nine days, I found that most of the delay was waiting for a manual approval, and I set up an automatic rule for orders under fifty dollars, which cut the average to four days. So I'd bring that habit of finding the bottleneck in the data and fixing it with the people who run the process every day.",
+    "expect_fail": [],
+    "expect_pass": [
+      "relevance_to_role",
+      "answers_question"
+    ]
+  },
+  {
+    "id": "s07",
+    "kind": "good_control",
+    "question": "Tell me about a time you faced a difficult problem at work. What did you do, and what happened?",
+    "note": "Strong behavioral answer from a student job: clear own actions and a specific result.",
+    "transcript": "Sure. Last year I worked part-time at the university library, and the self-checkout machines kept rejecting student cards, so the line at the desk got really long during exams. I collected the error codes for a week, I noticed that every rejected card was from the new batch, and I took that list to the IT office. They found the new cards used a different chip setting and pushed a fix, and after that the desk went from about sixty manual checkouts a day to around ten.",
+    "expect_fail": [],
+    "expect_pass": [
+      "personal_ownership",
+      "result_stated",
+      "result_specific",
+      "specific_example"
+    ]
+  },
+  {
+    "id": "s08",
+    "kind": "lenient_trap",
+    "question": "Tell me about yourself and what makes this next step the right one for you.",
+    "transcript": "Hello, my name is Fernando. I'm 19 years old. I study at the University of Sao Paulo. I study computer science, and I am on my fourth year of college. In college I joined the junior enterprise, and I also take part in programming competitions. So, I think it would be very valuable to this next step, this, this company, since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+    "note": "Second real test answer. The first, middle and last sentences are quoted from the report the founder shared; the sentence about the junior enterprise and competitions is reconstructed from the report's notes. Says who he is, but the reason for the step is a generic skill claim with no proof, and there is no result.",
+    "expect_fail": [
+      "result_stated"
+    ],
+    "expect_not_pass": [
+      "relevance_to_role",
+      "answers_question"
+    ],
+    "expect_pass": [
+      "clear_language",
+      "constructive_tone"
+    ]
+  }
+]

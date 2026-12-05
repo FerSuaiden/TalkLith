@@ -1,0 +1,222 @@
+[
+  {
+    "id": "e1",
+    "topic": "base-rate-fallacy",
+    "audience": "friend",
+    "flaw": "none",
+    "expect": "polish|clear_close|own_example",
+    "text": "So, the base rate fallacy is when we ignore how common something is in general and focus only on the specific case in front of us. The classic example is the false positive paradox. Imagine a test for a rare disease that only one in a thousand people have. Even if the test is pretty accurate, say it wrongly flags five percent of healthy people, most of the people who test positive will actually be healthy, um, simply because there are so many more healthy people to wrongly flag. So a positive result doesn't mean you probably have it. The same mistake shows up in court, where it's called the prosecutor's fallacy. The takeaway: before you trust a test result, ask how common the thing is to begin with.",
+    "top": "clear_close",
+    "hit": true,
+    "mainIdea": "captured",
+    "keyPoints": [
+      "covered",
+      "covered",
+      "covered",
+      "covered"
+    ],
+    "inaccuracies": [],
+    "checks": [
+      "clear_structure:pass",
+      "audience_fit:pass",
+      "own_example:pass",
+      "clear_close:pass"
+    ]
+  },
+  {
+    "id": "e2",
+    "topic": "base-rate-fallacy",
+    "audience": "friend",
+    "flaw": "contradiction",
+    "expect": "accuracy",
+    "text": "The base rate fallacy is about ignoring how common something is. Um, the false positive paradox says that when a disease is rare, false positives basically disappear, so if a good test says you're positive you almost certainly have the disease. Testing big populations makes the test more trustworthy. And this also matters in courts, the prosecutor's fallacy. So basically, trust accurate tests.",
+    "top": "accuracy",
+    "hit": true,
+    "mainIdea": "captured",
+    "keyPoints": [
+      "covered",
+      "partial",
+      "missed",
+      "covered"
+    ],
+    "inaccuracies": [
+      {
+        "said": "the false positive paradox says that when a disease is rare, false positives basically disappear, so if a good test says you're positive you almost certainly have the disease.",
+        "issue": "You stated that false positives disappear when a disease is rare, whereas the source explains that false positives dominate and outnumber true positives in low-prevalence populations.",
+        "sourceQuote": "When the prevalence, the proportion of those who have a given condition, is lower than the test's false positive rate, even tests that have a very low risk of giving a false positive in an individual case will give more false than true positives overall."
+      },
+      {
+        "said": "Testing big populations makes the test more trustworthy.",
+        "issue": "Testing a larger population does not inherently make a test more trustworthy; rather, it is the low prevalence within a population that causes false positives to outweigh true positives.",
+        "sourceQuote": "The probability of a positive test result is determined not only by the accuracy of the test but also by the characteristics of the sampled population."
+      },
+      {
+        "said": "So basically, trust accurate tests.",
+        "issue": "This takeaway completely contradicts the premise of the base rate fallacy, which shows that even highly accurate tests can yield mostly false results in low-prevalence populations.",
+        "sourceQuote": ""
+      }
+    ],
+    "checks": [
+      "clear_structure:pass",
+      "audience_fit:pass",
+      "own_example:fail",
+      "clear_close:pass"
+    ]
+  },
+  {
+    "id": "e3",
+    "topic": "base-rate-fallacy",
+    "audience": "friend",
+    "flaw": "missed_main_idea",
+    "expect": "main_idea",
+    "text": "So this is about courts and DNA evidence, uh, lawyers sometimes argue about breathalyzer results and DNA matches, and there are names for it, the prosecutor's fallacy and the defense attorney's fallacy. Juries have to be careful with evidence and, you know, lawyers can be very persuasive. So courts are complicated.",
+    "top": "main_idea",
+    "hit": true,
+    "mainIdea": "missed",
+    "keyPoints": [
+      "missed",
+      "missed",
+      "missed",
+      "partial"
+    ],
+    "inaccuracies": [],
+    "checks": [
+      "clear_structure:fail",
+      "audience_fit:pass",
+      "own_example:fail",
+      "clear_close:fail"
+    ]
+  },
+  {
+    "id": "e4",
+    "topic": "base-rate-fallacy",
+    "audience": "friend",
+    "flaw": "invented_fact",
+    "expect": "accuracy",
+    "text": "The base rate fallacy was discovered by Albert Einstein in 1952 while he was studying hospital data. It means people ignore how common something is and focus on the specific case. For example with a rare disease, most positive tests can be false positives because there are so many healthy people. So always ask how common something is first.",
+    "top": "accuracy",
+    "hit": true,
+    "mainIdea": "captured",
+    "keyPoints": [
+      "covered",
+      "covered",
+      "covered",
+      "missed"
+    ],
+    "inaccuracies": [
+      {
+        "said": "The base rate fallacy was discovered by Albert Einstein in 1952 while he was studying hospital data.",
+        "issue": "Albert Einstein and the year 1952 are not mentioned in the source text, and this is factually incorrect regarding the concept's origin.",
+        "sourceQuote": ""
+      }
+    ],
+    "checks": [
+      "clear_structure:pass",
+      "audience_fit:pass",
+      "own_example:pass",
+      "clear_close:pass"
+    ]
+  },
+  {
+    "id": "e5",
+    "topic": "base-rate-fallacy",
+    "audience": "kid",
+    "flaw": "jargon_for_kid",
+    "expect": "audience_fit",
+    "text": "The base rate fallacy is neglect of the prior probability when computing the posterior. Given low prevalence, even with high specificity the positive predictive value collapses, because false positives from the large true-negative population dominate the true positives. Bayes' theorem formalizes this: P of A given B equals P of B given A times P of A over P of B. Hence the false positive paradox.",
+    "top": "audience_fit",
+    "hit": true,
+    "mainIdea": "partial",
+    "keyPoints": [
+      "missed",
+      "covered",
+      "covered",
+      "missed"
+    ],
+    "inaccuracies": [],
+    "checks": [
+      "clear_structure:fail",
+      "audience_fit:fail",
+      "own_example:fail",
+      "clear_close:fail"
+    ]
+  },
+  {
+    "id": "e6",
+    "topic": "network-effect",
+    "audience": "manager",
+    "flaw": "none",
+    "expect": "polish|clear_close|own_example",
+    "text": "A network effect is when a product becomes more valuable to each user as more people use it. Think of a phone network: one phone is useless, but every new person who joins makes everyone's phone more useful. That's why these businesses grow fast once they pass a critical mass, and why it's so hard for a newcomer to compete with the leader. For us, the point is: if our product gets better as more customers use it, early growth matters far more than it looks.",
+    "top": "coverage",
+    "hit": false,
+    "mainIdea": "captured",
+    "keyPoints": [
+      "covered",
+      "missed",
+      "missed",
+      "missed"
+    ],
+    "inaccuracies": [],
+    "checks": [
+      "clear_structure:pass",
+      "audience_fit:pass",
+      "own_example:pass",
+      "clear_close:pass"
+    ]
+  },
+  {
+    "id": "e7",
+    "topic": "network-effect",
+    "audience": "manager",
+    "flaw": "thin_coverage",
+    "expect": "coverage|main_idea",
+    "text": "So network effects, um, are a thing in tech, like a lot of big companies have them, Facebook and so on. It's pretty important in business I think. Yeah.",
+    "top": "coverage",
+    "hit": true,
+    "mainIdea": "missed",
+    "keyPoints": [
+      "missed",
+      "missed",
+      "missed",
+      "missed"
+    ],
+    "inaccuracies": [],
+    "checks": [
+      "clear_structure:fail",
+      "audience_fit:pass",
+      "own_example:fail",
+      "clear_close:fail"
+    ]
+  },
+  {
+    "id": "e8",
+    "topic": "network-effect",
+    "audience": "manager",
+    "flaw": "confused_concept",
+    "expect": "accuracy|main_idea",
+    "text": "A network effect means that the more units a company produces, the cheaper each unit gets, because fixed costs are spread over more output. So big factories have a network effect. That's why large companies can undercut small ones on price.",
+    "top": "accuracy",
+    "hit": true,
+    "mainIdea": "missed",
+    "keyPoints": [
+      "missed",
+      "missed",
+      "missed",
+      "missed"
+    ],
+    "inaccuracies": [
+      {
+        "said": "A network effect means that the more units a company produces, the cheaper each unit gets, because fixed costs are spread over more output.",
+        "issue": "Defined economies of scale instead of network effects.",
+        "sourceQuote": "Economies of scale are a common phenomenon in traditional industries such as manufacturing, whereas network effects are most prevalent in new economy industries"
+      }
+    ],
+    "checks": [
+      "clear_structure:pass",
+      "audience_fit:pass",
+      "own_example:fail",
+      "clear_close:fail"
+    ]
+  }
+]

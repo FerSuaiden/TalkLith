@@ -4,6 +4,15 @@ import { db } from '../lib/db';
 import { failSession } from '../lib/entitlement';
 import { deleteRecording } from '../lib/storage';
 import { processSession } from '../analysis/pipeline';
+import { stopAudioFeatures } from '../analysis/audio-features';
+import { track } from '../lib/events';
+import { alert } from '../lib/alert';
+
+/** Lets /api/health see that a worker is alive. */
+async function heartbeat() {
+  const at = new Date();
+  await db.heartbeat.upsert({ where: { name: 'worker' }, create: { name: 'worker', at }, update: { at } });
+}
 let stopping = false;
 const once = process.argv.includes('--once');
 process.on('SIGINT', () => {
@@ -46,12 +55,19 @@ async function cleanup() {
 async function main() {
   console.log('Talklith worker started.');
   let cleaned = 0;
+  let beat = 0;
+  let connectionErrors = 0;
   while (!stopping) {
     try {
+      if (Date.now() - beat > 30000) {
+        await heartbeat();
+        beat = Date.now();
+      }
       if (Date.now() - cleaned > 60000) {
         await cleanup();
         cleaned = Date.now();
       }
+      connectionErrors = 0;
       const next = await db.session.findFirst({
         where: { status: 'queued' },
         orderBy: { createdAt: 'asc' },
@@ -68,6 +84,11 @@ async function main() {
       if (!claim.count) continue;
       try {
         await processSession(next.id);
+        const done = await db.session.findUnique({ where: { id: next.id }, select: { status: true, completedAt: true, createdAt: true } });
+        await track('analysis_completed', next.userId, {
+          status: done?.status ?? 'unknown',
+          seconds: done?.completedAt ? Math.round((done.completedAt.getTime() - done.createdAt.getTime()) / 1000) : null,
+        });
       } catch (error) {
         const message =
           error instanceof RecordingError
@@ -86,13 +107,19 @@ async function main() {
           next.id,
           error instanceof Error ? error.name : 'UnknownError',
         );
+        await track('analysis_failed', next.userId, { reason: error instanceof RecordingError ? 'recording' : 'system' });
+        // a bad recording is the user's to fix; anything else is ours
+        if (!(error instanceof RecordingError))
+          await alert('analysis_failed', `Session ${next.id} failed with ${error instanceof Error ? error.name + ': ' + error.message.slice(0, 200) : 'UnknownError'}.`);
       }
       if (once) break;
     } catch {
       console.error('Worker connection failed. Retrying shortly.');
+      if (++connectionErrors === 3) await alert('worker', 'The worker cannot reach the database (3 attempts in a row).');
       await new Promise((r) => setTimeout(r, 5000));
     }
   }
+  stopAudioFeatures();
   await db.$disconnect();
 }
 main().catch(() => {

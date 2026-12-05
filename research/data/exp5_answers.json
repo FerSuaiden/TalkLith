@@ -1,0 +1,50 @@
+[
+  {
+    "id": "a01", "question": "Tell me about a time you had a conflict with a coworker.", "flaw": "none",
+    "transcript": "Sure. So, um, last year at Brightline I was the analyst on a pricing project, and the sales lead, Dana, wanted to launch a discount in two weeks. My numbers showed it would cut margin by about four points, and we kind of clashed in a meeting, it got tense. So afterwards I asked her for thirty minutes one on one. I started by asking what she was hearing from customers, and it turned out two big accounts were threatening to leave. So I rebuilt the model with her, only for those segments, and we found a smaller discount, just for accounts over fifty thousand a year, that kept margin almost flat. We launched it in ten days, we kept both accounts, and margin dropped less than half a point. What I learned is to ask about the other person's pressure before I defend my numbers, and I still do that before every tense meeting."
+  },
+  {
+    "id": "a02", "question": "Tell me about a time you had a conflict with a coworker.", "flaw": "missing_result",
+    "transcript": "Yeah, so, at my last job I worked with a designer, Marco, and we disagreed about the onboarding flow. He wanted five screens with a lot of animation and I thought it should be two screens because our drop-off data showed people leaving at screen three. So, um, I set up a meeting and I brought the funnel data, and I also asked him to walk me through his reasoning, like, why the animations mattered to him. He explained that brand was a big goal for the quarter. So I proposed we test both versions, a short one with one animation and his longer one, and we split the traffic fifty fifty, and I wrote the test plan and set up the tracking with engineering."
+  },
+  {
+    "id": "a03", "question": "Tell me about a time you had a conflict with a coworker.", "flaw": "no_specific_example",
+    "transcript": "So, um, I think conflict is really natural in any team, and the way I usually handle it is by communicating openly. I try to listen first and understand where the other person is coming from, because usually everybody wants the same thing in the end, which is what's best for the company. I'm a pretty calm person, so I don't take things personally. I generally try to find common ground, and if we really can't agree, I would escalate it to the manager in a respectful way. I think, uh, communication and empathy are the key, and I always try to keep the relationship positive even when we disagree on the work."
+  },
+  {
+    "id": "a04", "question": "Tell me about a project you're proud of.", "flaw": "we_not_i",
+    "transcript": "So the project I'm most proud of is the mobile checkout redesign at Cartwise. We noticed that a lot of users were abandoning the cart on mobile, so we did a bunch of user interviews, and we found that the address form was a big pain point. We redesigned the whole flow, we added address autocomplete, we cut the number of fields from eleven to six, and we ran an A/B test for three weeks. And, um, we saw mobile conversion go up by eighteen percent, which was huge for the business. We presented it to the leadership team and they rolled it out to all markets. It was a really great team effort and I'm really proud of what we did together."
+  },
+  {
+    "id": "a05", "question": "Tell me about a project you're proud of.", "flaw": "rambling_setup",
+    "transcript": "Okay, so, um, to give you some background, I was at a logistics company, it's a mid-sized company, about four hundred people, they do last mile delivery mostly in the Midwest, and they were founded around two thousand twelve, I think. They had grown really fast, and they had acquired two smaller companies, one in Ohio and one in Indiana, and each of those had their own systems, so there were like three different warehouse systems, and the IT team was pretty small, it was five people, and my manager at the time had just joined, she came from a bank, and there was a lot going on with the reorganization, and also the, uh, the pandemic had changed a lot of the volume patterns, so it was a pretty chaotic time in general, and everybody was very busy. So anyway, I built a dashboard that merged the three systems, and it helped."
+  },
+  {
+    "id": "a06", "question": "Tell me about a time you failed.", "flaw": "humblebrag_no_failure",
+    "transcript": "Honestly, I'd say my biggest failure is that I care too much about my work. Like, I tend to work really long hours because I want everything to be perfect, and sometimes I take on too much because I don't like saying no to people. So, uh, I guess you could say I'm a perfectionist. But I've been working on it, I try to delegate more now, and I've learned that it's okay to ask for help. So I think that's something I've grown from."
+  },
+  {
+    "id": "a07", "question": "Tell me about a time you had to meet a tight deadline.", "flaw": "none",
+    "transcript": "Sure. In March, a client at my agency moved their product launch up by three weeks, so we had nine days instead of a month to deliver the landing pages and the email sequence. I was the project lead. First, I cut the scope with the client, we agreed on the four pages that drove sign-ups and pushed the rest to phase two. Then I split the work into daily milestones and, um, I ran a fifteen minute check-in every morning so blockers came up early. On day five our copywriter got sick, so I wrote two of the emails myself overnight. We shipped on day eight, one day early, and the launch got about twelve thousand sign-ups in the first week, which was forty percent over the client's goal. The main thing I took away is to negotiate scope on day one, not day seven."
+  },
+  {
+    "id": "a08", "question": "Tell me about a time you had to meet a tight deadline.", "flaw": "vague_result",
+    "transcript": "Yeah, so at my last job we had a really tight deadline for a report for a big client. I was responsible for pulling the data and building the charts. Um, I basically stayed late a few nights, I organized my tasks, and I made sure I communicated with my team about where things were. There were some challenges along the way, some of the data was messy, but I worked through it. In the end we delivered it and, uh, it went well, the client was happy and my manager was happy too. So I think it shows I can handle pressure."
+  },
+  {
+    "id": "a09", "question": "Why do you want to work here?", "flaw": "generic_why",
+    "transcript": "So, um, I've always heard great things about the company, and I think it's a really great place to work. I'm looking for a place where I can grow and learn new skills, and where I can, you know, make an impact. I really value a good culture and working with smart people. I also think the industry is really exciting right now, and I'd love to be part of a company that's a leader in its space. So, yeah, I just think it would be a great fit for my career goals."
+  },
+  {
+    "id": "a10", "question": "Tell me about yourself.", "flaw": "none",
+    "transcript": "Sure. I'm a data analyst with four years of experience, mostly in e-commerce. Right now I'm at Cartwise, where I own the reporting for our marketing team, and my biggest win there was building an attribution model that helped us move about two hundred thousand dollars of ad spend from channels that weren't converting. Before that, I spent two years at a small agency where I learned SQL and Python and got used to explaining numbers to non-technical clients, which I still love doing. Um, I'm looking for my next step because I want to work closer to product decisions, not just marketing, and your team's focus on experimentation is exactly the kind of work I want to do next."
+  },
+  {
+    "id": "a11", "question": "Tell me about yourself.", "flaw": "life_story_irrelevant",
+    "transcript": "So, um, I was born in Ohio, in a small town near Columbus, and I have two older sisters. When I was a kid I played a lot of soccer and I was also really into video games, like, a lot. In high school I was on the debate team for a year and then I switched to the swim team. Then I went to Ohio State, I started as a biology major because my parents wanted me to be a doctor, but then I switched to business in my sophomore year. I studied abroad in Spain for a semester which was amazing. After college I moved to Chicago with my friends, and, uh, now I'm here. In my free time I like hiking and cooking."
+  },
+  {
+    "id": "a12", "question": "Tell me about a time you had a conflict with a coworker.", "flaw": "blames_others",
+    "transcript": "Oh, yeah, there was this guy on my last team, Kevin, who was honestly just really difficult. He never answered messages on time and he always missed deadlines, and he would take credit for other people's work in meetings. So, um, I told my manager about it a few times, because it was affecting everyone, and I just started doing his parts of the project myself so things would get done. Eventually he left the company, and things got a lot better after that. So I think the lesson is that sometimes you just have to work around people who aren't pulling their weight."
+  }
+]

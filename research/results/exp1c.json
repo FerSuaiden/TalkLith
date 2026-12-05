@@ -1,0 +1,90 @@
+{
+  "prompt+condition": {
+    "long0": {
+      "gt": 32,
+      "raw": 30,
+      "filtered": 30,
+      "n_words": 574,
+      "seconds": 50.9
+    },
+    "long1": {
+      "gt": 0,
+      "raw": 0,
+      "filtered": 0,
+      "n_words": 377,
+      "seconds": 47.8
+    },
+    "long2": {
+      "gt": 25,
+      "raw": 24,
+      "filtered": 24,
+      "n_words": 511,
+      "seconds": 68.1
+    },
+    "long3": {
+      "gt": 21,
+      "raw": 19,
+      "filtered": 19,
+      "n_words": 557,
+      "seconds": 83.8
+    },
+    "long4": {
+      "gt": 20,
+      "raw": 22,
+      "filtered": 22,
+      "n_words": 457,
+      "seconds": 51.3
+    },
+    "long5": {
+      "gt": 8,
+      "raw": 9,
+      "filtered": 9,
+      "n_words": 483,
+      "seconds": 54.1
+    }
+  },
+  "hotwords_every_window": {
+    "long0": {
+      "gt": 32,
+      "raw": 31,
+      "filtered": 31,
+      "n_words": 576,
+      "seconds": 46.7
+    },
+    "long1": {
+      "gt": 0,
+      "raw": 0,
+      "filtered": 0,
+      "n_words": 377,
+      "seconds": 41.8
+    },
+    "long2": {
+      "gt": 25,
+      "raw": 25,
+      "filtered": 25,
+      "n_words": 515,
+      "seconds": 47.2
+    },
+    "long3": {
+      "gt": 21,
+      "raw": 20,
+      "filtered": 20,
+      "n_words": 559,
+      "seconds": 48.3
+    },
+    "long4": {
+      "gt": 20,
+      "raw": 20,
+      "filtered": 20,
+      "n_words": 428,
+      "seconds": 47.4
+    },
+    "long5": {
+      "gt": 8,
+      "raw": 9,
+      "filtered": 9,
+      "n_words": 481,
+      "seconds": 47.2
+    }
+  }
+}

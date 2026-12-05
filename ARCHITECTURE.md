@@ -5,7 +5,7 @@
 - `app/`: App Router marketing, authentication, dashboard, exercise, recorder, history, reports, progress, settings and API routes.
 - `components/`: responsive UI, recording state machine and charts.
 - `lib/`: database, authentication, exercises, rate limits, storage, entitlements and schemas.
-- `analysis/`: media validation, ffmpeg audio metrics, transcription, evidence-checked content rubric, visual calculations and pipeline.
+- `analysis/`: media validation, Python audio features (`analysis/python`), delivery rules, content checklist with claim check, on-device eye-contact summary and pipeline.
 - `scripts/worker.ts`: durable PostgreSQL-backed job consumer and retention cleanup.
 - `prisma/`: user, session, usage bucket, rate-limit bucket, billing event and migrations.
 - `tests/`: deterministic critical-path tests, integration tests and browser flows. Provider mocks are test-only.
@@ -28,13 +28,15 @@ User stores normalized email, bcrypt hash, name, weekly goal, focus and verified
 - `PATCH /api/account`: weekly goal and training focus.
 - `DELETE /api/account`: password-confirmed account erasure, media deletion and subscription cancellation.
 
-## Analysis contract
+## Analysis contract (report 2.0)
 
-1. Worker downloads to a private temporary file, validates streams and duration using ffprobe, caps wall time and audio length, rejects missing audio or invalid media, extracts mono MP3 with ffmpeg.
-2. Module A measures recording duration, ASR-derived WPM, filler candidates, immediate repetitions, low-energy intervals (fixed -35 dB, >=0.5 s) and recording mean/peak amplitude. It does not label energy as neural VAD, clinical fluency, loudness in physical units, confidence or emotion.
-3. Module B accepts optional client-computed MediaPipe summaries with provenance and quality gates. Only shoulder-camera tilt and relative nose/wrist displacement are supported. Poor visibility means unavailable, never poor posture. No body-language score.
-4. Module C sends the transcript and exercise context to OpenAI, requesting a Zod-validated rubric (relevance, clarity, structure, conciseness, examples). Scores are 1–5 ordinal coaching indicators with explicit anchors, not diagnoses. Recommendations require exact transcript evidence; invalid evidence is discarded.
-5. Module D combines objective observations with at most three prioritized, evidence-backed practice actions, strengths, alternative phrasing and a next exercise. Provider errors surface as failed or partial reports, with no fabricated fallback content.
+1. **Validate and prepare** (`analysis/media.ts`): ffprobe validates streams and duration (3 s to 3 min); a stream-copy remux makes MediaRecorder WebM seekable for timestamped playback; ffmpeg extracts 16 kHz mono WAV. A fixed -35 dB energy check only rejects nearly empty recordings.
+2. **Audio features** (`analysis/python/talklith_audio.py`, subprocess via `analysis/audio-features.ts`): verbatim Whisper words with timestamps (fillers kept, repetition loops removed), Silero VAD speech segments, Praat pitch in semitones around the speaker's median (75 Hz floor against mains hum), per 15 s windows.
+3. **Delivery** (`analysis/delivery.ts`): pace, fillers per minute, pauses and hesitation pauses, pitch variation, the user's baseline (median of their last five 2.0 analyses, from two on), up to three timestamped moments, and the single focus for the next attempt.
+4. **Content** (`analysis/coach.ts`, `lib/llm.ts`): Gemini or OpenAI structured output with a category-specific checklist; quotes must be exact transcript substrings; one fix, drill and rewrite; a second call lists unsupported claims and decides whether the rewrite is shown as the user's answer or as an example structure. `POST /api/sessions/:id/rewrite` rewrites with facts the user supplies and is rejected if the check still finds additions.
+5. **Eye contact** (`analysis/gaze.ts`, browser): Face Landmarker features (iris offset, eyelid opening, head turn) against a countdown calibration; only `{share away/down, intervals}` is uploaded and validated by `gazeSchema`.
+6. **Read & explain** (`lib/briefings.ts`, `analysis/explain-coach.ts`, `/explain`): sessions store `briefing: {id, audience}`; the coach receives the excerpt, main idea and key points and returns main idea / key point coverage / inaccuracies (transcript quote + source quote, both verified) / explanation checks / one fix. Focus priority: accuracy > main idea > coverage > delivery > explanation polish.
+7. **Report** (`lib/report.ts`): `version: '2.0'`, written together with `Session.analysisVersion`. Attempts are compared only within the same version (`lib/progress.ts`). Provider errors produce a partial report with the credit returned; nothing is fabricated.
 
 ## Security and privacy
 

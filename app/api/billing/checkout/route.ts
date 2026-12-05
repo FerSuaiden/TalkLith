@@ -6,6 +6,7 @@ import { stripe, verifyPrice } from '@/lib/billing';
 import { isPro } from '@/lib/entitlement';
 import { db } from '@/lib/db';
 import { rateLimit } from '@/lib/rate-limit';
+import { track } from '@/lib/events';
 export async function POST(request: Request) {
   try {
     sameOrigin(request);
@@ -54,9 +55,13 @@ export async function POST(request: Request) {
             customer,
             mode: 'subscription',
             line_items: [{ price: process.env.STRIPE_PRICE_ID!, quantity: 1 }],
-            success_url: origin() + '/settings?billing=processing',
-            cancel_url: origin() + '/settings?billing=canceled',
-            allow_promotion_codes: false,
+            success_url: origin() + '/billing/success?session_id={CHECKOUT_SESSION_ID}',
+            cancel_url: origin() + '/settings?billing=canceled#plan',
+            allow_promotion_codes: process.env.STRIPE_PROMOTION_CODES === 'true',
+            // US sales tax: enable after turning on Stripe Tax and registering where required
+            ...(process.env.STRIPE_AUTOMATIC_TAX === 'true'
+              ? { automatic_tax: { enabled: true }, customer_update: { address: 'auto' as const }, billing_address_collection: 'required' as const }
+              : {}),
             subscription_data: { metadata: { userId: user.id } },
           },
           { idempotencyKey: 'checkout:' + user.id + ':' + Math.floor(Date.now() / 300000) },
@@ -65,6 +70,7 @@ export async function POST(request: Request) {
       },
       { timeout: 60000 },
     );
+    await track('checkout_started', account.id);
     return NextResponse.json(result);
   } catch (error) {
     return apiError(error);

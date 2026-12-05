@@ -1,0 +1,24 @@
+{
+  "note": "Ground truth for SCRIPT_GRAVACAO.md. Do not show to raters.",
+  "part1_gaze": [
+    {"numbers": "1-10", "target": "camera"},
+    {"numbers": "11-20", "target": "screen_center"},
+    {"numbers": "21-30", "target": "camera"},
+    {"numbers": "31-40", "target": "keyboard"},
+    {"numbers": "41-50", "target": "camera"},
+    {"numbers": "51-60", "target": "side_left"}
+  ],
+  "part2_to_5_delivery": {
+    "part2": "natural baseline",
+    "part3": "monotone: pitch variation should drop vs part2",
+    "part4": "rushed: speaking rate should rise vs part2, fewer pauses",
+    "part5": {"fillers": 8, "filler_words": ["um", "uh", "um", "uh", "um", "uh", "um", "uh"],
+              "mid_sentence_pauses": 4,
+              "pause_after_words": ["weekly", "from", "explaining", "this"]}
+  },
+  "part6": {"question": "conflict", "planted_flaw": "none", "expected_top_fix": "polish"},
+  "part7": {"question": "failure", "planted_flaw": "trivial failure, minimizes it, no lesson, ends with a disguised strength",
+            "expected_top_fix": "genuine_reflection"},
+  "part8": {"question": "project", "planted_flaw": "heavy jargon for a general interviewer (CDP, ETL, Airflow, Kafka, dbt, identity resolution, dead-letter queue, SLA); business impact only at the end",
+            "expected_top_fix": "clarity / plain language (not an explicit check in the proposed checklist: tests a gap)"}
+}

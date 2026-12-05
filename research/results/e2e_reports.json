@@ -1,0 +1,3685 @@
+{
+  "part5 (fillers + pauses)": {
+    "id": "cmwznoi730003s9645htqzfhq",
+    "seconds": 22,
+    "status": "completed",
+    "report": {
+      "gaze": null,
+      "focus": {
+        "key": "fillers",
+        "why": "Frequent \"um\" and \"uh\" make an answer sound less prepared and less certain to listeners.",
+        "drill": "Answer again. Each time you feel an \"um\" coming, close your mouth and take a silent breath instead. A one-second pause sounds deliberate.",
+        "title": "Replace filler words with short pauses",
+        "metric": {
+          "name": "fillersPerMin",
+          "unit": "per minute",
+          "value": 6.4
+        },
+        "source": "delivery"
+      },
+      "words": [
+        {
+          "w": "Part",
+          "t0": 0,
+          "t1": 0.92,
+          "filler": false
+        },
+        {
+          "w": "5.",
+          "t0": 0.92,
+          "t1": 1.26,
+          "filler": false
+        },
+        {
+          "w": "I'm",
+          "t0": 1.72,
+          "t1": 2.44,
+          "filler": false
+        },
+        {
+          "w": "a",
+          "t0": 2.44,
+          "t1": 2.5,
+          "filler": false
+        },
+        {
+          "w": "data",
+          "t0": 2.5,
+          "t1": 2.62,
+          "filler": false
+        },
+        {
+          "w": "analyst",
+          "t0": 2.62,
+          "t1": 2.98,
+          "filler": false
+        },
+        {
+          "w": "with,",
+          "t0": 2.98,
+          "t1": 3.36,
+          "filler": false
+        },
+        {
+          "w": "um,",
+          "t0": 3.38,
+          "t1": 3.9,
+          "filler": true
+        },
+        {
+          "w": "four",
+          "t0": 4.4,
+          "t1": 4.58,
+          "filler": false
+        },
+        {
+          "w": "years",
+          "t0": 4.58,
+          "t1": 4.8,
+          "filler": false
+        },
+        {
+          "w": "of",
+          "t0": 4.8,
+          "t1": 4.94,
+          "filler": false
+        },
+        {
+          "w": "experience",
+          "t0": 4.94,
+          "t1": 5.44,
+          "filler": false
+        },
+        {
+          "w": "in",
+          "t0": 5.44,
+          "t1": 5.94,
+          "filler": false
+        },
+        {
+          "w": "e-commerce.",
+          "t0": 5.94,
+          "t1": 6.36,
+          "filler": false
+        },
+        {
+          "w": "Right",
+          "t0": 6.78,
+          "t1": 7.36,
+          "filler": false
+        },
+        {
+          "w": "now",
+          "t0": 7.36,
+          "t1": 7.52,
+          "filler": false
+        },
+        {
+          "w": "I",
+          "t0": 7.52,
+          "t1": 7.66,
+          "filler": false
+        },
+        {
+          "w": "work",
+          "t0": 7.66,
+          "t1": 7.9,
+          "filler": false
+        },
+        {
+          "w": "at",
+          "t0": 7.9,
+          "t1": 8.22,
+          "filler": false
+        },
+        {
+          "w": "a",
+          "t0": 8.22,
+          "t1": 8.72,
+          "filler": false
+        },
+        {
+          "w": "mid-size",
+          "t0": 8.72,
+          "t1": 9.56,
+          "filler": false
+        },
+        {
+          "w": "online",
+          "t0": 9.56,
+          "t1": 10.32,
+          "filler": false
+        },
+        {
+          "w": "retailer",
+          "t0": 10.32,
+          "t1": 11.12,
+          "filler": false
+        },
+        {
+          "w": "right",
+          "t0": 11.12,
+          "t1": 11.96,
+          "filler": false
+        },
+        {
+          "w": "on",
+          "t0": 11.96,
+          "t1": 12.2,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 12.2,
+          "t1": 12.34,
+          "filler": false
+        },
+        {
+          "w": "weekly",
+          "t0": 12.34,
+          "t1": 12.76,
+          "filler": false
+        },
+        {
+          "w": "reporting",
+          "t0": 12.76,
+          "t1": 14.2,
+          "filler": false
+        },
+        {
+          "w": "for",
+          "t0": 14.2,
+          "t1": 14.92,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 14.92,
+          "t1": 15.08,
+          "filler": false
+        },
+        {
+          "w": "marketing",
+          "t0": 15.08,
+          "t1": 15.48,
+          "filler": false
+        },
+        {
+          "w": "team.",
+          "t0": 15.48,
+          "t1": 15.78,
+          "filler": false
+        },
+        {
+          "w": "My",
+          "t0": 16.08,
+          "t1": 16.8,
+          "filler": false
+        },
+        {
+          "w": "biggest",
+          "t0": 16.8,
+          "t1": 17.08,
+          "filler": false
+        },
+        {
+          "w": "project",
+          "t0": 17.08,
+          "t1": 18.28,
+          "filler": false
+        },
+        {
+          "w": "was,",
+          "t0": 18.28,
+          "t1": 18.82,
+          "filler": false
+        },
+        {
+          "w": "um,",
+          "t0": 19.2,
+          "t1": 20.28,
+          "filler": true
+        },
+        {
+          "w": "an",
+          "t0": 20.86,
+          "t1": 21,
+          "filler": false
+        },
+        {
+          "w": "attribution",
+          "t0": 21,
+          "t1": 21.46,
+          "filler": false
+        },
+        {
+          "w": "model",
+          "t0": 21.46,
+          "t1": 21.8,
+          "filler": false
+        },
+        {
+          "w": "that",
+          "t0": 21.8,
+          "t1": 22.04,
+          "filler": false
+        },
+        {
+          "w": "sold",
+          "t0": 22.04,
+          "t1": 22.3,
+          "filler": false
+        },
+        {
+          "w": "which",
+          "t0": 22.3,
+          "t1": 22.66,
+          "filler": false
+        },
+        {
+          "w": "ad",
+          "t0": 22.66,
+          "t1": 22.9,
+          "filler": false
+        },
+        {
+          "w": "channels",
+          "t0": 22.9,
+          "t1": 23.36,
+          "filler": false
+        },
+        {
+          "w": "actually",
+          "t0": 23.36,
+          "t1": 23.86,
+          "filler": false
+        },
+        {
+          "w": "drove",
+          "t0": 23.86,
+          "t1": 24.16,
+          "filler": false
+        },
+        {
+          "w": "sales.",
+          "t0": 24.16,
+          "t1": 24.56,
+          "filler": false
+        },
+        {
+          "w": "Because",
+          "t0": 24.9,
+          "t1": 25.58,
+          "filler": false
+        },
+        {
+          "w": "of",
+          "t0": 25.58,
+          "t1": 25.74,
+          "filler": false
+        },
+        {
+          "w": "it,",
+          "t0": 25.74,
+          "t1": 25.96,
+          "filler": false
+        },
+        {
+          "w": "we",
+          "t0": 26.14,
+          "t1": 26.42,
+          "filler": false
+        },
+        {
+          "w": "moved",
+          "t0": 26.42,
+          "t1": 26.64,
+          "filler": false
+        },
+        {
+          "w": "about,",
+          "t0": 26.64,
+          "t1": 27.1,
+          "filler": false
+        },
+        {
+          "w": "um,",
+          "t0": 27.1,
+          "t1": 27.7,
+          "filler": true
+        },
+        {
+          "w": "$200,000",
+          "t0": 28.26,
+          "t1": 29.14,
+          "filler": false
+        },
+        {
+          "w": "a",
+          "t0": 29.14,
+          "t1": 29.7,
+          "filler": false
+        },
+        {
+          "w": "year.",
+          "t0": 29.7,
+          "t1": 29.92,
+          "filler": false
+        },
+        {
+          "w": "Away",
+          "t0": 29.92,
+          "t1": 30.62,
+          "filler": false
+        },
+        {
+          "w": "from",
+          "t0": 30.62,
+          "t1": 31.06,
+          "filler": false
+        },
+        {
+          "w": "channels",
+          "t0": 31.06,
+          "t1": 32.72,
+          "filler": false
+        },
+        {
+          "w": "that",
+          "t0": 32.72,
+          "t1": 33.86,
+          "filler": false
+        },
+        {
+          "w": "weren't",
+          "t0": 33.86,
+          "t1": 34.1,
+          "filler": false
+        },
+        {
+          "w": "working.",
+          "t0": 34.1,
+          "t1": 34.44,
+          "filler": false
+        },
+        {
+          "w": "Before",
+          "t0": 35.12,
+          "t1": 35.72,
+          "filler": false
+        },
+        {
+          "w": "that,",
+          "t0": 35.72,
+          "t1": 36.08,
+          "filler": false
+        },
+        {
+          "w": "umm,",
+          "t0": 36.7,
+          "t1": 36.8,
+          "filler": true
+        },
+        {
+          "w": "I",
+          "t0": 37.4,
+          "t1": 37.6,
+          "filler": false
+        },
+        {
+          "w": "spent",
+          "t0": 37.6,
+          "t1": 38.08,
+          "filler": false
+        },
+        {
+          "w": "two",
+          "t0": 38.08,
+          "t1": 38.96,
+          "filler": false
+        },
+        {
+          "w": "years",
+          "t0": 38.96,
+          "t1": 39.32,
+          "filler": false
+        },
+        {
+          "w": "at",
+          "t0": 39.32,
+          "t1": 39.76,
+          "filler": false
+        },
+        {
+          "w": "a",
+          "t0": 39.76,
+          "t1": 39.86,
+          "filler": false
+        },
+        {
+          "w": "small",
+          "t0": 39.86,
+          "t1": 40.08,
+          "filler": false
+        },
+        {
+          "w": "agency",
+          "t0": 40.08,
+          "t1": 40.5,
+          "filler": false
+        },
+        {
+          "w": "where",
+          "t0": 40.5,
+          "t1": 41.38,
+          "filler": false
+        },
+        {
+          "w": "I",
+          "t0": 41.38,
+          "t1": 41.52,
+          "filler": false
+        },
+        {
+          "w": "learned,",
+          "t0": 41.52,
+          "t1": 41.84,
+          "filler": false
+        },
+        {
+          "w": "umm,",
+          "t0": 41.96,
+          "t1": 42.32,
+          "filler": true
+        },
+        {
+          "w": "SQL",
+          "t0": 42.82,
+          "t1": 43.18,
+          "filler": false
+        },
+        {
+          "w": "and",
+          "t0": 43.18,
+          "t1": 43.76,
+          "filler": false
+        },
+        {
+          "w": "Python",
+          "t0": 43.76,
+          "t1": 44.18,
+          "filler": false
+        },
+        {
+          "w": "and",
+          "t0": 44.18,
+          "t1": 44.46,
+          "filler": false
+        },
+        {
+          "w": "got",
+          "t0": 44.46,
+          "t1": 44.62,
+          "filler": false
+        },
+        {
+          "w": "comfortable",
+          "t0": 44.62,
+          "t1": 45.1,
+          "filler": false
+        },
+        {
+          "w": "explaining,",
+          "t0": 45.1,
+          "t1": 45.62,
+          "filler": false
+        },
+        {
+          "w": "umm,",
+          "t0": 45.94,
+          "t1": 47.14,
+          "filler": true
+        },
+        {
+          "w": "numbers",
+          "t0": 47.6,
+          "t1": 48.12,
+          "filler": false
+        },
+        {
+          "w": "to",
+          "t0": 48.12,
+          "t1": 48.3,
+          "filler": false
+        },
+        {
+          "w": "people",
+          "t0": 48.3,
+          "t1": 48.54,
+          "filler": false
+        },
+        {
+          "w": "who",
+          "t0": 48.54,
+          "t1": 48.68,
+          "filler": false
+        },
+        {
+          "w": "don't",
+          "t0": 48.68,
+          "t1": 48.94,
+          "filler": false
+        },
+        {
+          "w": "love",
+          "t0": 48.94,
+          "t1": 49.16,
+          "filler": false
+        },
+        {
+          "w": "numbers.",
+          "t0": 49.16,
+          "t1": 49.9,
+          "filler": false
+        },
+        {
+          "w": "Umm,",
+          "t0": 51.22,
+          "t1": 51.68,
+          "filler": true
+        },
+        {
+          "w": "now",
+          "t0": 52.96,
+          "t1": 53.46,
+          "filler": false
+        },
+        {
+          "w": "I",
+          "t0": 53.46,
+          "t1": 53.92,
+          "filler": false
+        },
+        {
+          "w": "want",
+          "t0": 53.92,
+          "t1": 54.18,
+          "filler": false
+        },
+        {
+          "w": "to",
+          "t0": 54.18,
+          "t1": 54.44,
+          "filler": false
+        },
+        {
+          "w": "work",
+          "t0": 54.44,
+          "t1": 54.96,
+          "filler": false
+        },
+        {
+          "w": "closer",
+          "t0": 54.96,
+          "t1": 55.48,
+          "filler": false
+        },
+        {
+          "w": "to",
+          "t0": 55.48,
+          "t1": 55.88,
+          "filler": false
+        },
+        {
+          "w": "product",
+          "t0": 55.88,
+          "t1": 56.7,
+          "filler": false
+        },
+        {
+          "w": "decisions",
+          "t0": 56.7,
+          "t1": 57.24,
+          "filler": false
+        },
+        {
+          "w": "and",
+          "t0": 57.24,
+          "t1": 58.46,
+          "filler": false
+        },
+        {
+          "w": "that's",
+          "t0": 58.46,
+          "t1": 58.84,
+          "filler": false
+        },
+        {
+          "w": "why",
+          "t0": 58.84,
+          "t1": 59.1,
+          "filler": false
+        },
+        {
+          "w": "This",
+          "t0": 59.1,
+          "t1": 60.14,
+          "filler": false
+        },
+        {
+          "w": "role",
+          "t0": 60.14,
+          "t1": 60.46,
+          "filler": false
+        },
+        {
+          "w": "is,",
+          "t0": 60.46,
+          "t1": 60.68,
+          "filler": false
+        },
+        {
+          "w": "has",
+          "t0": 60.86,
+          "t1": 61.36,
+          "filler": false
+        },
+        {
+          "w": "caught",
+          "t0": 61.36,
+          "t1": 61.6,
+          "filler": false
+        },
+        {
+          "w": "my",
+          "t0": 61.6,
+          "t1": 61.84,
+          "filler": false
+        },
+        {
+          "w": "attention.",
+          "t0": 61.84,
+          "t1": 62.24,
+          "filler": false
+        }
+      ],
+      "content": {
+        "checks": [
+          {
+            "note": "You directly addressed both parts of the question: telling about yourself and explaining why this next step is right.",
+            "check": "answers_question",
+            "label": "Answers the question",
+            "status": "pass",
+            "evidence": "I'm a data analyst with, um, four years of experience in e-commerce."
+          },
+          {
+            "note": "You provided a specific, concrete project to prove your analytical capabilities.",
+            "check": "specific_example",
+            "label": "One specific example",
+            "status": "pass",
+            "evidence": "My biggest project was, um, an attribution model that sold which ad channels actually drove sales."
+          },
+          {
+            "note": "You clearly claimed ownership of the attribution model project.",
+            "check": "personal_ownership",
+            "label": "Your own actions are clear",
+            "status": "pass",
+            "evidence": "My biggest project was, um, an attribution model"
+          },
+          {
+            "note": "You stated the end result of your project.",
+            "check": "result_stated",
+            "label": "States the result",
+            "status": "pass",
+            "evidence": "Because of it, we moved about, um, $200,000 a year. Away from channels that weren't working."
+          },
+          {
+            "note": "You gave a specific dollar amount saved and redirected.",
+            "check": "result_specific",
+            "label": "Specific result",
+            "status": "pass",
+            "evidence": "$200,000 a year. Away from channels that weren't working."
+          },
+          {
+            "note": "The introduction is brief and quickly leads into your proof and career progression.",
+            "check": "concise_setup",
+            "label": "Short setup",
+            "status": "pass",
+            "evidence": "I'm a data analyst with, um, four years of experience in e-commerce."
+          },
+          {
+            "note": "The content is highly relevant to a data or product-focused analytics role.",
+            "check": "relevance_to_role",
+            "label": "Relevant to the role",
+            "status": "pass",
+            "evidence": "now I want to work closer to product decisions and that's why This role is, has caught my attention."
+          },
+          {
+            "note": "You maintained a professional and objective tone throughout.",
+            "check": "constructive_tone",
+            "label": "Constructive tone",
+            "status": "pass",
+            "evidence": "Away from channels that weren't working."
+          },
+          {
+            "note": "Not a failure or weakness question.",
+            "check": "genuine_reflection",
+            "label": "Real reflection",
+            "status": "not_applicable",
+            "evidence": ""
+          },
+          {
+            "note": "You used common technical terms and explained your ability to communicate with non-technical stakeholders clearly.",
+            "check": "clear_language",
+            "label": "Plain language",
+            "status": "pass",
+            "evidence": "SQL and Python and got comfortable explaining, umm, numbers to people who don't love numbers."
+          }
+        ],
+        "topFix": {
+          "check": "polish",
+          "drill": "Practice speaking for 30 seconds straight, explicitly stating 'Presently I am...', 'To prove my capability, I recently...', and 'My next step is...'",
+          "title": "Structure with the Framework",
+          "rewrite": "Right now, I'm a data analyst with four years of experience in e-commerce, currently managing weekly reporting for the marketing team at a mid-size online retailer. To prove my impact, I recently built an attribution model that identified which ad channels actually drove sales, which allowed us to reallocate about $200,000 a year away from underperforming channels. Before that, I built my foundation at a small agency learning SQL and Python. The next step for me is to move closer to product decisions, which is why this role caught my attention.",
+          "rewriteKind": "your_answer_improved",
+          "whatToChange": "Refine the transition between your proof and your next step to explicitly mirror the Present -> Proof -> Next step framework.",
+          "whyItMatters": "A clear structural signpost helps the interviewer effortlessly connect your past accomplishments to why you are applying for this specific position.",
+          "unsupportedClaims": []
+        },
+        "summary": "You give a clear overview of your background and highlight a concrete financial impact from your work. To improve, structure your response more explicitly around the 'Present -> Proof -> Next step' framework to seamlessly tie your past experience to your future goals.",
+        "checkSet": "interview",
+        "strengths": [
+          {
+            "title": "Strong Quantitative Result",
+            "evidence": "Because of it, we moved about, um, $200,000 a year. Away from channels that weren't working."
+          },
+          {
+            "title": "Clear Career Narrative",
+            "evidence": "Before that, umm, I spent two years at a small agency where I learned, umm, SQL and Python"
+          }
+        ],
+        "factQuestions": [],
+        "personalRewrite": null
+      },
+      "moments": [
+        {
+          "end": 33.4,
+          "kind": "hesitation_pause",
+          "start": 29.3,
+          "title": "1.0 s pause in the middle of a sentence",
+          "detail": "You paused after \"from\" before finishing the thought. Pauses land better between sentences."
+        }
+      ],
+      "version": "2.0",
+      "delivery": {
+        "wpm": 98,
+        "method": "Verbatim Whisper transcript with filled pauses kept; voice activity from Silero VAD (pauses of 0.5 s or more); pitch variation is the standard deviation of your voice pitch in semitones around your own median, so it does not depend on how high or low your voice is. Comparisons use your own previous recordings, not a universal norm.",
+        "pauses": [
+          {
+            "after": "5.",
+            "start": 1.57,
+            "before": "I'm",
+            "duration": 0.77,
+            "hesitation": false
+          },
+          {
+            "after": "was,",
+            "start": 19.17,
+            "before": "um,",
+            "duration": 0.93,
+            "hesitation": false
+          },
+          {
+            "after": "from",
+            "start": 31.33,
+            "before": "channels",
+            "duration": 1.02,
+            "hesitation": true
+          },
+          {
+            "after": "channels",
+            "start": 33.09,
+            "before": "that",
+            "duration": 0.67,
+            "hesitation": false
+          },
+          {
+            "after": "spent",
+            "start": 38.33,
+            "before": "two",
+            "duration": 0.55,
+            "hesitation": true
+          },
+          {
+            "after": "explaining,",
+            "start": 46.46,
+            "before": "umm,",
+            "duration": 0.55,
+            "hesitation": false
+          },
+          {
+            "after": "numbers.",
+            "start": 50.65,
+            "before": "Umm,",
+            "duration": 0.81,
+            "hesitation": false
+          },
+          {
+            "after": "Umm,",
+            "start": 52.09,
+            "before": "now",
+            "duration": 1.1,
+            "hesitation": false
+          }
+        ],
+        "pitchSd": 1.99,
+        "windows": [
+          {
+            "end": 15,
+            "start": 0,
+            "pitchSd": 1.65,
+            "wpmSpeaking": 145
+          },
+          {
+            "end": 30,
+            "start": 15,
+            "pitchSd": 2.32,
+            "wpmSpeaking": 118
+          },
+          {
+            "end": 45,
+            "start": 30,
+            "pitchSd": 2.06,
+            "wpmSpeaking": 132
+          },
+          {
+            "end": 60,
+            "start": 45,
+            "pitchSd": 1.76,
+            "wpmSpeaking": 106
+          }
+        ],
+        "baseline": null,
+        "duration": 65.24,
+        "wordCount": 107,
+        "pitchRange": 5.15,
+        "fillerCount": 7,
+        "fillerWords": [
+          {
+            "word": "um",
+            "count": 7
+          }
+        ],
+        "wpmSpeaking": 127,
+        "longestPause": 1.1,
+        "fillersPerMin": 6.4,
+        "speechSeconds": 50.4,
+        "hesitationCount": 2,
+        "timeToFirstWord": 0
+      },
+      "transcript": "Part 5. I'm a data analyst with, um, four years of experience in e-commerce. Right now I work at a mid-size online retailer right on the weekly reporting for the marketing team. My biggest project was, um, an attribution model that sold which ad channels actually drove sales. Because of it, we moved about, um, $200,000 a year. Away from channels that weren't working. Before that, umm, I spent two years at a small agency where I learned, umm, SQL and Python and got comfortable explaining, umm, numbers to people who don't love numbers. Umm, now I want to work closer to product decisions and that's why This role is, has caught my attention.",
+      "limitations": [
+        "Filler words come from a verbatim transcript. Speech recognition can still miss or mishear a few; check the transcript before acting on a count.",
+        "Pauses are periods without detected voice. Pitch variation is measured relative to your own voice and is most useful compared with your earlier recordings.",
+        "Eye contact is estimated on your device from your eyes and head position. At normal webcam distance it can tell looking away or down from looking at the screen area, but not the lens from the centre of the screen.",
+        "Content checks are coaching indicators from a language model with quoted evidence, not hiring predictions or scientific diagnoses."
+      ],
+      "contentError": null,
+      "nextExerciseId": "a-challenge-you-solved"
+    }
+  },
+  "part2 (natural)": {
+    "id": "cmwznozjq0007s964dkenofw7",
+    "seconds": 18,
+    "status": "completed",
+    "report": {
+      "gaze": null,
+      "focus": {
+        "key": "polish",
+        "why": "Adding one concrete detail about what draws you to product analytics makes your career pivot sound deliberate and compelling.",
+        "drill": "Practice stating your career goal and tying it to the company's product focus in 20 seconds without pausing.",
+        "title": "Sharpen the Next Step Connection",
+        "metric": null,
+        "source": "content"
+      },
+      "words": [
+        {
+          "w": "Part",
+          "t0": 0,
+          "t1": 1.04,
+          "filler": false
+        },
+        {
+          "w": "two.",
+          "t0": 1.04,
+          "t1": 1.3,
+          "filler": false
+        },
+        {
+          "w": "I'm",
+          "t0": 1.7,
+          "t1": 2.28,
+          "filler": false
+        },
+        {
+          "w": "a",
+          "t0": 2.28,
+          "t1": 2.34,
+          "filler": false
+        },
+        {
+          "w": "data",
+          "t0": 2.34,
+          "t1": 2.48,
+          "filler": false
+        },
+        {
+          "w": "analyst",
+          "t0": 2.48,
+          "t1": 2.9,
+          "filler": false
+        },
+        {
+          "w": "with",
+          "t0": 2.9,
+          "t1": 3.46,
+          "filler": false
+        },
+        {
+          "w": "four",
+          "t0": 3.46,
+          "t1": 3.78,
+          "filler": false
+        },
+        {
+          "w": "years",
+          "t0": 3.78,
+          "t1": 4.08,
+          "filler": false
+        },
+        {
+          "w": "of",
+          "t0": 4.08,
+          "t1": 4.26,
+          "filler": false
+        },
+        {
+          "w": "experience",
+          "t0": 4.26,
+          "t1": 4.68,
+          "filler": false
+        },
+        {
+          "w": "in",
+          "t0": 4.68,
+          "t1": 4.98,
+          "filler": false
+        },
+        {
+          "w": "e-commerce.",
+          "t0": 4.98,
+          "t1": 5.32,
+          "filler": false
+        },
+        {
+          "w": "Right",
+          "t0": 5.82,
+          "t1": 6.34,
+          "filler": false
+        },
+        {
+          "w": "now,",
+          "t0": 6.34,
+          "t1": 6.56,
+          "filler": false
+        },
+        {
+          "w": "I",
+          "t0": 6.82,
+          "t1": 6.86,
+          "filler": false
+        },
+        {
+          "w": "work",
+          "t0": 6.86,
+          "t1": 7.18,
+          "filler": false
+        },
+        {
+          "w": "at",
+          "t0": 7.18,
+          "t1": 7.42,
+          "filler": false
+        },
+        {
+          "w": "a",
+          "t0": 7.42,
+          "t1": 7.56,
+          "filler": false
+        },
+        {
+          "w": "mid-sized",
+          "t0": 7.56,
+          "t1": 8.04,
+          "filler": false
+        },
+        {
+          "w": "online",
+          "t0": 8.04,
+          "t1": 8.4,
+          "filler": false
+        },
+        {
+          "w": "retailer,",
+          "t0": 8.4,
+          "t1": 8.92,
+          "filler": false
+        },
+        {
+          "w": "where",
+          "t0": 9.16,
+          "t1": 9.68,
+          "filler": false
+        },
+        {
+          "w": "I",
+          "t0": 9.68,
+          "t1": 9.8,
+          "filler": false
+        },
+        {
+          "w": "own",
+          "t0": 9.8,
+          "t1": 10.1,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 10.1,
+          "t1": 10.5,
+          "filler": false
+        },
+        {
+          "w": "weekly",
+          "t0": 10.5,
+          "t1": 10.9,
+          "filler": false
+        },
+        {
+          "w": "reporting",
+          "t0": 10.9,
+          "t1": 11.48,
+          "filler": false
+        },
+        {
+          "w": "for",
+          "t0": 11.48,
+          "t1": 12.02,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 12.02,
+          "t1": 12.18,
+          "filler": false
+        },
+        {
+          "w": "marketing",
+          "t0": 12.18,
+          "t1": 12.52,
+          "filler": false
+        },
+        {
+          "w": "team.",
+          "t0": 12.52,
+          "t1": 12.86,
+          "filler": false
+        },
+        {
+          "w": "My",
+          "t0": 13.42,
+          "t1": 14.06,
+          "filler": false
+        },
+        {
+          "w": "biggest",
+          "t0": 14.06,
+          "t1": 14.32,
+          "filler": false
+        },
+        {
+          "w": "project",
+          "t0": 14.32,
+          "t1": 14.66,
+          "filler": false
+        },
+        {
+          "w": "there",
+          "t0": 14.66,
+          "t1": 14.98,
+          "filler": false
+        },
+        {
+          "w": "was",
+          "t0": 14.98,
+          "t1": 15.76,
+          "filler": false
+        },
+        {
+          "w": "an",
+          "t0": 15.76,
+          "t1": 15.9,
+          "filler": false
+        },
+        {
+          "w": "attribution",
+          "t0": 15.9,
+          "t1": 16.42,
+          "filler": false
+        },
+        {
+          "w": "model",
+          "t0": 16.42,
+          "t1": 16.74,
+          "filler": false
+        },
+        {
+          "w": "that",
+          "t0": 16.74,
+          "t1": 17.06,
+          "filler": false
+        },
+        {
+          "w": "showed",
+          "t0": 17.06,
+          "t1": 17.36,
+          "filler": false
+        },
+        {
+          "w": "which",
+          "t0": 17.36,
+          "t1": 17.68,
+          "filler": false
+        },
+        {
+          "w": "channels",
+          "t0": 17.68,
+          "t1": 18.62,
+          "filler": false
+        },
+        {
+          "w": "actually",
+          "t0": 18.62,
+          "t1": 19.06,
+          "filler": false
+        },
+        {
+          "w": "drove",
+          "t0": 19.06,
+          "t1": 19.36,
+          "filler": false
+        },
+        {
+          "w": "sales.",
+          "t0": 19.36,
+          "t1": 19.8,
+          "filler": false
+        },
+        {
+          "w": "Because",
+          "t0": 20.2,
+          "t1": 20.74,
+          "filler": false
+        },
+        {
+          "w": "of",
+          "t0": 20.74,
+          "t1": 20.88,
+          "filler": false
+        },
+        {
+          "w": "it,",
+          "t0": 20.88,
+          "t1": 21.06,
+          "filler": false
+        },
+        {
+          "w": "we",
+          "t0": 21.32,
+          "t1": 21.74,
+          "filler": false
+        },
+        {
+          "w": "moved",
+          "t0": 21.74,
+          "t1": 22.04,
+          "filler": false
+        },
+        {
+          "w": "about",
+          "t0": 22.04,
+          "t1": 22.36,
+          "filler": false
+        },
+        {
+          "w": "$200,000",
+          "t0": 22.36,
+          "t1": 23.56,
+          "filler": false
+        },
+        {
+          "w": "a",
+          "t0": 23.56,
+          "t1": 23.96,
+          "filler": false
+        },
+        {
+          "w": "year",
+          "t0": 23.96,
+          "t1": 24.18,
+          "filler": false
+        },
+        {
+          "w": "away",
+          "t0": 24.18,
+          "t1": 24.48,
+          "filler": false
+        },
+        {
+          "w": "from",
+          "t0": 24.48,
+          "t1": 24.92,
+          "filler": false
+        },
+        {
+          "w": "channels",
+          "t0": 24.92,
+          "t1": 25.3,
+          "filler": false
+        },
+        {
+          "w": "that",
+          "t0": 25.3,
+          "t1": 25.5,
+          "filler": false
+        },
+        {
+          "w": "weren't",
+          "t0": 25.5,
+          "t1": 25.74,
+          "filler": false
+        },
+        {
+          "w": "working.",
+          "t0": 25.74,
+          "t1": 26.16,
+          "filler": false
+        },
+        {
+          "w": "Before",
+          "t0": 26.8,
+          "t1": 27.4,
+          "filler": false
+        },
+        {
+          "w": "that,",
+          "t0": 27.4,
+          "t1": 27.68,
+          "filler": false
+        },
+        {
+          "w": "I",
+          "t0": 27.9,
+          "t1": 28.2,
+          "filler": false
+        },
+        {
+          "w": "spent",
+          "t0": 28.2,
+          "t1": 28.46,
+          "filler": false
+        },
+        {
+          "w": "two",
+          "t0": 28.46,
+          "t1": 28.72,
+          "filler": false
+        },
+        {
+          "w": "years",
+          "t0": 28.72,
+          "t1": 29.06,
+          "filler": false
+        },
+        {
+          "w": "at",
+          "t0": 29.06,
+          "t1": 29.36,
+          "filler": false
+        },
+        {
+          "w": "a",
+          "t0": 29.36,
+          "t1": 29.46,
+          "filler": false
+        },
+        {
+          "w": "small",
+          "t0": 29.46,
+          "t1": 29.66,
+          "filler": false
+        },
+        {
+          "w": "agency,",
+          "t0": 29.66,
+          "t1": 30.22,
+          "filler": false
+        },
+        {
+          "w": "where",
+          "t0": 30.48,
+          "t1": 30.94,
+          "filler": false
+        },
+        {
+          "w": "I",
+          "t0": 30.94,
+          "t1": 31.06,
+          "filler": false
+        },
+        {
+          "w": "learned",
+          "t0": 31.06,
+          "t1": 31.44,
+          "filler": false
+        },
+        {
+          "w": "SQL",
+          "t0": 31.44,
+          "t1": 32.06,
+          "filler": false
+        },
+        {
+          "w": "and",
+          "t0": 32.06,
+          "t1": 32.46,
+          "filler": false
+        },
+        {
+          "w": "Python",
+          "t0": 32.46,
+          "t1": 32.82,
+          "filler": false
+        },
+        {
+          "w": "and",
+          "t0": 32.82,
+          "t1": 33.3,
+          "filler": false
+        },
+        {
+          "w": "got",
+          "t0": 33.3,
+          "t1": 33.5,
+          "filler": false
+        },
+        {
+          "w": "comfortable",
+          "t0": 33.5,
+          "t1": 33.98,
+          "filler": false
+        },
+        {
+          "w": "explaining",
+          "t0": 33.98,
+          "t1": 34.54,
+          "filler": false
+        },
+        {
+          "w": "numbers",
+          "t0": 34.54,
+          "t1": 35.04,
+          "filler": false
+        },
+        {
+          "w": "to",
+          "t0": 35.04,
+          "t1": 35.24,
+          "filler": false
+        },
+        {
+          "w": "people",
+          "t0": 35.24,
+          "t1": 35.54,
+          "filler": false
+        },
+        {
+          "w": "who",
+          "t0": 35.54,
+          "t1": 35.82,
+          "filler": false
+        },
+        {
+          "w": "don't",
+          "t0": 35.82,
+          "t1": 36.02,
+          "filler": false
+        },
+        {
+          "w": "love",
+          "t0": 36.02,
+          "t1": 36.22,
+          "filler": false
+        },
+        {
+          "w": "numbers.",
+          "t0": 36.22,
+          "t1": 36.62,
+          "filler": false
+        },
+        {
+          "w": "Now",
+          "t0": 37.24,
+          "t1": 37.84,
+          "filler": false
+        },
+        {
+          "w": "I",
+          "t0": 37.84,
+          "t1": 37.98,
+          "filler": false
+        },
+        {
+          "w": "want",
+          "t0": 37.98,
+          "t1": 38.18,
+          "filler": false
+        },
+        {
+          "w": "to",
+          "t0": 38.18,
+          "t1": 38.28,
+          "filler": false
+        },
+        {
+          "w": "work",
+          "t0": 38.28,
+          "t1": 38.48,
+          "filler": false
+        },
+        {
+          "w": "closer",
+          "t0": 38.48,
+          "t1": 38.86,
+          "filler": false
+        },
+        {
+          "w": "to",
+          "t0": 38.86,
+          "t1": 39.04,
+          "filler": false
+        },
+        {
+          "w": "product",
+          "t0": 39.04,
+          "t1": 39.76,
+          "filler": false
+        },
+        {
+          "w": "decisions,",
+          "t0": 39.76,
+          "t1": 40.28,
+          "filler": false
+        },
+        {
+          "w": "and",
+          "t0": 40.58,
+          "t1": 41.16,
+          "filler": false
+        },
+        {
+          "w": "that's",
+          "t0": 41.16,
+          "t1": 41.44,
+          "filler": false
+        },
+        {
+          "w": "why",
+          "t0": 41.44,
+          "t1": 41.66,
+          "filler": false
+        },
+        {
+          "w": "this",
+          "t0": 41.66,
+          "t1": 42.16,
+          "filler": false
+        },
+        {
+          "w": "role",
+          "t0": 42.16,
+          "t1": 42.42,
+          "filler": false
+        },
+        {
+          "w": "caught",
+          "t0": 42.42,
+          "t1": 42.74,
+          "filler": false
+        },
+        {
+          "w": "my",
+          "t0": 42.74,
+          "t1": 42.9,
+          "filler": false
+        },
+        {
+          "w": "attention.",
+          "t0": 42.9,
+          "t1": 43.3,
+          "filler": false
+        }
+      ],
+      "content": {
+        "checks": [
+          {
+            "note": "You cover both who you are and why the next step makes sense.",
+            "check": "answers_question",
+            "label": "Answers the question",
+            "status": "pass",
+            "evidence": ""
+          },
+          {
+            "note": "This is an introductory 'tell me about yourself' question rather than a behavioral story.",
+            "check": "specific_example",
+            "label": "One specific example",
+            "status": "not_applicable",
+            "evidence": ""
+          },
+          {
+            "note": "You clearly state your individual contributions.",
+            "check": "personal_ownership",
+            "label": "Your own actions are clear",
+            "status": "pass",
+            "evidence": "I own the weekly reporting for the marketing team. My biggest project there was an attribution model that showed which channels actually drove sales."
+          },
+          {
+            "note": "A clear business outcome is provided.",
+            "check": "result_stated",
+            "label": "States the result",
+            "status": "pass",
+            "evidence": "Because of it, we moved about $200,000 a year away from channels that weren't working."
+          },
+          {
+            "note": "You cite a specific dollar amount saved.",
+            "check": "result_specific",
+            "label": "Specific result",
+            "status": "pass",
+            "evidence": "$200,000 a year"
+          },
+          {
+            "note": "The professional background setup is brief and focused.",
+            "check": "concise_setup",
+            "label": "Short setup",
+            "status": "pass",
+            "evidence": ""
+          },
+          {
+            "note": "Directly ties your skills and goals to the target role.",
+            "check": "relevance_to_role",
+            "label": "Relevant to the role",
+            "status": "pass",
+            "evidence": "Now I want to work closer to product decisions, and that's why this role caught my attention."
+          },
+          {
+            "note": "Tone is professional and objective.",
+            "check": "constructive_tone",
+            "label": "Constructive tone",
+            "status": "pass",
+            "evidence": "moved about $200,000 a year away from channels that weren't working."
+          },
+          {
+            "note": "Not a failure or weakness question.",
+            "check": "genuine_reflection",
+            "label": "Real reflection",
+            "status": "not_applicable",
+            "evidence": ""
+          },
+          {
+            "note": "Terms are explained simply and clearly.",
+            "check": "clear_language",
+            "label": "Plain language",
+            "status": "pass",
+            "evidence": "attribution model that showed which channels actually drove sales"
+          }
+        ],
+        "topFix": {
+          "check": "polish",
+          "drill": "Practice stating your career goal and tying it to the company's product focus in 20 seconds without pausing.",
+          "title": "Sharpen the Next Step Connection",
+          "rewrite": "Now I want to work closer to product decisions where I can help shape feature roadmaps using user behavior data, and that's why this role at your company caught my attention.",
+          "rewriteKind": "example_structure",
+          "whatToChange": "Expand slightly on why product decisions are your target and how this specific company fits that goal.",
+          "whyItMatters": "Adding one concrete detail about what draws you to product analytics makes your career pivot sound deliberate and compelling.",
+          "unsupportedClaims": [
+            "help shape feature roadmaps",
+            "user behavior data",
+            "at your company"
+          ]
+        },
+        "summary": "You give a clear, structured overview of your background and connect your experience directly to this new role. To make it even stronger, sharpen the transition into why this specific role is the right next step.",
+        "checkSet": "interview",
+        "strengths": [
+          {
+            "title": "Strong Quantitative Proof",
+            "evidence": "Because of it, we moved about $200,000 a year away from channels that weren't working."
+          },
+          {
+            "title": "Clear Career Progression",
+            "evidence": "Before that, I spent two years at a small agency, where I learned SQL and Python and got comfortable explaining numbers to people who don't love numbers."
+          }
+        ],
+        "factQuestions": [],
+        "personalRewrite": null
+      },
+      "moments": [],
+      "version": "2.0",
+      "delivery": {
+        "wpm": 144,
+        "method": "Verbatim Whisper transcript with filled pauses kept; voice activity from Silero VAD (pauses of 0.5 s or more); pitch variation is the standard deviation of your voice pitch in semitones around your own median, so it does not depend on how high or low your voice is. Comparisons use your own previous recordings, not a universal norm.",
+        "pauses": [
+          {
+            "after": "two.",
+            "start": 1.47,
+            "before": "I'm",
+            "duration": 0.71,
+            "hesitation": false
+          },
+          {
+            "after": "team.",
+            "start": 12.99,
+            "before": "My",
+            "duration": 0.93,
+            "hesitation": false
+          },
+          {
+            "after": "working.",
+            "start": 26.3,
+            "before": "Before",
+            "duration": 0.87,
+            "hesitation": false
+          }
+        ],
+        "pitchSd": 1.88,
+        "windows": [
+          {
+            "end": 15,
+            "start": 0,
+            "pitchSd": 1.92,
+            "wpmSpeaking": 178
+          },
+          {
+            "end": 30,
+            "start": 15,
+            "pitchSd": 1.97,
+            "wpmSpeaking": 162
+          },
+          {
+            "end": 44.1,
+            "start": 30,
+            "pitchSd": 1.65,
+            "wpmSpeaking": 165
+          }
+        ],
+        "baseline": null,
+        "duration": 44.1,
+        "wordCount": 106,
+        "pitchRange": 4.78,
+        "fillerCount": 0,
+        "fillerWords": [],
+        "wpmSpeaking": 168,
+        "longestPause": 0.93,
+        "fillersPerMin": 0,
+        "speechSeconds": 37.8,
+        "hesitationCount": 0,
+        "timeToFirstWord": 0
+      },
+      "transcript": "Part two. I'm a data analyst with four years of experience in e-commerce. Right now, I work at a mid-sized online retailer, where I own the weekly reporting for the marketing team. My biggest project there was an attribution model that showed which channels actually drove sales. Because of it, we moved about $200,000 a year away from channels that weren't working. Before that, I spent two years at a small agency, where I learned SQL and Python and got comfortable explaining numbers to people who don't love numbers. Now I want to work closer to product decisions, and that's why this role caught my attention.",
+      "limitations": [
+        "Filler words come from a verbatim transcript. Speech recognition can still miss or mishear a few; check the transcript before acting on a count.",
+        "Pauses are periods without detected voice. Pitch variation is measured relative to your own voice and is most useful compared with your earlier recordings.",
+        "Eye contact is estimated on your device from your eyes and head position. At normal webcam distance it can tell looking away or down from looking at the screen area, but not the lens from the centre of the screen.",
+        "Content checks are coaching indicators from a language model with quoted evidence, not hiring predictions or scientific diagnoses."
+      ],
+      "contentError": null,
+      "nextExerciseId": "a-challenge-you-solved"
+    }
+  },
+  "part6 (strong STAR)": {
+    "id": "cmwznpd7j000bs9645j7qjet9",
+    "seconds": 24,
+    "status": "completed",
+    "report": {
+      "gaze": null,
+      "focus": {
+        "key": "personal_ownership",
+        "why": "Interviewers need to know specifically what you did versus what your team did to evaluate your individual impact.",
+        "drill": "Practice describing a joint negotiation by starting every action sentence with 'I': 'I proposed...', 'I suggested...', 'I structured...'. Record yourself for 30 seconds to ensure you highlight your personal contribution.",
+        "title": "Sharpen Personal Ownership",
+        "metric": null,
+        "source": "content"
+      },
+      "words": [
+        {
+          "w": "Part",
+          "t0": 0.66,
+          "t1": 1.22,
+          "filler": false
+        },
+        {
+          "w": "6.",
+          "t0": 1.22,
+          "t1": 1.6,
+          "filler": false
+        },
+        {
+          "w": "Sure,",
+          "t0": 3.1,
+          "t1": 3.66,
+          "filler": false
+        },
+        {
+          "w": "last",
+          "t0": 4.3,
+          "t1": 4.46,
+          "filler": false
+        },
+        {
+          "w": "drink",
+          "t0": 4.46,
+          "t1": 4.68,
+          "filler": false
+        },
+        {
+          "w": "I",
+          "t0": 4.68,
+          "t1": 4.82,
+          "filler": false
+        },
+        {
+          "w": "was",
+          "t0": 4.82,
+          "t1": 4.98,
+          "filler": false
+        },
+        {
+          "w": "leading",
+          "t0": 4.98,
+          "t1": 5.28,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 5.28,
+          "t1": 5.56,
+          "filler": false
+        },
+        {
+          "w": "launch",
+          "t0": 5.56,
+          "t1": 5.86,
+          "filler": false
+        },
+        {
+          "w": "of",
+          "t0": 5.86,
+          "t1": 6.34,
+          "filler": false
+        },
+        {
+          "w": "a",
+          "t0": 6.34,
+          "t1": 6.44,
+          "filler": false
+        },
+        {
+          "w": "new",
+          "t0": 6.44,
+          "t1": 6.6,
+          "filler": false
+        },
+        {
+          "w": "checkout",
+          "t0": 6.6,
+          "t1": 7,
+          "filler": false
+        },
+        {
+          "w": "page,",
+          "t0": 7,
+          "t1": 7.42,
+          "filler": false
+        },
+        {
+          "w": "and",
+          "t0": 7.66,
+          "t1": 8,
+          "filler": false
+        },
+        {
+          "w": "our",
+          "t0": 8,
+          "t1": 8.16,
+          "filler": false
+        },
+        {
+          "w": "lead",
+          "t0": 8.16,
+          "t1": 8.38,
+          "filler": false
+        },
+        {
+          "w": "engineer,",
+          "t0": 8.38,
+          "t1": 8.86,
+          "filler": false
+        },
+        {
+          "w": "Priya,",
+          "t0": 9.06,
+          "t1": 9.48,
+          "filler": false
+        },
+        {
+          "w": "wanted",
+          "t0": 9.72,
+          "t1": 10.38,
+          "filler": false
+        },
+        {
+          "w": "to",
+          "t0": 10.38,
+          "t1": 10.62,
+          "filler": false
+        },
+        {
+          "w": "push",
+          "t0": 10.62,
+          "t1": 11.08,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 11.08,
+          "t1": 11.48,
+          "filler": false
+        },
+        {
+          "w": "launch",
+          "t0": 11.48,
+          "t1": 11.76,
+          "filler": false
+        },
+        {
+          "w": "back",
+          "t0": 11.76,
+          "t1": 12.42,
+          "filler": false
+        },
+        {
+          "w": "two",
+          "t0": 12.42,
+          "t1": 12.7,
+          "filler": false
+        },
+        {
+          "w": "weeks",
+          "t0": 12.7,
+          "t1": 13.28,
+          "filler": false
+        },
+        {
+          "w": "to",
+          "t0": 13.28,
+          "t1": 13.94,
+          "filler": false
+        },
+        {
+          "w": "revise",
+          "t0": 13.94,
+          "t1": 14.24,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 14.24,
+          "t1": 14.46,
+          "filler": false
+        },
+        {
+          "w": "payment",
+          "t0": 14.46,
+          "t1": 14.7,
+          "filler": false
+        },
+        {
+          "w": "code.",
+          "t0": 14.7,
+          "t1": 15.14,
+          "filler": false
+        },
+        {
+          "w": "I",
+          "t0": 15.44,
+          "t1": 15.9,
+          "filler": false
+        },
+        {
+          "w": "needed",
+          "t0": 15.9,
+          "t1": 16.1,
+          "filler": false
+        },
+        {
+          "w": "to",
+          "t0": 16.1,
+          "t1": 16.24,
+          "filler": false
+        },
+        {
+          "w": "hit",
+          "t0": 16.24,
+          "t1": 16.5,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 16.5,
+          "t1": 16.96,
+          "filler": false
+        },
+        {
+          "w": "date,",
+          "t0": 16.96,
+          "t1": 17.28,
+          "filler": false
+        },
+        {
+          "w": "because",
+          "t0": 17.5,
+          "t1": 18.06,
+          "filler": false
+        },
+        {
+          "w": "marketing",
+          "t0": 18.06,
+          "t1": 18.46,
+          "filler": false
+        },
+        {
+          "w": "had",
+          "t0": 18.46,
+          "t1": 18.72,
+          "filler": false
+        },
+        {
+          "w": "already",
+          "t0": 18.72,
+          "t1": 19.06,
+          "filler": false
+        },
+        {
+          "w": "booked",
+          "t0": 19.06,
+          "t1": 19.32,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 19.32,
+          "t1": 19.46,
+          "filler": false
+        },
+        {
+          "w": "campaign.",
+          "t0": 19.46,
+          "t1": 19.88,
+          "filler": false
+        },
+        {
+          "w": "We",
+          "t0": 20.26,
+          "t1": 20.7,
+          "filler": false
+        },
+        {
+          "w": "disagreed",
+          "t0": 20.7,
+          "t1": 21.12,
+          "filler": false
+        },
+        {
+          "w": "in",
+          "t0": 21.12,
+          "t1": 21.34,
+          "filler": false
+        },
+        {
+          "w": "front",
+          "t0": 21.34,
+          "t1": 21.5,
+          "filler": false
+        },
+        {
+          "w": "of",
+          "t0": 21.5,
+          "t1": 21.66,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 21.66,
+          "t1": 21.76,
+          "filler": false
+        },
+        {
+          "w": "team,",
+          "t0": 21.76,
+          "t1": 22.04,
+          "filler": false
+        },
+        {
+          "w": "and",
+          "t0": 22.2,
+          "t1": 22.54,
+          "filler": false
+        },
+        {
+          "w": "it",
+          "t0": 22.54,
+          "t1": 22.68,
+          "filler": false
+        },
+        {
+          "w": "got",
+          "t0": 22.68,
+          "t1": 22.86,
+          "filler": false
+        },
+        {
+          "w": "tense.",
+          "t0": 22.86,
+          "t1": 23.28,
+          "filler": false
+        },
+        {
+          "w": "So,",
+          "t0": 23.64,
+          "t1": 24.2,
+          "filler": false
+        },
+        {
+          "w": "I",
+          "t0": 24.22,
+          "t1": 24.34,
+          "filler": false
+        },
+        {
+          "w": "asked",
+          "t0": 24.34,
+          "t1": 24.52,
+          "filler": false
+        },
+        {
+          "w": "her",
+          "t0": 24.52,
+          "t1": 24.76,
+          "filler": false
+        },
+        {
+          "w": "for",
+          "t0": 24.76,
+          "t1": 25.02,
+          "filler": false
+        },
+        {
+          "w": "one-on-one",
+          "t0": 25.02,
+          "t1": 25.64,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 25.64,
+          "t1": 26.66,
+          "filler": false
+        },
+        {
+          "w": "same",
+          "t0": 26.66,
+          "t1": 26.86,
+          "filler": false
+        },
+        {
+          "w": "afternoon.",
+          "t0": 26.86,
+          "t1": 27.5,
+          "filler": false
+        },
+        {
+          "w": "I",
+          "t0": 27.82,
+          "t1": 27.84,
+          "filler": false
+        },
+        {
+          "w": "asked",
+          "t0": 27.84,
+          "t1": 28.06,
+          "filler": false
+        },
+        {
+          "w": "I",
+          "t0": 28.06,
+          "t1": 28.28,
+          "filler": false
+        },
+        {
+          "w": "asked",
+          "t0": 28.28,
+          "t1": 28.28,
+          "filler": false
+        },
+        {
+          "w": "her",
+          "t0": 28.28,
+          "t1": 28.28,
+          "filler": false
+        },
+        {
+          "w": "what",
+          "t0": 28.28,
+          "t1": 28.98,
+          "filler": false
+        },
+        {
+          "w": "worked",
+          "t0": 28.98,
+          "t1": 29.38,
+          "filler": false
+        },
+        {
+          "w": "her",
+          "t0": 29.38,
+          "t1": 29.98,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 29.98,
+          "t1": 30.18,
+          "filler": false
+        },
+        {
+          "w": "most,",
+          "t0": 30.18,
+          "t1": 30.5,
+          "filler": false
+        },
+        {
+          "w": "and",
+          "t0": 30.64,
+          "t1": 31.28,
+          "filler": false
+        },
+        {
+          "w": "it",
+          "t0": 31.28,
+          "t1": 31.46,
+          "filler": false
+        },
+        {
+          "w": "turned",
+          "t0": 31.46,
+          "t1": 31.64,
+          "filler": false
+        },
+        {
+          "w": "out",
+          "t0": 31.64,
+          "t1": 31.92,
+          "filler": false
+        },
+        {
+          "w": "that",
+          "t0": 31.92,
+          "t1": 32.16,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 32.16,
+          "t1": 32.3,
+          "filler": false
+        },
+        {
+          "w": "old",
+          "t0": 32.3,
+          "t1": 32.46,
+          "filler": false
+        },
+        {
+          "w": "payment",
+          "t0": 32.46,
+          "t1": 32.7,
+          "filler": false
+        },
+        {
+          "w": "code",
+          "t0": 32.7,
+          "t1": 33.18,
+          "filler": false
+        },
+        {
+          "w": "had",
+          "t0": 33.18,
+          "t1": 33.92,
+          "filler": false
+        },
+        {
+          "w": "failed",
+          "t0": 33.92,
+          "t1": 34.22,
+          "filler": false
+        },
+        {
+          "w": "tries",
+          "t0": 34.22,
+          "t1": 34.56,
+          "filler": false
+        },
+        {
+          "w": "in",
+          "t0": 34.56,
+          "t1": 35.02,
+          "filler": false
+        },
+        {
+          "w": "testing,",
+          "t0": 35.02,
+          "t1": 35.32,
+          "filler": false
+        },
+        {
+          "w": "so",
+          "t0": 35.74,
+          "t1": 36.24,
+          "filler": false
+        },
+        {
+          "w": "we",
+          "t0": 36.24,
+          "t1": 36.38,
+          "filler": false
+        },
+        {
+          "w": "agreed",
+          "t0": 36.38,
+          "t1": 36.64,
+          "filler": false
+        },
+        {
+          "w": "on",
+          "t0": 36.64,
+          "t1": 36.88,
+          "filler": false
+        },
+        {
+          "w": "a",
+          "t0": 36.88,
+          "t1": 37.8,
+          "filler": false
+        },
+        {
+          "w": "middle",
+          "t0": 37.8,
+          "t1": 38,
+          "filler": false
+        },
+        {
+          "w": "path,",
+          "t0": 38,
+          "t1": 38.38,
+          "filler": false
+        },
+        {
+          "w": "echoed",
+          "t0": 38.78,
+          "t1": 39.14,
+          "filler": false
+        },
+        {
+          "w": "two",
+          "t0": 39.14,
+          "t1": 39.28,
+          "filler": false
+        },
+        {
+          "w": "lower",
+          "t0": 39.28,
+          "t1": 39.58,
+          "filler": false
+        },
+        {
+          "w": "priority",
+          "t0": 39.58,
+          "t1": 40.08,
+          "filler": false
+        },
+        {
+          "w": "features",
+          "t0": 40.08,
+          "t1": 41.32,
+          "filler": false
+        },
+        {
+          "w": "to",
+          "t0": 41.32,
+          "t1": 42.04,
+          "filler": false
+        },
+        {
+          "w": "free",
+          "t0": 42.04,
+          "t1": 42.36,
+          "filler": false
+        },
+        {
+          "w": "up",
+          "t0": 42.36,
+          "t1": 42.6,
+          "filler": false
+        },
+        {
+          "w": "her",
+          "t0": 42.6,
+          "t1": 42.76,
+          "filler": false
+        },
+        {
+          "w": "time,",
+          "t0": 42.76,
+          "t1": 43.12,
+          "filler": false
+        },
+        {
+          "w": "and",
+          "t0": 43.44,
+          "t1": 43.92,
+          "filler": false
+        },
+        {
+          "w": "she",
+          "t0": 43.92,
+          "t1": 44.12,
+          "filler": false
+        },
+        {
+          "w": "fixed",
+          "t0": 44.12,
+          "t1": 44.54,
+          "filler": false
+        },
+        {
+          "w": "only",
+          "t0": 44.54,
+          "t1": 45.16,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 45.16,
+          "t1": 45.3,
+          "filler": false
+        },
+        {
+          "w": "risky",
+          "t0": 45.3,
+          "t1": 45.62,
+          "filler": false
+        },
+        {
+          "w": "part",
+          "t0": 45.62,
+          "t1": 46.32,
+          "filler": false
+        },
+        {
+          "w": "of",
+          "t0": 46.32,
+          "t1": 46.46,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 46.46,
+          "t1": 46.58,
+          "filler": false
+        },
+        {
+          "w": "payment",
+          "t0": 46.58,
+          "t1": 46.84,
+          "filler": false
+        },
+        {
+          "w": "flow.",
+          "t0": 46.84,
+          "t1": 47.1,
+          "filler": false
+        },
+        {
+          "w": "We",
+          "t0": 47.9,
+          "t1": 48.22,
+          "filler": false
+        },
+        {
+          "w": "launched",
+          "t0": 48.22,
+          "t1": 48.58,
+          "filler": false
+        },
+        {
+          "w": "four",
+          "t0": 48.58,
+          "t1": 48.96,
+          "filler": false
+        },
+        {
+          "w": "days",
+          "t0": 48.96,
+          "t1": 49.28,
+          "filler": false
+        },
+        {
+          "w": "late",
+          "t0": 49.28,
+          "t1": 49.64,
+          "filler": false
+        },
+        {
+          "w": "instead",
+          "t0": 49.64,
+          "t1": 49.96,
+          "filler": false
+        },
+        {
+          "w": "of",
+          "t0": 49.96,
+          "t1": 50.14,
+          "filler": false
+        },
+        {
+          "w": "two",
+          "t0": 50.14,
+          "t1": 50.28,
+          "filler": false
+        },
+        {
+          "w": "weeks.",
+          "t0": 50.28,
+          "t1": 50.6,
+          "filler": false
+        },
+        {
+          "w": "The",
+          "t0": 50.82,
+          "t1": 51.24,
+          "filler": false
+        },
+        {
+          "w": "campaign",
+          "t0": 51.24,
+          "t1": 51.62,
+          "filler": false
+        },
+        {
+          "w": "still",
+          "t0": 51.62,
+          "t1": 51.86,
+          "filler": false
+        },
+        {
+          "w": "ran,",
+          "t0": 51.86,
+          "t1": 52.16,
+          "filler": false
+        },
+        {
+          "w": "and",
+          "t0": 52.8,
+          "t1": 52.86,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 52.86,
+          "t1": 52.98,
+          "filler": false
+        },
+        {
+          "w": "checkout",
+          "t0": 52.98,
+          "t1": 53.14,
+          "filler": false
+        },
+        {
+          "w": "errors",
+          "t0": 53.14,
+          "t1": 53.68,
+          "filler": false
+        },
+        {
+          "w": "dropped",
+          "t0": 53.68,
+          "t1": 53.94,
+          "filler": false
+        },
+        {
+          "w": "by",
+          "t0": 53.94,
+          "t1": 54.34,
+          "filler": false
+        },
+        {
+          "w": "a",
+          "t0": 54.34,
+          "t1": 54.7,
+          "filler": false
+        },
+        {
+          "w": "third.",
+          "t0": 54.7,
+          "t1": 54.86,
+          "filler": false
+        },
+        {
+          "w": "What",
+          "t0": 54.86,
+          "t1": 55.76,
+          "filler": false
+        },
+        {
+          "w": "I",
+          "t0": 55.76,
+          "t1": 55.86,
+          "filler": false
+        },
+        {
+          "w": "learned",
+          "t0": 55.86,
+          "t1": 56.14,
+          "filler": false
+        },
+        {
+          "w": "is",
+          "t0": 56.14,
+          "t1": 56.72,
+          "filler": false
+        },
+        {
+          "w": "to",
+          "t0": 56.72,
+          "t1": 56.86,
+          "filler": false
+        },
+        {
+          "w": "ask",
+          "t0": 56.86,
+          "t1": 57.16,
+          "filler": false
+        },
+        {
+          "w": "about",
+          "t0": 57.16,
+          "t1": 57.4,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 57.4,
+          "t1": 57.56,
+          "filler": false
+        },
+        {
+          "w": "risk",
+          "t0": 57.56,
+          "t1": 57.76,
+          "filler": false
+        },
+        {
+          "w": "behind",
+          "t0": 57.76,
+          "t1": 58,
+          "filler": false
+        },
+        {
+          "w": "someone's",
+          "t0": 58,
+          "t1": 58.4,
+          "filler": false
+        },
+        {
+          "w": "position",
+          "t0": 58.4,
+          "t1": 58.74,
+          "filler": false
+        },
+        {
+          "w": "before",
+          "t0": 58.74,
+          "t1": 59.18,
+          "filler": false
+        },
+        {
+          "w": "I",
+          "t0": 59.18,
+          "t1": 59.46,
+          "filler": false
+        },
+        {
+          "w": "go",
+          "t0": 59.46,
+          "t1": 59.98,
+          "filler": false
+        },
+        {
+          "w": "about",
+          "t0": 59.98,
+          "t1": 60.4,
+          "filler": false
+        },
+        {
+          "w": "date.",
+          "t0": 60.4,
+          "t1": 60.7,
+          "filler": false
+        }
+      ],
+      "content": {
+        "checks": [
+          {
+            "note": "Directly answers the prompt about a difficult problem at work.",
+            "check": "answers_question",
+            "label": "Answers the question",
+            "status": "pass",
+            "evidence": "Sure, last drink I was leading the launch of a new checkout page, and our lead engineer, Priya, wanted to push the launch back two weeks to revise the payment code."
+          },
+          {
+            "note": "Describes one concrete past situation.",
+            "check": "specific_example",
+            "label": "One specific example",
+            "status": "pass",
+            "evidence": "last drink I was leading the launch of a new checkout page, and our lead engineer, Priya, wanted to push the launch back two weeks to revise the payment code."
+          },
+          {
+            "note": "Uses collective 'we' instead of clearly detailing your specific role and actions in reaching the compromise.",
+            "check": "personal_ownership",
+            "label": "Your own actions are clear",
+            "status": "fail",
+            "evidence": "so we agreed on a middle path, echoed two lower priority features to free up her time"
+          },
+          {
+            "note": "Clearly states what happened as a result.",
+            "check": "result_stated",
+            "label": "States the result",
+            "status": "pass",
+            "evidence": "We launched four days late instead of two weeks. The campaign still ran, and the checkout errors dropped by a third."
+          },
+          {
+            "note": "Provides specific metrics on the outcome.",
+            "check": "result_specific",
+            "label": "Specific result",
+            "status": "pass",
+            "evidence": "We launched four days late instead of two weeks. The campaign still ran, and the checkout errors dropped by a third."
+          },
+          {
+            "note": "The setup is brief and quickly moves to the conflict and actions.",
+            "check": "concise_setup",
+            "label": "Short setup",
+            "status": "pass",
+            "evidence": "Sure, last drink I was leading the launch of a new checkout page, and our lead engineer, Priya, wanted to push the launch back two weeks to revise the payment code."
+          },
+          {
+            "note": "Content is directly relevant to professional project management and cross-functional work.",
+            "check": "relevance_to_role",
+            "label": "Relevant to the role",
+            "status": "pass",
+            "evidence": "I needed to hit the date, because marketing had already booked the campaign."
+          },
+          {
+            "note": "Maintains a professional and fair tone toward the colleague.",
+            "check": "constructive_tone",
+            "label": "Constructive tone",
+            "status": "pass",
+            "evidence": "I asked I asked her what worked her the most, and it turned out that the old payment code had failed tries in testing"
+          },
+          {
+            "note": "Not a failure or weakness question.",
+            "check": "genuine_reflection",
+            "label": "Real reflection",
+            "status": "not_applicable",
+            "evidence": ""
+          },
+          {
+            "note": "Language is clear and understandable to any recruiter.",
+            "check": "clear_language",
+            "label": "Plain language",
+            "status": "pass",
+            "evidence": "launch of a new checkout page, and our lead engineer, Priya, wanted to push the launch back two weeks to revise the payment code."
+          }
+        ],
+        "topFix": {
+          "check": "personal_ownership",
+          "drill": "Practice describing a joint negotiation by starting every action sentence with 'I': 'I proposed...', 'I suggested...', 'I structured...'. Record yourself for 30 seconds to ensure you highlight your personal contribution.",
+          "title": "Sharpen Personal Ownership",
+          "rewrite": "I asked her for a one-on-one the same afternoon. I asked her what worried her the most, and it turned out that the old payment code had failed tries in testing. To solve this, I proposed a middle path: I cut two lower-priority features to free up her time, and she focused exclusively on the risky part of the payment flow.",
+          "rewriteKind": "example_structure",
+          "whatToChange": "Replace collective phrasing like 'we agreed' and 'we echoed' with explicit statements of what you proposed and drove.",
+          "whyItMatters": "Interviewers need to know specifically what you did versus what your team did to evaluate your individual impact.",
+          "unsupportedClaims": [
+            "To solve this, I proposed a middle path"
+          ]
+        },
+        "summary": "You give a clear behavioral example with a strong outcome, but you should strengthen personal ownership and tone by focusing strictly on your actions and framing the disagreement constructively.",
+        "checkSet": "interview",
+        "strengths": [
+          {
+            "title": "Specific Metrics",
+            "evidence": "We launched four days late instead of two weeks. The campaign still ran, and the checkout errors dropped by a third."
+          },
+          {
+            "title": "Clear Conflict and Resolution",
+            "evidence": "So, I asked her for one-on-one the same afternoon. I asked I asked her what worked her the most, and it turned out that the old payment code had failed tries in testing"
+          }
+        ],
+        "factQuestions": [],
+        "personalRewrite": null
+      },
+      "moments": [
+        {
+          "end": 27.6,
+          "kind": "hesitation_pause",
+          "start": 23.8,
+          "title": "0.7 s pause in the middle of a sentence",
+          "detail": "You paused after \"one-on-one\" before finishing the thought. Pauses land better between sentences."
+        }
+      ],
+      "version": "2.0",
+      "delivery": {
+        "wpm": 150,
+        "method": "Verbatim Whisper transcript with filled pauses kept; voice activity from Silero VAD (pauses of 0.5 s or more); pitch variation is the standard deviation of your voice pitch in semitones around your own median, so it does not depend on how high or low your voice is. Comparisons use your own previous recordings, not a universal norm.",
+        "pauses": [
+          {
+            "after": "6.",
+            "start": 1.85,
+            "before": "Sure,",
+            "duration": 1.67,
+            "hesitation": false
+          },
+          {
+            "after": "one-on-one",
+            "start": 25.82,
+            "before": "the",
+            "duration": 0.74,
+            "hesitation": true
+          },
+          {
+            "after": "flow.",
+            "start": 47.26,
+            "before": "We",
+            "duration": 0.84,
+            "hesitation": false
+          }
+        ],
+        "pitchSd": 1.83,
+        "windows": [
+          {
+            "end": 15,
+            "start": 0,
+            "pitchSd": 1.67,
+            "wpmSpeaking": 177
+          },
+          {
+            "end": 30,
+            "start": 15,
+            "pitchSd": 1.95,
+            "wpmSpeaking": 189
+          },
+          {
+            "end": 45,
+            "start": 30,
+            "pitchSd": 1.85,
+            "wpmSpeaking": 163
+          },
+          {
+            "end": 60,
+            "start": 45,
+            "pitchSd": 1.68,
+            "wpmSpeaking": 199
+          }
+        ],
+        "baseline": {
+          "wpm": 121,
+          "pitchSd": 1.94,
+          "sessions": 2,
+          "fillersPerMin": 3.2
+        },
+        "duration": 62.42,
+        "wordCount": 156,
+        "pitchRange": 4.61,
+        "fillerCount": 0,
+        "fillerWords": [],
+        "wpmSpeaking": 180,
+        "longestPause": 1.67,
+        "fillersPerMin": 0,
+        "speechSeconds": 52.1,
+        "hesitationCount": 1,
+        "timeToFirstWord": 0.7
+      },
+      "transcript": "Part 6. Sure, last drink I was leading the launch of a new checkout page, and our lead engineer, Priya, wanted to push the launch back two weeks to revise the payment code. I needed to hit the date, because marketing had already booked the campaign. We disagreed in front of the team, and it got tense. So, I asked her for one-on-one the same afternoon. I asked I asked her what worked her the most, and it turned out that the old payment code had failed tries in testing, so we agreed on a middle path, echoed two lower priority features to free up her time, and she fixed only the risky part of the payment flow. We launched four days late instead of two weeks. The campaign still ran, and the checkout errors dropped by a third. What I learned is to ask about the risk behind someone's position before I go about date.",
+      "limitations": [
+        "Filler words come from a verbatim transcript. Speech recognition can still miss or mishear a few; check the transcript before acting on a count.",
+        "Pauses are periods without detected voice. Pitch variation is measured relative to your own voice and is most useful compared with your earlier recordings.",
+        "Eye contact is estimated on your device from your eyes and head position. At normal webcam distance it can tell looking away or down from looking at the screen area, but not the lens from the centre of the screen.",
+        "Content checks are coaching indicators from a language model with quoted evidence, not hiring predictions or scientific diagnoses."
+      ],
+      "contentError": null,
+      "nextExerciseId": "why-this-role"
+    }
+  },
+  "part8 (jargon)": {
+    "id": "cmwznpvzc000fs96404et0afr",
+    "seconds": 18,
+    "status": "completed",
+    "report": {
+      "gaze": null,
+      "focus": {
+        "key": "clear_language",
+        "why": "Non-technical recruiters or hiring managers screening your initial interview may reject strong candidates if they cannot understand the business impact behind heavy technical jargon.",
+        "drill": "Practice speaking your technical project summary out loud in 30 seconds while pretending to explain it to a non-technical friend, replacing acronyms with plain-English descriptions of data movement and processing.",
+        "title": "Define Technical Terms",
+        "metric": null,
+        "source": "content"
+      },
+      "words": [
+        {
+          "w": "Part",
+          "t0": 0,
+          "t1": 0.7,
+          "filler": false
+        },
+        {
+          "w": "8.",
+          "t0": 0.7,
+          "t1": 0.98,
+          "filler": false
+        },
+        {
+          "w": "The",
+          "t0": 1.62,
+          "t1": 2.34,
+          "filler": false
+        },
+        {
+          "w": "project",
+          "t0": 2.34,
+          "t1": 2.7,
+          "filler": false
+        },
+        {
+          "w": "I'm",
+          "t0": 2.7,
+          "t1": 3.04,
+          "filler": false
+        },
+        {
+          "w": "proudest",
+          "t0": 3.04,
+          "t1": 3.5,
+          "filler": false
+        },
+        {
+          "w": "of",
+          "t0": 3.5,
+          "t1": 3.82,
+          "filler": false
+        },
+        {
+          "w": "is",
+          "t0": 3.82,
+          "t1": 4.92,
+          "filler": false
+        },
+        {
+          "w": "CDP",
+          "t0": 4.92,
+          "t1": 5.52,
+          "filler": false
+        },
+        {
+          "w": "migration.",
+          "t0": 5.52,
+          "t1": 6.02,
+          "filler": false
+        },
+        {
+          "w": "We",
+          "t0": 6.28,
+          "t1": 6.5,
+          "filler": false
+        },
+        {
+          "w": "moved",
+          "t0": 6.5,
+          "t1": 6.82,
+          "filler": false
+        },
+        {
+          "w": "our",
+          "t0": 6.82,
+          "t1": 7.12,
+          "filler": false
+        },
+        {
+          "w": "event",
+          "t0": 7.12,
+          "t1": 7.4,
+          "filler": false
+        },
+        {
+          "w": "pipeline",
+          "t0": 7.4,
+          "t1": 7.92,
+          "filler": false
+        },
+        {
+          "w": "from",
+          "t0": 7.92,
+          "t1": 8.44,
+          "filler": false
+        },
+        {
+          "w": "batch",
+          "t0": 8.44,
+          "t1": 8.88,
+          "filler": false
+        },
+        {
+          "w": "ETL",
+          "t0": 8.88,
+          "t1": 9.38,
+          "filler": false
+        },
+        {
+          "w": "setup",
+          "t0": 9.38,
+          "t1": 9.76,
+          "filler": false
+        },
+        {
+          "w": "in",
+          "t0": 9.76,
+          "t1": 10.1,
+          "filler": false
+        },
+        {
+          "w": "Airflow",
+          "t0": 10.1,
+          "t1": 10.46,
+          "filler": false
+        },
+        {
+          "w": "to",
+          "t0": 10.46,
+          "t1": 10.9,
+          "filler": false
+        },
+        {
+          "w": "a",
+          "t0": 10.9,
+          "t1": 11,
+          "filler": false
+        },
+        {
+          "w": "streaming",
+          "t0": 11,
+          "t1": 11.32,
+          "filler": false
+        },
+        {
+          "w": "architecture",
+          "t0": 11.32,
+          "t1": 11.88,
+          "filler": false
+        },
+        {
+          "w": "on",
+          "t0": 11.88,
+          "t1": 12.24,
+          "filler": false
+        },
+        {
+          "w": "Kafka",
+          "t0": 12.24,
+          "t1": 12.58,
+          "filler": false
+        },
+        {
+          "w": "with",
+          "t0": 12.58,
+          "t1": 13.18,
+          "filler": false
+        },
+        {
+          "w": "DBT",
+          "t0": 13.18,
+          "t1": 13.68,
+          "filler": false
+        },
+        {
+          "w": "models",
+          "t0": 13.68,
+          "t1": 14.1,
+          "filler": false
+        },
+        {
+          "w": "downstream,",
+          "t0": 14.1,
+          "t1": 14.6,
+          "filler": false
+        },
+        {
+          "w": "and",
+          "t0": 14.82,
+          "t1": 15.22,
+          "filler": false
+        },
+        {
+          "w": "I",
+          "t0": 15.22,
+          "t1": 15.34,
+          "filler": false
+        },
+        {
+          "w": "owned",
+          "t0": 15.34,
+          "t1": 15.68,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 15.68,
+          "t1": 15.86,
+          "filler": false
+        },
+        {
+          "w": "ident",
+          "t0": 15.86,
+          "t1": 16.1,
+          "filler": false
+        },
+        {
+          "w": "resolution",
+          "t0": 16.1,
+          "t1": 16.52,
+          "filler": false
+        },
+        {
+          "w": "layer,",
+          "t0": 16.52,
+          "t1": 17.04,
+          "filler": false
+        },
+        {
+          "w": "so",
+          "t0": 17.26,
+          "t1": 17.74,
+          "filler": false
+        },
+        {
+          "w": "deterministic",
+          "t0": 17.74,
+          "t1": 18.26,
+          "filler": false
+        },
+        {
+          "w": "and",
+          "t0": 18.26,
+          "t1": 18.5,
+          "filler": false
+        },
+        {
+          "w": "probabilistic",
+          "t0": 18.5,
+          "t1": 19.04,
+          "filler": false
+        },
+        {
+          "w": "matching",
+          "t0": 19.04,
+          "t1": 19.36,
+          "filler": false
+        },
+        {
+          "w": "across",
+          "t0": 19.36,
+          "t1": 19.72,
+          "filler": false
+        },
+        {
+          "w": "device",
+          "t0": 19.72,
+          "t1": 20.08,
+          "filler": false
+        },
+        {
+          "w": "graphs.",
+          "t0": 20.08,
+          "t1": 20.42,
+          "filler": false
+        },
+        {
+          "w": "We",
+          "t0": 21.52,
+          "t1": 22.2,
+          "filler": false
+        },
+        {
+          "w": "had",
+          "t0": 22.2,
+          "t1": 22.42,
+          "filler": false
+        },
+        {
+          "w": "a",
+          "t0": 22.42,
+          "t1": 22.58,
+          "filler": false
+        },
+        {
+          "w": "lot",
+          "t0": 22.58,
+          "t1": 22.66,
+          "filler": false
+        },
+        {
+          "w": "of",
+          "t0": 22.66,
+          "t1": 22.84,
+          "filler": false
+        },
+        {
+          "w": "issues",
+          "t0": 22.84,
+          "t1": 23.1,
+          "filler": false
+        },
+        {
+          "w": "with",
+          "t0": 23.1,
+          "t1": 23.32,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 23.32,
+          "t1": 23.44,
+          "filler": false
+        },
+        {
+          "w": "late-arriving",
+          "t0": 23.44,
+          "t1": 23.96,
+          "filler": false
+        },
+        {
+          "w": "events",
+          "t0": 23.96,
+          "t1": 24.42,
+          "filler": false
+        },
+        {
+          "w": "and",
+          "t0": 24.42,
+          "t1": 24.76,
+          "filler": false
+        },
+        {
+          "w": "Scamodrift,",
+          "t0": 24.76,
+          "t1": 25.22,
+          "filler": false
+        },
+        {
+          "w": "so",
+          "t0": 25.42,
+          "t1": 25.68,
+          "filler": false
+        },
+        {
+          "w": "I",
+          "t0": 25.68,
+          "t1": 25.82,
+          "filler": false
+        },
+        {
+          "w": "implemented",
+          "t0": 25.82,
+          "t1": 26.26,
+          "filler": false
+        },
+        {
+          "w": "a",
+          "t0": 26.26,
+          "t1": 26.8,
+          "filler": false
+        },
+        {
+          "w": "dead-end",
+          "t0": 26.8,
+          "t1": 27.2,
+          "filler": false
+        },
+        {
+          "w": "letter,",
+          "t0": 27.2,
+          "t1": 27.58,
+          "filler": false
+        },
+        {
+          "w": "QI,",
+          "t0": 27.78,
+          "t1": 28.04,
+          "filler": false
+        },
+        {
+          "w": "and",
+          "t0": 28.66,
+          "t1": 28.78,
+          "filler": false
+        },
+        {
+          "w": "contract",
+          "t0": 28.78,
+          "t1": 29.22,
+          "filler": false
+        },
+        {
+          "w": "testing",
+          "t0": 29.22,
+          "t1": 29.74,
+          "filler": false
+        },
+        {
+          "w": "on",
+          "t0": 29.74,
+          "t1": 30.3,
+          "filler": false
+        },
+        {
+          "w": "our",
+          "t0": 30.3,
+          "t1": 30.44,
+          "filler": false
+        },
+        {
+          "w": "producers.",
+          "t0": 30.44,
+          "t1": 32.12,
+          "filler": false
+        },
+        {
+          "w": "In",
+          "t0": 32.58,
+          "t1": 33,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 33,
+          "t1": 33.14,
+          "filler": false
+        },
+        {
+          "w": "end,",
+          "t0": 33.14,
+          "t1": 33.4,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 33.8,
+          "t1": 33.8,
+          "filler": false
+        },
+        {
+          "w": "Data",
+          "t0": 33.8,
+          "t1": 34.02,
+          "filler": false
+        },
+        {
+          "w": "Flashness",
+          "t0": 34.02,
+          "t1": 34.8,
+          "filler": false
+        },
+        {
+          "w": "SLA",
+          "t0": 34.8,
+          "t1": 35.56,
+          "filler": false
+        },
+        {
+          "w": "event",
+          "t0": 35.56,
+          "t1": 36.06,
+          "filler": false
+        },
+        {
+          "w": "went",
+          "t0": 36.06,
+          "t1": 37.36,
+          "filler": false
+        },
+        {
+          "w": "from",
+          "t0": 37.36,
+          "t1": 37.96,
+          "filler": false
+        },
+        {
+          "w": "24",
+          "t0": 37.96,
+          "t1": 38.52,
+          "filler": false
+        },
+        {
+          "w": "hours",
+          "t0": 38.52,
+          "t1": 39.04,
+          "filler": false
+        },
+        {
+          "w": "to",
+          "t0": 39.04,
+          "t1": 39.34,
+          "filler": false
+        },
+        {
+          "w": "under",
+          "t0": 39.34,
+          "t1": 39.62,
+          "filler": false
+        },
+        {
+          "w": "15",
+          "t0": 39.62,
+          "t1": 39.94,
+          "filler": false
+        },
+        {
+          "w": "minutes,",
+          "t0": 39.94,
+          "t1": 40.32,
+          "filler": false
+        },
+        {
+          "w": "and",
+          "t0": 40.46,
+          "t1": 40.8,
+          "filler": false
+        },
+        {
+          "w": "the",
+          "t0": 40.8,
+          "t1": 40.88,
+          "filler": false
+        },
+        {
+          "w": "marketing",
+          "t0": 40.88,
+          "t1": 41.24,
+          "filler": false
+        },
+        {
+          "w": "team",
+          "t0": 41.24,
+          "t1": 41.58,
+          "filler": false
+        },
+        {
+          "w": "could",
+          "t0": 41.58,
+          "t1": 41.88,
+          "filler": false
+        },
+        {
+          "w": "finally",
+          "t0": 41.88,
+          "t1": 42.22,
+          "filler": false
+        },
+        {
+          "w": "run",
+          "t0": 42.22,
+          "t1": 42.68,
+          "filler": false
+        },
+        {
+          "w": "same-day",
+          "t0": 42.68,
+          "t1": 43.22,
+          "filler": false
+        },
+        {
+          "w": "audiences.",
+          "t0": 43.22,
+          "t1": 43.7,
+          "filler": false
+        }
+      ],
+      "content": {
+        "checks": [
+          {
+            "note": "You clearly describe a difficult technical problem and your actions.",
+            "check": "answers_question",
+            "label": "Answers the question",
+            "status": "pass",
+            "evidence": "We moved our event pipeline from batch ETL setup in Airflow to a streaming architecture on Kafka with DBT models downstream, and I owned the ident resolution layer"
+          },
+          {
+            "note": "You reference a specific project and architecture migration.",
+            "check": "specific_example",
+            "label": "One specific example",
+            "status": "pass",
+            "evidence": "CDP migration. We moved our event pipeline from batch ETL setup in Airflow to a streaming architecture on Kafka with DBT models downstream"
+          },
+          {
+            "note": "You clearly highlight your specific ownership.",
+            "check": "personal_ownership",
+            "label": "Your own actions are clear",
+            "status": "pass",
+            "evidence": "I owned the ident resolution layer, so deterministic and probabilistic matching across device graphs"
+          },
+          {
+            "note": "You clearly state the final business and technical outcomes.",
+            "check": "result_stated",
+            "label": "States the result",
+            "status": "pass",
+            "evidence": "the Data Flashness SLA event went from 24 hours to under 15 minutes, and the marketing team could finally run same-day audiences"
+          },
+          {
+            "note": "You provide specific metric improvements.",
+            "check": "result_specific",
+            "label": "Specific result",
+            "status": "pass",
+            "evidence": "Data Flashness SLA event went from 24 hours to under 15 minutes"
+          },
+          {
+            "note": "The context is brief before moving into actions and results.",
+            "check": "concise_setup",
+            "label": "Short setup",
+            "status": "pass",
+            "evidence": "Part 8. The project I'm proudest of is CDP migration. We moved our event pipeline from batch ETL setup in Airflow to a streaming architecture on Kafka with DBT models downstream"
+          },
+          {
+            "note": "Content is directly relevant to data engineering and pipeline migration.",
+            "check": "relevance_to_role",
+            "label": "Relevant to the role",
+            "status": "pass",
+            "evidence": "We moved our event pipeline from batch ETL setup in Airflow to a streaming architecture on Kafka with DBT models downstream"
+          },
+          {
+            "note": "Tone is professional and focuses on problem-solving.",
+            "check": "constructive_tone",
+            "label": "Constructive tone",
+            "status": "pass",
+            "evidence": "We had a lot of issues with the late-arriving events and Scamodrift, so I implemented a dead-end letter"
+          },
+          {
+            "note": "The question is about a difficult problem, not a failure or weakness.",
+            "check": "genuine_reflection",
+            "label": "Real reflection",
+            "status": "not_applicable",
+            "evidence": ""
+          },
+          {
+            "note": "The response uses three or more technical terms and acronyms (ETL, Airflow, Kafka, DBT, identity resolution) without defining them for a non-specialist.",
+            "check": "clear_language",
+            "label": "Plain language",
+            "status": "fail",
+            "evidence": "batch ETL setup in Airflow to a streaming architecture on Kafka with DBT models downstream, and I owned the ident resolution layer"
+          }
+        ],
+        "topFix": {
+          "check": "clear_language",
+          "drill": "Practice speaking your technical project summary out loud in 30 seconds while pretending to explain it to a non-technical friend, replacing acronyms with plain-English descriptions of data movement and processing.",
+          "title": "Define Technical Terms",
+          "rewrite": "During our CDP migration, we shifted from a sluggish daily batch data process to a real-time streaming pipeline. Because we struggled with late-arriving data and unexpected format changes breaking our systems, I owned the identity resolution layer to match user profiles accurately across devices, implemented error-handling queues, and added data contract testing for our producers. In the end, our data freshness SLA dropped from 24 hours to under 15 minutes, which allowed the marketing team to finally run same-day audiences.",
+          "rewriteKind": "your_answer_improved",
+          "whatToChange": "Explain or substitute high-level technical terms and acronyms so a general recruiter can easily understand what you built and why it mattered.",
+          "whyItMatters": "Non-technical recruiters or hiring managers screening your initial interview may reject strong candidates if they cannot understand the business impact behind heavy technical jargon.",
+          "unsupportedClaims": []
+        },
+        "summary": "You give a technically rich and results-driven answer, but you rely on multiple specialized terms and acronyms without explaining them in plain English. Explaining these concepts will make your impact immediately understandable to any recruiter or hiring manager.",
+        "checkSet": "interview",
+        "strengths": [
+          {
+            "title": "Clear Metrics",
+            "evidence": "the Data Flashness SLA event went from 24 hours to under 15 minutes"
+          },
+          {
+            "title": "Strong Personal Ownership",
+            "evidence": "I owned the ident resolution layer, so deterministic and probabilistic matching across device graphs"
+          }
+        ],
+        "factQuestions": [],
+        "personalRewrite": null
+      },
+      "moments": [
+        {
+          "end": 38.2,
+          "kind": "hesitation_pause",
+          "start": 34.5,
+          "title": "0.7 s pause in the middle of a sentence",
+          "detail": "You paused after \"event\" before finishing the thought. Pauses land better between sentences."
+        }
+      ],
+      "version": "2.0",
+      "delivery": {
+        "wpm": 128,
+        "method": "Verbatim Whisper transcript with filled pauses kept; voice activity from Silero VAD (pauses of 0.5 s or more); pitch variation is the standard deviation of your voice pitch in semitones around your own median, so it does not depend on how high or low your voice is. Comparisons use your own previous recordings, not a universal norm.",
+        "pauses": [
+          {
+            "after": "8.",
+            "start": 1.6,
+            "before": "The",
+            "duration": 0.58,
+            "hesitation": false
+          },
+          {
+            "after": "of",
+            "start": 4.03,
+            "before": "is",
+            "duration": 0.55,
+            "hesitation": true
+          },
+          {
+            "after": "graphs.",
+            "start": 20.73,
+            "before": "We",
+            "duration": 1.38,
+            "hesitation": false
+          },
+          {
+            "after": "event",
+            "start": 36.48,
+            "before": "went",
+            "duration": 0.67,
+            "hesitation": true
+          }
+        ],
+        "pitchSd": 1.72,
+        "windows": [
+          {
+            "end": 15,
+            "start": 0,
+            "pitchSd": 1.81,
+            "wpmSpeaking": 151
+          },
+          {
+            "end": 30,
+            "start": 15,
+            "pitchSd": 1.76,
+            "wpmSpeaking": 165
+          },
+          {
+            "end": 44.97,
+            "start": 30,
+            "pitchSd": 1.52,
+            "wpmSpeaking": 131
+          }
+        ],
+        "baseline": {
+          "wpm": 144,
+          "pitchSd": 1.88,
+          "sessions": 3,
+          "fillersPerMin": 0
+        },
+        "duration": 44.97,
+        "wordCount": 96,
+        "pitchRange": 4.06,
+        "fillerCount": 0,
+        "fillerWords": [],
+        "wpmSpeaking": 150,
+        "longestPause": 1.38,
+        "fillersPerMin": 0,
+        "speechSeconds": 38.5,
+        "hesitationCount": 2,
+        "timeToFirstWord": 0
+      },
+      "transcript": "Part 8. The project I'm proudest of is CDP migration. We moved our event pipeline from batch ETL setup in Airflow to a streaming architecture on Kafka with DBT models downstream, and I owned the ident resolution layer, so deterministic and probabilistic matching across device graphs. We had a lot of issues with the late-arriving events and Scamodrift, so I implemented a dead-end letter, QI, and contract testing on our producers. In the end, the Data Flashness SLA event went from 24 hours to under 15 minutes, and the marketing team could finally run same-day audiences.",
+      "limitations": [
+        "Filler words come from a verbatim transcript. Speech recognition can still miss or mishear a few; check the transcript before acting on a count.",
+        "Pauses are periods without detected voice. Pitch variation is measured relative to your own voice and is most useful compared with your earlier recordings.",
+        "Eye contact is estimated on your device from your eyes and head position. At normal webcam distance it can tell looking away or down from looking at the screen area, but not the lens from the centre of the screen.",
+        "Content checks are coaching indicators from a language model with quoted evidence, not hiring predictions or scientific diagnoses."
+      ],
+      "contentError": null,
+      "nextExerciseId": "why-this-role"
+    }
+  }
+}

@@ -1,4 +1,4 @@
-import { mkdir, writeFile, readFile, unlink } from 'node:fs/promises';
+import { mkdir, writeFile, readFile, unlink, rename } from 'node:fs/promises';
 import path from 'node:path';
 import {
   S3Client,
@@ -42,6 +42,17 @@ export async function readRecording(key: string) {
   );
   if (!result.Body) throw new Error('Recording unavailable');
   return Buffer.from(await result.Body.transformToByteArray());
+}
+/** Overwrites an existing recording (used to store a seekable remux of the same media). */
+export async function replaceRecording(key: string, buffer: Buffer, mime: string) {
+  if (isS3()) {
+    await client().send(new PutObjectCommand({ Bucket: process.env.S3_BUCKET, Key: key, Body: buffer, ContentType: mime }));
+    return;
+  }
+  const target = filePath(key);
+  const tmp = target + '.tmp';
+  await writeFile(tmp, buffer, { mode: 0o600 });
+  await rename(tmp, target);
 }
 export async function deleteRecording(key: string) {
   if (isS3())

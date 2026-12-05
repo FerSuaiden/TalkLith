@@ -1,0 +1,162 @@
+[
+ {
+  "group": "good",
+  "title": "What I learned from 100 days of rejection",
+  "speaker": "Jia Jiang",
+  "url": "https://www.ted.com/talks/jia_jiang_what_i_learned_from_100_days_of_rejection",
+  "year": 2015,
+  "comm_neg": 0.001
+ },
+ {
+  "group": "good",
+  "title": "Massive-scale online collaboration",
+  "speaker": "Luis von Ahn",
+  "url": "https://www.ted.com/talks/luis_von_ahn_massive_scale_online_collaboration",
+  "year": 2011,
+  "comm_neg": 0.001
+ },
+ {
+  "group": "good",
+  "title": "Why we all need to practice emotional first aid",
+  "speaker": "Guy Winch",
+  "url": "https://www.ted.com/talks/guy_winch_the_case_for_emotional_hygiene",
+  "year": 2014,
+  "comm_neg": 0.002
+ },
+ {
+  "group": "good",
+  "title": "A prosecutor's vision for a better justice system",
+  "speaker": "Adam Foss",
+  "url": "https://www.ted.com/talks/adam_foss_a_prosecutor_s_vision_for_a_better_justice_system",
+  "year": 2016,
+  "comm_neg": 0.002
+ },
+ {
+  "group": "good",
+  "title": "What reality are you creating for yourself?",
+  "speaker": "Isaac Lidsky",
+  "url": "https://www.ted.com/talks/isaac_lidsky_what_reality_are_you_creating_for_yourself",
+  "year": 2016,
+  "comm_neg": 0.002
+ },
+ {
+  "group": "good",
+  "title": "How to escape education's death valley",
+  "speaker": "Ken Robinson",
+  "url": "https://www.ted.com/talks/ken_robinson_how_to_escape_education_s_death_valley",
+  "year": 2013,
+  "comm_neg": 0.002
+ },
+ {
+  "group": "good",
+  "title": "A tool to fix one of the most dangerous moments in surgery",
+  "speaker": "Nikolai Begg",
+  "url": "https://www.ted.com/talks/nikolai_begg_a_tool_to_fix_one_of_the_most_dangerous_moments_in_surgery",
+  "year": 2013,
+  "comm_neg": 0.002
+ },
+ {
+  "group": "good",
+  "title": "The future of early cancer detection?",
+  "speaker": "Jorge Soto",
+  "url": "https://www.ted.com/talks/jorge_soto_the_future_of_early_cancer_detection",
+  "year": 2014,
+  "comm_neg": 0.002
+ },
+ {
+  "group": "good",
+  "title": "To raise brave girls, encourage adventure",
+  "speaker": "Caroline Paul",
+  "url": "https://www.ted.com/talks/caroline_paul_to_raise_brave_girls_encourage_adventure",
+  "year": 2016,
+  "comm_neg": 0.002
+ },
+ {
+  "group": "good",
+  "title": "Parkinson's, depression and the switch that might turn them off",
+  "speaker": "Andres Lozano",
+  "url": "https://www.ted.com/talks/andres_lozano_parkinson_s_depression_and_the_switch_that_might_turn_them_off",
+  "year": 2013,
+  "comm_neg": 0.002
+ },
+ {
+  "group": "bad",
+  "title": "Rethinking the way we sit down",
+  "speaker": "Niels Diffrient",
+  "url": "https://www.ted.com/talks/niels_diffrient_rethinks_the_way_we_sit_at_work",
+  "year": 2002,
+  "comm_neg": 0.26
+ },
+ {
+  "group": "bad",
+  "title": "What we're learning from 5,000 brains",
+  "speaker": "Read Montague",
+  "url": "https://www.ted.com/talks/read_montague_what_we_re_learning_from_5_000_brains",
+  "year": 2012,
+  "comm_neg": 0.242
+ },
+ {
+  "group": "bad",
+  "title": "Health and the human mind",
+  "speaker": "Marvin Minsky",
+  "url": "https://www.ted.com/talks/marvin_minsky_on_health_and_the_human_mind",
+  "year": 2003,
+  "comm_neg": 0.238
+ },
+ {
+  "group": "bad",
+  "title": "How architecture can connect us",
+  "speaker": "Thom Mayne",
+  "url": "https://www.ted.com/talks/thom_mayne_on_architecture_as_connection",
+  "year": 2005,
+  "comm_neg": 0.234
+ },
+ {
+  "group": "bad",
+  "title": "Everyday inventions",
+  "speaker": "Saul Griffith",
+  "url": "https://www.ted.com/talks/saul_griffith_on_everyday_inventions",
+  "year": 2006,
+  "comm_neg": 0.219
+ },
+ {
+  "group": "bad",
+  "title": "Is religion good or bad? (This is a trick question)",
+  "speaker": "Kwame Anthony Appiah",
+  "url": "https://www.ted.com/talks/kwame_anthony_appiah_is_religion_good_or_bad_this_is_a_trick_question",
+  "year": 2014,
+  "comm_neg": 0.212
+ },
+ {
+  "group": "bad",
+  "title": "Unintended consequences",
+  "speaker": "Edward Tenner",
+  "url": "https://www.ted.com/talks/edward_tenner_unintended_consequences",
+  "year": 2011,
+  "comm_neg": 0.204
+ },
+ {
+  "group": "bad",
+  "title": "Meet the founder of the blog revolution",
+  "speaker": "Mena Trott",
+  "url": "https://www.ted.com/talks/mena_trott_tours_her_blog_world",
+  "year": 2006,
+  "comm_neg": 0.203
+ },
+ {
+  "group": "bad",
+  "title": "A philosophical quest for our biggest problems",
+  "speaker": "Nick Bostrom",
+  "url": "https://www.ted.com/talks/nick_bostrom_on_our_biggest_problems",
+  "year": 2005,
+  "comm_neg": 0.196
+ },
+ {
+  "group": "bad",
+  "title": "Post-crash, investing in a better world",
+  "speaker": "Geoff Mulgan",
+  "url": "https://www.ted.com/talks/geoff_mulgan_post_crash_investing_in_a_better_world_1",
+  "year": 2009,
+  "comm_neg": 0.191
+ }
+]

@@ -1,0 +1,188 @@
+{
+  "question": "What is being done to get more men into the game, and back into the game?",
+  "transcript": "I has been busy with get into golf programs, and I suppose looking at it from the outside in, they've probably been predominantly targeted at women and children over the past few years. They seem to have had a lot of success with these programs, but what's going to be done to get more men into the game and indeed back into the game? Um, yeah, it's a tricky one cause the, the structured programs to get men and boys, uh, but more so men into the game, um, are, you know, they, they haven't been as successful. We've run them, um, but they just haven't, haven't been as successful as the, as the girls and women's programs, um, which have been longer standing and longer running, um, and have been really successful in, in conversion to membership and getting more people playing in the clubs that have, that have run them. Um, um, it's, it's difficult to nail down why that's the case. Um, uh, some of it is to do it, you know, men's, um, what's the best way of putting it? They, um, reluctance to get involved in a group training type, um, scenario. And more of it is down to the, um, the required, there's a, on the women's and girls programs, there's a very significant volunteer effort involved in running them. Um, so the club has to engage heavily and is relying, relies heavily on the volunteers to run the programs. And there doesn't seem to be the same level of engagement on the men's side to get, uh, the men's programs up and running. So it's, it's a really tricky one. Um, and we haven't cracked that nut yet, but, uh, we've more, you know, we're, we're going to.",
+  "delivery": {
+    "duration_s": 90.0,
+    "time_to_first_word_s": 0.0,
+    "words": 277,
+    "wpm_total": 185,
+    "wpm_speaking": 191,
+    "fillers": 18,
+    "fillers_per_min": 12.0,
+    "filler_times": [
+      "0:15",
+      "0:23",
+      "0:25",
+      "0:28",
+      "0:34",
+      "0:36",
+      "0:43",
+      "0:45",
+      "0:48",
+      "0:49",
+      "0:52",
+      "0:56",
+      "0:59",
+      "1:03",
+      "1:11",
+      "1:21",
+      "1:25",
+      "1:28"
+    ],
+    "pitch_sd_st": 2.51,
+    "pitch_range_p10_p90_st": 6.12,
+    "pauses_ge_0_5s": 2,
+    "hesitation_pauses": [],
+    "windows": [
+      {
+        "from": "0:00",
+        "to": "0:15",
+        "t0": 0.0,
+        "wpm_speaking": 244,
+        "pitch_sd_st": 1.79
+      },
+      {
+        "from": "0:15",
+        "to": "0:30",
+        "t0": 15.0,
+        "wpm_speaking": 182,
+        "pitch_sd_st": 1.88
+      },
+      {
+        "from": "0:30",
+        "to": "0:45",
+        "t0": 30.0,
+        "wpm_speaking": 176,
+        "pitch_sd_st": 1.2
+      },
+      {
+        "from": "0:45",
+        "to": "1:00",
+        "t0": 45.0,
+        "wpm_speaking": 156,
+        "pitch_sd_st": 2.3
+      },
+      {
+        "from": "1:00",
+        "to": "1:15",
+        "t0": 60.0,
+        "wpm_speaking": 164,
+        "pitch_sd_st": 2.35
+      },
+      {
+        "from": "1:15",
+        "to": "1:30",
+        "t0": 75.0,
+        "wpm_speaking": 219,
+        "pitch_sd_st": 1.57
+      }
+    ],
+    "method": "Whisper large-v3-turbo (filler prompt) word timestamps; Silero VAD; Praat F0 in semitones re: speaker median. Values are relative to this speaker; there is no universal target."
+  },
+  "moments": [
+    {
+      "t": 43.98,
+      "type": "filler_cluster",
+      "detail": "5 fillers in 10 s",
+      "severity": 5,
+      "at": "0:43"
+    },
+    {
+      "t": 0.0,
+      "type": "rushing",
+      "detail": "244 wpm vs your median 179",
+      "severity": 2.5,
+      "at": "0:00"
+    },
+    {
+      "t": 75.0,
+      "type": "rushing",
+      "detail": "219 wpm vs your median 179",
+      "severity": 2.5,
+      "at": "1:15"
+    }
+  ],
+  "content": {
+    "checks": [
+      {
+        "check": "answers_question",
+        "status": "pass",
+        "evidence": "what's going to be done to get more men into the game and indeed back into the game?",
+        "note": "The speaker directly addresses the challenge of getting men into golf programs."
+      },
+      {
+        "check": "specific_example",
+        "status": "fail",
+        "evidence": "",
+        "note": "The response discusses general observations and trends without citing a specific past project or initiative with concrete details."
+      },
+      {
+        "check": "personal_ownership",
+        "status": "pass",
+        "evidence": "We've run them, um, but they just haven't, haven't been as successful",
+        "note": "Uses 'we' to describe the organization's initiatives, but acknowledges their own involvement."
+      },
+      {
+        "check": "result_stated",
+        "status": "pass",
+        "evidence": "they just haven't, haven't been as successful as the, as the girls and women's programs",
+        "note": "States the outcome that the men's programs have underperformed compared to women's programs."
+      },
+      {
+        "check": "result_specific",
+        "status": "fail",
+        "evidence": "",
+        "note": "Does not provide specific metrics or numbers regarding the success rates or participation levels."
+      },
+      {
+        "check": "concise_setup",
+        "status": "pass",
+        "evidence": "",
+        "note": "The setup transitions quickly into discussing the core issue of men's participation."
+      },
+      {
+        "check": "relevance_to_role",
+        "status": "pass",
+        "evidence": "structured programs to get men and boys, uh, but more so men into the game",
+        "note": "Directly relevant to program management and golf development roles."
+      },
+      {
+        "check": "constructive_tone",
+        "status": "pass",
+        "evidence": "",
+        "note": "Analyzes the challenge objectively without disparaging individuals."
+      },
+      {
+        "check": "genuine_reflection",
+        "status": "not_applicable",
+        "evidence": "",
+        "note": "Not a failure or weakness question."
+      }
+    ],
+    "top_fix": {
+      "check": "specific_example",
+      "title": "Add a Concrete Example",
+      "what_to_change": "Incorporate a specific instance of a men's program you ran, detailing the exact approach tried and the resulting numbers.",
+      "why_it_matters": "Interviewers look for evidence of active problem-solving rather than generalized observations about industry challenges.",
+      "drill": "Practice answering the question by immediately naming one specific men's clinic you managed, the enrollment numbers, and the primary obstacle faced.",
+      "rewrite": "At [Club Name] last year, we ran a targeted [Name of Men's Program] initiative over [Number] weeks to try and re-engage male players. While our women's programs drew [Number] participants with heavy volunteer support, the men's cohort only attracted [Number] attendees, largely because men showed more reluctance toward group training formats and we lacked equivalent volunteer leadership.",
+      "rewrite_kind": "example_structure",
+      "unsupported_claims": [
+        "last year",
+        "over [Number] weeks",
+        "drew [Number] participants",
+        "only attracted [Number] attendees"
+      ]
+    },
+    "strengths": [
+      {
+        "title": "Honest assessment",
+        "evidence": "it's a really tricky one. Um, and we haven't cracked that nut yet"
+      },
+      {
+        "title": "Clear structural comparison",
+        "evidence": "the women's and girls programs, there's a very significant volunteer effort involved in running them"
+      }
+    ]
+  }
+}

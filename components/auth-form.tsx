@@ -4,7 +4,10 @@ import { signIn } from 'next-auth/react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import { ArrowUpRight, LoaderCircle } from 'lucide-react';
-export function AuthForm({ register = false }: { register?: boolean }) {
+import { CONSENT_POINTS } from '@/lib/legal';
+import { firstTouchSource } from './page-beacon';
+import { PasswordField } from './password-field';
+export function AuthForm({ register = false, next = '/dashboard' }: { register?: boolean; next?: string }) {
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const router = useRouter();
@@ -20,7 +23,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
         const response = await fetch('/api/register', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ email, password, name: form.get('name') }),
+          body: JSON.stringify({ email, password, name: form.get('name'), acceptTerms: form.get('acceptTerms') === 'on', source: firstTouchSource() }),
         });
         const data = await response.json();
         if (!response.ok) throw new Error(data.error);
@@ -30,7 +33,7 @@ export function AuthForm({ register = false }: { register?: boolean }) {
         throw new Error(
           'We couldn’t sign you in. Check your email and password, or wait a few minutes if you’ve tried several times.',
         );
-      router.push('/dashboard');
+      router.push(next.startsWith('/') && !next.startsWith('//') ? next : '/dashboard');
       router.refresh();
     } catch (e) {
       setError(e instanceof Error ? e.message : 'Something went wrong. Please try again.');
@@ -63,23 +66,45 @@ export function AuthForm({ register = false }: { register?: boolean }) {
           required
         />
       </label>
-      <label>
-        Password
-        <input
-          name="password"
-          type="password"
-          autoComplete={register ? 'new-password' : 'current-password'}
-          minLength={10}
-          maxLength={72}
-          placeholder={register ? 'At least 10 characters' : 'Your password'}
-          required
-        />
-      </label>
+      <PasswordField
+        label="Password"
+        name="password"
+        autoComplete={register ? 'new-password' : 'current-password'}
+        minLength={10}
+        maxLength={72}
+        placeholder={register ? 'At least 10 characters' : 'Your password'}
+        required
+      />
       {register && (
-        <p className="form-note">
-          By creating an account, you agree to our <Link href="/terms">Terms</Link> and acknowledge
-          our <Link href="/privacy">Privacy Notice</Link>.
-        </p>
+        <div className="terms-consent">
+          <label className="checkbox-label">
+            <input type="checkbox" name="acceptTerms" required />
+            <span>
+              I agree to the{' '}
+              <Link href="/terms" target="_blank">
+                Terms
+              </Link>{' '}
+              and the{' '}
+              <Link href="/privacy" target="_blank">
+                Privacy Notice
+              </Link>
+              . You only do this once.
+            </span>
+          </label>
+          <details>
+            <summary>What this means, in short</summary>
+            <ul>
+              {CONSENT_POINTS.map((p) => (
+                <li key={p}>{p}</li>
+              ))}
+            </ul>
+          </details>
+        </div>
+      )}
+      {!register && (
+        <Link className="forgot-link" href="/forgot-password">
+          Forgot your password?
+        </Link>
       )}
       {error && (
         <div className="error-message" role="alert">

@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { ArrowUpRight, Check, ChevronDown, Menu, X } from 'lucide-react';
+import { Check, ChevronDown, Menu, X } from 'lucide-react';
 import { Brand } from './brand';
 export function MarketingNav() {
   const [open, setOpen] = useState(false);
@@ -9,26 +9,26 @@ export function MarketingNav() {
     <header className="marketing-header">
       <div className="container marketing-nav">
         <Brand />
-        <nav
-          className={open ? 'marketing-links open' : 'marketing-links'}
-          aria-label="Main navigation"
-        >
+        <nav className={open ? 'marketing-links open' : 'marketing-links'} aria-label="Main navigation">
           <Link href="/#how-it-works" onClick={() => setOpen(false)}>
             How it works
           </Link>
-          <Link href="/#practice" onClick={() => setOpen(false)}>
-            What you can practice
+          <Link href="/#example" onClick={() => setOpen(false)}>
+            Example report
           </Link>
           <Link href="/#pricing" onClick={() => setOpen(false)}>
             Pricing
+          </Link>
+          <Link href="/#faq" onClick={() => setOpen(false)}>
+            FAQ
           </Link>
         </nav>
         <div className="nav-actions">
           <Link href="/login" className="login-link">
             Log in
           </Link>
-          <Link href="/signup" className="button secondary small">
-            Get started <ArrowUpRight size={15} />
+          <Link href="/signup" className="button primary small">
+            Start free
           </Link>
           <button
             className="icon-button mobile-menu"
@@ -42,37 +42,37 @@ export function MarketingNav() {
     </header>
   );
 }
-const faqs = [
+const faqs = (free: string) => [
   [
     'What does Talklith actually analyze?',
-    'Talklith combines a transcript-based content assessment with measured audio characteristics such as speaking rate and low-energy intervals. Optional visual observations describe visible movement. Each result explains its source and limitations.',
-  ],
-  [
-    'Can I practice without a camera?',
-    'Yes. Audio-only practice includes transcription, speech measurements, and content feedback. Visual observations are unavailable when you practice without a camera.',
+    'It transcribes every word you say, fillers included, and measures pace, pauses and how much your voice varies compared with your own recordings. An interview checklist reviews what you said and quotes your exact words. Eye contact is optional and runs on your device. You get one focus for your next attempt and the exact moments to replay.',
   ],
   [
     'How does the free plan work?',
-    'You receive two complimentary AI analyses and access to selected exercises. There is no card required. Recording and reviewing a response on your device does not use an analysis.',
+    `Free is ${free}, with the full report both times: pick any free interview question or a Read & explain topic, get your feedback, then answer again and see what changed. No card is needed. Recording and playing back an answer on your device does not use an analysis.`,
+  ],
+  [
+    'Can I practice without a camera?',
+    'Yes. Audio-only practice includes the verbatim transcript, voice measurements and content feedback. Eye contact is only measured when you use a camera.',
   ],
   [
     'Will Talklith judge my accent or personality?',
-    'No. Feedback focuses on how your response addresses the prompt. Talklith does not use accent, facial expression, posture, or movement to infer honesty, intelligence, personality, emotion, or employability.',
+    'No. Feedback is about what you said and how you delivered it. Talklith does not use your accent, facial expression, posture or movement to judge honesty, intelligence, personality, emotion or employability.',
   ],
   [
     'What happens to my recordings?',
-    'Uploaded recordings are private and expire within 24 hours under the default retention policy. You can delete completed sessions and their transcripts and feedback at any time. AI analysis sends your audio and transcript to our AI provider only after your explicit consent.',
+    'Nothing is uploaded until you ask for feedback. Uploaded recordings are private and deleted within 24 hours. Your audio is analyzed on our own server and only the transcript is sent to our AI provider. You can delete any session, with its transcript and feedback, at any time.',
   ],
   [
     'Can I cancel Pro at any time?',
-    'Yes. Use the billing portal in Settings to cancel before your next renewal. Pro renews at $19.99 USD per month. Your access continues through your paid period when you cancel at period end.',
+    'Yes. Cancel from Settings in a couple of clicks. Pro costs $19.99 USD per month and you keep it until the end of the month you paid for.',
   ],
 ];
-export function FAQ() {
+export function FAQ({ free = 'one question, answered twice' }: { free?: string }) {
   const [open, setOpen] = useState<number | null>(0);
   return (
     <div className="faq-list">
-      {faqs.map(([q, a], i) => (
+      {faqs(free).map(([q, a], i) => (
         <div className={'faq-item ' + (open === i ? 'expanded' : '')} key={q}>
           <button
             aria-expanded={open === i}

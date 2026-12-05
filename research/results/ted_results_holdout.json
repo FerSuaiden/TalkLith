@@ -1,0 +1,2838 @@
+{
+ "ron_finley_a_guerilla_gardener_in_south_central_la": {
+  "group": "good",
+  "title": "A guerilla gardener in South Central LA",
+  "speaker": "Ron Finley",
+  "url": "https://www.ted.com/talks/ron_finley_a_guerilla_gardener_in_south_central_la",
+  "year": 2013,
+  "tot": 6355,
+  "comm_neg": 0.002,
+  "pos": 0.577,
+  "delivery": {
+   "duration": 180,
+   "speechSeconds": 132.4,
+   "timeToFirstWord": 1,
+   "wordCount": 472,
+   "wpm": 157,
+   "wpmSpeaking": 214,
+   "fillerCount": 1,
+   "fillersPerMin": 0.3,
+   "fillerWords": [
+    {
+     "word": "hm",
+     "count": 1
+    }
+   ],
+   "pauses": [
+    {
+     "start": 0.35,
+     "duration": 1.09,
+     "hesitation": false,
+     "after": "",
+     "before": "So"
+    },
+    {
+     "start": 12.22,
+     "duration": 1.61,
+     "hesitation": false,
+     "after": "city.",
+     "before": "This"
+    },
+    {
+     "start": 15.17,
+     "duration": 2.24,
+     "hesitation": false,
+     "after": "Angeles.",
+     "before": "Liquor"
+    },
+    {
+     "start": 18.33,
+     "duration": 1.29,
+     "hesitation": false,
+     "after": "stores,",
+     "before": "fast"
+    },
+    {
+     "start": 20.57,
+     "duration": 1.22,
+     "hesitation": false,
+     "after": "food,",
+     "before": "vacant"
+    },
+    {
+     "start": 22.59,
+     "duration": 1.99,
+     "hesitation": false,
+     "after": "lots.",
+     "before": "Just"
+    },
+    {
+     "start": 27.58,
+     "duration": 0.65,
+     "hesitation": false,
+     "after": "Americans,",
+     "before": "I"
+    },
+    {
+     "start": 29.5,
+     "duration": 1.22,
+     "hesitation": false,
+     "after": "Right?",
+     "before": "South"
+    },
+    {
+     "start": 33.69,
+     "duration": 0.55,
+     "hesitation": false,
+     "after": "drive-thru",
+     "before": "and"
+    },
+    {
+     "start": 35.36,
+     "duration": 1.31,
+     "hesitation": false,
+     "after": "drive-by.",
+     "before": "Funny"
+    },
+    {
+     "start": 40.83,
+     "duration": 1.16,
+     "hesitation": false,
+     "after": "drive-by.",
+     "before": "People"
+    },
+    {
+     "start": 45.79,
+     "duration": 1.83,
+     "hesitation": false,
+     "after": "Angeles.",
+     "before": "For"
+    },
+    {
+     "start": 55.81,
+     "duration": 1.34,
+     "hesitation": false,
+     "after": "away.",
+     "before": "I"
+    },
+    {
+     "start": 62.24,
+     "duration": 0.51,
+     "hesitation": false,
+     "after": "feel",
+     "before": "if"
+    },
+    {
+     "start": 71.33,
+     "duration": 0.96,
+     "hesitation": false,
+     "after": "neighborhood?",
+     "before": "I"
+    },
+    {
+     "start": 76.32,
+     "duration": 0.64,
+     "hesitation": false,
+     "after": "cars.",
+     "before": "I"
+    },
+    {
+     "start": 79.84,
+     "duration": 1.38,
+     "hesitation": false,
+     "after": "Starbucks.",
+     "before": "And"
+    },
+    {
+     "start": 83.81,
+     "duration": 0.9,
+     "hesitation": false,
+     "after": "Hmm.",
+     "before": "So,"
+    },
+    {
+     "start": 86.94,
+     "duration": 0.58,
+     "hesitation": true,
+     "after": "the,",
+     "before": "the"
+    },
+    {
+     "start": 89.21,
+     "duration": 1.54,
+     "hesitation": false,
+     "after": "solution.",
+     "before": "Food"
+    },
+    {
+     "start": 100.03,
+     "duration": 1,
+     "hesitation": false,
+     "after": "pesticides.",
+     "before": "So"
+    },
+    {
+     "start": 101.85,
+     "duration": 1.16,
+     "hesitation": false,
+     "after": "did,",
+     "before": "I"
+    },
+    {
+     "start": 104.96,
+     "duration": 0.83,
+     "hesitation": false,
+     "after": "house.",
+     "before": "It's"
+    },
+    {
+     "start": 110.94,
+     "duration": 0.61,
+     "hesitation": false,
+     "after": "feet.",
+     "before": "The"
+    },
+    {
+     "start": 112.89,
+     "duration": 0.9,
+     "hesitation": false,
+     "after": "city,",
+     "before": "but"
+    },
+    {
+     "start": 117.25,
+     "duration": 1.18,
+     "hesitation": false,
+     "after": "cool.",
+     "before": "I"
+    },
+    {
+     "start": 119.81,
+     "duration": 1.63,
+     "hesitation": false,
+     "after": "want.",
+     "before": "Since"
+    },
+    {
+     "start": 126.46,
+     "duration": 1.19,
+     "hesitation": false,
+     "after": "it.",
+     "before": "So"
+    },
+    {
+     "start": 137.63,
+     "duration": 0.74,
+     "hesitation": false,
+     "after": "group",
+     "before": "Where"
+    },
+    {
+     "start": 140.22,
+     "duration": 0.61,
+     "hesitation": true,
+     "after": "of,",
+     "before": "like,"
+    },
+    {
+     "start": 146.53,
+     "duration": 0.67,
+     "hesitation": false,
+     "after": "free.",
+     "before": "And"
+    },
+    {
+     "start": 148.83,
+     "duration": 1.32,
+     "hesitation": false,
+     "after": "beautiful.",
+     "before": "And"
+    },
+    {
+     "start": 151.39,
+     "duration": 1.38,
+     "hesitation": false,
+     "after": "complained.",
+     "before": "The"
+    },
+    {
+     "start": 154.46,
+     "duration": 0.61,
+     "hesitation": false,
+     "after": "me.",
+     "before": "And"
+    },
+    {
+     "start": 163.36,
+     "duration": 1.12,
+     "hesitation": false,
+     "after": "really?",
+     "before": "A"
+    },
+    {
+     "start": 168.89,
+     "duration": 1.99,
+     "hesitation": false,
+     "after": "about.",
+     "before": "And"
+    },
+    {
+     "start": 172.54,
+     "duration": 0.84,
+     "hesitation": false,
+     "after": "it.",
+     "before": "Because"
+    },
+    {
+     "start": 174.97,
+     "duration": 1.58,
+     "hesitation": false,
+     "after": "up.",
+     "before": "So,"
+    }
+   ],
+   "hesitationCount": 2,
+   "longestPause": 2.24,
+   "pitchSd": 3.45,
+   "pitchRange": 9.03,
+   "baseline": null,
+   "method": "Verbatim Whisper transcript with filled pauses kept; voice activity from Silero VAD (pauses of 0.5 s or more); pitch variation is the standard deviation of your voice pitch in semitones around your own median, so it does not depend on how high or low your voice is. Comparisons use your own previous recordings, not a universal norm."
+  },
+  "moments": [
+   {
+    "start": 138.2,
+    "end": 141.8,
+    "kind": "hesitation_pause",
+    "title": "0.6 s pause in the middle of a sentence",
+    "detail": "You paused after \"of,\" before finishing the thought. Pauses land better between sentences."
+   }
+  ],
+  "focus": {
+   "source": "content",
+   "key": "clear_main_point",
+   "title": "State the core mission earlier",
+   "why": "Stating the overarching mission right after introducing the problem helps the audience immediately understand the scope and purpose of your talk.",
+   "drill": "Spend 30 seconds stating your name, your neighborhood, the problem of the food desert, and your single solution in one breath without pausing.",
+   "metric": null
+  },
+  "checks": [
+   {
+    "check": "answers_prompt",
+    "status": "pass",
+    "note": "You successfully establish why the audience should listen and clearly introduce your topic within the first three minutes."
+   },
+   {
+    "check": "clear_main_point",
+    "status": "pass",
+    "note": "The main idea that you transformed vacant city land into free food to combat a food desert is clear."
+   },
+   {
+    "check": "follows_structure",
+    "status": "pass",
+    "note": "You move logically from setting the scene and problem to your personal realization and action."
+   },
+   {
+    "check": "concrete_support",
+    "status": "pass",
+    "note": "You use strong, specific details like dimensions and comparative statistics to support your points."
+   },
+   {
+    "check": "audience_fit",
+    "status": "pass",
+    "note": "Your language is accessible, engaging, and directly connects with the listeners."
+   },
+   {
+    "check": "concise",
+    "status": "pass",
+    "note": "While there are some conversational repetitions, the narrative flows efficiently without major digressions."
+   },
+   {
+    "check": "strong_close",
+    "status": "not_applicable",
+    "note": "Since this is an excerpt of an opening that ends mid-talk, a strong closing takeaway is not expected yet."
+   }
+  ],
+  "topFix": {
+   "check": "clear_main_point",
+   "title": "State the core mission earlier"
+  },
+  "summary": "You open with a compelling personal story and stark contrast that immediately hook the audience, though sharpening the core takeaway at the very beginning would make the stakes even clearer. The best path forward is to state your main idea earlier."
+ },
+ "kang_lee_can_you_really_tell_if_a_kid_is_lying": {
+  "group": "good",
+  "title": "Can you really tell if a kid is lying?",
+  "speaker": "Kang Lee",
+  "url": "https://www.ted.com/talks/kang_lee_can_you_really_tell_if_a_kid_is_lying",
+  "year": 2016,
+  "tot": 3999,
+  "comm_neg": 0.002,
+  "pos": 0.57,
+  "delivery": {
+   "duration": 180,
+   "speechSeconds": 119.6,
+   "timeToFirstWord": 0,
+   "wordCount": 391,
+   "wpm": 130,
+   "wpmSpeaking": 196,
+   "fillerCount": 1,
+   "fillersPerMin": 0.3,
+   "fillerWords": [
+    {
+     "word": "uh",
+     "count": 1
+    }
+   ],
+   "pauses": [
+    {
+     "start": 2.69,
+     "duration": 1.98,
+     "hesitation": false,
+     "after": "met.",
+     "before": "So,"
+    },
+    {
+     "start": 9.28,
+     "duration": 0.55,
+     "hesitation": false,
+     "after": "lies.",
+     "before": "And"
+    },
+    {
+     "start": 13.98,
+     "duration": 0.71,
+     "hesitation": false,
+     "after": "made.",
+     "before": "But"
+    },
+    {
+     "start": 15.49,
+     "duration": 0.51,
+     "hesitation": false,
+     "after": "begin,",
+     "before": "I'm"
+    },
+    {
+     "start": 22.46,
+     "duration": 0.84,
+     "hesitation": false,
+     "after": "principal.",
+     "before": "He"
+    },
+    {
+     "start": 24.51,
+     "duration": 3.01,
+     "hesitation": false,
+     "after": "day.",
+     "before": "The"
+    },
+    {
+     "start": 33.41,
+     "duration": 1.12,
+     "hesitation": false,
+     "after": "sick.",
+     "before": "Mr."
+    },
+    {
+     "start": 35.77,
+     "duration": 0.58,
+     "hesitation": false,
+     "after": "asks,",
+     "before": "who"
+    },
+    {
+     "start": 37.95,
+     "duration": 0.87,
+     "hesitation": false,
+     "after": "please?",
+     "before": "And"
+    },
+    {
+     "start": 39.84,
+     "duration": 0.58,
+     "hesitation": false,
+     "after": "says,",
+     "before": "I"
+    },
+    {
+     "start": 41.6,
+     "duration": 5.47,
+     "hesitation": false,
+     "after": "father.",
+     "before": "So,"
+    },
+    {
+     "start": 47.97,
+     "duration": 1.57,
+     "hesitation": true,
+     "after": "story",
+     "before": "sums"
+    },
+    {
+     "start": 50.24,
+     "duration": 0.67,
+     "hesitation": true,
+     "after": "up",
+     "before": "very"
+    },
+    {
+     "start": 55.49,
+     "duration": 0.67,
+     "hesitation": false,
+     "after": "lying.",
+     "before": "One,"
+    },
+    {
+     "start": 56.67,
+     "duration": 1.6,
+     "hesitation": false,
+     "after": "One,",
+     "before": "children"
+    },
+    {
+     "start": 62.81,
+     "duration": 0.84,
+     "hesitation": false,
+     "after": "school.",
+     "before": "Two,"
+    },
+    {
+     "start": 72.22,
+     "duration": 0.71,
+     "hesitation": false,
+     "after": "age,",
+     "before": "there"
+    },
+    {
+     "start": 75.23,
+     "duration": 0.55,
+     "hesitation": false,
+     "after": "them.",
+     "before": "And"
+    },
+    {
+     "start": 79.45,
+     "duration": 1.32,
+     "hesitation": false,
+     "after": "life.",
+     "before": "Well,"
+    },
+    {
+     "start": 82.43,
+     "duration": 0.52,
+     "hesitation": false,
+     "after": "out,",
+     "before": "all"
+    },
+    {
+     "start": 84.99,
+     "duration": 1.64,
+     "hesitation": false,
+     "after": "wrong.",
+     "before": "So,"
+    },
+    {
+     "start": 97.18,
+     "duration": 0.84,
+     "hesitation": false,
+     "after": "cards.",
+     "before": "And"
+    },
+    {
+     "start": 100.32,
+     "duration": 0.58,
+     "hesitation": false,
+     "after": "game,",
+     "before": "they"
+    },
+    {
+     "start": 102.75,
+     "duration": 0.84,
+     "hesitation": false,
+     "after": "prize.",
+     "before": "But"
+    },
+    {
+     "start": 107.23,
+     "duration": 2.6,
+     "hesitation": false,
+     "after": "room.",
+     "before": "And"
+    },
+    {
+     "start": 111.13,
+     "duration": 0.65,
+     "hesitation": false,
+     "after": "room,",
+     "before": "we"
+    },
+    {
+     "start": 114.4,
+     "duration": 1.19,
+     "hesitation": false,
+     "after": "cards.",
+     "before": "Of"
+    },
+    {
+     "start": 116.32,
+     "duration": 0.64,
+     "hesitation": false,
+     "after": "course,",
+     "before": "we"
+    },
+    {
+     "start": 118.59,
+     "duration": 0.58,
+     "hesitation": true,
+     "after": "room",
+     "before": "to"
+    },
+    {
+     "start": 120.64,
+     "duration": 1.6,
+     "hesitation": false,
+     "after": "move.",
+     "before": "Because"
+    },
+    {
+     "start": 128.7,
+     "duration": 0.52,
+     "hesitation": false,
+     "after": "peak",
+     "before": "as"
+    },
+    {
+     "start": 130.33,
+     "duration": 2.76,
+     "hesitation": false,
+     "after": "room.",
+     "before": "The"
+    },
+    {
+     "start": 134.49,
+     "duration": 0.62,
+     "hesitation": false,
+     "after": "is,",
+     "before": "when"
+    },
+    {
+     "start": 139.42,
+     "duration": 0.77,
+     "hesitation": false,
+     "after": "peaked,",
+     "before": "will"
+    },
+    {
+     "start": 142.75,
+     "duration": 0.55,
+     "hesitation": false,
+     "after": "confess",
+     "before": "or"
+    },
+    {
+     "start": 145.34,
+     "duration": 2.25,
+     "hesitation": false,
+     "after": "transgression?",
+     "before": "We"
+    },
+    {
+     "start": 152.19,
+     "duration": 0.8,
+     "hesitation": false,
+     "after": "religion,",
+     "before": "at"
+    },
+    {
+     "start": 154.3,
+     "duration": 0.9,
+     "hesitation": false,
+     "after": "age,",
+     "before": "30%"
+    },
+    {
+     "start": 156.19,
+     "duration": 1,
+     "hesitation": false,
+     "after": "lie,",
+     "before": "70%"
+    },
+    {
+     "start": 160.09,
+     "duration": 1.1,
+     "hesitation": false,
+     "after": "transgression.",
+     "before": "At"
+    },
+    {
+     "start": 162.4,
+     "duration": 0.83,
+     "hesitation": false,
+     "after": "age,",
+     "before": "50%"
+    },
+    {
+     "start": 166.3,
+     "duration": 1.06,
+     "hesitation": false,
+     "after": "truth.",
+     "before": "At"
+    },
+    {
+     "start": 170.81,
+     "duration": 1.58,
+     "hesitation": false,
+     "after": "lie.",
+     "before": "And"
+    },
+    {
+     "start": 174.21,
+     "duration": 0.64,
+     "hesitation": false,
+     "after": "age,",
+     "before": "most"
+    },
+    {
+     "start": 175.87,
+     "duration": 1.35,
+     "hesitation": false,
+     "after": "lie.",
+     "before": "So"
+    }
+   ],
+   "hesitationCount": 3,
+   "longestPause": 5.47,
+   "pitchSd": 4.85,
+   "pitchRange": 12.99,
+   "baseline": null,
+   "method": "Verbatim Whisper transcript with filled pauses kept; voice activity from Silero VAD (pauses of 0.5 s or more); pitch variation is the standard deviation of your voice pitch in semitones around your own median, so it does not depend on how high or low your voice is. Comparisons use your own previous recordings, not a universal norm."
+  },
+  "moments": [
+   {
+    "start": 46,
+    "end": 50.5,
+    "kind": "hesitation_pause",
+    "title": "1.6 s pause in the middle of a sentence",
+    "detail": "You paused after \"story\" before finishing the thought. Pauses land better between sentences."
+   }
+  ],
+  "focus": {
+   "source": "delivery",
+   "key": "pausing",
+   "title": "Pause between ideas, not inside them",
+   "why": "Pauses in the middle of a sentence sound like searching for words; pauses between sentences sound confident.",
+   "drill": "Answer again in short sentences. Finish each sentence, then pause.",
+   "metric": {
+    "name": "hesitationCount",
+    "value": 3,
+    "unit": "mid-sentence pauses"
+   }
+  },
+  "checks": [
+   {
+    "check": "answers_prompt",
+    "status": "pass",
+    "note": "You clearly address the prompt by setting up an engaging talk opening titled Can you really tell if a kid is lying."
+   },
+   {
+    "check": "clear_main_point",
+    "status": "pass",
+    "note": "You effectively debunk common misconceptions about children and lying as your central theme."
+   },
+   {
+    "check": "follows_structure",
+    "status": "pass",
+    "note": "You flow logically from connection to a story, then outline common beliefs before diving into evidence."
+   },
+   {
+    "check": "concrete_support",
+    "status": "pass",
+    "note": "You use specific percentages and ages from your study to support your claims."
+   },
+   {
+    "check": "audience_fit",
+    "status": "pass",
+    "note": "The experimental setup is explained in simple, easy-to-follow language."
+   },
+   {
+    "check": "concise",
+    "status": "pass",
+    "note": "The anecdote is brief, humorous, and directly serves the main point."
+   },
+   {
+    "check": "strong_close",
+    "status": "not_applicable",
+    "note": "The prompt specifies this is an opening that cuts off mid-talk, so a strong closing is not expected here."
+   }
+  ],
+  "topFix": {
+   "check": "polish",
+   "title": "Sharpen the Preview"
+  },
+  "summary": "Your opening establishes great rapport and presents fascinating research statistics, though it can be polished to make the preview of your talk even sharper. You engage the room well and build immediate curiosity about child psychology."
+ },
+ "kakenya_ntaiya_a_girl_who_demanded_school": {
+  "group": "good",
+  "title": "A girl who demanded school",
+  "speaker": "Kakenya Ntaiya",
+  "url": "https://www.ted.com/talks/kakenya_ntaiya_a_girl_who_demanded_school",
+  "year": 2012,
+  "tot": 2347,
+  "comm_neg": 0.002,
+  "pos": 0.506,
+  "delivery": {
+   "duration": 180,
+   "speechSeconds": 130.6,
+   "timeToFirstWord": 0,
+   "wordCount": 441,
+   "wpm": 147,
+   "wpmSpeaking": 203,
+   "fillerCount": 1,
+   "fillersPerMin": 0.3,
+   "fillerWords": [
+    {
+     "word": "um",
+     "count": 1
+    }
+   ],
+   "pauses": [
+    {
+     "start": 0.86,
+     "duration": 0.55,
+     "hesitation": false,
+     "after": "high,",
+     "before": "they"
+    },
+    {
+     "start": 2.69,
+     "duration": 1.44,
+     "hesitation": false,
+     "after": "red,",
+     "before": "and"
+    },
+    {
+     "start": 5.34,
+     "duration": 0.68,
+     "hesitation": false,
+     "after": "lions.",
+     "before": "You"
+    },
+    {
+     "start": 8.09,
+     "duration": 0.78,
+     "hesitation": false,
+     "after": "people?",
+     "before": "These"
+    },
+    {
+     "start": 10.69,
+     "duration": 1.09,
+     "hesitation": false,
+     "after": "Maasais.",
+     "before": "You"
+    },
+    {
+     "start": 12.7,
+     "duration": 0.84,
+     "hesitation": false,
+     "after": "cool?",
+     "before": "I'm"
+    },
+    {
+     "start": 14.65,
+     "duration": 3.18,
+     "hesitation": false,
+     "after": "them.",
+     "before": "The"
+    },
+    {
+     "start": 24.41,
+     "duration": 1.19,
+     "hesitation": false,
+     "after": "mothers.",
+     "before": "When"
+    },
+    {
+     "start": 27.17,
+     "duration": 0.99,
+     "hesitation": false,
+     "after": "old,",
+     "before": "I"
+    },
+    {
+     "start": 32.38,
+     "duration": 0.93,
+     "hesitation": false,
+     "after": "puberty.",
+     "before": "My"
+    },
+    {
+     "start": 39.97,
+     "duration": 4.16,
+     "hesitation": false,
+     "after": "by.",
+     "before": "Cool,"
+    },
+    {
+     "start": 44.67,
+     "duration": 1.7,
+     "hesitation": false,
+     "after": "Um,",
+     "before": "and"
+    },
+    {
+     "start": 53.12,
+     "duration": 1.7,
+     "hesitation": false,
+     "after": "12.",
+     "before": "My"
+    },
+    {
+     "start": 56.73,
+     "duration": 0.68,
+     "hesitation": false,
+     "after": "morning,",
+     "before": "milking"
+    },
+    {
+     "start": 62.05,
+     "duration": 0.51,
+     "hesitation": false,
+     "after": "water,",
+     "before": "firewood."
+    },
+    {
+     "start": 63.33,
+     "duration": 1.25,
+     "hesitation": false,
+     "after": "firewood.",
+     "before": "I"
+    },
+    {
+     "start": 66.97,
+     "duration": 1.03,
+     "hesitation": true,
+     "after": "do",
+     "before": "to"
+    },
+    {
+     "start": 69.34,
+     "duration": 2.02,
+     "hesitation": false,
+     "after": "wife.",
+     "before": "I"
+    },
+    {
+     "start": 79.33,
+     "duration": 0.58,
+     "hesitation": false,
+     "after": "education.",
+     "before": "And"
+    },
+    {
+     "start": 86.37,
+     "duration": 1.44,
+     "hesitation": false,
+     "after": "living.",
+     "before": "Why"
+    },
+    {
+     "start": 89.18,
+     "duration": 0.58,
+     "hesitation": false,
+     "after": "that?",
+     "before": "My"
+    },
+    {
+     "start": 97.53,
+     "duration": 0.87,
+     "hesitation": false,
+     "after": "years.",
+     "before": "And"
+    },
+    {
+     "start": 109.41,
+     "duration": 0.67,
+     "hesitation": false,
+     "after": "us.",
+     "before": "But"
+    },
+    {
+     "start": 118.62,
+     "duration": 0.74,
+     "hesitation": false,
+     "after": "bus.",
+     "before": "Because"
+    },
+    {
+     "start": 130.65,
+     "duration": 0.58,
+     "hesitation": false,
+     "after": "him,",
+     "before": "she"
+    },
+    {
+     "start": 134.78,
+     "duration": 0.61,
+     "hesitation": false,
+     "after": "really,",
+     "before": "it"
+    },
+    {
+     "start": 136.48,
+     "duration": 2.02,
+     "hesitation": false,
+     "after": "difficult.",
+     "before": "When"
+    },
+    {
+     "start": 139.58,
+     "duration": 0.65,
+     "hesitation": false,
+     "after": "school,",
+     "before": "I"
+    },
+    {
+     "start": 142.4,
+     "duration": 0.99,
+     "hesitation": false,
+     "after": "teacher.",
+     "before": "Teachers"
+    },
+    {
+     "start": 144.83,
+     "duration": 0.61,
+     "hesitation": false,
+     "after": "nice.",
+     "before": "They"
+    },
+    {
+     "start": 150.94,
+     "duration": 2.89,
+     "hesitation": false,
+     "after": "it.",
+     "before": "But,"
+    },
+    {
+     "start": 162.46,
+     "duration": 0.71,
+     "hesitation": false,
+     "after": "farm.",
+     "before": "So"
+    },
+    {
+     "start": 164.67,
+     "duration": 0.84,
+     "hesitation": false,
+     "after": "teacher.",
+     "before": "I"
+    },
+    {
+     "start": 168.73,
+     "duration": 0.87,
+     "hesitation": false,
+     "after": "grade,",
+     "before": "it"
+    }
+   ],
+   "hesitationCount": 1,
+   "longestPause": 4.16,
+   "pitchSd": 3.29,
+   "pitchRange": 8.73,
+   "baseline": null,
+   "method": "Verbatim Whisper transcript with filled pauses kept; voice activity from Silero VAD (pauses of 0.5 s or more); pitch variation is the standard deviation of your voice pitch in semitones around your own median, so it does not depend on how high or low your voice is. Comparisons use your own previous recordings, not a universal norm."
+  },
+  "moments": [
+   {
+    "start": 65,
+    "end": 69,
+    "kind": "hesitation_pause",
+    "title": "1.0 s pause in the middle of a sentence",
+    "detail": "You paused after \"do\" before finishing the thought. Pauses land better between sentences."
+   }
+  ],
+  "focus": {
+   "source": "content",
+   "key": "clear_main_point",
+   "title": "Lead with the stakes",
+   "why": "Audiences need to know why a story matters within the first minute; stating your core conflict immediately hooks their attention.",
+   "drill": "Practice delivering your opening by starting directly with your age and engagement, timing yourself to reach the core conflict in under 30 seconds.",
+   "metric": null
+  },
+  "checks": [
+   {
+    "check": "answers_prompt",
+    "status": "pass",
+    "note": "The opening successfully sets the stage for a talk titled 'A girl who demanded school'."
+   },
+   {
+    "check": "clear_main_point",
+    "status": "fail",
+    "note": "The main point and stakes take too long to emerge because you begin with a riddle about shoes and lions."
+   },
+   {
+    "check": "follows_structure",
+    "status": "pass",
+    "note": "You connect with the audience first, though restructuring will make the core message land faster."
+   },
+   {
+    "check": "concrete_support",
+    "status": "pass",
+    "note": "You use strong concrete details about your daily routine and family situation."
+   },
+   {
+    "check": "audience_fit",
+    "status": "pass",
+    "note": "The language is accessible and clearly explains your background to the audience."
+   },
+   {
+    "check": "concise",
+    "status": "pass",
+    "note": "The narrative flows well without unnecessary digressions."
+   },
+   {
+    "check": "strong_close",
+    "status": "not_applicable",
+    "note": "The prompt notes this is an unfinished opening, so a strong close is not expected."
+   }
+  ],
+  "topFix": {
+   "check": "clear_main_point",
+   "title": "Lead with the stakes"
+  },
+  "summary": "You share a compelling personal story with vivid cultural details, but you can improve by starting with your main idea and high stakes right away."
+ },
+ "maysoon_zayid_i_got_99_problems_palsy_is_just_one": {
+  "group": "good",
+  "title": "I got 99 problems ... palsy is just one",
+  "speaker": "Maysoon Zayid",
+  "url": "https://www.ted.com/talks/maysoon_zayid_i_got_99_problems_palsy_is_just_one",
+  "year": 2013,
+  "tot": 10818,
+  "comm_neg": 0.002,
+  "pos": 0.403,
+  "delivery": {
+   "duration": 180,
+   "speechSeconds": 130.7,
+   "timeToFirstWord": 0,
+   "wordCount": 387,
+   "wpm": 129,
+   "wpmSpeaking": 178,
+   "fillerCount": 0,
+   "fillersPerMin": 0,
+   "fillerWords": [],
+   "pauses": [
+    {
+     "start": 6.4,
+     "duration": 0.58,
+     "hesitation": true,
+     "after": "mom",
+     "before": "six"
+    },
+    {
+     "start": 10.97,
+     "duration": 0.52,
+     "hesitation": false,
+     "after": "directions,",
+     "before": "suffocating"
+    },
+    {
+     "start": 20,
+     "duration": 2.34,
+     "hesitation": false,
+     "after": "Look.",
+     "before": "It's"
+    },
+    {
+     "start": 27.1,
+     "duration": 3.62,
+     "hesitation": false,
+     "after": "Ali.",
+     "before": "CP"
+    },
+    {
+     "start": 42.97,
+     "duration": 4.68,
+     "hesitation": false,
+     "after": "are.",
+     "before": "It"
+    },
+    {
+     "start": 54.01,
+     "duration": 0.58,
+     "hesitation": false,
+     "after": "you,",
+     "before": "I'm"
+    },
+    {
+     "start": 55.84,
+     "duration": 1.89,
+     "hesitation": false,
+     "after": "inspirational.",
+     "before": "And"
+    },
+    {
+     "start": 66.08,
+     "duration": 0.93,
+     "hesitation": false,
+     "after": "disabled.",
+     "before": "Come"
+    },
+    {
+     "start": 68.32,
+     "duration": 0.67,
+     "hesitation": false,
+     "after": "me.",
+     "before": "It's"
+    },
+    {
+     "start": 76.99,
+     "duration": 0.64,
+     "hesitation": false,
+     "after": "see?",
+     "before": "16"
+    },
+    {
+     "start": 80.29,
+     "duration": 2.56,
+     "hesitation": false,
+     "after": "spaces.",
+     "before": "And"
+    },
+    {
+     "start": 85.92,
+     "duration": 5.95,
+     "hesitation": false,
+     "after": "disabled?",
+     "before": "Also,"
+    },
+    {
+     "start": 97.05,
+     "duration": 0.71,
+     "hesitation": false,
+     "after": "one.",
+     "before": "If"
+    },
+    {
+     "start": 104.8,
+     "duration": 0.58,
+     "hesitation": false,
+     "after": "Muslim,",
+     "before": "I'm"
+    },
+    {
+     "start": 109.95,
+     "duration": 5.89,
+     "hesitation": false,
+     "after": "Jersey.",
+     "before": "If"
+    },
+    {
+     "start": 118.33,
+     "duration": 1.35,
+     "hesitation": false,
+     "after": "should.",
+     "before": "Cliffside"
+    },
+    {
+     "start": 133.21,
+     "duration": 0.62,
+     "hesitation": false,
+     "after": "could.",
+     "before": "A"
+    },
+    {
+     "start": 136.16,
+     "duration": 0.51,
+     "hesitation": false,
+     "after": "walk.",
+     "before": "But"
+    },
+    {
+     "start": 144.38,
+     "duration": 4.52,
+     "hesitation": false,
+     "after": "can.",
+     "before": "So,"
+    },
+    {
+     "start": 163.36,
+     "duration": 3.01,
+     "hesitation": false,
+     "after": "slipper.",
+     "before": "My"
+    },
+    {
+     "start": 172.8,
+     "duration": 0.61,
+     "hesitation": false,
+     "after": "walking.",
+     "before": "Another"
+    }
+   ],
+   "hesitationCount": 1,
+   "longestPause": 5.95,
+   "pitchSd": 3.8,
+   "pitchRange": 10.37,
+   "baseline": null,
+   "method": "Verbatim Whisper transcript with filled pauses kept; voice activity from Silero VAD (pauses of 0.5 s or more); pitch variation is the standard deviation of your voice pitch in semitones around your own median, so it does not depend on how high or low your voice is. Comparisons use your own previous recordings, not a universal norm."
+  },
+  "moments": [],
+  "focus": {
+   "source": "content",
+   "key": "follows_structure",
+   "title": "Add a Roadmap Preview",
+   "why": "Giving a quick roadmap tells the audience what to expect next, preventing the funny anecdotes from feeling disjointed.",
+   "drill": "Practice speaking your opening hook, stating your main thesis about having 99 problems, and then immediately adding one sentence that previews the stories of your family and hometown in 30 seconds.",
+   "metric": null
+  },
+  "checks": [
+   {
+    "check": "answers_prompt",
+    "status": "pass",
+    "note": "You immediately engage the audience and introduce the topic of your talk."
+   },
+   {
+    "check": "clear_main_point",
+    "status": "pass",
+    "note": "The main idea that disability is just one facet of a complex, intersectional identity is clear."
+   },
+   {
+    "check": "follows_structure",
+    "status": "fail",
+    "note": "You jump from your birth story to the parking lot joke, then your identities, then your hometown, without a clear preview connecting these pieces together for the listener."
+   },
+   {
+    "check": "concrete_support",
+    "status": "pass",
+    "note": "You use specific details about your hometown and family upbringing to ground your points."
+   },
+   {
+    "check": "audience_fit",
+    "status": "pass",
+    "note": "The language is accessible, direct, and speaks naturally to the room."
+   },
+   {
+    "check": "concise",
+    "status": "pass",
+    "note": "The stories and jokes stay tightly focused on your identity and worldview."
+   },
+   {
+    "check": "strong_close",
+    "status": "not_applicable",
+    "note": "The prompt notes this is an opening that ends mid-talk, so this check is not applicable."
+   }
+  ],
+  "topFix": {
+   "check": "follows_structure",
+   "title": "Add a Roadmap Preview"
+  },
+  "summary": "You use striking humor and a personal story to immediately grab attention, though you need to ground your opening with a clearer preview of what the talk will actually cover. The most important improvement is adding a roadmap after your hook so the audience knows where the journey leads."
+ },
+ "dan_gross_why_gun_violence_can_t_be_our_new_normal": {
+  "group": "good",
+  "title": "Why gun violence can't be our new normal",
+  "speaker": "Dan Gross",
+  "url": "https://www.ted.com/talks/dan_gross_why_gun_violence_can_t_be_our_new_normal",
+  "year": 2016,
+  "tot": 10251,
+  "comm_neg": 0.003,
+  "pos": 0.789,
+  "delivery": {
+   "duration": 180,
+   "speechSeconds": 158.7,
+   "timeToFirstWord": 0,
+   "wordCount": 454,
+   "wpm": 151,
+   "wpmSpeaking": 172,
+   "fillerCount": 0,
+   "fillersPerMin": 0,
+   "fillerWords": [],
+   "pauses": [
+    {
+     "start": 5.25,
+     "duration": 0.7,
+     "hesitation": false,
+     "after": "head.",
+     "before": "Ultimately,"
+    },
+    {
+     "start": 11.9,
+     "duration": 0.61,
+     "hesitation": false,
+     "after": "then,",
+     "before": "all"
+    },
+    {
+     "start": 25.21,
+     "duration": 0.81,
+     "hesitation": false,
+     "after": "Building.",
+     "before": "Suddenly,"
+    },
+    {
+     "start": 28.8,
+     "duration": 0.61,
+     "hesitation": true,
+     "after": "middle",
+     "before": "of"
+    },
+    {
+     "start": 34.59,
+     "duration": 0.74,
+     "hesitation": false,
+     "after": "die,",
+     "before": "actually"
+    },
+    {
+     "start": 38.17,
+     "duration": 0.81,
+     "hesitation": false,
+     "after": "him,",
+     "before": "then"
+    },
+    {
+     "start": 51.97,
+     "duration": 1.18,
+     "hesitation": false,
+     "after": "hero.",
+     "before": "But"
+    },
+    {
+     "start": 55.61,
+     "duration": 5.1,
+     "hesitation": false,
+     "after": "it.",
+     "before": "But"
+    },
+    {
+     "start": 61.95,
+     "duration": 0.77,
+     "hesitation": false,
+     "after": "as",
+     "before": "this"
+    },
+    {
+     "start": 80.83,
+     "duration": 0.58,
+     "hesitation": false,
+     "after": "daughters,",
+     "before": "parents."
+    },
+    {
+     "start": 98.21,
+     "duration": 0.64,
+     "hesitation": false,
+     "after": "normal.",
+     "before": "So"
+    },
+    {
+     "start": 113.76,
+     "duration": 0.58,
+     "hesitation": false,
+     "after": "advertising,",
+     "before": "which"
+    },
+    {
+     "start": 149.15,
+     "duration": 0.68,
+     "hesitation": false,
+     "after": "holiday.",
+     "before": "What"
+    }
+   ],
+   "hesitationCount": 1,
+   "longestPause": 5.1,
+   "pitchSd": 3.33,
+   "pitchRange": 8.84,
+   "baseline": null,
+   "method": "Verbatim Whisper transcript with filled pauses kept; voice activity from Silero VAD (pauses of 0.5 s or more); pitch variation is the standard deviation of your voice pitch in semitones around your own median, so it does not depend on how high or low your voice is. Comparisons use your own previous recordings, not a universal norm."
+  },
+  "moments": [
+   {
+    "start": 0,
+    "end": 15,
+    "kind": "rushing",
+    "title": "You sped up here",
+    "detail": "About 224 words per minute while speaking, versus 167 in the rest of your answer."
+   },
+   {
+    "start": 15,
+    "end": 30,
+    "kind": "flat_voice",
+    "title": "Your voice went flat here",
+    "detail": "Pitch variation dropped to 1.7 semitones, versus 2.9 in the rest of your answer."
+   },
+   {
+    "start": 26.8,
+    "end": 30.4,
+    "kind": "hesitation_pause",
+    "title": "0.6 s pause in the middle of a sentence",
+    "detail": "You paused after \"middle\" before finishing the thought. Pauses land better between sentences."
+   }
+  ],
+  "focus": {
+   "source": "content",
+   "key": "concise",
+   "title": "Streamline the Advertising Preamble",
+   "why": "Trimming the opening gets the audience to your high-stakes personal story faster, maintaining high engagement from the very first seconds.",
+   "drill": "Practice speaking the first paragraph while cutting out the mention of television shows entirely, starting directly with your career in advertising. Time yourself to ensure you state your background in under 15 seconds.",
+   "metric": null
+  },
+  "checks": [
+   {
+    "check": "answers_prompt",
+    "status": "pass",
+    "note": "You clearly address why gun violence cannot be our new normal by sharing your story and mission."
+   },
+   {
+    "check": "clear_main_point",
+    "status": "pass",
+    "note": "The main idea\u2014that common ground exists to solve this crisis\u2014is made very clear."
+   },
+   {
+    "check": "follows_structure",
+    "status": "pass",
+    "note": "You flow logically from connection (advertising background) to main idea (the new normal) to preview (common ground with hunters)."
+   },
+   {
+    "check": "concrete_support",
+    "status": "pass",
+    "note": "You use specific dates, names, and locations to ground your story."
+   },
+   {
+    "check": "audience_fit",
+    "status": "pass",
+    "note": "The language is accessible, thoughtful, and tailored for a broad public audience."
+   },
+   {
+    "check": "concise",
+    "status": "fail",
+    "note": "The opening preamble about commercials is slightly wandering before reaching the core career pivot."
+   },
+   {
+    "check": "strong_close",
+    "status": "not_applicable",
+    "note": "The prompt notes this is an opening that ends mid-talk, so a strong close is not expected here."
+   }
+  ],
+  "topFix": {
+   "check": "concise",
+   "title": "Streamline the Advertising Preamble"
+  },
+  "summary": "You deliver a deeply compelling and personal opening that immediately establishes the stakes and your central thesis. The most important improvement is to tighten the transition from your personal story into the broader statistical reality."
+ },
+ "sal_khan_let_s_teach_for_mastery_not_test_scores": {
+  "group": "good",
+  "title": "Let's teach for mastery -- not test scores",
+  "speaker": "Sal Khan",
+  "url": "https://www.ted.com/talks/sal_khan_let_s_teach_for_mastery_not_test_scores",
+  "year": 2015,
+  "tot": 4660,
+  "comm_neg": 0.003,
+  "pos": 0.781,
+  "delivery": {
+   "duration": 180,
+   "speechSeconds": 166.5,
+   "timeToFirstWord": 0,
+   "wordCount": 663,
+   "wpm": 221,
+   "wpmSpeaking": 239,
+   "fillerCount": 12,
+   "fillersPerMin": 4,
+   "fillerWords": [
+    {
+     "word": "uh",
+     "count": 12
+    }
+   ],
+   "pauses": [
+    {
+     "start": 24.41,
+     "duration": 0.55,
+     "hesitation": false,
+     "after": "algebra.",
+     "before": "I"
+    },
+    {
+     "start": 32.86,
+     "duration": 0.68,
+     "hesitation": false,
+     "after": "watching.",
+     "before": "And,"
+    },
+    {
+     "start": 34.24,
+     "duration": 0.99,
+     "hesitation": false,
+     "after": "uh,",
+     "before": "and,"
+    },
+    {
+     "start": 45.15,
+     "duration": 2.18,
+     "hesitation": false,
+     "after": "you.",
+     "before": "They're,"
+    },
+    {
+     "start": 48.19,
+     "duration": 0.74,
+     "hesitation": false,
+     "after": "that.",
+     "before": "But"
+    },
+    {
+     "start": 102.69,
+     "duration": 0.64,
+     "hesitation": false,
+     "after": "one.",
+     "before": "But"
+    },
+    {
+     "start": 104.32,
+     "duration": 0.74,
+     "hesitation": false,
+     "after": "out,",
+     "before": "this"
+    },
+    {
+     "start": 122.59,
+     "duration": 0.52,
+     "hesitation": false,
+     "after": "pace.",
+     "before": "And"
+    },
+    {
+     "start": 140.7,
+     "duration": 0.52,
+     "hesitation": false,
+     "after": "test.",
+     "before": "And"
+    },
+    {
+     "start": 147.55,
+     "duration": 0.52,
+     "hesitation": false,
+     "after": "95%.",
+     "before": "And"
+    }
+   ],
+   "hesitationCount": 0,
+   "longestPause": 2.18,
+   "pitchSd": 4.59,
+   "pitchRange": 12.16,
+   "baseline": null,
+   "method": "Verbatim Whisper transcript with filled pauses kept; voice activity from Silero VAD (pauses of 0.5 s or more); pitch variation is the standard deviation of your voice pitch in semitones around your own median, so it does not depend on how high or low your voice is. Comparisons use your own previous recordings, not a universal norm."
+  },
+  "moments": [
+   {
+    "start": 16.6,
+    "end": 26.6,
+    "kind": "filler_cluster",
+    "title": "4 filler words in 10 seconds",
+    "detail": "Listen to this stretch: a silent breath in place of each \"um\" sounds more confident."
+   },
+   {
+    "start": 30,
+    "end": 45,
+    "kind": "flat_voice",
+    "title": "Your voice went flat here",
+    "detail": "Pitch variation dropped to 2.5 semitones, versus 4.1 in the rest of your answer."
+   }
+  ],
+  "focus": {
+   "source": "content",
+   "key": "clear_main_point",
+   "title": "State the core thesis earlier",
+   "why": "Stating your thesis earlier gives the audience an immediate mental anchor for the stories you share about your cousins and YouTube viewers.",
+   "drill": "Spend 30 seconds reading your opening while delivering your main thesis in the first thirty seconds, connecting the story of your cousins directly to the flaw in traditional grading.",
+   "metric": null
+  },
+  "checks": [
+   {
+    "check": "answers_prompt",
+    "status": "pass",
+    "note": "You immediately set up the talk about teaching for mastery versus test scores using personal history."
+   },
+   {
+    "check": "clear_main_point",
+    "status": "pass",
+    "note": "The core critique of the traditional academic model and the alternative of mastery become very clear."
+   },
+   {
+    "check": "follows_structure",
+    "status": "pass",
+    "note": "The progression moves naturally from personal anecdotes to YouTube viewer stories to a comparison with martial arts and traditional schooling."
+   },
+   {
+    "check": "concrete_support",
+    "status": "pass",
+    "note": "Using specific percentages and the example of learning a martial art or musical instrument provides strong concrete support."
+   },
+   {
+    "check": "audience_fit",
+    "status": "pass",
+    "note": "The language is accessible, engaging, and avoids overly dense educational jargon."
+   },
+   {
+    "check": "concise",
+    "status": "pass",
+    "note": "Each example serves to build the comparison without unnecessary wandering."
+   },
+   {
+    "check": "strong_close",
+    "status": "not_applicable",
+    "note": "The prompt notes this is an opening excerpt ending mid-talk, so a strong close is not expected here."
+   }
+  ],
+  "topFix": {
+   "check": "clear_main_point",
+   "title": "State the core thesis earlier"
+  },
+  "summary": "You make a strong connection with a relatable story and clearly contrast the traditional school model with mastery learning. Adding a sharper, upfront statement of your main idea at the very beginning would make your thesis land even faster."
+ },
+ "steven_pinker_on_language_and_thought": {
+  "group": "bad",
+  "title": "What our language habits reveal",
+  "speaker": "Steven Pinker",
+  "url": "https://www.ted.com/talks/steven_pinker_on_language_and_thought",
+  "year": 2005,
+  "tot": 2959,
+  "comm_neg": 0.189,
+  "pos": 0.585,
+  "delivery": {
+   "duration": 180,
+   "speechSeconds": 172.7,
+   "timeToFirstWord": 0,
+   "wordCount": 479,
+   "wpm": 160,
+   "wpmSpeaking": 166,
+   "fillerCount": 37,
+   "fillersPerMin": 12.3,
+   "fillerWords": [
+    {
+     "word": "uh",
+     "count": 37
+    }
+   ],
+   "pauses": [
+    {
+     "start": 24.38,
+     "duration": 0.65,
+     "hesitation": false,
+     "after": "P.",
+     "before": "Uh,"
+    },
+    {
+     "start": 45.95,
+     "duration": 0.71,
+     "hesitation": false,
+     "after": "ignore.",
+     "before": "Uh,"
+    },
+    {
+     "start": 76.38,
+     "duration": 0.58,
+     "hesitation": false,
+     "after": "uh,",
+     "before": "uh,"
+    },
+    {
+     "start": 131.45,
+     "duration": 0.58,
+     "hesitation": false,
+     "after": "bolted.",
+     "before": "Uh,"
+    },
+    {
+     "start": 171.26,
+     "duration": 0.58,
+     "hesitation": false,
+     "after": "Uh,",
+     "before": "for"
+    }
+   ],
+   "hesitationCount": 0,
+   "longestPause": 0.71,
+   "pitchSd": 3.11,
+   "pitchRange": 7.85,
+   "baseline": null,
+   "method": "Verbatim Whisper transcript with filled pauses kept; voice activity from Silero VAD (pauses of 0.5 s or more); pitch variation is the standard deviation of your voice pitch in semitones around your own median, so it does not depend on how high or low your voice is. Comparisons use your own previous recordings, not a universal norm."
+  },
+  "moments": [
+   {
+    "start": 32.9,
+    "end": 42.9,
+    "kind": "filler_cluster",
+    "title": "5 filler words in 10 seconds",
+    "detail": "Listen to this stretch: a silent breath in place of each \"um\" sounds more confident."
+   },
+   {
+    "start": 115.6,
+    "end": 125.6,
+    "kind": "filler_cluster",
+    "title": "5 filler words in 10 seconds",
+    "detail": "Listen to this stretch: a silent breath in place of each \"um\" sounds more confident."
+   }
+  ],
+  "focus": {
+   "source": "delivery",
+   "key": "fillers",
+   "title": "Replace filler words with short pauses",
+   "why": "Frequent \"um\" and \"uh\" make an answer sound less prepared and less certain to listeners.",
+   "drill": "Answer again. Each time you feel an \"um\" coming, close your mouth and take a silent breath instead. A one-second pause sounds deliberate.",
+   "metric": {
+    "name": "fillersPerMin",
+    "value": 12.3,
+    "unit": "per minute"
+   }
+  },
+  "checks": [
+   {
+    "check": "answers_prompt",
+    "status": "pass",
+    "note": "You clearly explain what the talk is about and provide a compelling opening."
+   },
+   {
+    "check": "clear_main_point",
+    "status": "pass",
+    "note": "The contrast between legislated language and emergent language makes the main point very clear."
+   },
+   {
+    "check": "follows_structure",
+    "status": "pass",
+    "note": "You transition logically from the opening story to the core thesis and preview the sections."
+   },
+   {
+    "check": "concrete_support",
+    "status": "pass",
+    "note": "You use specific, memorable details about the French Academy to anchor your opening."
+   },
+   {
+    "check": "audience_fit",
+    "status": "pass",
+    "note": "Grammatical concepts are explained clearly with relatable examples."
+   },
+   {
+    "check": "concise",
+    "status": "fail",
+    "note": "The transition into the first sub-topic includes a bit of unnecessary throat-clearing and preamble."
+   },
+   {
+    "check": "strong_close",
+    "status": "not_applicable",
+    "note": "As an opening excerpt that trails off mid-talk, this check does not apply."
+   }
+  ],
+  "topFix": {
+   "check": "concise",
+   "title": "Streamline the Transition into Your First Example"
+  },
+  "summary": "You successfully hook the audience with an engaging example of the French Academy and clearly state your main thesis that language is a window onto human nature. The most important improvement is to tighten the preview so the roadmap for the rest of the talk is immediately clear."
+ },
+ "daniel_libeskind_s_17_words_of_architectural_inspiration": {
+  "group": "bad",
+  "title": "17 words of architectural inspiration",
+  "speaker": "Daniel Libeskind",
+  "url": "https://www.ted.com/talks/daniel_libeskind_s_17_words_of_architectural_inspiration",
+  "year": 2009,
+  "tot": 3779,
+  "comm_neg": 0.183,
+  "pos": 0.134,
+  "delivery": {
+   "duration": 180,
+   "speechSeconds": 178.3,
+   "timeToFirstWord": 0,
+   "wordCount": 578,
+   "wpm": 193,
+   "wpmSpeaking": 194,
+   "fillerCount": 2,
+   "fillersPerMin": 0.7,
+   "fillerWords": [
+    {
+     "word": "uh",
+     "count": 2
+    }
+   ],
+   "pauses": [
+    {
+     "start": 26.81,
+     "duration": 0.58,
+     "hesitation": false,
+     "after": "box.",
+     "before": "But"
+    }
+   ],
+   "hesitationCount": 0,
+   "longestPause": 0.58,
+   "pitchSd": 3.34,
+   "pitchRange": 8.99,
+   "baseline": null,
+   "method": "Verbatim Whisper transcript with filled pauses kept; voice activity from Silero VAD (pauses of 0.5 s or more); pitch variation is the standard deviation of your voice pitch in semitones around your own median, so it does not depend on how high or low your voice is. Comparisons use your own previous recordings, not a universal norm."
+  },
+  "moments": [],
+  "focus": {
+   "source": "content",
+   "key": "clear_main_point",
+   "title": "State Your Main Point Up Front",
+   "why": "Stating your main thesis early anchors the audience so they understand the lens through which to view your stories and examples.",
+   "drill": "Spend 30 seconds stating your name, your talk title, and your core message in a single, punchy sentence before diving into any philosophical preamble.",
+   "metric": null
+  },
+  "checks": [
+   {
+    "check": "answers_prompt",
+    "status": "pass",
+    "note": "You successfully deliver an opening that introduces your perspective on architecture."
+   },
+   {
+    "check": "clear_main_point",
+    "status": "fail",
+    "note": "While you share inspiring thoughts on wonder and optimism, the central thesis\u2014that architecture is driven by optimism and expression rather than neutrality\u2014takes too long to crystallize."
+   },
+   {
+    "check": "follows_structure",
+    "status": "pass",
+    "note": "You flow logically from the contrast with current buildings into your core philosophy of wonder and optimism."
+   },
+   {
+    "check": "concrete_support",
+    "status": "pass",
+    "note": "You reference historical structures like the Empire State Building and Rockefeller Center to support your point."
+   },
+   {
+    "check": "audience_fit",
+    "status": "pass",
+    "note": "The language is accessible, engaging, and well-suited for an audience interested in design and inspiration."
+   },
+   {
+    "check": "concise",
+    "status": "pass",
+    "note": "The pacing moves forward steadily without excessive wandering."
+   },
+   {
+    "check": "strong_close",
+    "status": "not_applicable",
+    "note": "The prompt notes this is an opening that ends mid-talk, so a strong closing is not expected here."
+   }
+  ],
+  "topFix": {
+   "check": "clear_main_point",
+   "title": "State Your Main Point Up Front"
+  },
+  "summary": "You establish a strong philosophical tone and theme around architecture as wonder and optimism, though you can improve by stating your main point and preview earlier in the opening. The top priority is to make your core thesis crystal clear right at the start."
+ },
+ "rob_forbes_on_ways_of_seeing": {
+  "group": "bad",
+  "title": "Ways of seeing",
+  "speaker": "Rob Forbes",
+  "url": "https://www.ted.com/talks/rob_forbes_on_ways_of_seeing",
+  "year": 2006,
+  "tot": 512,
+  "comm_neg": 0.182,
+  "pos": 0.385,
+  "delivery": {
+   "duration": 180,
+   "speechSeconds": 172.5,
+   "timeToFirstWord": 0,
+   "wordCount": 602,
+   "wpm": 201,
+   "wpmSpeaking": 209,
+   "fillerCount": 9,
+   "fillersPerMin": 3,
+   "fillerWords": [
+    {
+     "word": "uh",
+     "count": 8
+    },
+    {
+     "word": "um",
+     "count": 1
+    }
+   ],
+   "pauses": [
+    {
+     "start": 16.16,
+     "duration": 0.55,
+     "hesitation": false,
+     "after": "uh,",
+     "before": "uh,"
+    },
+    {
+     "start": 30.56,
+     "duration": 0.77,
+     "hesitation": false,
+     "after": "free,",
+     "before": "stuff"
+    },
+    {
+     "start": 44.57,
+     "duration": 0.52,
+     "hesitation": false,
+     "after": "form.",
+     "before": "Very"
+    },
+    {
+     "start": 49.89,
+     "duration": 0.61,
+     "hesitation": false,
+     "after": "culture.",
+     "before": "Wholly"
+    },
+    {
+     "start": 67.84,
+     "duration": 0.61,
+     "hesitation": false,
+     "after": "us.",
+     "before": "How"
+    },
+    {
+     "start": 80.19,
+     "duration": 0.74,
+     "hesitation": false,
+     "after": "form.",
+     "before": "This"
+    },
+    {
+     "start": 91.84,
+     "duration": 0.51,
+     "hesitation": false,
+     "after": "well.",
+     "before": "And"
+    }
+   ],
+   "hesitationCount": 0,
+   "longestPause": 0.77,
+   "pitchSd": 2.43,
+   "pitchRange": 6.09,
+   "baseline": null,
+   "method": "Verbatim Whisper transcript with filled pauses kept; voice activity from Silero VAD (pauses of 0.5 s or more); pitch variation is the standard deviation of your voice pitch in semitones around your own median, so it does not depend on how high or low your voice is. Comparisons use your own previous recordings, not a universal norm."
+  },
+  "moments": [],
+  "focus": {
+   "source": "content",
+   "key": "clear_main_point",
+   "title": "State Your Main Idea and Preview Up Front",
+   "why": "When you state your main idea early, the audience instantly understands the lens through which they should view your stories and photographs.",
+   "drill": "Practice speaking for 30 seconds where you state your photo habit, immediately state your criteria for real design, and preview the Rio and Amsterdam examples without getting sidetracked by your full career history.",
+   "metric": null
+  },
+  "checks": [
+   {
+    "check": "answers_prompt",
+    "status": "pass",
+    "note": "The speaker opens a talk titled 'Ways of seeing' by introducing photographic observations of public design."
+   },
+   {
+    "check": "clear_main_point",
+    "status": "fail",
+    "note": "While you talk about design, your core argument\u2014that true cultural design lives on the streets and in pedestrian spaces rather than in high-end stores\u2014takes too long to emerge."
+   },
+   {
+    "check": "follows_structure",
+    "status": "pass",
+    "note": "You transition naturally from your photographic habits to your background as a ceramic designer and founder of Design Within Reach."
+   },
+   {
+    "check": "concrete_support",
+    "status": "pass",
+    "note": "You ground your observations with specific examples like the sidewalks in Rio and your wake-up call in Amsterdam."
+   },
+   {
+    "check": "audience_fit",
+    "status": "pass",
+    "note": "Your language is accessible, conversational, and easy for any audience to follow."
+   },
+   {
+    "check": "concise",
+    "status": "fail",
+    "note": "The detailed origin story of your company delays the central theme of how pedestrian life shapes real design."
+   },
+   {
+    "check": "strong_close",
+    "status": "not_applicable",
+    "note": "The prompt specifies this is an opening that ends mid-talk, so this check does not apply."
+   }
+  ],
+  "topFix": {
+   "check": "clear_main_point",
+   "title": "State Your Main Idea and Preview Up Front"
+  },
+  "summary": "You provide an engaging personal background and a fascinating lens on public design, but your main thesis about what makes a city's design meaningful gets buried in background story. The most important improvement is to state your core idea and preview early so the audience immediately knows why your 5,000 annual photographs matter to them."
+ },
+ "mark_raymond_victims_of_the_city": {
+  "group": "bad",
+  "title": "Victims of the city",
+  "speaker": "Mark Raymond",
+  "url": "https://www.ted.com/talks/mark_raymond_victims_of_the_city",
+  "year": 2011,
+  "tot": 585,
+  "comm_neg": 0.181,
+  "pos": 0.559,
+  "delivery": {
+   "duration": 180,
+   "speechSeconds": 168.8,
+   "timeToFirstWord": 0,
+   "wordCount": 539,
+   "wpm": 180,
+   "wpmSpeaking": 192,
+   "fillerCount": 17,
+   "fillersPerMin": 5.7,
+   "fillerWords": [
+    {
+     "word": "uh",
+     "count": 13
+    },
+    {
+     "word": "um",
+     "count": 4
+    }
+   ],
+   "pauses": [
+    {
+     "start": 24.35,
+     "duration": 0.8,
+     "hesitation": false,
+     "after": "change.",
+     "before": "And"
+    },
+    {
+     "start": 27.17,
+     "duration": 1.73,
+     "hesitation": false,
+     "after": "about.",
+     "before": "Starting"
+    },
+    {
+     "start": 42.21,
+     "duration": 0.64,
+     "hesitation": false,
+     "after": "do.",
+     "before": "A"
+    },
+    {
+     "start": 89.76,
+     "duration": 0.87,
+     "hesitation": false,
+     "after": "thing.",
+     "before": "Um,"
+    },
+    {
+     "start": 95.71,
+     "duration": 0.52,
+     "hesitation": true,
+     "after": "of",
+     "before": "the"
+    },
+    {
+     "start": 119.01,
+     "duration": 0.51,
+     "hesitation": false,
+     "after": "laptops,",
+     "before": "or"
+    },
+    {
+     "start": 156.73,
+     "duration": 1.26,
+     "hesitation": false,
+     "after": "commodity.",
+     "before": "But"
+    }
+   ],
+   "hesitationCount": 1,
+   "longestPause": 1.73,
+   "pitchSd": 3.11,
+   "pitchRange": 8.09,
+   "baseline": null,
+   "method": "Verbatim Whisper transcript with filled pauses kept; voice activity from Silero VAD (pauses of 0.5 s or more); pitch variation is the standard deviation of your voice pitch in semitones around your own median, so it does not depend on how high or low your voice is. Comparisons use your own previous recordings, not a universal norm."
+  },
+  "moments": [
+   {
+    "start": 4.6,
+    "end": 14.6,
+    "kind": "filler_cluster",
+    "title": "4 filler words in 10 seconds",
+    "detail": "Listen to this stretch: a silent breath in place of each \"um\" sounds more confident."
+   },
+   {
+    "start": 39.7,
+    "end": 49.7,
+    "kind": "filler_cluster",
+    "title": "4 filler words in 10 seconds",
+    "detail": "Listen to this stretch: a silent breath in place of each \"um\" sounds more confident."
+   }
+  ],
+  "focus": {
+   "source": "content",
+   "key": "follows_structure",
+   "title": "Streamline the opening structure",
+   "why": "Getting to the point faster respects the audience's time and immediately hooks them into the central theme of your talk.",
+   "drill": "Practice speaking your first minute without any meta-commentary or jokes about what architects do. Time yourself to ensure you reach your definition of architecture within 30 seconds.",
+   "metric": null
+  },
+  "checks": [
+   {
+    "check": "answers_prompt",
+    "status": "pass",
+    "note": "You clearly signal what the talk is about and what you will explore."
+   },
+   {
+    "check": "clear_main_point",
+    "status": "pass",
+    "note": "The main idea that design affects social change comes through clearly."
+   },
+   {
+    "check": "follows_structure",
+    "status": "fail",
+    "note": "The structure wanders into defining architecture and discussing screens before grounding the audience in the talk's core theme of the city."
+   },
+   {
+    "check": "concrete_support",
+    "status": "fail",
+    "note": "You discuss concepts like screens and architecture in the abstract without naming a specific city, project, or real-world example."
+   },
+   {
+    "check": "audience_fit",
+    "status": "pass",
+    "note": "You explain specialized terms so the general audience can easily follow."
+   },
+   {
+    "check": "concise",
+    "status": "fail",
+    "note": "There are several digressions and self-corrections that slow down the pace."
+   },
+   {
+    "check": "strong_close",
+    "status": "not_applicable",
+    "note": "The prompt notes this is an opening that ends mid-talk, so this check does not apply."
+   }
+  ],
+  "topFix": {
+   "check": "follows_structure",
+   "title": "Streamline the opening structure"
+  },
+  "summary": "You set a thoughtful tone and introduce your background well, but the opening takes too long to reach the core thesis about the city and design. The most important improvement is to tighten the introduction and state your main idea and preview much earlier."
+ },
+ "maria_bezaitis_the_surprising_need_for_strangeness": {
+  "group": "bad",
+  "title": "Why we need strangeness",
+  "speaker": "Maria Bezaitis",
+  "url": "https://www.ted.com/talks/maria_bezaitis_the_surprising_need_for_strangeness",
+  "year": 2013,
+  "tot": 830,
+  "comm_neg": 0.175,
+  "pos": 0.342,
+  "delivery": {
+   "duration": 180,
+   "speechSeconds": 153.8,
+   "timeToFirstWord": 0,
+   "wordCount": 474,
+   "wpm": 158,
+   "wpmSpeaking": 185,
+   "fillerCount": 0,
+   "fillersPerMin": 0,
+   "fillerWords": [],
+   "pauses": [
+    {
+     "start": 1.02,
+     "duration": 0.52,
+     "hesitation": false,
+     "after": "norm,",
+     "before": "but"
+    },
+    {
+     "start": 10.24,
+     "duration": 0.83,
+     "hesitation": false,
+     "after": "to.",
+     "before": "Don't"
+    },
+    {
+     "start": 16.99,
+     "duration": 0.9,
+     "hesitation": false,
+     "after": "you.",
+     "before": "Stick"
+    },
+    {
+     "start": 19.45,
+     "duration": 0.81,
+     "hesitation": false,
+     "after": "know.",
+     "before": "Stick"
+    },
+    {
+     "start": 22.24,
+     "duration": 0.99,
+     "hesitation": false,
+     "after": "you.",
+     "before": "How"
+    },
+    {
+     "start": 24.29,
+     "duration": 1.31,
+     "hesitation": false,
+     "after": "that?",
+     "before": "It's"
+    },
+    {
+     "start": 37.34,
+     "duration": 0.87,
+     "hesitation": false,
+     "after": "us.",
+     "before": "My"
+    },
+    {
+     "start": 50.97,
+     "duration": 0.62,
+     "hesitation": false,
+     "after": "point.",
+     "before": "The"
+    },
+    {
+     "start": 55.55,
+     "duration": 1.09,
+     "hesitation": false,
+     "after": "getting.",
+     "before": "Why"
+    },
+    {
+     "start": 61.57,
+     "duration": 0.54,
+     "hesitation": false,
+     "after": "data,",
+     "before": "and"
+    },
+    {
+     "start": 66.37,
+     "duration": 0.64,
+     "hesitation": false,
+     "after": "relations.",
+     "before": "And"
+    },
+    {
+     "start": 79.74,
+     "duration": 0.84,
+     "hesitation": false,
+     "after": "unpredictability.",
+     "before": "Why"
+    },
+    {
+     "start": 81.95,
+     "duration": 0.55,
+     "hesitation": false,
+     "after": "strangers?",
+     "before": "Because"
+    },
+    {
+     "start": 91.87,
+     "duration": 0.64,
+     "hesitation": false,
+     "after": "know.",
+     "before": "And"
+    },
+    {
+     "start": 98.01,
+     "duration": 1.03,
+     "hesitation": false,
+     "after": "know.",
+     "before": "The"
+    },
+    {
+     "start": 101.69,
+     "duration": 0.65,
+     "hesitation": false,
+     "after": "you.",
+     "before": "The"
+    },
+    {
+     "start": 104.51,
+     "duration": 0.58,
+     "hesitation": false,
+     "after": "you?",
+     "before": "What"
+    },
+    {
+     "start": 110.65,
+     "duration": 1.19,
+     "hesitation": false,
+     "after": "both?",
+     "before": "I"
+    },
+    {
+     "start": 116.29,
+     "duration": 0.54,
+     "hesitation": false,
+     "after": "changing,",
+     "before": "how"
+    },
+    {
+     "start": 121.25,
+     "duration": 0.64,
+     "hesitation": false,
+     "after": "people.",
+     "before": "The"
+    },
+    {
+     "start": 131.29,
+     "duration": 0.62,
+     "hesitation": false,
+     "after": "future.",
+     "before": "The"
+    },
+    {
+     "start": 136.48,
+     "duration": 0.58,
+     "hesitation": false,
+     "after": "that.",
+     "before": "The"
+    },
+    {
+     "start": 139.97,
+     "duration": 0.54,
+     "hesitation": false,
+     "after": "strangers.",
+     "before": "The"
+    },
+    {
+     "start": 144.35,
+     "duration": 0.87,
+     "hesitation": false,
+     "after": "strangeness.",
+     "before": "Now,"
+    },
+    {
+     "start": 156.41,
+     "duration": 0.74,
+     "hesitation": false,
+     "after": "practices.",
+     "before": "Stanley"
+    },
+    {
+     "start": 178.27,
+     "duration": 1,
+     "hesitation": false,
+     "after": "them.",
+     "before": "Mark"
+    }
+   ],
+   "hesitationCount": 0,
+   "longestPause": 1.31,
+   "pitchSd": 4.84,
+   "pitchRange": 13.06,
+   "baseline": null,
+   "method": "Verbatim Whisper transcript with filled pauses kept; voice activity from Silero VAD (pauses of 0.5 s or more); pitch variation is the standard deviation of your voice pitch in semitones around your own median, so it does not depend on how high or low your voice is. Comparisons use your own previous recordings, not a universal norm."
+  },
+  "moments": [],
+  "focus": {
+   "source": "content",
+   "key": "clear_main_point",
+   "title": "Sharpen the Distinction Between Strangers and Strangeness",
+   "why": "When listeners grasp your unique definition immediately, they can follow the rest of your data-driven arguments much more easily.",
+   "drill": "Spend 30 seconds stating your core premise in one sentence: 'We are obsessed with avoiding strangers, but the real crisis is that we lack strangeness\u2014the unexpected, transformative learning that happens when we step outside our data bubbles.'",
+   "metric": null
+  },
+  "checks": [
+   {
+    "check": "answers_prompt",
+    "status": "pass",
+    "note": "You establish an engaging opening centered on the theme of strangeness."
+   },
+   {
+    "check": "clear_main_point",
+    "status": "fail",
+    "note": "The core premise that we need 'strangeness' rather than just 'strangers' takes too long to arrive and is slightly buried in jargon."
+   },
+   {
+    "check": "follows_structure",
+    "status": "pass",
+    "note": "You move naturally from the opening hook about social rules toward your central concept."
+   },
+   {
+    "check": "concrete_support",
+    "status": "pass",
+    "note": "You anchor your ideas in recognizable historical research by mentioning Milgram."
+   },
+   {
+    "check": "audience_fit",
+    "status": "pass",
+    "note": "The language connects well with an audience interested in technology and society."
+   },
+   {
+    "check": "concise",
+    "status": "pass",
+    "note": "You build your argument efficiently without excessive wandering."
+   },
+   {
+    "check": "strong_close",
+    "status": "not_applicable",
+    "note": "The prompt specifies this is an unfinished opening, so a strong close is not expected."
+   }
+  ],
+  "topFix": {
+   "check": "clear_main_point",
+   "title": "Sharpen the Distinction Between Strangers and Strangeness"
+  },
+  "summary": "You successfully hook the audience with a provocative look at social norms, but the distinction between 'strangers' and 'strangeness' needs sharper early definition. Clarifying this core distinction will make your main idea immediately striking."
+ },
+ "jan_chipchase_on_our_mobile_phones": {
+  "group": "bad",
+  "title": "The anthropology of mobile phones",
+  "speaker": "Jan Chipchase",
+  "url": "https://www.ted.com/talks/jan_chipchase_on_our_mobile_phones",
+  "year": 2007,
+  "tot": 1823,
+  "comm_neg": 0.174,
+  "pos": 0.528,
+  "delivery": {
+   "duration": 180,
+   "speechSeconds": 136,
+   "timeToFirstWord": 0,
+   "wordCount": 511,
+   "wpm": 170,
+   "wpmSpeaking": 225,
+   "fillerCount": 7,
+   "fillersPerMin": 2.3,
+   "fillerWords": [
+    {
+     "word": "um",
+     "count": 6
+    },
+    {
+     "word": "uh",
+     "count": 1
+    }
+   ],
+   "pauses": [
+    {
+     "start": 3.39,
+     "duration": 1.44,
+     "hesitation": false,
+     "after": "future.",
+     "before": "Um,"
+    },
+    {
+     "start": 10.17,
+     "duration": 0.81,
+     "hesitation": false,
+     "after": "like,",
+     "before": "but"
+    },
+    {
+     "start": 14.56,
+     "duration": 1.03,
+     "hesitation": false,
+     "after": "there.",
+     "before": "Um,"
+    },
+    {
+     "start": 16.06,
+     "duration": 0.52,
+     "hesitation": false,
+     "after": "Um,",
+     "before": "this"
+    },
+    {
+     "start": 17.66,
+     "duration": 0.71,
+     "hesitation": false,
+     "after": "office.",
+     "before": "It's"
+    },
+    {
+     "start": 21.15,
+     "duration": 0.52,
+     "hesitation": false,
+     "after": "lab.",
+     "before": "And"
+    },
+    {
+     "start": 25.18,
+     "duration": 0.52,
+     "hesitation": false,
+     "after": "Brazil,",
+     "before": "Africa."
+    },
+    {
+     "start": 26.59,
+     "duration": 1.57,
+     "hesitation": false,
+     "after": "Africa.",
+     "before": "We"
+    },
+    {
+     "start": 28.57,
+     "duration": 1.61,
+     "hesitation": false,
+     "after": "Africa.",
+     "before": "We"
+    },
+    {
+     "start": 36.32,
+     "duration": 0.51,
+     "hesitation": true,
+     "after": "cellular",
+     "before": "connectivity."
+    },
+    {
+     "start": 37.63,
+     "duration": 0.77,
+     "hesitation": false,
+     "after": "connectivity.",
+     "before": "And"
+    },
+    {
+     "start": 42.59,
+     "duration": 1.54,
+     "hesitation": false,
+     "after": "that.",
+     "before": "And"
+    },
+    {
+     "start": 52.29,
+     "duration": 2.4,
+     "hesitation": false,
+     "after": "is.",
+     "before": "Our"
+    },
+    {
+     "start": 60.8,
+     "duration": 1.03,
+     "hesitation": false,
+     "after": "carry?",
+     "before": "If"
+    },
+    {
+     "start": 64.7,
+     "duration": 1.99,
+     "hesitation": false,
+     "after": "own,",
+     "before": "when"
+    },
+    {
+     "start": 70.27,
+     "duration": 0.71,
+     "hesitation": false,
+     "after": "you",
+     "before": "when"
+    },
+    {
+     "start": 72.83,
+     "duration": 0.68,
+     "hesitation": false,
+     "after": "consider?",
+     "before": "Of"
+    },
+    {
+     "start": 75.39,
+     "duration": 0.52,
+     "hesitation": false,
+     "after": "carry?",
+     "before": "And"
+    },
+    {
+     "start": 78.08,
+     "duration": 0.99,
+     "hesitation": false,
+     "after": "use?",
+     "before": "So"
+    },
+    {
+     "start": 83.07,
+     "duration": 1,
+     "hesitation": true,
+     "after": "subconscious",
+     "before": "decision"
+    },
+    {
+     "start": 95.97,
+     "duration": 2.53,
+     "hesitation": false,
+     "after": "right?",
+     "before": "So,"
+    },
+    {
+     "start": 110.08,
+     "duration": 0.67,
+     "hesitation": false,
+     "after": "worldwide,",
+     "before": "and,"
+    },
+    {
+     "start": 115.74,
+     "duration": 0.61,
+     "hesitation": false,
+     "after": "permission,",
+     "before": "and"
+    },
+    {
+     "start": 118.11,
+     "duration": 0.68,
+     "hesitation": false,
+     "after": "this,",
+     "before": "and"
+    },
+    {
+     "start": 122.37,
+     "duration": 0.9,
+     "hesitation": false,
+     "after": "carry?",
+     "before": "And"
+    },
+    {
+     "start": 126.43,
+     "duration": 0.74,
+     "hesitation": false,
+     "after": "enough,",
+     "before": "but"
+    },
+    {
+     "start": 131.68,
+     "duration": 1.12,
+     "hesitation": true,
+     "after": "are",
+     "before": "across"
+    },
+    {
+     "start": 137.85,
+     "duration": 0.65,
+     "hesitation": true,
+     "after": "say",
+     "before": "keys,"
+    },
+    {
+     "start": 140.83,
+     "duration": 1.54,
+     "hesitation": false,
+     "after": "phone.",
+     "before": "And"
+    },
+    {
+     "start": 148.35,
+     "duration": 0.52,
+     "hesitation": true,
+     "after": "probably",
+     "before": "kick"
+    },
+    {
+     "start": 149.89,
+     "duration": 2.08,
+     "hesitation": false,
+     "after": "something.",
+     "before": "Okay,"
+    },
+    {
+     "start": 152.51,
+     "duration": 1.25,
+     "hesitation": false,
+     "after": "something.",
+     "before": "Okay,"
+    },
+    {
+     "start": 158.78,
+     "duration": 0.84,
+     "hesitation": false,
+     "after": "right?",
+     "before": "So"
+    },
+    {
+     "start": 163.36,
+     "duration": 1.06,
+     "hesitation": false,
+     "after": "out,",
+     "before": "from"
+    },
+    {
+     "start": 169.25,
+     "duration": 0.99,
+     "hesitation": false,
+     "after": "ones.",
+     "before": "So,"
+    },
+    {
+     "start": 171.55,
+     "duration": 1.06,
+     "hesitation": false,
+     "after": "um,",
+     "before": "keys"
+    },
+    {
+     "start": 177.37,
+     "duration": 0.58,
+     "hesitation": false,
+     "after": "increasingly.",
+     "before": "Um,"
+    }
+   ],
+   "hesitationCount": 5,
+   "longestPause": 2.53,
+   "pitchSd": 3.36,
+   "pitchRange": 9.03,
+   "baseline": null,
+   "method": "Verbatim Whisper transcript with filled pauses kept; voice activity from Silero VAD (pauses of 0.5 s or more); pitch variation is the standard deviation of your voice pitch in semitones around your own median, so it does not depend on how high or low your voice is. Comparisons use your own previous recordings, not a universal norm."
+  },
+  "moments": [
+   {
+    "start": 129.7,
+    "end": 133.8,
+    "kind": "hesitation_pause",
+    "title": "1.1 s pause in the middle of a sentence",
+    "detail": "You paused after \"are\" before finishing the thought. Pauses land better between sentences."
+   }
+  ],
+  "focus": {
+   "source": "delivery",
+   "key": "pausing",
+   "title": "Pause between ideas, not inside them",
+   "why": "Pauses in the middle of a sentence sound like searching for words; pauses between sentences sound confident.",
+   "drill": "Answer again in short sentences. Finish each sentence, then pause.",
+   "metric": {
+    "name": "hesitationCount",
+    "value": 5,
+    "unit": "mid-sentence pauses"
+   }
+  },
+  "checks": [
+   {
+    "check": "answers_prompt",
+    "status": "pass",
+    "note": "You clearly set up an opening for a talk on the anthropology of mobile phones."
+   },
+   {
+    "check": "clear_main_point",
+    "status": "pass",
+    "note": "The main point about why mobile phones and other carried items matter becomes clear through your research question."
+   },
+   {
+    "check": "follows_structure",
+    "status": "pass",
+    "note": "You move logically from a broad philosophical opening to your field office to a specific research example."
+   },
+   {
+    "check": "concrete_support",
+    "status": "pass",
+    "note": "You include specific population and connectivity numbers to support your scope."
+   },
+   {
+    "check": "audience_fit",
+    "status": "pass",
+    "note": "You address the audience directly with relatable, jargon-free questions."
+   },
+   {
+    "check": "concise",
+    "status": "fail",
+    "note": "The transition leading into the mobile phone question includes conversational digressions that dilute the pacing."
+   },
+   {
+    "check": "strong_close",
+    "status": "not_applicable",
+    "note": "The transcript captures the first three minutes of a talk and ends mid-sentence, so a strong close is not expected."
+   }
+  ],
+  "topFix": {
+   "check": "concise",
+   "title": "Streamline your transition to the main question"
+  },
+  "summary": "You successfully establish rapport and ground your talk in global mobile statistics, but you can strengthen the opening by tightening the connection between your field research and the core premise sooner. The top fix focuses on streamlining your hook to deliver the main idea faster."
+ }
+}

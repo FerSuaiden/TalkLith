@@ -7,7 +7,7 @@ export default function Terms() {
       <Brand />
       <span className="eyebrow">A CLEAR UNDERSTANDING</span>
       <h1>Product terms</h1>
-      <p>MVP product notice · November 8, 2026</p>
+      <p>MVP product notice · November 30, 2026</p>
       <h2>Practice and feedback</h2>
       <p>
         Talklith is a communication practice tool. AI feedback may be incomplete or incorrect.
@@ -23,7 +23,8 @@ export default function Terms() {
       </p>
       <h2>Free and Pro</h2>
       <p>
-        Free includes two complimentary analyses per account and selected exercises. Pro costs
+        Free includes two analyses per account on one question of your choice from the free exercises or Read &amp; explain
+        topics, so you can answer it, get feedback and answer it again. Analyses require a confirmed email address. Pro costs
         $19.99 USD per month and includes the monthly allowance shown at checkout and in Settings.
         Unused credits do not roll over. A failed or partial analysis returns its reserved credit;
         deleting a completed analysis does not restore it.

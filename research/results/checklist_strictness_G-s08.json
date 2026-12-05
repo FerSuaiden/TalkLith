@@ -1,0 +1,251 @@
+{
+ "summary": {
+  "label": "G-s08",
+  "runs": 3,
+  "lenient_traps_failed": "3/3 (100%)",
+  "lenient_traps_failed_or_partial": "3/3 (100%)",
+  "weak_points_not_passed": "6/6 (100%)",
+  "correct_passes_kept": "6/6 (100%)",
+  "planted_flaw_failed": "-",
+  "planted_flaw_is_top_fix": "-",
+  "strong_answers_with_no_failed_check": "-",
+  "strong_answers_all_pass": "-",
+  "strong_answers_false_fail_rate": "-",
+  "strong_answers_partial_rate": "-",
+  "same_status_between_runs": "16/16 (100%)",
+  "pass_fail_swaps_between_runs": "0/16 (0%)"
+ },
+ "rows": [
+  {
+   "run": 1,
+   "id": "s08",
+   "kind": "lenient_trap",
+   "question": "Tell me about yourself and what makes this next step the right one for you.",
+   "transcript": "Hello, my name is Fernando. I'm 19 years old. I study at the University of Sao Paulo. I study computer science, and I am on my fourth year of college. In college I joined the junior enterprise, and I also take part in programming competitions. So, I think it would be very valuable to this next step, this, this company, since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+   "status": {
+    "answers_question": "partial",
+    "personal_ownership": "fail",
+    "result_stated": "fail",
+    "result_specific": "fail",
+    "concise_setup": "pass",
+    "relevance_to_role": "partial",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "personal_ownership",
+    "result_stated",
+    "result_specific"
+   ],
+   "partial": [
+    "answers_question",
+    "relevance_to_role"
+   ],
+   "top": "answers_question",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "partial",
+     "evidence": "So, I think it would be very valuable to this next step, this, this company, since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+     "note": "You share your background and studies, but you only mention your general interest in the company rather than explaining specifically why this next step is the right one for you."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "fail",
+     "evidence": "In college I joined the junior enterprise, and I also take part in programming competitions.",
+     "note": "You state your roles and activities clearly, but you do not describe any specific actions or decisions you took within your junior enterprise or competitions."
+    },
+    {
+     "check": "result_stated",
+     "status": "fail",
+     "evidence": "",
+     "note": "You do not mention any outcomes or results from your academic projects, junior enterprise work, or competitions."
+    },
+    {
+     "check": "result_specific",
+     "status": "fail",
+     "evidence": "",
+     "note": "Without a stated result, there are no specific metrics or outcomes to evaluate."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your introduction is concise and quickly moves from your studies to your activities."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "partial",
+     "evidence": "",
+     "note": "You connect your computer science background and programming competitions to the company, but you should tie your specific skills directly to the needs of this role."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You maintain a positive and professional tone throughout your introduction."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is straightforward and easy for any recruiter or hiring manager to understand."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "s08",
+   "kind": "lenient_trap",
+   "question": "Tell me about yourself and what makes this next step the right one for you.",
+   "transcript": "Hello, my name is Fernando. I'm 19 years old. I study at the University of Sao Paulo. I study computer science, and I am on my fourth year of college. In college I joined the junior enterprise, and I also take part in programming competitions. So, I think it would be very valuable to this next step, this, this company, since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+   "status": {
+    "answers_question": "partial",
+    "personal_ownership": "fail",
+    "result_stated": "fail",
+    "result_specific": "fail",
+    "concise_setup": "pass",
+    "relevance_to_role": "partial",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "personal_ownership",
+    "result_stated",
+    "result_specific"
+   ],
+   "partial": [
+    "answers_question",
+    "relevance_to_role"
+   ],
+   "top": "answers_question",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "partial",
+     "evidence": "So, I think it would be very valuable to this next step, this, this company, since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+     "note": "You share your background and studies, but you only give a vague reason for why this next step is right for you instead of connecting your specific goals or skills to this role."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "fail",
+     "evidence": "",
+     "note": "You state what you study and what activities you take part in, but you do not name a specific action or project you drove."
+    },
+    {
+     "check": "result_stated",
+     "status": "fail",
+     "evidence": "",
+     "note": "You mention joining a junior enterprise and programming competitions, but you do not state any outcomes or results from those experiences."
+    },
+    {
+     "check": "result_specific",
+     "status": "fail",
+     "evidence": "",
+     "note": "There is no result stated, so no specific outcome or metric can be evaluated."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your introduction is short and directly addresses who you are and what you study."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "partial",
+     "evidence": "I think it would be very valuable to this next step, this, this company, since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+     "note": "You claim your programming knowledge is valuable, but you do not connect your specific technical skills or experience to the needs of this role."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You speak professionally about your background and university activities without any negative framing."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is simple and easy to understand with no heavy jargon or acronyms."
+    }
+   ]
+  },
+  {
+   "run": 3,
+   "id": "s08",
+   "kind": "lenient_trap",
+   "question": "Tell me about yourself and what makes this next step the right one for you.",
+   "transcript": "Hello, my name is Fernando. I'm 19 years old. I study at the University of Sao Paulo. I study computer science, and I am on my fourth year of college. In college I joined the junior enterprise, and I also take part in programming competitions. So, I think it would be very valuable to this next step, this, this company, since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+   "status": {
+    "answers_question": "partial",
+    "personal_ownership": "fail",
+    "result_stated": "fail",
+    "result_specific": "fail",
+    "concise_setup": "pass",
+    "relevance_to_role": "partial",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "personal_ownership",
+    "result_stated",
+    "result_specific"
+   ],
+   "partial": [
+    "answers_question",
+    "relevance_to_role"
+   ],
+   "top": "answers_question",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "partial",
+     "evidence": "So, I think it would be very valuable to this next step, this, this company, since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+     "note": "You mentioned your studies and activities, but you did not explain why this specific next step or company is the right one for you."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "fail",
+     "evidence": "",
+     "note": "You shared your roles and activities, but you did not name a specific action or accomplishment you drove yourself."
+    },
+    {
+     "check": "result_stated",
+     "status": "fail",
+     "evidence": "",
+     "note": "You mentioned participating in programming competitions and a junior enterprise, but you did not state any outcomes from those experiences."
+    },
+    {
+     "check": "result_specific",
+     "status": "fail",
+     "evidence": "",
+     "note": "No outcome was provided, so there are no specific metrics or concrete results to evaluate."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your introduction of your background is brief and leads directly into your skills."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "partial",
+     "evidence": "I study computer science, and I am on my fourth year of college. In college I joined the junior enterprise, and I also take part in programming competitions.",
+     "note": "You connect your computer science background to the role, but your statement about why this company is a fit is too generic."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You maintain a positive and professional tone throughout your introduction."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is straightforward and easy for any interviewer to understand without jargon."
+    }
+   ]
+  }
+ ]
+}

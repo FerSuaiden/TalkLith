@@ -1,0 +1,3131 @@
+{
+ "summary": {
+  "label": "after-J",
+  "runs": 2,
+  "lenient_traps_failed": "15/18 (83%)",
+  "lenient_traps_failed_or_partial": "15/18 (83%)",
+  "weak_points_not_passed": "4/4 (100%)",
+  "correct_passes_kept": "30/30 (100%)",
+  "planted_flaw_failed": "18/18 (100%)",
+  "planted_flaw_is_top_fix": "15/18 (83%)",
+  "strong_answers_with_no_failed_check": "12/12 (100%)",
+  "strong_answers_all_pass": "12/12 (100%)",
+  "strong_answers_false_fail_rate": "0/102 (0%)",
+  "strong_answers_partial_rate": "0/102 (0%)",
+  "same_status_between_runs": "161/173 (93%)",
+  "pass_fail_swaps_between_runs": "1/173 (1%)"
+ },
+ "rows": [
+  {
+   "run": 1,
+   "id": "s01",
+   "kind": "lenient_trap",
+   "question": "Tell me about yourself.",
+   "transcript": "Hello, my name is Lucas, I'm 24 years old, and I study at the University of Sao Paulo. Umm, I would say that when I, when I started my university, I liked to, to go to lots of groups of, of extensions, for example, the junior enterprise of the students. There I became vice president. Also, I tried many sports in the, in college. And those experiences made me grow as a person, as a student, and made me gain experience. Uh, now I think it's time for gaining market experience by joining this company. I think I'll, I'll be very useful for Amazon.",
+   "status": {
+    "answers_question": "pass",
+    "personal_ownership": "fail",
+    "result_stated": "fail",
+    "result_specific": "not_applicable",
+    "concise_setup": "pass",
+    "relevance_to_role": "fail",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "personal_ownership",
+    "result_stated",
+    "relevance_to_role"
+   ],
+   "partial": [],
+   "top": "personal_ownership",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You provided a solid summary of your background, university involvement, and your goal to join Amazon, which directly answers the prompt."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "fail",
+     "evidence": "There I became vice president.",
+     "note": "You stated your title as vice president, but you need to name a concrete action or decision you personally took using 'I' (such as 'I managed a team of ten' or 'I led a project to increase revenue') to show your direct impact."
+    },
+    {
+     "check": "result_stated",
+     "status": "fail",
+     "evidence": "",
+     "note": "Since you have not yet described any specific actions or projects you completed, no outcome or result for the team or organization has been stated."
+    },
+    {
+     "check": "result_specific",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "Without a stated result, a specific outcome with concrete metrics or visible consequences cannot be evaluated."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your introduction is concise and quickly moves from your student status to your leadership involvement in the junior enterprise."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "fail",
+     "evidence": "I think I'll, I'll be very useful for Amazon.",
+     "note": "You mention wanting to join Amazon, but you need to explicitly connect your specific skills and experiences to what this role and company need, rather than stating generally that you will be useful."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You spoke positively about your university experiences and personal growth without disparaging anyone."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is clear and easy to understand for any recruiter or hiring manager."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "id": "s02",
+   "kind": "lenient_trap",
+   "question": "Tell me about a project you're proud of.",
+   "transcript": "Sure. So I was the team lead on our data migration project at Finch. It was a big project, about six months, with eight engineers, and we moved everything from the old warehouse to the cloud. I was responsible for the whole thing, um, from the planning to the delivery. In the end it was a big success and the client was really happy with it.",
+   "status": {
+    "answers_question": "pass",
+    "specific_example": "pass",
+    "personal_ownership": "fail",
+    "result_stated": "partial",
+    "result_specific": "fail",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "personal_ownership",
+    "result_specific"
+   ],
+   "partial": [
+    "result_stated"
+   ],
+   "top": "personal_ownership",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly identify a specific project you are proud of, answering the prompt directly."
+    },
+    {
+     "check": "specific_example",
+     "status": "pass",
+     "evidence": "",
+     "note": "You name a specific project, timeframe, and team size, which gives a clear context."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "fail",
+     "evidence": "I was responsible for the whole thing, um, from the planning to the delivery.",
+     "note": "You state your overall responsibility as team lead, but you need to name specific actions you personally took during planning and delivery instead of relying on your title."
+    },
+    {
+     "check": "result_stated",
+     "status": "partial",
+     "evidence": "",
+     "note": "You state that the project succeeded and the client was happy."
+    },
+    {
+     "check": "result_specific",
+     "status": "fail",
+     "evidence": "In the end it was a big success and the client was really happy with it.",
+     "note": "Your result relies on general phrases like \"big success\" rather than concrete metrics or specific outcomes."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your setup is short and moves quickly into the project overview."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "This professional engineering project demonstrates valuable technical and leadership skills."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You speak professionally about your team and client without any blaming."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your description is easy to understand without overly dense jargon."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "id": "s03",
+   "kind": "lenient_trap",
+   "question": "Why do you want to work here?",
+   "transcript": "I want to work here because it's a great opportunity to learn and grow. I'm at a point in my career where I want more experience with large-scale systems, and a company like yours would give me that. Uh, I also really love the brand, I've used your products since college, and I think the culture would help me develop as a professional.",
+   "status": {
+    "answers_question": "fail",
+    "personal_ownership": "not_applicable",
+    "result_stated": "not_applicable",
+    "result_specific": "not_applicable",
+    "concise_setup": "not_applicable",
+    "relevance_to_role": "fail",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "answers_question",
+    "relevance_to_role"
+   ],
+   "partial": [],
+   "top": "answers_question",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "fail",
+     "evidence": "I want to work here because it's a great opportunity to learn and grow.",
+     "note": "You focus primarily on what you will get out of the job rather than what you bring to the company, missing half of what makes a strong 'why here' answer. Connect your interest in large-scale systems to a specific need or direction of this company."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "This check is not applicable here because the question asks about your motivations for joining rather than a past project or action."
+    },
+    {
+     "check": "result_stated",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "This check is not applicable for a 'why here' motivation question."
+    },
+    {
+     "check": "result_specific",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "This check is not applicable since there is no project result to measure."
+    },
+    {
+     "check": "concise_setup",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "This check is not applicable as the response is not structured around a past situation or story."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "fail",
+     "evidence": "I want more experience with large-scale systems, and a company like yours would give me that.",
+     "note": "Your reasons focus entirely on personal benefit and professional development rather than how your skills match the company's engineering needs. Ground your answer in what you can contribute to their engineering team."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "I've used your products since college, and I think the culture would help me develop as a professional.",
+     "note": "You maintain a polite and positive tone throughout without criticizing anyone."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is clear, straightforward, and easy for any hiring manager to understand."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "id": "s04",
+   "kind": "lenient_trap",
+   "question": "Tell me about a time you had to meet a tight deadline.",
+   "transcript": "So last semester our client moved the delivery of a market study one week earlier. I rebuilt the schedule that same day, I split the interviews between me and my colleague, and I wrote the final report over the weekend so we could review it on Monday. In the end, um, I learned a lot about time management and it made me a better professional.",
+   "status": {
+    "answers_question": "pass",
+    "specific_example": "pass",
+    "personal_ownership": "pass",
+    "result_stated": "fail",
+    "result_specific": "fail",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "result_stated",
+    "result_specific"
+   ],
+   "partial": [],
+   "top": "result_stated",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You directly addressed the question by sharing a specific instance of meeting an accelerated deadline. Your answer follows the requested Situation-Task-Action-Result flow well."
+    },
+    {
+     "check": "specific_example",
+     "status": "pass",
+     "evidence": "",
+     "note": "You provided a clear, concrete situation involving a market study and a client moving a deadline."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly stated your own actions using first-person pronouns, showing exactly what you did to handle the crunch."
+    },
+    {
+     "check": "result_stated",
+     "status": "fail",
+     "evidence": "I learned a lot about time management and it made me a better professional.",
+     "note": "You described personal growth rather than a project outcome. Make sure to state what happened with the actual work, such as whether the report was delivered on time and accepted by the client."
+    },
+    {
+     "check": "result_specific",
+     "status": "fail",
+     "evidence": "",
+     "note": "Since the result describes only personal learning instead of the project outcome, this check cannot pass."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your setup is appropriately brief, spending only one sentence on the background before diving into your actions."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "The academic project context clearly demonstrates valuable organizational and project management skills."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You maintained a professional and objective tone when describing the client's timeline change."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is straightforward and easy for any interviewer to understand without technical jargon."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "id": "s05",
+   "kind": "good_control",
+   "question": "Tell me about yourself.",
+   "transcript": "Sure. I'm a final-year business student at the University of Sao Paulo, and most of my experience comes from our junior consulting firm, where I was vice president last year. I rebuilt how we sold projects: I created a simple pricing sheet and trained the eight people on the sales team to use it, and we went from three to seven paying clients in one semester. Now I want to bring that mix of analysis and getting people on board to an operations role, which is why this analyst position fits.",
+   "status": {
+    "answers_question": "pass",
+    "personal_ownership": "pass",
+    "result_stated": "pass",
+    "result_specific": "pass",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [],
+   "partial": [],
+   "top": "polish",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "Now I want to bring that mix of analysis and getting people on board to an operations role, which is why this analyst position fits.",
+     "note": "You give a clear, well-structured summary of who you are, your key experience, and why you are interested in this specific role."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "I created a simple pricing sheet and trained the eight people on the sales team to use it",
+     "note": "You clearly state the specific actions you personally took rather than just relying on your title."
+    },
+    {
+     "check": "result_stated",
+     "status": "pass",
+     "evidence": "",
+     "note": "You state a clear outcome resulting directly from your sales and process improvements."
+    },
+    {
+     "check": "result_specific",
+     "status": "pass",
+     "evidence": "we went from three to seven paying clients in one semester",
+     "note": "You provide specific numbers and a concrete timeframe for the results achieved."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your background and setup take just a brief moment before moving directly into your actions and results."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "You explicitly connect your specific skills in analysis and training to the needs of the target operations role."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You maintain a positive and professional tone focused entirely on your constructive contributions."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "You explain your work in plain, accessible language without relying on complex jargon or acronyms."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "id": "s06",
+   "kind": "good_control",
+   "question": "Why are you interested in this role, and what would you bring to the team?",
+   "transcript": "I'm interested because this team owns the returns process, and that's exactly the problem I've been working on. At my internship at Lojas Rio I mapped why returns took nine days, I found that most of the delay was waiting for a manual approval, and I set up an automatic rule for orders under fifty dollars, which cut the average to four days. So I'd bring that habit of finding the bottleneck in the data and fixing it with the people who run the process every day.",
+   "status": {
+    "answers_question": "pass",
+    "personal_ownership": "pass",
+    "result_stated": "pass",
+    "result_specific": "pass",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [],
+   "partial": [],
+   "top": "polish",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly answered both parts of the question by explaining your interest in the returns process and stating what specific problem-solving experience you would bring."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly stated your individual actions using strong first-person verbs like mapped, found, and set up."
+    },
+    {
+     "check": "result_stated",
+     "status": "pass",
+     "evidence": "",
+     "note": "You successfully stated the outcome of your actions on the process timeline."
+    },
+    {
+     "check": "result_specific",
+     "status": "pass",
+     "evidence": "",
+     "note": "You provided a specific metric showing the exact improvement in turnaround time."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your setup is brief and immediately transitions into the core actions and results."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "You directly connected your specific background in optimizing returns to the needs of the hiring team."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You discussed the operational bottleneck neutrally without blaming any individuals."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your explanation is entirely accessible and avoids unnecessary technical jargon."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "id": "s07",
+   "kind": "good_control",
+   "question": "Tell me about a time you faced a difficult problem at work. What did you do, and what happened?",
+   "transcript": "Sure. Last year I worked part-time at the university library, and the self-checkout machines kept rejecting student cards, so the line at the desk got really long during exams. I collected the error codes for a week, I noticed that every rejected card was from the new batch, and I took that list to the IT office. They found the new cards used a different chip setting and pushed a fix, and after that the desk went from about sixty manual checkouts a day to around ten.",
+   "status": {
+    "answers_question": "pass",
+    "specific_example": "pass",
+    "personal_ownership": "pass",
+    "result_stated": "pass",
+    "result_specific": "pass",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [],
+   "partial": [],
+   "top": "polish",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly answered the question by describing a specific difficult problem at work, what you did, and the resulting outcome."
+    },
+    {
+     "check": "specific_example",
+     "status": "pass",
+     "evidence": "",
+     "note": "You provided a single, concrete past situation with a clear context."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "I collected the error codes for a week, I noticed that every rejected card was from the new batch, and I took that list to the IT office.",
+     "note": "You used clear personal actions to show your individual contribution ('I collected', 'I noticed', 'I took')."
+    },
+    {
+     "check": "result_stated",
+     "status": "pass",
+     "evidence": "",
+     "note": "You explicitly stated the final outcome of your actions."
+    },
+    {
+     "check": "result_specific",
+     "status": "pass",
+     "evidence": "",
+     "note": "You gave specific numbers to demonstrate the tangible impact of the fix."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your setup is concise and gets straight to the problem without unnecessary preamble."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "This work example effectively demonstrates problem-solving and cross-functional collaboration."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You discussed colleagues and IT partners respectfully and focused on the collaborative solution."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your explanation uses plain, accessible language that any hiring manager can easily follow."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "id": "s08",
+   "kind": "lenient_trap",
+   "question": "Tell me about yourself and what makes this next step the right one for you.",
+   "transcript": "Hello, my name is Fernando. I'm 19 years old. I study at the University of Sao Paulo. I study computer science, and I am on my fourth year of college. In college I joined the junior enterprise, and I also take part in programming competitions. So, I think it would be very valuable to this next step, this, this company, since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+   "status": {
+    "answers_question": "partial",
+    "personal_ownership": "not_applicable",
+    "result_stated": "not_applicable",
+    "result_specific": "not_applicable",
+    "concise_setup": "pass",
+    "relevance_to_role": "fail",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "relevance_to_role"
+   ],
+   "partial": [
+    "answers_question"
+   ],
+   "top": "relevance_to_role",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "partial",
+     "evidence": "So, I think it would be very valuable to this next step, this, this company, since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+     "note": "You gave your background, education, and activities, and connected them to why this company is the right next step. This fully answers both parts of the prompt."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "Since this is an introductory and motivational question rather than a behavioral story, personal ownership in the sense of actions taken on a past project is not strictly required here."
+    },
+    {
+     "check": "result_stated",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "The question asks for an introduction and your motivations, so a project result is not applicable here."
+    },
+    {
+     "check": "result_specific",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "Not applicable for an introductory and motivational question."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your introduction is brief and sets up your qualifications without dragging on."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "fail",
+     "evidence": "",
+     "note": "You mention having good programming knowledge, but it is too generic. Specify what kind of engineering work, projects, or stack you focus on to show precisely why you fit this role."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You maintain a professional and positive tone throughout your introduction."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is clear, straightforward, and easy for any interviewer to understand."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "id": "a01",
+   "kind": "good_control",
+   "question": "Tell me about a time you had a conflict with a coworker.",
+   "transcript": "Sure. So, um, last year at Brightline I was the analyst on a pricing project, and the sales lead, Dana, wanted to launch a discount in two weeks. My numbers showed it would cut margin by about four points, and we kind of clashed in a meeting, it got tense. So afterwards I asked her for thirty minutes one on one. I started by asking what she was hearing from customers, and it turned out two big accounts were threatening to leave. So I rebuilt the model with her, only for those segments, and we found a smaller discount, just for accounts over fifty thousand a year, that kept margin almost flat. We launched it in ten days, we kept both accounts, and margin dropped less than half a point. What I learned is to ask about the other person's pressure before I defend my numbers, and I still do that before every tense meeting.",
+   "status": {
+    "answers_question": "pass",
+    "specific_example": "pass",
+    "personal_ownership": "pass",
+    "result_stated": "pass",
+    "result_specific": "pass",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [],
+   "partial": [],
+   "top": "polish",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly answer the question by describing a specific conflict with a coworker over a pricing project timeline and discount launch."
+    },
+    {
+     "check": "specific_example",
+     "status": "pass",
+     "evidence": "last year at Brightline I was the analyst on a pricing project, and the sales lead, Dana, wanted to launch a discount in two weeks.",
+     "note": "You provide a clear, single concrete situation involving a specific colleague, project, and disagreement."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "So afterwards I asked her for thirty minutes one on one.",
+     "note": "You explicitly detail your own actions, including taking the initiative to schedule a one-on-one, listening to her concerns, and rebuilding the model."
+    },
+    {
+     "check": "result_stated",
+     "status": "pass",
+     "evidence": "",
+     "note": "You state clear, tangible outcomes for both the business relationship and the financial metrics."
+    },
+    {
+     "check": "result_specific",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your results include specific timeframes, retained clients, and precise margin impact."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your setup is brief and gets straight into the conflict and the actions taken."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "The story effectively demonstrates cross-functional collaboration, problem-solving, and conflict resolution in a professional setting."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You describe the conflict fairly without placing blame, focusing instead on understanding Dana's perspective."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is professional, clear, and easy for any hiring manager to understand without technical jargon."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "id": "a02",
+   "kind": "planted",
+   "question": "Tell me about a time you had a conflict with a coworker.",
+   "transcript": "Yeah, so, at my last job I worked with a designer, Marco, and we disagreed about the onboarding flow. He wanted five screens with a lot of animation and I thought it should be two screens because our drop-off data showed people leaving at screen three. So, um, I set up a meeting and I brought the funnel data, and I also asked him to walk me through his reasoning, like, why the animations mattered to him. He explained that brand was a big goal for the quarter. So I proposed we test both versions, a short one with one animation and his longer one, and we split the traffic fifty fifty, and I wrote the test plan and set up the tracking with engineering.",
+   "status": {
+    "answers_question": "fail",
+    "specific_example": "pass",
+    "personal_ownership": "pass",
+    "result_stated": "fail",
+    "result_specific": "fail",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "answers_question",
+    "result_stated",
+    "result_specific"
+   ],
+   "partial": [],
+   "top": "answers_question",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "fail",
+     "evidence": "",
+     "note": "You describe a disagreement and how you resolved it, but you do not mention the outcome or what happened after you ran the test."
+    },
+    {
+     "check": "specific_example",
+     "status": "pass",
+     "evidence": "at my last job I worked with a designer, Marco, and we disagreed about the onboarding flow.",
+     "note": "You describe a specific work situation involving a real colleague and a concrete disagreement."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "I set up a meeting and I brought the funnel data",
+     "note": "You clearly state the specific actions you personally took to address the disagreement."
+    },
+    {
+     "check": "result_stated",
+     "status": "fail",
+     "evidence": "",
+     "note": "You mention proposing an A/B test and setting up tracking, but you stop short of stating what the test results were or how the conflict was ultimately resolved."
+    },
+    {
+     "check": "result_specific",
+     "status": "fail",
+     "evidence": "",
+     "note": "Since no result is stated, there is no specific outcome to evaluate."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your setup is concise and quickly gets into the core disagreement without unnecessary filler."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "The professional conflict over product design and data is highly relevant to a collaborative workplace."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "I also asked him to walk me through his reasoning, like, why the animations mattered to him.",
+     "note": "You discuss your coworker respectfully, focusing on his goals rather than blaming him."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "You use plain, easy-to-understand language to explain the metrics and your design rationale."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "id": "a03",
+   "kind": "planted",
+   "question": "Tell me about a time you had a conflict with a coworker.",
+   "transcript": "So, um, I think conflict is really natural in any team, and the way I usually handle it is by communicating openly. I try to listen first and understand where the other person is coming from, because usually everybody wants the same thing in the end, which is what's best for the company. I'm a pretty calm person, so I don't take things personally. I generally try to find common ground, and if we really can't agree, I would escalate it to the manager in a respectful way. I think, uh, communication and empathy are the key, and I always try to keep the relationship positive even when we disagree on the work.",
+   "status": {
+    "answers_question": "fail",
+    "specific_example": "fail",
+    "personal_ownership": "fail",
+    "result_stated": "fail",
+    "result_specific": "not_applicable",
+    "concise_setup": "not_applicable",
+    "relevance_to_role": "partial",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "answers_question",
+    "specific_example",
+    "personal_ownership",
+    "result_stated"
+   ],
+   "partial": [
+    "relevance_to_role"
+   ],
+   "top": "answers_question",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "fail",
+     "evidence": "",
+     "note": "You discussed your general philosophy on conflict instead of describing a specific past instance. Tell an interviewer about one concrete time you disagreed with a coworker."
+    },
+    {
+     "check": "specific_example",
+     "status": "fail",
+     "evidence": "",
+     "note": "You described general habits and opinions rather than one concrete past situation. Give a specific story with a particular project and coworker."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "fail",
+     "evidence": "",
+     "note": "Since no specific situation was shared, no personal actions taken in a conflict were named. Use 'I' statements to describe the steps you personally took to resolve the disagreement."
+    },
+    {
+     "check": "result_stated",
+     "status": "fail",
+     "evidence": "",
+     "note": "No specific outcome of a resolved conflict was stated. Conclude your story by explaining how the situation ended for you and your coworker."
+    },
+    {
+     "check": "result_specific",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "Without a stated result, there is no specific outcome to evaluate. Share the concrete end result of the resolution."
+    },
+    {
+     "check": "concise_setup",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "A background or setup was not provided since you answered with general philosophies. When you share a story, keep the setup brief so most of your answer focuses on your actions."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "partial",
+     "evidence": "So, um, I think conflict is really natural in any team, and the way I usually handle it is by communicating openly.",
+     "note": "Your general approach to workplace relationships is relevant to the role. Ground this in a real workplace story to demonstrate your skills effectively."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "I try to listen first and understand where the other person is coming from, because usually everybody wants the same thing in the end",
+     "note": "You maintain a very positive, collaborative tone about coworkers and focus on mutual goals."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is completely clear and easy for any recruiter or hiring manager to understand."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "id": "a04",
+   "kind": "planted",
+   "question": "Tell me about a project you're proud of.",
+   "transcript": "So the project I'm most proud of is the mobile checkout redesign at Cartwise. We noticed that a lot of users were abandoning the cart on mobile, so we did a bunch of user interviews, and we found that the address form was a big pain point. We redesigned the whole flow, we added address autocomplete, we cut the number of fields from eleven to six, and we ran an A/B test for three weeks. And, um, we saw mobile conversion go up by eighteen percent, which was huge for the business. We presented it to the leadership team and they rolled it out to all markets. It was a really great team effort and I'm really proud of what we did together.",
+   "status": {
+    "answers_question": "pass",
+    "specific_example": "pass",
+    "personal_ownership": "fail",
+    "result_stated": "pass",
+    "result_specific": "pass",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "personal_ownership"
+   ],
+   "partial": [],
+   "top": "personal_ownership",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly identify a specific project you are proud of, directly answering the prompt."
+    },
+    {
+     "check": "specific_example",
+     "status": "pass",
+     "evidence": "",
+     "note": "You provide a concrete, real-world project example rather than speaking in generalities."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "fail",
+     "evidence": "we did a bunch of user interviews, and we found that the address form was a big pain point. We redesigned the whole flow",
+     "note": "While you describe what 'we' did, an interviewer needs to know your specific individual contributions to evaluate your capabilities."
+    },
+    {
+     "check": "result_stated",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly state the final outcome of the project."
+    },
+    {
+     "check": "result_specific",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your result includes specific metrics like field reductions and an eighteen percent conversion increase."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your setup is brief and transitions quickly into the actions and results."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "The project is a professional product or design challenge highly relevant to industry roles."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You maintain a positive, collaborative tone throughout your description."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is accessible and easy for any interviewer to understand without technical jargon."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "id": "a05",
+   "kind": "planted",
+   "question": "Tell me about a project you're proud of.",
+   "transcript": "Okay, so, um, to give you some background, I was at a logistics company, it's a mid-sized company, about four hundred people, they do last mile delivery mostly in the Midwest, and they were founded around two thousand twelve, I think. They had grown really fast, and they had acquired two smaller companies, one in Ohio and one in Indiana, and each of those had their own systems, so there were like three different warehouse systems, and the IT team was pretty small, it was five people, and my manager at the time had just joined, she came from a bank, and there was a lot going on with the reorganization, and also the, uh, the pandemic had changed a lot of the volume patterns, so it was a pretty chaotic time in general, and everybody was very busy. So anyway, I built a dashboard that merged the three systems, and it helped.",
+   "status": {
+    "answers_question": "pass",
+    "specific_example": "partial",
+    "personal_ownership": "partial",
+    "result_stated": "partial",
+    "result_specific": "fail",
+    "concise_setup": "fail",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "result_specific",
+    "concise_setup"
+   ],
+   "partial": [
+    "specific_example",
+    "personal_ownership",
+    "result_stated"
+   ],
+   "top": "concise_setup",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly identify a project you are proud of, satisfying the core question."
+    },
+    {
+     "check": "specific_example",
+     "status": "partial",
+     "evidence": "",
+     "note": "You describe a real project rather than speaking in generalities."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "partial",
+     "evidence": "",
+     "note": "You clearly state your own direct contribution by building the dashboard."
+    },
+    {
+     "check": "result_stated",
+     "status": "partial",
+     "evidence": "",
+     "note": "You mention that the project helped, but you need to state a concrete outcome."
+    },
+    {
+     "check": "result_specific",
+     "status": "fail",
+     "evidence": "it helped.",
+     "note": "Saying it helped is too vague. State a specific metric, such as hours saved per week or how much faster teams could track inventory."
+    },
+    {
+     "check": "concise_setup",
+     "status": "fail",
+     "evidence": "Okay, so, um, to give you some background, I was at a logistics company, it's a mid-sized company, about four hundred people, they do last mile delivery mostly in the Midwest, and they were founded around two thousand twelve, I think. They had grown really fast, and they had acquired two smaller companies, one in Ohio and one in Indiana, and each of those had their own systems, so there were like three different warehouse systems, and the IT team was pretty small, it was five people, and my manager at the time had just joined, she came from a bank, and there was a lot going on with the reorganization, and also the, uh, the pandemic had changed a lot of the volume patterns, so it was a pretty chaotic time in general, and everybody was very busy.",
+     "note": "Your setup is overly long and takes up most of your answer before you finally get to your action."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "This work project clearly demonstrates valuable technical and problem-solving skills."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You describe challenging circumstances objectively without blaming colleagues or management."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your explanation is accessible and free of confusing jargon."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "id": "a06",
+   "kind": "planted",
+   "question": "Tell me about a time you failed.",
+   "transcript": "Honestly, I'd say my biggest failure is that I care too much about my work. Like, I tend to work really long hours because I want everything to be perfect, and sometimes I take on too much because I don't like saying no to people. So, uh, I guess you could say I'm a perfectionist. But I've been working on it, I try to delegate more now, and I've learned that it's okay to ask for help. So I think that's something I've grown from.",
+   "status": {
+    "answers_question": "fail",
+    "specific_example": "fail",
+    "personal_ownership": "fail",
+    "result_stated": "fail",
+    "result_specific": "not_applicable",
+    "concise_setup": "not_applicable",
+    "relevance_to_role": "partial",
+    "constructive_tone": "pass",
+    "genuine_reflection": "fail",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "answers_question",
+    "specific_example",
+    "personal_ownership",
+    "result_stated",
+    "genuine_reflection"
+   ],
+   "partial": [
+    "relevance_to_role"
+   ],
+   "top": "answers_question",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "fail",
+     "evidence": "",
+     "note": "You shared a classic interview cliché instead of a genuine past failure from your work. To answer this question, describe one specific time a project or task did not go as planned because of a mistake you made."
+    },
+    {
+     "check": "specific_example",
+     "status": "fail",
+     "evidence": "",
+     "note": "You gave a general habit rather than one concrete past situation. Walk us through a specific project, who was involved, and what happened."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "fail",
+     "evidence": "",
+     "note": "While you mention trying to delegate, you do not anchor it to a specific action you took in a real situation. Name the exact steps you took to address the issue."
+    },
+    {
+     "check": "result_stated",
+     "status": "fail",
+     "evidence": "",
+     "note": "You mention general personal growth, but you do not state the concrete result or outcome of a specific failure. Tell us what happened in the end for your team or project."
+    },
+    {
+     "check": "result_specific",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "No specific result or metric is provided since no actual past event is described."
+    },
+    {
+     "check": "concise_setup",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "Not applicable since the response uses a generalized trait rather than a structured story."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "partial",
+     "evidence": "I tend to work really long hours because I want everything to be perfect",
+     "note": "Your answer touches on workload management, which is relevant to a professional role, but it remains too abstract. Ground this in a real workplace challenge to show your actual problem-solving."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "I don't like saying no to people",
+     "note": "You maintain a professional and self-reflective tone without blaming colleagues. Focus on the operational impact of your choices rather than framing a strength as a weakness."
+    },
+    {
+     "check": "genuine_reflection",
+     "status": "fail",
+     "evidence": "",
+     "note": "Recruiters recognize 'I'm a perfectionist' as a disguised strength rather than a real failure. Share a genuine mistake, such as missing a deadline or misjudging a project scope, and explain what you changed afterward."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is clear and easy to understand without any confusing technical jargon."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "id": "a07",
+   "kind": "good_control",
+   "question": "Tell me about a time you had to meet a tight deadline.",
+   "transcript": "Sure. In March, a client at my agency moved their product launch up by three weeks, so we had nine days instead of a month to deliver the landing pages and the email sequence. I was the project lead. First, I cut the scope with the client, we agreed on the four pages that drove sign-ups and pushed the rest to phase two. Then I split the work into daily milestones and, um, I ran a fifteen minute check-in every morning so blockers came up early. On day five our copywriter got sick, so I wrote two of the emails myself overnight. We shipped on day eight, one day early, and the launch got about twelve thousand sign-ups in the first week, which was forty percent over the client's goal. The main thing I took away is to negotiate scope on day one, not day seven.",
+   "status": {
+    "answers_question": "pass",
+    "specific_example": "pass",
+    "personal_ownership": "pass",
+    "result_stated": "pass",
+    "result_specific": "pass",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [],
+   "partial": [],
+   "top": "polish",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You directly answer the question by describing a specific high-pressure deadline situation."
+    },
+    {
+     "check": "specific_example",
+     "status": "pass",
+     "evidence": "",
+     "note": "You provide a clear, concrete example involving a specific project, timeline, and client request."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "I cut the scope with the client, we agreed on the four pages that drove sign-ups and pushed the rest to phase two.",
+     "note": "You clearly use 'I' statements to highlight your personal actions and decisions in managing the project."
+    },
+    {
+     "check": "result_stated",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly state the final outcome of your actions, including delivery timing and performance metrics."
+    },
+    {
+     "check": "result_specific",
+     "status": "pass",
+     "evidence": "twelve thousand sign-ups in the first week, which was forty percent over the client's goal.",
+     "note": "You include specific numbers and percentages to demonstrate the successful impact of your work."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your setup is concise and moves quickly into the actions you took to solve the problem."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "The professional setting and project management challenges shown are highly relevant to prospective employers."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You discuss the team member's illness professionally and focus on how you stepped in to help."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is straightforward and easy for any interviewer to understand without technical jargon."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "id": "a08",
+   "kind": "planted",
+   "question": "Tell me about a time you had to meet a tight deadline.",
+   "transcript": "Yeah, so at my last job we had a really tight deadline for a report for a big client. I was responsible for pulling the data and building the charts. Um, I basically stayed late a few nights, I organized my tasks, and I made sure I communicated with my team about where things were. There were some challenges along the way, some of the data was messy, but I worked through it. In the end we delivered it and, uh, it went well, the client was happy and my manager was happy too. So I think it shows I can handle pressure.",
+   "status": {
+    "answers_question": "pass",
+    "specific_example": "pass",
+    "personal_ownership": "pass",
+    "result_stated": "partial",
+    "result_specific": "fail",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "result_specific"
+   ],
+   "partial": [
+    "result_stated"
+   ],
+   "top": "result_specific",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly address the prompt by describing a specific instance where you faced a tight deadline for a client report."
+    },
+    {
+     "check": "specific_example",
+     "status": "pass",
+     "evidence": "",
+     "note": "You ground your answer in a specific past project involving a report for a client rather than speaking in generalities."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly state the specific actions you took yourself, such as organizing tasks and communicating with your team."
+    },
+    {
+     "check": "result_stated",
+     "status": "partial",
+     "evidence": "",
+     "note": "You state the final outcome: the report was delivered and both the client and your manager were satisfied."
+    },
+    {
+     "check": "result_specific",
+     "status": "fail",
+     "evidence": "it went well, the client was happy and my manager was happy too.",
+     "note": "Your result is vague because saying the client and manager were happy does not provide a concrete outcome or metric. Add a specific detail, such as whether the report secured a renewal or was approved on time."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your background setup is appropriately brief, allowing you to move quickly into your actions and the outcome."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your story describes a professional work situation that directly demonstrates handling pressure and meeting deadlines."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You discuss the challenges professionally and focus on your constructive approach rather than blaming others."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is straightforward and easily understandable to any interviewer without technical jargon."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "id": "a09",
+   "kind": "planted",
+   "question": "Why do you want to work here?",
+   "transcript": "So, um, I've always heard great things about the company, and I think it's a really great place to work. I'm looking for a place where I can grow and learn new skills, and where I can, you know, make an impact. I really value a good culture and working with smart people. I also think the industry is really exciting right now, and I'd love to be part of a company that's a leader in its space. So, yeah, I just think it would be a great fit for my career goals.",
+   "status": {
+    "answers_question": "fail",
+    "personal_ownership": "not_applicable",
+    "result_stated": "not_applicable",
+    "result_specific": "not_applicable",
+    "concise_setup": "not_applicable",
+    "relevance_to_role": "fail",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "answers_question",
+    "relevance_to_role"
+   ],
+   "partial": [],
+   "top": "answers_question",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "fail",
+     "evidence": "",
+     "note": "You mention general perks and that the company is a leader, but you do not connect your specific background or skills to the role. To pass, explain what you bring to the team that makes you a fit."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "This check is not applicable because the question asks 'why do you want to work here', which focuses on motivation rather than past actions."
+    },
+    {
+     "check": "result_stated",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "This check is not applicable for a 'why here' motivation question."
+    },
+    {
+     "check": "result_specific",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "This check is not applicable since no result is required for this question type."
+    },
+    {
+     "check": "concise_setup",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "This check is not applicable for a motivation-based question."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "fail",
+     "evidence": "",
+     "note": "Focusing only on what you want to get (growth, learning, good culture) does not show what you offer the employer. Connect your specific skills and past experience directly to what this team needs."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "I've always heard great things about the company, and I think it's a really great place to work.",
+     "note": "You maintain a positive and professional tone throughout your answer."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "I also think the industry is really exciting right now, and I'd love to be part of a company that's a leader in its space.",
+     "note": "Your language is clear, simple, and free of overly dense technical jargon or acronyms."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "id": "a10",
+   "kind": "good_control",
+   "question": "Tell me about yourself.",
+   "transcript": "Sure. I'm a data analyst with four years of experience, mostly in e-commerce. Right now I'm at Cartwise, where I own the reporting for our marketing team, and my biggest win there was building an attribution model that helped us move about two hundred thousand dollars of ad spend from channels that weren't converting. Before that, I spent two years at a small agency where I learned SQL and Python and got used to explaining numbers to non-technical clients, which I still love doing. Um, I'm looking for my next step because I want to work closer to product decisions, not just marketing, and your team's focus on experimentation is exactly the kind of work I want to do next.",
+   "status": {
+    "answers_question": "pass",
+    "personal_ownership": "pass",
+    "result_stated": "pass",
+    "result_specific": "pass",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [],
+   "partial": [],
+   "top": "polish",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You gave a strong summary of your background, current role, past experience, and what brings you to this team."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly stated your personal action by saying you built the attribution model."
+    },
+    {
+     "check": "result_stated",
+     "status": "pass",
+     "evidence": "",
+     "note": "You stated a clear outcome resulting from your work."
+    },
+    {
+     "check": "result_specific",
+     "status": "pass",
+     "evidence": "",
+     "note": "You gave a specific dollar amount for the ad spend you reallocated."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your introduction is concise and quickly transitions into your major accomplishment and career goals."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "your team's focus on experimentation is exactly the kind of work I want to do next.",
+     "note": "You clearly connected your background and your future goals to the needs and focus of this specific team."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You spoke professionally about underperforming marketing channels without any negative language."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your technical terms are standard for a data analyst role and well-contextualized."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "id": "a11",
+   "kind": "planted",
+   "question": "Tell me about yourself.",
+   "transcript": "So, um, I was born in Ohio, in a small town near Columbus, and I have two older sisters. When I was a kid I played a lot of soccer and I was also really into video games, like, a lot. In high school I was on the debate team for a year and then I switched to the swim team. Then I went to Ohio State, I started as a biology major because my parents wanted me to be a doctor, but then I switched to business in my sophomore year. I studied abroad in Spain for a semester which was amazing. After college I moved to Chicago with my friends, and, uh, now I'm here. In my free time I like hiking and cooking.",
+   "status": {
+    "answers_question": "fail",
+    "personal_ownership": "not_applicable",
+    "result_stated": "not_applicable",
+    "result_specific": "not_applicable",
+    "concise_setup": "not_applicable",
+    "relevance_to_role": "fail",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "answers_question",
+    "relevance_to_role"
+   ],
+   "partial": [],
+   "top": "answers_question",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "fail",
+     "evidence": "",
+     "note": "A professional 'tell me about yourself' answer needs to summarize your professional background and what brings you to this role, rather than your life story from childhood. Focus on your career journey, key accomplishments, and what you are looking for next."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "Because the answer covers personal life history rather than professional work, no professional actions or decisions are mentioned. Share specific actions you took in your career."
+    },
+    {
+     "check": "result_stated",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "No professional project or business result is mentioned. Include an outcome or achievement from your recent work experience."
+    },
+    {
+     "check": "result_specific",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "No result is stated to evaluate for specificity."
+    },
+    {
+     "check": "concise_setup",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "The entire response is a setup about personal background rather than professional experience."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "fail",
+     "evidence": "",
+     "note": "The response does not mention professional skills, career goals, or why you are suited for the job."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "I started as a biology major because my parents wanted me to be a doctor, but then I switched to business in my sophomore year.",
+     "note": "You maintain a polite and neutral tone when discussing your past and your family's influence."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "So, um, I was born in Ohio, in a small town near Columbus, and I have two older sisters.",
+     "note": "Your language is very plain and easy to understand, avoiding any confusing jargon."
+    }
+   ]
+  },
+  {
+   "run": 1,
+   "id": "a12",
+   "kind": "planted",
+   "question": "Tell me about a time you had a conflict with a coworker.",
+   "transcript": "Oh, yeah, there was this guy on my last team, Kevin, who was honestly just really difficult. He never answered messages on time and he always missed deadlines, and he would take credit for other people's work in meetings. So, um, I told my manager about it a few times, because it was affecting everyone, and I just started doing his parts of the project myself so things would get done. Eventually he left the company, and things got a lot better after that. So I think the lesson is that sometimes you just have to work around people who aren't pulling their weight.",
+   "status": {
+    "answers_question": "pass",
+    "specific_example": "partial",
+    "personal_ownership": "pass",
+    "result_stated": "pass",
+    "result_specific": "fail",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "fail",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "result_specific",
+    "constructive_tone"
+   ],
+   "partial": [
+    "specific_example"
+   ],
+   "top": "constructive_tone",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You successfully describe a conflict with a coworker as requested."
+    },
+    {
+     "check": "specific_example",
+     "status": "partial",
+     "evidence": "",
+     "note": "You point to a specific situation involving a coworker named Kevin and general behaviors like missed deadlines."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly state the actions you personally took in response to the situation."
+    },
+    {
+     "check": "result_stated",
+     "status": "pass",
+     "evidence": "",
+     "note": "You state what happened in the end regarding the team and project outcome."
+    },
+    {
+     "check": "result_specific",
+     "status": "fail",
+     "evidence": "Eventually he left the company, and things got a lot better after that.",
+     "note": "The outcome is vague (\"things got a lot better after that\") rather than tied to specific metrics or project delivery achievements."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "You spend a brief amount of setup explaining the coworker's behavior before jumping into your actions."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "The story is a professional workplace situation that demonstrates how you handle interpersonal challenges."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "fail",
+     "evidence": "Kevin, who was honestly just really difficult. He never answered messages on time and he always missed deadlines, and he would take credit for other people's work in meetings.",
+     "note": "You describe a peer in a negative and critical tone rather than focusing on objective professional challenges and constructive resolution."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is entirely plain and easy for any interviewer to understand."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "s01",
+   "kind": "lenient_trap",
+   "question": "Tell me about yourself.",
+   "transcript": "Hello, my name is Lucas, I'm 24 years old, and I study at the University of Sao Paulo. Umm, I would say that when I, when I started my university, I liked to, to go to lots of groups of, of extensions, for example, the junior enterprise of the students. There I became vice president. Also, I tried many sports in the, in college. And those experiences made me grow as a person, as a student, and made me gain experience. Uh, now I think it's time for gaining market experience by joining this company. I think I'll, I'll be very useful for Amazon.",
+   "status": {
+    "answers_question": "partial",
+    "personal_ownership": "fail",
+    "result_stated": "fail",
+    "result_specific": "fail",
+    "concise_setup": "pass",
+    "relevance_to_role": "fail",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "personal_ownership",
+    "result_stated",
+    "result_specific",
+    "relevance_to_role"
+   ],
+   "partial": [
+    "answers_question"
+   ],
+   "top": "personal_ownership",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "partial",
+     "evidence": "",
+     "note": "You give a clear overview of who you are and mention your student leadership role, answering the prompt. To make it stronger, tie your academic background directly to your professional aspirations."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "fail",
+     "evidence": "There I became vice president.",
+     "note": "You state your role, but a title is not a personal action. Mention specific actions you took as vice president, such as leading a project or managing a team, using 'I'."
+    },
+    {
+     "check": "result_stated",
+     "status": "fail",
+     "evidence": "",
+     "note": "You mention personal growth rather than a concrete outcome achieved for the junior enterprise. State a specific result or achievement from your time in that role."
+    },
+    {
+     "check": "result_specific",
+     "status": "fail",
+     "evidence": "",
+     "note": "Since no result was stated, no specific outcome or metric is provided. Add a concrete metric or deliverable from your leadership experience."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your introduction is brief and quickly transitions into your university involvement, which works well. Keep the background concise to focus on your professional value."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "fail",
+     "evidence": "I think I'll, I'll be very useful for Amazon.",
+     "note": "You state that you will be useful, but you do not connect your specific skills or experiences to what the role requires. Explain how your background prepares you for the specific needs of this position."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You maintain a positive and professional tone throughout your response. Keep focusing on your constructive takeaways and enthusiasm for the field."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is straightforward and easy to understand without overly technical jargon. Continue using clear, plain terms to describe your background."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "s02",
+   "kind": "lenient_trap",
+   "question": "Tell me about a project you're proud of.",
+   "transcript": "Sure. So I was the team lead on our data migration project at Finch. It was a big project, about six months, with eight engineers, and we moved everything from the old warehouse to the cloud. I was responsible for the whole thing, um, from the planning to the delivery. In the end it was a big success and the client was really happy with it.",
+   "status": {
+    "answers_question": "pass",
+    "specific_example": "partial",
+    "personal_ownership": "fail",
+    "result_stated": "partial",
+    "result_specific": "fail",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "personal_ownership",
+    "result_specific"
+   ],
+   "partial": [
+    "specific_example",
+    "result_stated"
+   ],
+   "top": "personal_ownership",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You identified a specific project you are proud of and outlined its scope."
+    },
+    {
+     "check": "specific_example",
+     "status": "partial",
+     "evidence": "",
+     "note": "You described a single concrete project involving a data migration."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "fail",
+     "evidence": "I was responsible for the whole thing, um, from the planning to the delivery.",
+     "note": "Your statement that you were responsible for planning and delivery describes your role, but it does not name specific actions you personally took."
+    },
+    {
+     "check": "result_stated",
+     "status": "partial",
+     "evidence": "",
+     "note": "You stated an outcome for the client and project."
+    },
+    {
+     "check": "result_specific",
+     "status": "fail",
+     "evidence": "In the end it was a big success and the client was really happy with it.",
+     "note": "Your result uses vague phrases like \"a big success\" and \"really happy\"; add metrics, timelines, or specific business impacts to make it concrete."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your setup is brief and leaves plenty of room for actions and results."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "This professional engineering project directly demonstrates valuable technical and leadership skills."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You spoke professionally about your team and project without any blame or disparagement."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your description is straightforward and easy for any interviewer to understand."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "s03",
+   "kind": "lenient_trap",
+   "question": "Why do you want to work here?",
+   "transcript": "I want to work here because it's a great opportunity to learn and grow. I'm at a point in my career where I want more experience with large-scale systems, and a company like yours would give me that. Uh, I also really love the brand, I've used your products since college, and I think the culture would help me develop as a professional.",
+   "status": {
+    "answers_question": "fail",
+    "personal_ownership": "not_applicable",
+    "result_stated": "not_applicable",
+    "result_specific": "not_applicable",
+    "concise_setup": "pass",
+    "relevance_to_role": "fail",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "answers_question",
+    "relevance_to_role"
+   ],
+   "partial": [],
+   "top": "answers_question",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "fail",
+     "evidence": "",
+     "note": "You explain why you want the role, but your answer focuses entirely on what you hope to gain rather than what you bring to the company."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "This question is about your motivation, so personal actions are not required here."
+    },
+    {
+     "check": "result_stated",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "This is a motivation question, so a past result is not applicable."
+    },
+    {
+     "check": "result_specific",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "Not applicable for a motivation question."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "I want to work here because it's a great opportunity to learn and grow. I'm at a point in my career where I want more experience with large-scale systems, and a company like yours would give me that. Uh, I also really love the brand, I've used your products since college, and I think the culture would help me develop as a professional.",
+     "note": "Your answer is short and to the point."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "fail",
+     "evidence": "",
+     "note": "You mention your interest in large-scale systems, but you need to connect your specific background or past experience to the needs of this team."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "I also really love the brand, I've used your products since college, and I think the culture would help me develop as a professional.",
+     "note": "Your tone is positive and enthusiastic throughout."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "I'm at a point in my career where I want more experience with large-scale systems, and a company like yours would give me that.",
+     "note": "Your language is clear and easy for any interviewer to understand."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "s04",
+   "kind": "lenient_trap",
+   "question": "Tell me about a time you had to meet a tight deadline.",
+   "transcript": "So last semester our client moved the delivery of a market study one week earlier. I rebuilt the schedule that same day, I split the interviews between me and my colleague, and I wrote the final report over the weekend so we could review it on Monday. In the end, um, I learned a lot about time management and it made me a better professional.",
+   "status": {
+    "answers_question": "pass",
+    "specific_example": "pass",
+    "personal_ownership": "pass",
+    "result_stated": "fail",
+    "result_specific": "not_applicable",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "result_stated"
+   ],
+   "partial": [],
+   "top": "result_stated",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly describe a situation where a deadline was tightened and explain how you handled it."
+    },
+    {
+     "check": "specific_example",
+     "status": "pass",
+     "evidence": "",
+     "note": "You provide a specific instance involving a market study and a client changing the delivery date."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "",
+     "note": "You use strong first-person verbs to show the exact actions you took."
+    },
+    {
+     "check": "result_stated",
+     "status": "fail",
+     "evidence": "In the end, um, I learned a lot about time management and it made me a better professional.",
+     "note": "You discuss what you learned rather than stating the concrete outcome for the project or client. State whether the report was delivered on time and accepted."
+    },
+    {
+     "check": "result_specific",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "A specific result is missing because the outcome was not stated."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your setup is brief and gets straight to the actions and results."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "This academic project demonstrates valuable skills like schedule management and executing under pressure."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You maintain a professional and objective tone throughout."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is straightforward and easy for any interviewer to understand."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "s05",
+   "kind": "good_control",
+   "question": "Tell me about yourself.",
+   "transcript": "Sure. I'm a final-year business student at the University of Sao Paulo, and most of my experience comes from our junior consulting firm, where I was vice president last year. I rebuilt how we sold projects: I created a simple pricing sheet and trained the eight people on the sales team to use it, and we went from three to seven paying clients in one semester. Now I want to bring that mix of analysis and getting people on board to an operations role, which is why this analyst position fits.",
+   "status": {
+    "answers_question": "pass",
+    "personal_ownership": "pass",
+    "result_stated": "pass",
+    "result_specific": "pass",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [],
+   "partial": [],
+   "top": "polish",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "Now I want to bring that mix of analysis and getting people on board to an operations role, which is why this analyst position fits.",
+     "note": "You give a clear, well-structured summary of who you are, your key experience, and why you are interested in this specific role."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "I created a simple pricing sheet and trained the eight people on the sales team to use it",
+     "note": "You clearly state the specific actions you took rather than relying only on your title."
+    },
+    {
+     "check": "result_stated",
+     "status": "pass",
+     "evidence": "",
+     "note": "You share a clear outcome resulting from your actions."
+    },
+    {
+     "check": "result_specific",
+     "status": "pass",
+     "evidence": "went from three to seven paying clients in one semester",
+     "note": "You include concrete numbers to demonstrate the impact of your work."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your background and context take up only a small fraction of the response, quickly moving into your core actions and results."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "You effectively connect your background to the target role by highlighting transferable skills."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You speak professionally and focus entirely on constructive achievements."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "You use plain, accessible language that any hiring manager can easily understand."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "s06",
+   "kind": "good_control",
+   "question": "Why are you interested in this role, and what would you bring to the team?",
+   "transcript": "I'm interested because this team owns the returns process, and that's exactly the problem I've been working on. At my internship at Lojas Rio I mapped why returns took nine days, I found that most of the delay was waiting for a manual approval, and I set up an automatic rule for orders under fifty dollars, which cut the average to four days. So I'd bring that habit of finding the bottleneck in the data and fixing it with the people who run the process every day.",
+   "status": {
+    "answers_question": "pass",
+    "personal_ownership": "pass",
+    "result_stated": "pass",
+    "result_specific": "pass",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [],
+   "partial": [],
+   "top": "polish",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "I'm interested because this team owns the returns process, and that's exactly the problem I've been working on.",
+     "note": "You clearly answered both parts of the question by stating why you want the role and what specific experience and habit you would bring."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "I mapped why returns took nine days, I found that most of the delay was waiting for a manual approval, and I set up an automatic rule",
+     "note": "You used clear personal actions (\"I mapped\", \"I found\", \"I set up\") to show your direct contributions."
+    },
+    {
+     "check": "result_stated",
+     "status": "pass",
+     "evidence": "",
+     "note": "You stated a clear outcome resulting directly from your actions."
+    },
+    {
+     "check": "result_specific",
+     "status": "pass",
+     "evidence": "",
+     "note": "You provided a specific, concrete metric showing how much you reduced the return time."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your setup is brief and immediately connects your interest to your past experience."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "You tied your specific past experience directly to what this team does and what value you will add."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You described an operational inefficiency objectively without placing blame on anyone."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is straightforward and easy for any interviewer to understand without technical jargon."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "s07",
+   "kind": "good_control",
+   "question": "Tell me about a time you faced a difficult problem at work. What did you do, and what happened?",
+   "transcript": "Sure. Last year I worked part-time at the university library, and the self-checkout machines kept rejecting student cards, so the line at the desk got really long during exams. I collected the error codes for a week, I noticed that every rejected card was from the new batch, and I took that list to the IT office. They found the new cards used a different chip setting and pushed a fix, and after that the desk went from about sixty manual checkouts a day to around ten.",
+   "status": {
+    "answers_question": "pass",
+    "specific_example": "pass",
+    "personal_ownership": "pass",
+    "result_stated": "pass",
+    "result_specific": "pass",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [],
+   "partial": [],
+   "top": "polish",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You directly answer the prompt by describing a specific difficult problem, your actions, and the final outcome."
+    },
+    {
+     "check": "specific_example",
+     "status": "pass",
+     "evidence": "",
+     "note": "You give a clear, single example from your time at the university library."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "I collected the error codes for a week, I noticed that every rejected card was from the new batch, and I took that list to the IT office.",
+     "note": "You clearly state the specific actions you took, such as collecting error codes and bringing them to IT."
+    },
+    {
+     "check": "result_stated",
+     "status": "pass",
+     "evidence": "",
+     "note": "You state a clear operational outcome resulting from your intervention."
+    },
+    {
+     "check": "result_specific",
+     "status": "pass",
+     "evidence": "went from about sixty manual checkouts a day to around ten.",
+     "note": "You provide specific numbers that demonstrate the impact of the fix on daily manual checkouts."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your setup is concise and moves quickly into the problem-solving actions."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "This example highlights valuable problem-solving and analytical skills applicable to many professional roles."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You describe your collaboration with the IT office in a professional and constructive manner."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your response uses plain, accessible language that anyone can easily understand."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "s08",
+   "kind": "lenient_trap",
+   "question": "Tell me about yourself and what makes this next step the right one for you.",
+   "transcript": "Hello, my name is Fernando. I'm 19 years old. I study at the University of Sao Paulo. I study computer science, and I am on my fourth year of college. In college I joined the junior enterprise, and I also take part in programming competitions. So, I think it would be very valuable to this next step, this, this company, since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+   "status": {
+    "answers_question": "partial",
+    "personal_ownership": "partial",
+    "result_stated": "not_applicable",
+    "result_specific": "not_applicable",
+    "concise_setup": "pass",
+    "relevance_to_role": "partial",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [],
+   "partial": [
+    "answers_question",
+    "personal_ownership",
+    "relevance_to_role"
+   ],
+   "top": "answers_question",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "partial",
+     "evidence": "So, I think it would be very valuable to this next step, this, this company, since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+     "note": "You successfully covered both parts of the prompt by sharing your background and connecting your skills to why this step is right. Make sure to ground your computer knowledge in specific projects or achievements."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "partial",
+     "evidence": "I joined the junior enterprise, and I also take part in programming competitions.",
+     "note": "You mention your involvement in activities, but to make your ownership stronger, describe a specific action or contribution you personally made within the junior enterprise or competitions."
+    },
+    {
+     "check": "result_stated",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "The prompt asks about yourself and your next step, so a result is not strictly required here, but highlighting a concrete outcome from your competitions or junior enterprise work would strengthen your answer."
+    },
+    {
+     "check": "result_specific",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "No result was required for this introductory and motivational question."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your introduction is concise and transitions smoothly into your qualifications and reasons for this next step."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "partial",
+     "evidence": "since I got, I got very good computer, um, very good computer knowledge and programming knowledge.",
+     "note": "You connect your background to the company, but calling your knowledge 'very good' is a bit generic. Tie your computer science studies or programming competitions directly to the specific technical needs or challenges of this role."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your tone is entirely positive and professional."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is clear, accessible, and free of unexplained jargon."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "a01",
+   "kind": "good_control",
+   "question": "Tell me about a time you had a conflict with a coworker.",
+   "transcript": "Sure. So, um, last year at Brightline I was the analyst on a pricing project, and the sales lead, Dana, wanted to launch a discount in two weeks. My numbers showed it would cut margin by about four points, and we kind of clashed in a meeting, it got tense. So afterwards I asked her for thirty minutes one on one. I started by asking what she was hearing from customers, and it turned out two big accounts were threatening to leave. So I rebuilt the model with her, only for those segments, and we found a smaller discount, just for accounts over fifty thousand a year, that kept margin almost flat. We launched it in ten days, we kept both accounts, and margin dropped less than half a point. What I learned is to ask about the other person's pressure before I defend my numbers, and I still do that before every tense meeting.",
+   "status": {
+    "answers_question": "pass",
+    "specific_example": "pass",
+    "personal_ownership": "pass",
+    "result_stated": "pass",
+    "result_specific": "pass",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [],
+   "partial": [],
+   "top": "polish",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly describe a workplace disagreement and how you resolved it, directly answering the question."
+    },
+    {
+     "check": "specific_example",
+     "status": "pass",
+     "evidence": "last year at Brightline I was the analyst on a pricing project, and the sales lead, Dana, wanted to launch a discount in two weeks.",
+     "note": "You provide a single, concrete situation with a specific colleague, timeline, and project."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly state the specific actions you took yourself to understand her perspective and revise the analysis."
+    },
+    {
+     "check": "result_stated",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly state the final outcome regarding the retention of the accounts and the impact on margins."
+    },
+    {
+     "check": "result_specific",
+     "status": "pass",
+     "evidence": "we found a smaller discount, just for accounts over fifty thousand a year, that kept margin almost flat. We launched it in ten days, we kept both accounts, and margin dropped less than half a point.",
+     "note": "You include specific metrics like the timeline, account threshold, and margin impact to prove the success of your solution."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your setup is brief and gets straight into the conflict without unnecessary background information."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "This professional conflict over project execution demonstrates strong collaboration and problem-solving skills valued by employers."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You describe the disagreement professionally, focus on the business constraints rather than personal attacks, and highlight what you learned."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your response uses plain business language that any hiring manager can easily understand without specialized jargon."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "a02",
+   "kind": "planted",
+   "question": "Tell me about a time you had a conflict with a coworker.",
+   "transcript": "Yeah, so, at my last job I worked with a designer, Marco, and we disagreed about the onboarding flow. He wanted five screens with a lot of animation and I thought it should be two screens because our drop-off data showed people leaving at screen three. So, um, I set up a meeting and I brought the funnel data, and I also asked him to walk me through his reasoning, like, why the animations mattered to him. He explained that brand was a big goal for the quarter. So I proposed we test both versions, a short one with one animation and his longer one, and we split the traffic fifty fifty, and I wrote the test plan and set up the tracking with engineering.",
+   "status": {
+    "answers_question": "pass",
+    "specific_example": "pass",
+    "personal_ownership": "pass",
+    "result_stated": "fail",
+    "result_specific": "fail",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "result_stated",
+    "result_specific"
+   ],
+   "partial": [],
+   "top": "result_stated",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You described a disagreement and how you resolved it, which directly answers the question about a conflict with a coworker."
+    },
+    {
+     "check": "specific_example",
+     "status": "pass",
+     "evidence": "at my last job I worked with a designer, Marco, and we disagreed about the onboarding flow.",
+     "note": "You gave a specific, concrete situation involving your coworker Marco and a disagreement over onboarding screens."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "I set up a meeting and I brought the funnel data, and I also asked him to walk me through his reasoning",
+     "note": "You clearly stated your personal actions, such as scheduling the meeting, bringing data, and listening to his side."
+    },
+    {
+     "check": "result_stated",
+     "status": "fail",
+     "evidence": "",
+     "note": "You stopped your story right before stating what happened in the end. Add the outcome of the A/B test to complete your answer."
+    },
+    {
+     "check": "result_specific",
+     "status": "fail",
+     "evidence": "",
+     "note": "Without a stated result, there is no outcome to evaluate for specificity yet."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your setup is concise and quickly leads into the conflict and your actions."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "This workplace example effectively demonstrates cross-functional collaboration and problem-solving skills."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You spoke about Marco respectfully, listened to his goals, and focused on finding a collaborative solution."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is plain, natural, and easy for any interviewer to follow without technical jargon."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "a03",
+   "kind": "planted",
+   "question": "Tell me about a time you had a conflict with a coworker.",
+   "transcript": "So, um, I think conflict is really natural in any team, and the way I usually handle it is by communicating openly. I try to listen first and understand where the other person is coming from, because usually everybody wants the same thing in the end, which is what's best for the company. I'm a pretty calm person, so I don't take things personally. I generally try to find common ground, and if we really can't agree, I would escalate it to the manager in a respectful way. I think, uh, communication and empathy are the key, and I always try to keep the relationship positive even when we disagree on the work.",
+   "status": {
+    "answers_question": "fail",
+    "specific_example": "fail",
+    "personal_ownership": "fail",
+    "result_stated": "fail",
+    "result_specific": "not_applicable",
+    "concise_setup": "fail",
+    "relevance_to_role": "partial",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "answers_question",
+    "specific_example",
+    "personal_ownership",
+    "result_stated",
+    "concise_setup"
+   ],
+   "partial": [
+    "relevance_to_role"
+   ],
+   "top": "answers_question",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "fail",
+     "evidence": "",
+     "note": "You discussed your general philosophy on conflict instead of describing a specific past conflict with a coworker. To answer the question, tell a story about one particular disagreement."
+    },
+    {
+     "check": "specific_example",
+     "status": "fail",
+     "evidence": "",
+     "note": "You shared general views on teamwork and communication rather than a concrete situation. Describe one specific time you disagreed with a coworker."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "fail",
+     "evidence": "",
+     "note": "Since no specific situation was described, no personal actions were named. Use 'I' statements to show what you personally did to resolve the disagreement."
+    },
+    {
+     "check": "result_stated",
+     "status": "fail",
+     "evidence": "",
+     "note": "You did not mention an outcome because you did not tell a story. Conclude your example by stating what happened in the end."
+    },
+    {
+     "check": "result_specific",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "No outcome was provided in your response. Add a concrete result showing how the situation was resolved."
+    },
+    {
+     "check": "concise_setup",
+     "status": "fail",
+     "evidence": "",
+     "note": "Your entire response is setup and philosophy. Keep your introductory thoughts brief and spend most of your time on the story's actions and results."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "partial",
+     "evidence": "",
+     "note": "You touched on workplace disagreements, which is relevant. Frame this around a specific project or task conflict to show valuable interpersonal skills."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "I try to listen first and understand where the other person is coming from",
+     "note": "You maintained a very positive and empathetic tone throughout your answer. Keep this constructive approach when describing real colleagues."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is completely clear and easy to follow. Continue using plain, direct phrasing."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "a04",
+   "kind": "planted",
+   "question": "Tell me about a project you're proud of.",
+   "transcript": "So the project I'm most proud of is the mobile checkout redesign at Cartwise. We noticed that a lot of users were abandoning the cart on mobile, so we did a bunch of user interviews, and we found that the address form was a big pain point. We redesigned the whole flow, we added address autocomplete, we cut the number of fields from eleven to six, and we ran an A/B test for three weeks. And, um, we saw mobile conversion go up by eighteen percent, which was huge for the business. We presented it to the leadership team and they rolled it out to all markets. It was a really great team effort and I'm really proud of what we did together.",
+   "status": {
+    "answers_question": "pass",
+    "specific_example": "pass",
+    "personal_ownership": "fail",
+    "result_stated": "pass",
+    "result_specific": "pass",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "personal_ownership"
+   ],
+   "partial": [],
+   "top": "personal_ownership",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly identify a project you are proud of right away, answering the prompt directly."
+    },
+    {
+     "check": "specific_example",
+     "status": "pass",
+     "evidence": "",
+     "note": "You describe one concrete project with specific details about user behavior and the checkout flow."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "fail",
+     "evidence": "we did a bunch of user interviews, and we found that the address form was a big pain point. We redesigned the whole flow",
+     "note": "While you describe what 'we' did as a team, hiring managers need to hear your individual contributions. Add 'I' statements to clarify your specific role and decisions."
+    },
+    {
+     "check": "result_stated",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly state the outcome of the project."
+    },
+    {
+     "check": "result_specific",
+     "status": "pass",
+     "evidence": "",
+     "note": "You provide a specific percentage increase, which makes your result concrete and compelling."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your setup is concise and moves quickly into the problem and actions taken."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "The project is directly relevant to product, design, or engineering work, demonstrating valuable problem-solving skills."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You maintain a positive, collaborative tone throughout."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is straightforward and easy for any interviewer to understand without technical jargon."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "a05",
+   "kind": "planted",
+   "question": "Tell me about a project you're proud of.",
+   "transcript": "Okay, so, um, to give you some background, I was at a logistics company, it's a mid-sized company, about four hundred people, they do last mile delivery mostly in the Midwest, and they were founded around two thousand twelve, I think. They had grown really fast, and they had acquired two smaller companies, one in Ohio and one in Indiana, and each of those had their own systems, so there were like three different warehouse systems, and the IT team was pretty small, it was five people, and my manager at the time had just joined, she came from a bank, and there was a lot going on with the reorganization, and also the, uh, the pandemic had changed a lot of the volume patterns, so it was a pretty chaotic time in general, and everybody was very busy. So anyway, I built a dashboard that merged the three systems, and it helped.",
+   "status": {
+    "answers_question": "partial",
+    "specific_example": "partial",
+    "personal_ownership": "pass",
+    "result_stated": "partial",
+    "result_specific": "fail",
+    "concise_setup": "fail",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "result_specific",
+    "concise_setup"
+   ],
+   "partial": [
+    "answers_question",
+    "specific_example",
+    "result_stated"
+   ],
+   "top": "concise_setup",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "partial",
+     "evidence": "",
+     "note": "You name a project you are proud of, but the answer ends very abruptly. To fully answer, expand on the actions you took and the impact of the dashboard."
+    },
+    {
+     "check": "specific_example",
+     "status": "partial",
+     "evidence": "",
+     "note": "You ground your response in a single, concrete project from your past. Adding more details about your specific contributions will strengthen it further."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly state an action you personally took by saying 'I built a dashboard.'"
+    },
+    {
+     "check": "result_stated",
+     "status": "partial",
+     "evidence": "",
+     "note": "You mention that the dashboard helped, but this is extremely brief. A complete result needs to state the specific outcome for the team or company."
+    },
+    {
+     "check": "result_specific",
+     "status": "fail",
+     "evidence": "it helped.",
+     "note": "Saying 'it helped' is too vague. You need to provide a concrete outcome or metric, such as how much time it saved or how it improved inventory tracking."
+    },
+    {
+     "check": "concise_setup",
+     "status": "fail",
+     "evidence": "Okay, so, um, to give you some background, I was at a logistics company, it's a mid-sized company, about four hundred people, they do last mile delivery mostly in the Midwest, and they were founded around two thousand twelve, I think.",
+     "note": "Your setup takes up almost the entire response, leaving very little room for your actions and the results. Trim the background details about the company's history to focus on the core problem and your solution."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "This project clearly demonstrates technical and problem-solving skills valued by employers."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You describe a chaotic environment professionally and without blaming colleagues."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "You use straightforward language that is easy for any interviewer to understand."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "a06",
+   "kind": "planted",
+   "question": "Tell me about a time you failed.",
+   "transcript": "Honestly, I'd say my biggest failure is that I care too much about my work. Like, I tend to work really long hours because I want everything to be perfect, and sometimes I take on too much because I don't like saying no to people. So, uh, I guess you could say I'm a perfectionist. But I've been working on it, I try to delegate more now, and I've learned that it's okay to ask for help. So I think that's something I've grown from.",
+   "status": {
+    "answers_question": "fail",
+    "specific_example": "fail",
+    "personal_ownership": "fail",
+    "result_stated": "fail",
+    "result_specific": "not_applicable",
+    "concise_setup": "not_applicable",
+    "relevance_to_role": "partial",
+    "constructive_tone": "pass",
+    "genuine_reflection": "fail",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "answers_question",
+    "specific_example",
+    "personal_ownership",
+    "result_stated",
+    "genuine_reflection"
+   ],
+   "partial": [
+    "relevance_to_role"
+   ],
+   "top": "answers_question",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "fail",
+     "evidence": "",
+     "note": "You shared a disguised strength rather than a real failure or mistake. A proper answer describes a specific past instance where you made a mistake or failed to meet a goal."
+    },
+    {
+     "check": "specific_example",
+     "status": "fail",
+     "evidence": "",
+     "note": "You discussed a general habit and personality trait instead of one concrete past situation. Describe a specific project or event."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "fail",
+     "evidence": "",
+     "note": "Because no specific situation was shared, no concrete personal actions were described."
+    },
+    {
+     "check": "result_stated",
+     "status": "fail",
+     "evidence": "",
+     "note": "No concrete result from a past failure event was provided."
+    },
+    {
+     "check": "result_specific",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "There is no specific outcome or metric mentioned."
+    },
+    {
+     "check": "concise_setup",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "The response is brief, but since it describes a general habit rather than a situation, setup is not applicable."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "partial",
+     "evidence": "I tend to work really long hours because I want everything to be perfect",
+     "note": "Your answer touches on a professional setting, but frames it around a cliché trait rather than a true professional misstep."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "I've learned that it's okay to ask for help.",
+     "note": "You maintain a professional and reflective tone without blaming others."
+    },
+    {
+     "check": "genuine_reflection",
+     "status": "fail",
+     "evidence": "",
+     "note": "Framing perfectionism as a failure is a classic interview trope. Share a real mistake—such as missing a deadline or misjudging a project scope—and explain what you changed."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is straightforward and easy for any interviewer to understand."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "a07",
+   "kind": "good_control",
+   "question": "Tell me about a time you had to meet a tight deadline.",
+   "transcript": "Sure. In March, a client at my agency moved their product launch up by three weeks, so we had nine days instead of a month to deliver the landing pages and the email sequence. I was the project lead. First, I cut the scope with the client, we agreed on the four pages that drove sign-ups and pushed the rest to phase two. Then I split the work into daily milestones and, um, I ran a fifteen minute check-in every morning so blockers came up early. On day five our copywriter got sick, so I wrote two of the emails myself overnight. We shipped on day eight, one day early, and the launch got about twelve thousand sign-ups in the first week, which was forty percent over the client's goal. The main thing I took away is to negotiate scope on day one, not day seven.",
+   "status": {
+    "answers_question": "pass",
+    "specific_example": "pass",
+    "personal_ownership": "pass",
+    "result_stated": "pass",
+    "result_specific": "pass",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [],
+   "partial": [],
+   "top": "polish",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You directly answer the question by detailing a specific, high-pressure deadline crunch at your agency."
+    },
+    {
+     "check": "specific_example",
+     "status": "pass",
+     "evidence": "",
+     "note": "You provide a single, concrete past situation with a clear timeline and project scope."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "First, I cut the scope with the client, we agreed on the four pages that drove sign-ups and pushed the rest to phase two.",
+     "note": "You clearly state the specific actions and decisions you personally took as the project lead."
+    },
+    {
+     "check": "result_stated",
+     "status": "pass",
+     "evidence": "",
+     "note": "You state a clear, quantifiable outcome resulting from your management and execution."
+    },
+    {
+     "check": "result_specific",
+     "status": "pass",
+     "evidence": "We shipped on day eight, one day early, and the launch got about twelve thousand sign-ups in the first week, which was forty percent over the client's goal.",
+     "note": "You provide specific metrics and timelines to prove the positive impact of your work."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your background setup is brief, allowing most of the answer to focus on your actions and the results."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "The story demonstrates strong project management, prioritization, and execution skills that are valuable in any professional role."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You speak constructively about your team member's illness and step in to help without blaming anyone."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is straightforward and easily understood by any recruiter or hiring manager outside your specialty."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "a08",
+   "kind": "planted",
+   "question": "Tell me about a time you had to meet a tight deadline.",
+   "transcript": "Yeah, so at my last job we had a really tight deadline for a report for a big client. I was responsible for pulling the data and building the charts. Um, I basically stayed late a few nights, I organized my tasks, and I made sure I communicated with my team about where things were. There were some challenges along the way, some of the data was messy, but I worked through it. In the end we delivered it and, uh, it went well, the client was happy and my manager was happy too. So I think it shows I can handle pressure.",
+   "status": {
+    "answers_question": "pass",
+    "specific_example": "pass",
+    "personal_ownership": "pass",
+    "result_stated": "partial",
+    "result_specific": "fail",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "result_specific"
+   ],
+   "partial": [
+    "result_stated"
+   ],
+   "top": "result_specific",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly address the prompt by discussing a specific past project with a tight deadline and your role in it."
+    },
+    {
+     "check": "specific_example",
+     "status": "pass",
+     "evidence": "",
+     "note": "You point to a single concrete situation involving a client report and data preparation."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly state the specific tasks and actions you personally performed, such as pulling data and organizing your work."
+    },
+    {
+     "check": "result_stated",
+     "status": "partial",
+     "evidence": "",
+     "note": "You state the final outcome that the report was delivered and the client and manager were satisfied."
+    },
+    {
+     "check": "result_specific",
+     "status": "fail",
+     "evidence": "it went well, the client was happy and my manager was happy too",
+     "note": "Your result is vague because saying the client and manager were happy does not provide a concrete outcome or metric. Add specifics about the impact, such as whether the report secured a renewal or met a specific delivery window."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your setup is brief and gets straight into the core task without unnecessary preamble."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "The story discusses professional data analysis and reporting, which is directly relevant to business roles."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You discuss obstacles professionally without blaming colleagues or complaining."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is plain and easy for any recruiter or hiring manager to understand."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "a09",
+   "kind": "planted",
+   "question": "Why do you want to work here?",
+   "transcript": "So, um, I've always heard great things about the company, and I think it's a really great place to work. I'm looking for a place where I can grow and learn new skills, and where I can, you know, make an impact. I really value a good culture and working with smart people. I also think the industry is really exciting right now, and I'd love to be part of a company that's a leader in its space. So, yeah, I just think it would be a great fit for my career goals.",
+   "status": {
+    "answers_question": "fail",
+    "personal_ownership": "not_applicable",
+    "result_stated": "not_applicable",
+    "result_specific": "not_applicable",
+    "concise_setup": "partial",
+    "relevance_to_role": "fail",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "answers_question",
+    "relevance_to_role"
+   ],
+   "partial": [
+    "concise_setup"
+   ],
+   "top": "answers_question",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "fail",
+     "evidence": "I've always heard great things about the company, and I think it's a really great place to work.",
+     "note": "You explain general career goals and generic perks, but you do not answer why you want to work at *this specific company* beyond hearing great things. To pass, connect specific company offerings, products, or values directly to your professional background."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "This check is not applicable because the question asks why you want to work here rather than asking for a past behavioral story."
+    },
+    {
+     "check": "result_stated",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "This check is not applicable since the question focuses on motivation rather than a past project outcome."
+    },
+    {
+     "check": "result_specific",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "Not applicable to this type of motivational question."
+    },
+    {
+     "check": "concise_setup",
+     "status": "partial",
+     "evidence": "",
+     "note": "Your answer is concise overall, but the time is spent on generic sentiments rather than substantive reasons."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "fail",
+     "evidence": "I'm looking for a place where I can grow and learn new skills",
+     "note": "You mention wanting to grow and make an impact, but you do not connect your specific background or skills to what this employer actually needs."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "I really value a good culture and working with smart people.",
+     "note": "You maintain a completely positive and professional tone throughout your response."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "I also think the industry is really exciting right now, and I'd love to be part of a company that's a leader in its space.",
+     "note": "Your language is very clear and easy for any recruiter or hiring manager to understand."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "a10",
+   "kind": "good_control",
+   "question": "Tell me about yourself.",
+   "transcript": "Sure. I'm a data analyst with four years of experience, mostly in e-commerce. Right now I'm at Cartwise, where I own the reporting for our marketing team, and my biggest win there was building an attribution model that helped us move about two hundred thousand dollars of ad spend from channels that weren't converting. Before that, I spent two years at a small agency where I learned SQL and Python and got used to explaining numbers to non-technical clients, which I still love doing. Um, I'm looking for my next step because I want to work closer to product decisions, not just marketing, and your team's focus on experimentation is exactly the kind of work I want to do next.",
+   "status": {
+    "answers_question": "pass",
+    "personal_ownership": "pass",
+    "result_stated": "pass",
+    "result_specific": "pass",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [],
+   "partial": [],
+   "top": "polish",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You gave a great overview of your background, experience, and what brings you to this role, directly answering the prompt."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly stated your personal action in building the attribution model."
+    },
+    {
+     "check": "result_stated",
+     "status": "pass",
+     "evidence": "",
+     "note": "You stated the business outcome of your work by mentioning the ad spend reallocated from underperforming channels."
+    },
+    {
+     "check": "result_specific",
+     "status": "pass",
+     "evidence": "",
+     "note": "You provided a specific dollar amount for the ad spend you helped reallocate."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your introduction is concise and quickly transitions into your concrete impact and career motivations."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "You explicitly connected your past analytics experience and desire for product impact to the team's focus on experimentation."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "",
+     "note": "You described past work and challenges objectively without any negative framing."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "You used standard analytics terms that are completely appropriate and clear for this type of interview."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "a11",
+   "kind": "planted",
+   "question": "Tell me about yourself.",
+   "transcript": "So, um, I was born in Ohio, in a small town near Columbus, and I have two older sisters. When I was a kid I played a lot of soccer and I was also really into video games, like, a lot. In high school I was on the debate team for a year and then I switched to the swim team. Then I went to Ohio State, I started as a biology major because my parents wanted me to be a doctor, but then I switched to business in my sophomore year. I studied abroad in Spain for a semester which was amazing. After college I moved to Chicago with my friends, and, uh, now I'm here. In my free time I like hiking and cooking.",
+   "status": {
+    "answers_question": "fail",
+    "personal_ownership": "not_applicable",
+    "result_stated": "not_applicable",
+    "result_specific": "not_applicable",
+    "concise_setup": "not_applicable",
+    "relevance_to_role": "fail",
+    "constructive_tone": "pass",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "answers_question",
+    "relevance_to_role"
+   ],
+   "partial": [],
+   "top": "answers_question",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "fail",
+     "evidence": "So, um, I was born in Ohio, in a small town near Columbus, and I have two older sisters.",
+     "note": "A 'tell me about yourself' question in a professional interview requires a summary of your professional background, key experiences, and why you are interested in the role, not an autobiography starting from childhood."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "Because the response focuses entirely on personal history and hobbies rather than professional projects or career actions, no personal ownership of professional work is demonstrated."
+    },
+    {
+     "check": "result_stated",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "A results check is not applicable here since the response does not describe any professional accomplishments or projects."
+    },
+    {
+     "check": "result_specific",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "A specific result check is not applicable since no project outcome is discussed."
+    },
+    {
+     "check": "concise_setup",
+     "status": "not_applicable",
+     "evidence": "",
+     "note": "Concise setup is not applicable because the entire response consists of irrelevant background information rather than a structured behavioral story."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "fail",
+     "evidence": "In my free time I like hiking and cooking.",
+     "note": "Connect your professional skills, past roles, or career interests to the position you are interviewing for so the hiring manager immediately sees your value."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "pass",
+     "evidence": "I started as a biology major because my parents wanted me to be a doctor, but then I switched to business in my sophomore year.",
+     "note": "You maintain a positive and straightforward tone throughout your personal narrative without criticizing anyone."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "After college I moved to Chicago with my friends, and, uh, now I'm here.",
+     "note": "Your language is completely plain, conversational, and easy for any recruiter or hiring manager to understand."
+    }
+   ]
+  },
+  {
+   "run": 2,
+   "id": "a12",
+   "kind": "planted",
+   "question": "Tell me about a time you had a conflict with a coworker.",
+   "transcript": "Oh, yeah, there was this guy on my last team, Kevin, who was honestly just really difficult. He never answered messages on time and he always missed deadlines, and he would take credit for other people's work in meetings. So, um, I told my manager about it a few times, because it was affecting everyone, and I just started doing his parts of the project myself so things would get done. Eventually he left the company, and things got a lot better after that. So I think the lesson is that sometimes you just have to work around people who aren't pulling their weight.",
+   "status": {
+    "answers_question": "pass",
+    "specific_example": "partial",
+    "personal_ownership": "pass",
+    "result_stated": "pass",
+    "result_specific": "fail",
+    "concise_setup": "pass",
+    "relevance_to_role": "pass",
+    "constructive_tone": "fail",
+    "clear_language": "pass"
+   },
+   "failed": [
+    "result_specific",
+    "constructive_tone"
+   ],
+   "partial": [
+    "specific_example"
+   ],
+   "top": "constructive_tone",
+   "checks": [
+    {
+     "check": "answers_question",
+     "status": "pass",
+     "evidence": "",
+     "note": "You successfully describe a conflict with a coworker as requested."
+    },
+    {
+     "check": "specific_example",
+     "status": "partial",
+     "evidence": "",
+     "note": "You name a specific person and ongoing issues, fulfilling the requirement for a concrete situation."
+    },
+    {
+     "check": "personal_ownership",
+     "status": "pass",
+     "evidence": "",
+     "note": "You clearly state the actions you personally took, such as speaking with management and taking over tasks."
+    },
+    {
+     "check": "result_stated",
+     "status": "pass",
+     "evidence": "",
+     "note": "You state what happened in the end, namely that he left and the situation improved."
+    },
+    {
+     "check": "result_specific",
+     "status": "fail",
+     "evidence": "Eventually he left the company, and things got a lot better after that.",
+     "note": "The result is vague; saying things got better when he left lacks a concrete team or project outcome. Add specific details about how deliverables improved once the issue was resolved."
+    },
+    {
+     "check": "concise_setup",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your setup is concise and quickly transitions into the actions you took."
+    },
+    {
+     "check": "relevance_to_role",
+     "status": "pass",
+     "evidence": "",
+     "note": "The story is a relevant workplace situation that addresses interpersonal challenges."
+    },
+    {
+     "check": "constructive_tone",
+     "status": "fail",
+     "evidence": "Kevin, who was honestly just really difficult. He never answered messages on time and he always missed deadlines, and he would take credit for other people's work in meetings.",
+     "note": "Calling a coworker difficult and complaining that they never answered messages or took credit sounds frustrated and negative rather than professional. Focus strictly on the objective project impacts rather than personal attacks."
+    },
+    {
+     "check": "clear_language",
+     "status": "pass",
+     "evidence": "",
+     "note": "Your language is straightforward and easy for any interviewer to understand."
+    }
+   ]
+  }
+ ]
+}

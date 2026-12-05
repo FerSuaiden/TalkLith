@@ -1,31 +1,18 @@
-import type { AudioMetrics } from '@/lib/schemas';
-export function lexicalMetrics(transcript: string, duration: number) {
-  const words = transcript.toLowerCase().match(/[\p{L}\p{N}]+(?:['’][\p{L}\p{N}]+)*/gu) || [];
-  const fillers = ['um', 'uh', 'erm', 'hmm']
-    .map((word) => ({ word, count: words.filter((w) => w === word).length }))
-    .filter((f) => f.count > 0);
-  // Context-dependent words such as “like” and “so” are deliberately not auto-classified.
-  const repeated = new Map<string, number>();
-  for (let i = 1; i < words.length; i++) {
-    if (words[i] === words[i - 1]) repeated.set(words[i], (repeated.get(words[i]) || 0) + 1);
-  }
-  const fillerCount = fillers.reduce((n, f) => n + f.count, 0);
-  return {
-    wordCount: words.length,
-    wordsPerMinute: duration > 0 ? Math.round((words.length / duration) * 60) : 0,
-    fillers,
-    fillerCount,
-    fillersPer100Words: words.length ? Math.round((fillerCount / words.length) * 1000) / 10 : 0,
-    repetitions: Array.from(repeated, ([phrase, count]) => ({ phrase, count })),
-  };
-}
+/**
+ * ffmpeg silencedetect/volumedetect parsing. Since report 2.0 this is only a cheap pre-check that rejects nearly
+ * empty recordings before transcription: a fixed -35 dB threshold is not a reliable pause measure (research/REPORT.md, Exp 2).
+ */
+export type Acoustics = {
+  lowEnergyIntervals: { start: number; end: number; duration: number }[];
+  lowEnergySeconds: number;
+  longLowEnergyCount: number;
+  meanVolumeDb: number | null;
+  peakVolumeDb: number | null;
+};
 export function parseAcoustics(
   log: string,
   duration: number,
-): Pick<
-  AudioMetrics,
-  'lowEnergyIntervals' | 'lowEnergySeconds' | 'longLowEnergyCount' | 'meanVolumeDb' | 'peakVolumeDb'
-> {
+): Acoustics {
   const intervals: { start: number; end: number; duration: number }[] = [];
   let start: number | null = null;
   for (const line of log.split('\n')) {

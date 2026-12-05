@@ -1,0 +1,210 @@
+{
+  "gemini-3.5-flash-lite": {
+    "means": {
+      "noise_snr10": {
+        "pitch_variation": 3.0,
+        "pace": 2.92,
+        "estimated_wpm": 110.25,
+        "true_wpm": 148.36,
+        "mid_sentence_pauses": 1.75,
+        "audio_quality": 3.75
+      },
+      "orig": {
+        "pitch_variation": 3.0,
+        "pace": 2.58,
+        "estimated_wpm": 107.75,
+        "true_wpm": 148.36,
+        "mid_sentence_pauses": 2.0,
+        "audio_quality": 4.33
+      },
+      "orig_repeat": {
+        "pitch_variation": 2.92,
+        "pace": 2.33,
+        "estimated_wpm": 105.08,
+        "true_wpm": 148.36,
+        "mid_sentence_pauses": 2.25,
+        "audio_quality": 4.0
+      },
+      "pauses_mid": {
+        "pitch_variation": 2.83,
+        "pace": 2.5,
+        "estimated_wpm": 103.08,
+        "true_wpm": 135.12,
+        "mid_sentence_pauses": 2.58,
+        "audio_quality": 3.75
+      },
+      "pitch_x0.0": {
+        "pitch_variation": 2.67,
+        "pace": 2.17,
+        "estimated_wpm": 93.58,
+        "true_wpm": 148.36,
+        "mid_sentence_pauses": 2.42,
+        "audio_quality": 3.42
+      },
+      "pitch_x0.25": {
+        "pitch_variation": 2.83,
+        "pace": 2.58,
+        "estimated_wpm": 103.08,
+        "true_wpm": 148.36,
+        "mid_sentence_pauses": 1.75,
+        "audio_quality": 4.33
+      },
+      "tempo_0.8": {
+        "pitch_variation": 2.92,
+        "pace": 2.92,
+        "estimated_wpm": 119.08,
+        "true_wpm": 185.45,
+        "mid_sentence_pauses": 2.25,
+        "audio_quality": 4.42
+      },
+      "tempo_1.25": {
+        "pitch_variation": 3.17,
+        "pace": 2.08,
+        "estimated_wpm": 81.0,
+        "true_wpm": 118.69,
+        "mid_sentence_pauses": 1.75,
+        "audio_quality": 4.42
+      }
+    },
+    "paired_vs_orig": {
+      "pitch_x0.25": {
+        "n": 12,
+        "pitch_lower_than_orig_%": 25,
+        "pitch_higher_than_orig_%": 8,
+        "pace_higher_than_orig_%": 25,
+        "pace_lower_than_orig_%": 25,
+        "pauses_more_than_orig_%": 33
+      },
+      "pitch_x0.0": {
+        "n": 12,
+        "pitch_lower_than_orig_%": 33,
+        "pitch_higher_than_orig_%": 0,
+        "pace_higher_than_orig_%": 0,
+        "pace_lower_than_orig_%": 42,
+        "pauses_more_than_orig_%": 50
+      },
+      "tempo_0.8": {
+        "n": 12,
+        "pitch_lower_than_orig_%": 8,
+        "pitch_higher_than_orig_%": 0,
+        "pace_higher_than_orig_%": 33,
+        "pace_lower_than_orig_%": 0,
+        "pauses_more_than_orig_%": 42
+      },
+      "tempo_1.25": {
+        "n": 12,
+        "pitch_lower_than_orig_%": 8,
+        "pitch_higher_than_orig_%": 25,
+        "pace_higher_than_orig_%": 0,
+        "pace_lower_than_orig_%": 50,
+        "pauses_more_than_orig_%": 25
+      },
+      "pauses_mid": {
+        "n": 12,
+        "pitch_lower_than_orig_%": 25,
+        "pitch_higher_than_orig_%": 8,
+        "pace_higher_than_orig_%": 0,
+        "pace_lower_than_orig_%": 8,
+        "pauses_more_than_orig_%": 33
+      },
+      "noise_snr10": {
+        "n": 12,
+        "pitch_lower_than_orig_%": 0,
+        "pitch_higher_than_orig_%": 0,
+        "pace_higher_than_orig_%": 42,
+        "pace_lower_than_orig_%": 8,
+        "pauses_more_than_orig_%": 17
+      },
+      "orig_repeat": {
+        "n": 12,
+        "pitch_lower_than_orig_%": 17,
+        "pitch_higher_than_orig_%": 8,
+        "pace_higher_than_orig_%": 17,
+        "pace_lower_than_orig_%": 42,
+        "pauses_more_than_orig_%": 42
+      }
+    },
+    "wpm_corr": 0.596,
+    "wpm_mae": 45.1
+  },
+  "gemini-3.5-flash": {
+    "means": {
+      "orig": {
+        "pitch_variation": 3.33,
+        "pace": 2.67,
+        "estimated_wpm": 139.33,
+        "true_wpm": 143.39,
+        "mid_sentence_pauses": 1.33,
+        "audio_quality": 5.0
+      },
+      "pauses_mid": {
+        "pitch_variation": 3.5,
+        "pace": 2.5,
+        "estimated_wpm": 113.0,
+        "true_wpm": 117.01,
+        "mid_sentence_pauses": 1.0,
+        "audio_quality": 5.0
+      },
+      "pitch_x0.0": {
+        "pitch_variation": 1.0,
+        "pace": 2.5,
+        "estimated_wpm": 114.0,
+        "true_wpm": 126.99,
+        "mid_sentence_pauses": 5.5,
+        "audio_quality": 5.0
+      },
+      "tempo_0.8": {
+        "pitch_variation": 3.0,
+        "pace": 3.0,
+        "estimated_wpm": 151.5,
+        "true_wpm": 158.74,
+        "mid_sentence_pauses": 3.5,
+        "audio_quality": 5.0
+      },
+      "tempo_1.25": {
+        "pitch_variation": 3.0,
+        "pace": 2.5,
+        "estimated_wpm": 97.5,
+        "true_wpm": 101.59,
+        "mid_sentence_pauses": 2.5,
+        "audio_quality": 4.0
+      }
+    },
+    "paired_vs_orig": {
+      "pitch_x0.0": {
+        "n": 2,
+        "pitch_lower_than_orig_%": 100,
+        "pitch_higher_than_orig_%": 0,
+        "pace_higher_than_orig_%": 0,
+        "pace_lower_than_orig_%": 0,
+        "pauses_more_than_orig_%": 100
+      },
+      "tempo_0.8": {
+        "n": 2,
+        "pitch_lower_than_orig_%": 0,
+        "pitch_higher_than_orig_%": 0,
+        "pace_higher_than_orig_%": 50,
+        "pace_lower_than_orig_%": 0,
+        "pauses_more_than_orig_%": 50
+      },
+      "tempo_1.25": {
+        "n": 2,
+        "pitch_lower_than_orig_%": 0,
+        "pitch_higher_than_orig_%": 0,
+        "pace_higher_than_orig_%": 0,
+        "pace_lower_than_orig_%": 0,
+        "pauses_more_than_orig_%": 50
+      },
+      "pauses_mid": {
+        "n": 2,
+        "pitch_lower_than_orig_%": 0,
+        "pitch_higher_than_orig_%": 50,
+        "pace_higher_than_orig_%": 0,
+        "pace_lower_than_orig_%": 0,
+        "pauses_more_than_orig_%": 0
+      }
+    },
+    "wpm_corr": 0.962,
+    "wpm_mae": 9.7
+  }
+}

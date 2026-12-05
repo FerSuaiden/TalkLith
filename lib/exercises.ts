@@ -11,6 +11,8 @@ export type Exercise = {
   example: string;
   framework: string;
   nextId: string;
+  /** Not listed on its own: Read & explain (practiced at /explain) and the user's own questions. */
+  hidden?: boolean;
 };
 export const categories = [
   'All exercises',
@@ -210,5 +212,51 @@ export const exercises: Exercise[] = [
     framework: 'Context → Request → Timing',
     nextId: 'tell-your-story',
   },
+  {
+    // Read & explain: the prompt is built from a real reading (lib/briefings.ts); practiced at /explain
+    id: 'read-and-explain',
+    hidden: true,
+    title: 'Read & explain',
+    category: 'Explaining Complex Topics',
+    level: 'Intermediate',
+    seconds: 120,
+    free: true,
+    prompt: 'Explain the topic you just read, without notes, to the listener you were given.',
+    intro:
+      'Read a real article for five minutes, then explain it from memory. It trains you to understand fast, find the main idea, and make it clear under time pressure.',
+    concepts: [
+      'Open with what it is, in one sentence.',
+      'Give the two or three ideas that matter most, in a logical order.',
+      'Use one example or analogy, and end with why it matters.',
+    ],
+    example:
+      '“Survivorship bias is when we only look at the winners and forget the ones that failed. For example…”',
+    framework: 'What it is → How it works → Why it matters',
+    nextId: 'read-and-explain',
+  },
+  {
+    // The user's own questions (typed in, from a job posting, or a follow-up); the prompt comes from CustomQuestion
+    id: 'your-question',
+    hidden: true,
+    title: 'Your question',
+    category: 'Job Interviews',
+    level: 'Intermediate',
+    seconds: 120,
+    free: false,
+    prompt: 'Answer the question you added.',
+    intro:
+      'Answer it the way you would in the interview: lead with your point, back it with one real example, and say what happened.',
+    concepts: [
+      'Answer the question in your first sentence.',
+      'Use one real example and say what you did, not only what the team did.',
+      'End with the result and why it matters for this role.',
+    ],
+    example: '“Yes, and here is a recent example. In my last role I [what you did], and as a result [what changed].”',
+    framework: 'Point → Example → Result',
+    nextId: 'your-question',
+  },
 ];
+/** Exercises shown in lists (practice page, suggestions, landing page). */
+export const listedExercises = exercises.filter((e) => !e.hidden);
+export const CUSTOM_EXERCISE_ID = 'your-question';
 export const getExercise = (id: string) => exercises.find((e) => e.id === id);

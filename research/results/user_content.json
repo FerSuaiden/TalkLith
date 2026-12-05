@@ -1,0 +1,1082 @@
+{
+  "part6": {
+    "question": "Tell me about a time you had a conflict with a coworker.",
+    "transcript": "Sure. Last spring I was leading the launch of a new checkout page and our lead engineer, Priya, wanted to push the launch back two weeks to revise the payment code. I needed to hit the date because marketing had already booked the campaign. We disagreed in front of the team and it got tense. So I asked her for one -on -one the same afternoon. I asked her what word hurt the most and it turned out that the old payment code had failed tries in testing. So we agreed on a middle path. I echoed two lower priority features to free up her time and she fixed only the risky part of the payment flow. We launched four days late instead of two weeks. The campaign still ran and check out errors dropped by a third. What I learned is to ask about the risk behind someone's position before I go about date.",
+    "delivery": {
+      "duration_s": 59.5,
+      "time_to_first_word_s": 0.0,
+      "words": 155,
+      "wpm_total": 156,
+      "wpm_speaking": 186,
+      "fillers": 0,
+      "fillers_per_min": 0.0,
+      "filler_times": [],
+      "pitch_sd_st": 4.69,
+      "pitch_range_p10_p90_st": 10.35,
+      "pauses_ge_0_5s": 6,
+      "hesitation_pauses": [
+        {
+          "t": 22.9,
+          "dur": 0.7,
+          "hesitation": true,
+          "after_word": "-one",
+          "before_word": "the"
+        }
+      ],
+      "windows": [
+        {
+          "from": "0:00",
+          "to": "0:15",
+          "t0": 0.0,
+          "wpm_speaking": 178,
+          "pitch_sd_st": 4.56
+        },
+        {
+          "from": "0:15",
+          "to": "0:30",
+          "t0": 15.0,
+          "wpm_speaking": 218,
+          "pitch_sd_st": 4.7
+        },
+        {
+          "from": "0:30",
+          "to": "0:45",
+          "t0": 30.0,
+          "wpm_speaking": 162,
+          "pitch_sd_st": 4.95
+        },
+        {
+          "from": "0:45",
+          "to": "0:59",
+          "t0": 45.0,
+          "wpm_speaking": 190,
+          "pitch_sd_st": 4.42
+        }
+      ],
+      "method": "Whisper large-v3-turbo (filler prompt) word timestamps; Silero VAD; Praat F0 in semitones re: speaker median. Values are relative to this speaker; there is no universal target."
+    },
+    "moments": [
+      {
+        "t": 22.9,
+        "type": "hesitation_pause",
+        "detail": "0.7 s pause after '-one'",
+        "severity": 2.7,
+        "at": "0:22"
+      }
+    ],
+    "content": {
+      "checks": [
+        {
+          "check": "answers_question",
+          "status": "pass",
+          "evidence": "Sure. Last spring I was leading the launch of a new checkout page and our lead engineer, Priya, wanted to push the launch back two weeks to revise the payment code.",
+          "note": "The speaker directly answers the question by sharing a workplace conflict story."
+        },
+        {
+          "check": "specific_example",
+          "status": "pass",
+          "evidence": "Last spring I was leading the launch of a new checkout page and our lead engineer, Priya, wanted to push the launch back two weeks to revise the payment code.",
+          "note": "Describes a single concrete past situation with specific individuals and a clear scenario."
+        },
+        {
+          "check": "personal_ownership",
+          "status": "pass",
+          "evidence": "So I asked her for one -on -one the same afternoon. I asked her what word hurt the most and it turned out that the old payment code had failed tries in testing.",
+          "note": "Uses 'I' and details the speaker's own proactive steps to resolve the issue."
+        },
+        {
+          "check": "result_stated",
+          "status": "pass",
+          "evidence": "We launched four days late instead of two weeks. The campaign still ran and check out errors dropped by a third.",
+          "note": "Clear outcomes of the resolution are stated."
+        },
+        {
+          "check": "result_specific",
+          "status": "pass",
+          "evidence": "We launched four days late instead of two weeks. The campaign still ran and check out errors dropped by a third.",
+          "note": "Provides specific metrics and timelines for the result."
+        },
+        {
+          "check": "concise_setup",
+          "status": "pass",
+          "evidence": "Last spring I was leading the launch of a new checkout page and our lead engineer, Priya, wanted to push the launch back two weeks to revise the payment code.",
+          "note": "The background setup is brief and quickly moves into the conflict and action."
+        },
+        {
+          "check": "relevance_to_role",
+          "status": "pass",
+          "evidence": "I was leading the launch of a new checkout page and our lead engineer, Priya, wanted to push the launch back two weeks to revise the payment code.",
+          "note": "Highly relevant to cross-functional workplace collaboration and engineering leadership."
+        },
+        {
+          "check": "constructive_tone",
+          "status": "pass",
+          "evidence": "So we agreed on a middle path. I echoed two lower priority features to free up her time and she fixed only the risky part of the payment flow.",
+          "note": "Maintains a professional tone and focuses on collaborative problem-solving."
+        },
+        {
+          "check": "genuine_reflection",
+          "status": "not_applicable",
+          "evidence": "",
+          "note": "This is a conflict question rather than a failure or weakness question."
+        }
+      ],
+      "top_fix": {
+        "check": "polish",
+        "title": "Clarify Misspoke Phrasing",
+        "what_to_change": "Fix the minor transcription slip or awkward phrasing 'what word hurt the most' to 'what her core concern was'.",
+        "why_it_matters": "Using precise professional vocabulary ensures the interviewer easily follows your conflict-resolution process without getting distracted by confusing idioms.",
+        "drill": "Practice saying: 'I asked her for a one-on-one the same afternoon to understand her core concerns, and it turned out the old payment code had failed tests.' Repeat 3 times.",
+        "rewrite": "So I asked her for a one-on-one the same afternoon. I asked her what her main concern was and it turned out that the old payment code had failed tries in testing.",
+        "rewrite_kind": "your_answer_improved",
+        "unsupported_claims": []
+      },
+      "strengths": [
+        {
+          "title": "Specific Metrics in Results",
+          "evidence": "We launched four days late instead of two weeks. The campaign still ran and check out errors dropped by a third."
+        },
+        {
+          "title": "Proactive Conflict Resolution",
+          "evidence": "So I asked her for one -on -one the same afternoon. I asked her what word hurt the most and it turned out that the old payment code had failed tries in testing."
+        }
+      ]
+    },
+    "content_run2": {
+      "checks": [
+        {
+          "check": "answers_question",
+          "status": "pass",
+          "evidence": "Last spring I was leading the launch of a new checkout page and our lead engineer, Priya, wanted to push the launch back two weeks to revise the payment code.",
+          "note": "The answer directly addresses the behavioral question about a conflict with a coworker."
+        },
+        {
+          "check": "specific_example",
+          "status": "pass",
+          "evidence": "Last spring I was leading the launch of a new checkout page and our lead engineer, Priya, wanted to push the launch back two weeks to revise the payment code.",
+          "note": "Describes a single concrete situation with names, roles, and a specific disagreement."
+        },
+        {
+          "check": "personal_ownership",
+          "status": "pass",
+          "evidence": "So I asked her for one -on -one the same afternoon.",
+          "note": "Clearly details the speaker's own actions to resolve the conflict."
+        },
+        {
+          "check": "result_stated",
+          "status": "pass",
+          "evidence": "We launched four days late instead of two weeks. The campaign still ran and check out errors dropped by a third.",
+          "note": "Clearly states the final outcome of the compromise."
+        },
+        {
+          "check": "result_specific",
+          "status": "pass",
+          "evidence": "We launched four days late instead of two weeks. The campaign still ran and check out errors dropped by a third.",
+          "note": "Provides specific metrics and timelines for the result."
+        },
+        {
+          "check": "concise_setup",
+          "status": "pass",
+          "evidence": "Last spring I was leading the launch of a new checkout page and our lead engineer, Priya, wanted to push the launch back two weeks to revise the payment code.",
+          "note": "The setup is brief and transitions quickly into the conflict and actions."
+        },
+        {
+          "check": "relevance_to_role",
+          "status": "pass",
+          "evidence": "I was leading the launch of a new checkout page and our lead engineer, Priya, wanted to push the launch back two weeks to revise the payment code.",
+          "note": "Highly relevant to a professional software or product launch environment."
+        },
+        {
+          "check": "constructive_tone",
+          "status": "pass",
+          "evidence": "So we agreed on a middle path. I echoed two lower priority features to free up her time and she fixed only the risky part of the payment flow.",
+          "note": "Discusses the coworker professionally and focuses on collaboration."
+        },
+        {
+          "check": "genuine_reflection",
+          "status": "not_applicable",
+          "evidence": "",
+          "note": "This is a conflict question, not a failure or weakness question."
+        }
+      ],
+      "top_fix": {
+        "check": "polish",
+        "title": "Clarify Phrasing on Conflict Root Cause",
+        "what_to_change": "Change the odd phrase 'I asked her what word hurt the most' to 'I asked her to walk me through her concerns' or 'what was driving her worry'.",
+        "why_it_matters": "Using confusing or awkward phrasing distracts the interviewer from your strong collaboration and problem-solving skills.",
+        "drill": "Practice saying: 'I asked her for a one-on-one to understand the root of her concerns, and it turned out the old code had failed tests.' Repeat 3 times.",
+        "rewrite": "So I asked her for a one-on-one the same afternoon. I asked her to walk me through her core concerns, and it turned out that the old payment code had failed tries in testing.",
+        "rewrite_kind": "example_structure",
+        "unsupported_claims": [
+          "walk me through her core concerns"
+        ]
+      },
+      "strengths": [
+        {
+          "title": "Specific Metrics in Result",
+          "evidence": "We launched four days late instead of two weeks. The campaign still ran and check out errors dropped by a third."
+        },
+        {
+          "title": "Proactive Conflict Resolution",
+          "evidence": "So I asked her for one -on -one the same afternoon."
+        }
+      ]
+    },
+    "current_prompt": {
+      "summary": "The user responded to a behavioral interview question about workplace conflict using the Situation-Task-Action-Result framework, detailing a disagreement over a launch date, a subsequent one-on-one meeting, and a compromise.",
+      "rubric": [
+        {
+          "dimension": "Relevance",
+          "score": 5,
+          "reason": "The response directly addresses the prompt by describing a specific workplace conflict with a coworker and how it was resolved.",
+          "evidence": "Last spring I was leading the launch of a new checkout page and our lead engineer, Priya, wanted to push the launch back two weeks to revise the payment code."
+        },
+        {
+          "dimension": "Clarity",
+          "score": 4,
+          "reason": "The narrative is generally clear, though a minor phrasing issue occurs with 'ask what word hurt the most'.",
+          "evidence": "I asked her what word hurt the most and it turned out that the old payment code had failed tries in testing."
+        },
+        {
+          "dimension": "Structure",
+          "score": 5,
+          "reason": "The response cleanly follows the Situation-Task-Action-Result framework, moving logically from the setup to the resolution and lesson learned.",
+          "evidence": "What I learned is to ask about the risk behind someone's position before I go about date."
+        },
+        {
+          "dimension": "Conciseness",
+          "score": 5,
+          "reason": "The response is appropriately concise and stays focused on the key details of the conflict without unnecessary filler.",
+          "evidence": "We launched four days late instead of two weeks. The campaign still ran and check out errors dropped by a third."
+        }
+      ],
+      "strengths": [
+        {
+          "title": "Clear Framework Usage",
+          "detail": "The speaker effectively organizes the response around the Situation, Task, Action, and Result framework.",
+          "evidence": "Last spring I was leading the launch of a new checkout page and our lead engineer, Priya, wanted to push the launch back two weeks to revise the payment code."
+        },
+        {
+          "title": "Measurable Results",
+          "detail": "The response includes concrete outcomes demonstrating the success of the compromise.",
+          "evidence": "We launched four days late instead of two weeks. The campaign still ran and check out errors dropped by a third."
+        }
+      ],
+      "recommendations": [
+        {
+          "title": "Clarify Phrasing",
+          "observation": "The phrase 'ask what word hurt the most' appears slightly confused or mistranscribed in context.",
+          "why": "Clear wording ensures the interviewer easily understands the communication steps taken during the conflict resolution.",
+          "practice": "Practice substituting ambiguous idioms or unclear phrases with direct, precise questions about underlying concerns.",
+          "evidence": "I asked her what word hurt the most and it turned out that the old payment code had failed tries in testing.",
+          "alternative": "I asked her to walk me through her concerns, and it turned out that the old payment code had failed tries in testing."
+        },
+        {
+          "title": "Refine Conclusion Phrasing",
+          "observation": "The final sentence contains a slight grammatical slip with the phrase 'before I go about date.'",
+          "why": "Polishing the concluding lesson reinforces professionalism and leaves a strong final impression.",
+          "practice": "Write out your core takeaway and read it aloud several times to ensure smooth grammatical flow.",
+          "evidence": "What I learned is to ask about the risk behind someone's position before I go about date.",
+          "alternative": "What I learned is to understand the technical risks behind someone's position before committing to a final deadline."
+        }
+      ]
+    },
+    "content_v2": {
+      "checks": [
+        {
+          "check": "answers_question",
+          "status": "pass",
+          "evidence": "Last spring I was leading the launch of a new checkout page and our lead engineer, Priya, wanted to push the launch back two weeks to revise the payment code.",
+          "note": "Directly answers the prompt by describing a conflict with a coworker."
+        },
+        {
+          "check": "specific_example",
+          "status": "pass",
+          "evidence": "",
+          "note": "Provides a concrete past situation with specific individuals and context."
+        },
+        {
+          "check": "personal_ownership",
+          "status": "pass",
+          "evidence": "",
+          "note": "Clearly highlights the speaker's own actions and initiative."
+        },
+        {
+          "check": "result_stated",
+          "status": "pass",
+          "evidence": "We launched four days late instead of two weeks. The campaign still ran and check out errors dropped by a third.",
+          "note": "Clearly states the final outcome of the compromise."
+        },
+        {
+          "check": "result_specific",
+          "status": "pass",
+          "evidence": "We launched four days late instead of two weeks. The campaign still ran and check out errors dropped by a third.",
+          "note": "Includes specific metrics like launching four days late and a one-third drop in errors."
+        },
+        {
+          "check": "concise_setup",
+          "status": "pass",
+          "evidence": "Last spring I was leading the launch of a new checkout page and our lead engineer, Priya, wanted to push the launch back two weeks to revise the payment code.",
+          "note": "The setup is brief and quickly moves into the conflict and resolution."
+        },
+        {
+          "check": "relevance_to_role",
+          "status": "pass",
+          "evidence": "",
+          "note": "Highly relevant to professional stakeholder management and cross-functional work."
+        },
+        {
+          "check": "clear_language",
+          "status": "pass",
+          "evidence": "We launched four days late instead of two weeks. The campaign still ran and check out errors dropped by a third.",
+          "note": "Uses plain, understandable business language without overly dense jargon."
+        },
+        {
+          "check": "constructive_tone",
+          "status": "pass",
+          "evidence": "",
+          "note": "Speaks respectfully of the coworker and focuses on collaboration rather than blame."
+        },
+        {
+          "check": "genuine_reflection",
+          "status": "pass",
+          "evidence": "What I learned is to ask about the risk behind someone's position before I go about date.",
+          "note": "Reflects on the underlying root cause of alignment and how to approach future disagreements."
+        }
+      ],
+      "top_fix": {
+        "check": "polish",
+        "title": "Clarify Minor Phrasing Slip",
+        "what_to_change": "Correct the slight slip of the tongue where you said 'what word hurt the most' and 'echoed two lower priority features' to 'what worry was at the root' and 'scoped out two lower priority features'.",
+        "why_it_matters": "Fixing minor transcription or phrasing slips ensures your professional communication sounds polished and precise to the interviewer.",
+        "drill": "Practice saying: 'I asked her what worry was at the root, and it turned out the old code had failed testing. So we scoped out two lower priority features.' Repeat 3 times.",
+        "rewrite": "So I asked her for a one-on-one the same afternoon. I asked her what worry was at the root, and it turned out that the old payment code had failed tries in testing. So we agreed on a middle path. I scoped out two lower priority features to free up her time and she fixed only the risky part of the payment flow.",
+        "rewrite_kind": "your_answer_improved",
+        "unsupported_claims": []
+      },
+      "strengths": [
+        {
+          "title": "Strong Specific Results",
+          "evidence": "We launched four days late instead of two weeks. The campaign still ran and check out errors dropped by a third."
+        },
+        {
+          "title": "Proactive Conflict Resolution",
+          "evidence": "So I asked her for one -on -one the same afternoon. I asked her what word hurt the most and it turned out that the old payment code had failed tries in testing."
+        }
+      ]
+    }
+  },
+  "part7": {
+    "question": "Tell me about a time you failed.",
+    "transcript": "A time I failed. Let me think. Okay, so once I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead, because I had a dentist appointment that ran late. My manager noticed, but it wasn't a big deal, and nobody really used the report until Thursday anyway. So it all worked out fine in the end. Honestly, I don't fail very often, because I'm a pretty organized person, and I always double -check my work. But yeah, that, that's probably the one time I can think of.",
+    "delivery": {
+      "duration_s": 32.6,
+      "time_to_first_word_s": 0.0,
+      "words": 96,
+      "wpm_total": 177,
+      "wpm_speaking": 215,
+      "fillers": 0,
+      "fillers_per_min": 0.0,
+      "filler_times": [],
+      "pitch_sd_st": 4.61,
+      "pitch_range_p10_p90_st": 10.63,
+      "pauses_ge_0_5s": 3,
+      "hesitation_pauses": [],
+      "windows": [
+        {
+          "from": "0:00",
+          "to": "0:15",
+          "t0": 0.0,
+          "wpm_speaking": 210,
+          "pitch_sd_st": 4.68
+        },
+        {
+          "from": "0:15",
+          "to": "0:30",
+          "t0": 15.0,
+          "wpm_speaking": 220,
+          "pitch_sd_st": 4.59
+        }
+      ],
+      "method": "Whisper large-v3-turbo (filler prompt) word timestamps; Silero VAD; Praat F0 in semitones re: speaker median. Values are relative to this speaker; there is no universal target."
+    },
+    "moments": [],
+    "content": {
+      "checks": [
+        {
+          "check": "answers_question",
+          "status": "pass",
+          "evidence": "",
+          "note": "The speaker answers the question by sharing a time they failed to meet a deadline."
+        },
+        {
+          "check": "specific_example",
+          "status": "pass",
+          "evidence": "once I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead, because I had a dentist appointment that ran late",
+          "note": "Provides a concrete past situation with a specific cause."
+        },
+        {
+          "check": "personal_ownership",
+          "status": "pass",
+          "evidence": "",
+          "note": "Clearly attributes the action and mistake to the speaker."
+        },
+        {
+          "check": "result_stated",
+          "status": "pass",
+          "evidence": "My manager noticed, but it wasn't a big deal, and nobody really used the report until Thursday anyway.",
+          "note": "States what happened after the delayed report was sent."
+        },
+        {
+          "check": "result_specific",
+          "status": "fail",
+          "evidence": "it wasn't a big deal, and nobody really used the report until Thursday anyway. So it all worked out fine in the end.",
+          "note": "The result lacks a concrete, meaningful consequence or a specific operational impact."
+        },
+        {
+          "check": "concise_setup",
+          "status": "pass",
+          "evidence": "once I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead",
+          "note": "The background setup is brief."
+        },
+        {
+          "check": "relevance_to_role",
+          "status": "pass",
+          "evidence": "send a weekly report on Monday morning",
+          "note": "Discusses a professional workplace task relevant to a job."
+        },
+        {
+          "check": "constructive_tone",
+          "status": "pass",
+          "evidence": "My manager noticed, but it wasn't a big deal",
+          "note": "Tone remains professional and non-disparaging."
+        },
+        {
+          "check": "genuine_reflection",
+          "status": "fail",
+          "evidence": "Honestly, I don't fail very often, because I'm a pretty organized person, and I always double -check my work.",
+          "note": "Minimizes the failure by claiming they rarely fail and deflecting with a disguised strength."
+        }
+      ],
+      "top_fix": {
+        "check": "genuine_reflection",
+        "title": "Own a substantive failure and genuine lesson",
+        "what_to_change": "Replace the minor scheduling hiccup and the claim that you rarely fail with a substantial professional setback and a concrete lesson learned about risk management or communication.",
+        "why_it_matters": "Interviewers ask about failure to evaluate self-awareness, resilience, and growth; sharing a trivial mistake or deflecting suggests a reluctance to take responsibility or learn.",
+        "drill": "Spend 30 seconds stating a real professional mistake without defensiveness, followed by the specific operational change you made to ensure it never happened again.",
+        "rewrite": "A time I failed was when [describe a significant project or task failure, e.g., missing a key milestone on a client deliverable due to underestimating resource needs]. I owned the mistake directly with my manager and [state what you did to mitigate it, e.g., reallocated team members to expedite the remaining work]. From that experience, I learned to [state the genuine lesson and new process you implemented, e.g., always build a 20% buffer into my timeline estimations].",
+        "rewrite_kind": "example_structure",
+        "unsupported_claims": [
+          "missing a key milestone on a client deliverable due to underestimating resource needs",
+          "owned the mistake directly with my manager",
+          "reallocated team members to expedite the remaining work",
+          "always build a 20% buffer into my timeline estimations"
+        ]
+      },
+      "strengths": [
+        {
+          "title": "Clear personal ownership",
+          "evidence": "I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead"
+        },
+        {
+          "title": "Concise delivery",
+          "evidence": "once I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead, because I had a dentist appointment that ran late."
+        }
+      ]
+    },
+    "content_run2": {
+      "checks": [
+        {
+          "check": "answers_question",
+          "status": "pass",
+          "evidence": "A time I failed. Let me think. Okay, so once I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead",
+          "note": "The candidate attempts to answer the failure question."
+        },
+        {
+          "check": "specific_example",
+          "status": "pass",
+          "evidence": "once I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead, because I had a dentist appointment that ran late.",
+          "note": "Provides a concrete past situation."
+        },
+        {
+          "check": "personal_ownership",
+          "status": "pass",
+          "evidence": "I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead",
+          "note": "Clear personal ownership of the situation."
+        },
+        {
+          "check": "result_stated",
+          "status": "pass",
+          "evidence": "So it all worked out fine in the end.",
+          "note": "States the final outcome."
+        },
+        {
+          "check": "result_specific",
+          "status": "fail",
+          "evidence": "nobody really used the report until Thursday anyway. So it all worked out fine in the end.",
+          "note": "Dismisses the impact as minor (\"it wasn't a big deal\") rather than presenting a genuine, substantial professional failure with measurable impact."
+        },
+        {
+          "check": "concise_setup",
+          "status": "pass",
+          "evidence": "once I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead, because I had a dentist appointment that ran late.",
+          "note": "Context is brief."
+        },
+        {
+          "check": "relevance_to_role",
+          "status": "pass",
+          "evidence": "I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead",
+          "note": "Relevant to a professional setting."
+        },
+        {
+          "check": "constructive_tone",
+          "status": "pass",
+          "evidence": "My manager noticed, but it wasn't a big deal",
+          "note": "Maintains a polite and professional tone."
+        },
+        {
+          "check": "genuine_reflection",
+          "status": "fail",
+          "evidence": "Honestly, I don't fail very often, because I'm a pretty organized person, and I always double -check my work.",
+          "note": "Minimizes failure by deflecting with a disguised strength instead of reflecting on a real professional setback and what was learned."
+        }
+      ],
+      "top_fix": {
+        "check": "genuine_reflection",
+        "title": "Share a Substantial Failure and Real Lesson",
+        "what_to_change": "Replace the minor scheduling slip with a genuine professional challenge where something went wrong, and explain the concrete lesson or process change that resulted.",
+        "why_it_matters": "Interviewers ask this question to gauge self-awareness, resilience, and growth; sharing a trivial mistake or deflecting suggests a reluctance to acknowledge vulnerability.",
+        "drill": "Spend 30 seconds stating a real project or task that missed the mark, the specific impact, and the exact habit you changed afterward to ensure it never happened again.",
+        "rewrite": "A time I failed early in my career was when I missed a critical deadline on a client deliverable [project name]. I underestimated the time needed for data validation, which delayed the final handoff by [number] days and caused frustration for the account team. I took ownership by communicating the delay directly to stakeholders and staying late to finish it. From that experience, I learned to build buffer time into my project plans and now use [tool or method] to track milestones more effectively.",
+        "rewrite_kind": "example_structure",
+        "unsupported_claims": [
+          "early in my career",
+          "missed a critical deadline on a client deliverable",
+          "underestimated the time needed for data validation",
+          "delayed the final handoff by [number] days",
+          "caused frustration for the account team",
+          "communicating the delay directly to stakeholders",
+          "staying late to finish it",
+          "learned to build buffer time into my project plans",
+          "now use [tool or method] to track milestones more effectively"
+        ]
+      },
+      "strengths": [
+        {
+          "title": "Clear Personal Ownership",
+          "evidence": "I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead"
+        },
+        {
+          "title": "Direct and Concise Delivery",
+          "evidence": "once I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead, because I had a dentist appointment that ran late."
+        }
+      ]
+    },
+    "current_prompt": {
+      "summary": "The user responded to an interview prompt about failure by sharing an instance of submitting a weekly report late due to a dentist appointment, following a brief narrative structure.",
+      "rubric": [
+        {
+          "dimension": "Relevance",
+          "score": 3,
+          "reason": "The user addresses the prompt about a past failure, though the example chosen has very low stakes.",
+          "evidence": "A time I failed."
+        },
+        {
+          "dimension": "Clarity",
+          "score": 4,
+          "reason": "The explanation of the late report and the dentist appointment is easy to follow.",
+          "evidence": "I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead, because I had a dentist appointment that ran late."
+        },
+        {
+          "dimension": "Structure",
+          "score": 3,
+          "reason": "The response touches upon the situation and action, but lacks a robust reflection on lessons learned.",
+          "evidence": "My manager noticed, but it wasn't a big deal, and nobody really used the report until Thursday anyway."
+        },
+        {
+          "dimension": "Conciseness",
+          "score": 4,
+          "reason": "The response is relatively brief and stays mostly on topic without excessive rambling.",
+          "evidence": "So it all worked out fine in the end."
+        },
+        {
+          "dimension": "Examples",
+          "score": 2,
+          "reason": "The example lacks depth and professional impact, minimizing the significance of the failure.",
+          "evidence": "nobody really used the report until Thursday anyway."
+        }
+      ],
+      "strengths": [
+        {
+          "title": "Clear narrative delivery",
+          "detail": "The speaker clearly states the specific instance of submitting a report late.",
+          "evidence": "I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead"
+        }
+      ],
+      "recommendations": [
+        {
+          "title": "Choose Higher Impact Examples",
+          "observation": "The user shared a very minor administrative delay where nobody used the report until Thursday.",
+          "why": "Using low-stakes examples can make it seem like you avoid taking on challenging projects or lack meaningful professional growth experiences.",
+          "practice": "Brainstorm a past project that missed a target and write down the specific professional impacts and corrective steps you took.",
+          "evidence": "nobody really used the report until Thursday anyway.",
+          "alternative": "A time we missed a project deadline because of shifting priorities, and I learned to communicate risks earlier."
+        }
+      ]
+    },
+    "content_v2": {
+      "checks": [
+        {
+          "check": "answers_question",
+          "status": "pass",
+          "evidence": "once I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead",
+          "note": "The speaker did provide an instance of a mistake."
+        },
+        {
+          "check": "specific_example",
+          "status": "pass",
+          "evidence": "once I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead",
+          "note": "A concrete event is described."
+        },
+        {
+          "check": "personal_ownership",
+          "status": "pass",
+          "evidence": "I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead",
+          "note": "Takes clear personal responsibility."
+        },
+        {
+          "check": "result_stated",
+          "status": "pass",
+          "evidence": "My manager noticed, but it wasn't a big deal, and nobody really used the report until Thursday anyway.",
+          "note": "States what happened as a result."
+        },
+        {
+          "check": "result_specific",
+          "status": "fail",
+          "evidence": "it wasn't a big deal, and nobody really used the report until Thursday anyway. So it all worked out fine in the end.",
+          "note": "The outcome is downplayed rather than providing a meaningful professional impact or learning."
+        },
+        {
+          "check": "concise_setup",
+          "status": "pass",
+          "evidence": "once I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead, because I had a dentist appointment that ran late.",
+          "note": "The background setup is brief."
+        },
+        {
+          "check": "relevance_to_role",
+          "status": "pass",
+          "evidence": "once I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead",
+          "note": "Relevant to professional accountability."
+        },
+        {
+          "check": "clear_language",
+          "status": "pass",
+          "evidence": "once I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead",
+          "note": "Uses plain, clear language."
+        },
+        {
+          "check": "constructive_tone",
+          "status": "pass",
+          "evidence": "My manager noticed, but it wasn't a big deal",
+          "note": "Tone is neutral and professional."
+        },
+        {
+          "check": "genuine_reflection",
+          "status": "fail",
+          "evidence": "Honestly, I don't fail very often, because I'm a pretty organized person, and I always double -check my work. But yeah, that, that's probably the one time I can think of.",
+          "note": "Minimizes the failure and frames it around a disguised strength ('I don't fail very often') rather than a true failure and deep learning."
+        }
+      ],
+      "top_fix": {
+        "check": "genuine_reflection",
+        "title": "Choose a substantive failure and highlight actual takeaways",
+        "what_to_change": "Replace the minor scheduling hiccup and defensive claim of rarely failing with a substantial professional setback, and explain what you changed about your process moving forward.",
+        "why_it_matters": "Interviewers ask this question to gauge self-awareness, resilience, and growth; sharing a trivial example or deflecting suggests an inability to handle or learn from mistakes.",
+        "drill": "Spend 30 seconds stating a real project setback, the impact it had, and the exact habit or system you implemented to ensure it never happened again.",
+        "rewrite": "A time I failed was when [describe a more significant project or task failure]. Because of this, [explain the negative impact on the team or project]. I realized I needed to change my approach, so I started [describe the new process or preventive measure you implemented], which ensured that [state the positive long-term result].",
+        "rewrite_kind": "your_answer_improved",
+        "unsupported_claims": []
+      },
+      "strengths": [
+        {
+          "title": "Clear and direct narrative style",
+          "evidence": "once I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead"
+        },
+        {
+          "title": "Accepts personal accountability",
+          "evidence": "I was supposed to send a weekly report on Monday morning, and I sent it on Monday afternoon instead"
+        }
+      ]
+    }
+  },
+  "part8": {
+    "question": "Tell me about a project you're proud of.",
+    "transcript": "The project I'm proudest of is CDP migration. We moved our event pipeline from batch ETL setup in Airflow to a streaming architecture on Kafka with DBT models downstream, and I owned the ident resolution layer, so deterministic and probabilistic matching across device graphs. We had a lot of issues with the late -arriving events and Scamodrift, so I implemented a dead -end letter, QI, and contract testing on our producers. In the end, the Data Flashness SLA event went from 24 hours to under 15 minutes, and the marketing team could finally run same -day audiences.",
+    "delivery": {
+      "duration_s": 43.5,
+      "time_to_first_word_s": 0.0,
+      "words": 97,
+      "wpm_total": 134,
+      "wpm_speaking": 152,
+      "fillers": 0,
+      "fillers_per_min": 0.0,
+      "filler_times": [],
+      "pitch_sd_st": 1.72,
+      "pitch_range_p10_p90_st": 4.08,
+      "pauses_ge_0_5s": 3,
+      "hesitation_pauses": [
+        {
+          "t": 2.6,
+          "dur": 0.6,
+          "hesitation": true,
+          "after_word": "of",
+          "before_word": "is"
+        },
+        {
+          "t": 35.1,
+          "dur": 0.6,
+          "hesitation": true,
+          "after_word": "event",
+          "before_word": "went"
+        }
+      ],
+      "windows": [
+        {
+          "from": "0:00",
+          "to": "0:15",
+          "t0": 0.0,
+          "wpm_speaking": 154,
+          "pitch_sd_st": 1.89
+        },
+        {
+          "from": "0:15",
+          "to": "0:30",
+          "t0": 15.0,
+          "wpm_speaking": 171,
+          "pitch_sd_st": 1.67
+        },
+        {
+          "from": "0:30",
+          "to": "0:43",
+          "t0": 30.0,
+          "wpm_speaking": 129,
+          "pitch_sd_st": 1.5
+        }
+      ],
+      "method": "Whisper large-v3-turbo (filler prompt) word timestamps; Silero VAD; Praat F0 in semitones re: speaker median. Values are relative to this speaker; there is no universal target."
+    },
+    "moments": [
+      {
+        "t": 2.6,
+        "type": "hesitation_pause",
+        "detail": "0.6 s pause after 'of'",
+        "severity": 2.6,
+        "at": "0:02"
+      },
+      {
+        "t": 35.1,
+        "type": "hesitation_pause",
+        "detail": "0.6 s pause after 'event'",
+        "severity": 2.6,
+        "at": "0:35"
+      }
+    ],
+    "content": {
+      "checks": [
+        {
+          "check": "answers_question",
+          "status": "pass",
+          "evidence": "The project I'm proudest of is CDP migration.",
+          "note": "The speaker directly answers the question about a project they are proud of."
+        },
+        {
+          "check": "specific_example",
+          "status": "pass",
+          "evidence": "We moved our event pipeline from batch ETL setup in Airflow to a streaming architecture on Kafka with DBT models downstream",
+          "note": "Provides a concrete, verifiable project description."
+        },
+        {
+          "check": "personal_ownership",
+          "status": "pass",
+          "evidence": "I owned the ident resolution layer, so deterministic and probabilistic matching across device graphs.",
+          "note": "Clearly separates team actions from personal contributions."
+        },
+        {
+          "check": "result_stated",
+          "status": "pass",
+          "evidence": "the Data Flashness SLA event went from 24 hours to under 15 minutes",
+          "note": "States the final outcome clearly."
+        },
+        {
+          "check": "result_specific",
+          "status": "pass",
+          "evidence": "the Data Flashness SLA event went from 24 hours to under 15 minutes, and the marketing team could finally run same -day audiences.",
+          "note": "Provides specific metrics and a concrete business impact."
+        },
+        {
+          "check": "concise_setup",
+          "status": "pass",
+          "evidence": "The project I'm proudest of is CDP migration. We moved our event pipeline from batch ETL setup in Airflow to a streaming architecture on Kafka with DBT models downstream",
+          "note": "The setup is brief before diving into specific actions."
+        },
+        {
+          "check": "relevance_to_role",
+          "status": "pass",
+          "evidence": "I implemented a dead -end letter, QI, and contract testing on our producers.",
+          "note": "Details relevant engineering skills and pipeline architecture."
+        },
+        {
+          "check": "constructive_tone",
+          "status": "pass",
+          "evidence": "We had a lot of issues with the late -arriving events and Scamodrift",
+          "note": "Describes technical challenges professionally without blaming others."
+        },
+        {
+          "check": "genuine_reflection",
+          "status": "not_applicable",
+          "evidence": "",
+          "note": "Not a failure or weakness question."
+        }
+      ],
+      "top_fix": {
+        "check": "polish",
+        "title": "Clarify Technical Acronyms and Pronunciation",
+        "what_to_change": "Ensure technical terms like schema drift and dead-letter queue are clearly articulated without audio artifacts.",
+        "why_it_matters": "Clear communication of technical terms ensures the interviewer fully grasps the complexity of the engineering solution.",
+        "drill": "Practice saying schema drift and dead-letter queue clearly in context.",
+        "rewrite": "We had a lot of issues with late-arriving events and schema drift, so I implemented a dead-letter queue, data quality checks, and contract testing on our producers.",
+        "rewrite_kind": "your_answer_improved",
+        "unsupported_claims": []
+      },
+      "strengths": [
+        {
+          "title": "Strong Quantitative Result",
+          "evidence": "the Data Flashness SLA event went from 24 hours to under 15 minutes"
+        },
+        {
+          "title": "Clear Personal Ownership",
+          "evidence": "I owned the ident resolution layer, so deterministic and probabilistic matching across device graphs."
+        }
+      ]
+    },
+    "content_run2": {
+      "checks": [
+        {
+          "check": "answers_question",
+          "status": "pass",
+          "evidence": "The project I'm proudest of is CDP migration.",
+          "note": "Directly answers the prompt about a proud project."
+        },
+        {
+          "check": "specific_example",
+          "status": "pass",
+          "evidence": "We moved our event pipeline from batch ETL setup in Airflow to a streaming architecture on Kafka with DBT models downstream",
+          "note": "Provides a concrete past project with specific technical components."
+        },
+        {
+          "check": "personal_ownership",
+          "status": "pass",
+          "evidence": "I owned the ident resolution layer, so deterministic and probabilistic matching across device graphs.",
+          "note": "Clearly separates team actions from personal responsibilities."
+        },
+        {
+          "check": "result_stated",
+          "status": "pass",
+          "evidence": "the Data Flashness SLA event went from 24 hours to under 15 minutes",
+          "note": "States a clear final outcome."
+        },
+        {
+          "check": "result_specific",
+          "status": "pass",
+          "evidence": "the Data Flashness SLA event went from 24 hours to under 15 minutes, and the marketing team could finally run same -day audiences.",
+          "note": "Provides specific metrics for the improvement."
+        },
+        {
+          "check": "concise_setup",
+          "status": "pass",
+          "evidence": "The project I'm proudest of is CDP migration. We moved our event pipeline from batch ETL setup in Airflow to a streaming architecture on Kafka with DBT models downstream",
+          "note": "Context is brief and moves quickly to actions."
+        },
+        {
+          "check": "relevance_to_role",
+          "status": "pass",
+          "evidence": "I owned the ident resolution layer, so deterministic and probabilistic matching across device graphs.",
+          "note": "Demonstrates engineering and data architecture skills relevant to technical roles."
+        },
+        {
+          "check": "constructive_tone",
+          "status": "pass",
+          "evidence": "We had a lot of issues with the late -arriving events and Scamodrift, so I implemented a dead -end letter, QI, and contract testing on our producers.",
+          "note": "Maintains a professional focus on solving technical challenges."
+        },
+        {
+          "check": "genuine_reflection",
+          "status": "not_applicable",
+          "evidence": "",
+          "note": "Question is not about a failure or weakness."
+        }
+      ],
+      "top_fix": {
+        "check": "polish",
+        "title": "Clarify Technical Terms",
+        "what_to_change": "Enunciate and clarify technical terms like 'Scamodrift' (likely schema drift) and 'dead -end letter' (dead-letter queue) to ensure professional polish.",
+        "why_it_matters": "Using clear terminology prevents interviewer confusion and highlights technical precision.",
+        "drill": "Practice saying schema drift and dead-letter queue clearly in context.",
+        "rewrite": "We had a lot of issues with late-arriving events and schema drift, so I implemented a dead-letter queue, data quality checks, and contract testing on our producers.",
+        "rewrite_kind": "your_answer_improved",
+        "unsupported_claims": []
+      },
+      "strengths": [
+        {
+          "title": "Clear Metrics",
+          "evidence": "the Data Flashness SLA event went from 24 hours to under 15 minutes"
+        },
+        {
+          "title": "Strong Personal Ownership",
+          "evidence": "I owned the ident resolution layer, so deterministic and probabilistic matching across device graphs."
+        }
+      ]
+    },
+    "current_prompt": {
+      "summary": "The user describes a CDP migration project using the Situation-Task-Action-Result framework, detailing the move from batch ETL to streaming architecture, addressing data quality issues, and achieving a significant SLA improvement.",
+      "rubric": [
+        {
+          "dimension": "Relevance",
+          "score": 5,
+          "reason": "The response directly answers the prompt by detailing a project the speaker is proud of.",
+          "evidence": "The project I'm proudest of is CDP migration."
+        },
+        {
+          "dimension": "Clarity",
+          "score": 3,
+          "reason": "The technical details are mostly clear, but jargon like 'Scamodrift' and acronyms such as 'QI' can be hard to follow.",
+          "evidence": "We had a lot of issues with the late -arriving events and Scamodrift, so I implemented a dead -end letter, QI, and contract testing on our producers."
+        },
+        {
+          "dimension": "Structure",
+          "score": 4,
+          "reason": "The response follows a clear narrative from the project setup to actions taken and final results.",
+          "evidence": "In the end, the Data Flashness SLA event went from 24 hours to under 15 minutes"
+        },
+        {
+          "dimension": "Conciseness",
+          "score": 4,
+          "reason": "The response is compact and stays on point without unnecessary tangents.",
+          "evidence": "We moved our event pipeline from batch ETL setup in Airflow to a streaming architecture on Kafka with DBT models downstream"
+        },
+        {
+          "dimension": "Examples",
+          "score": 4,
+          "reason": "Specific technical actions and quantifiable outcomes are provided.",
+          "evidence": "the Data Flashness SLA event went from 24 hours to under 15 minutes, and the marketing team could finally run same -day audiences."
+        }
+      ],
+      "strengths": [
+        {
+          "title": "Clear Result",
+          "detail": "The speaker effectively highlights the business and technical impact by quantifying the SLA improvement.",
+          "evidence": "the Data Flashness SLA event went from 24 hours to under 15 minutes, and the marketing team could finally run same -day audiences."
+        },
+        {
+          "title": "Direct Opening",
+          "detail": "The response immediately addresses the prompt by naming the project.",
+          "evidence": "The project I'm proudest of is CDP migration."
+        }
+      ],
+      "recommendations": [
+        {
+          "title": "Clarify Technical Terms",
+          "observation": "The speaker uses potentially unclear terms and acronyms like 'Scamodrift' and 'QI' in the middle of the explanation.",
+          "why": "Recruiters or non-specialist interviewers may not understand specialized jargon, which reduces overall clarity.",
+          "practice": "Practice explaining technical challenges using plain language or defining acronyms on first use. Try reading your script aloud and substituting unfamiliar terms with simpler descriptions.",
+          "evidence": "We had a lot of issues with the late -arriving events and Scamodrift, so I implemented a dead -end letter, QI, and contract testing on our producers.",
+          "alternative": "We faced challenges with late-arriving events and schema drift, so I implemented a dead-letter queue, data quality checks, and contract testing on our producers."
+        }
+      ]
+    },
+    "content_v2": {
+      "checks": [
+        {
+          "check": "answers_question",
+          "status": "pass",
+          "evidence": "The project I'm proudest of is CDP migration.",
+          "note": "Directly answers the prompt about a proud project."
+        },
+        {
+          "check": "specific_example",
+          "status": "pass",
+          "evidence": "We moved our event pipeline from batch ETL setup in Airflow to a streaming architecture on Kafka with DBT models downstream",
+          "note": "Provides concrete architectural and technical details."
+        },
+        {
+          "check": "personal_ownership",
+          "status": "pass",
+          "evidence": "I owned the ident resolution layer, so deterministic and probabilistic matching across device graphs.",
+          "note": "Clearly separates individual contribution from team effort."
+        },
+        {
+          "check": "result_stated",
+          "status": "pass",
+          "evidence": "In the end, the Data Flashness SLA event went from 24 hours to under 15 minutes",
+          "note": "States a clear final outcome."
+        },
+        {
+          "check": "result_specific",
+          "status": "pass",
+          "evidence": "went from 24 hours to under 15 minutes, and the marketing team could finally run same -day audiences.",
+          "note": "Quantifies the improvement clearly."
+        },
+        {
+          "check": "concise_setup",
+          "status": "pass",
+          "evidence": "The project I'm proudest of is CDP migration. We moved our event pipeline from batch ETL setup in Airflow to a streaming architecture on Kafka with DBT models downstream",
+          "note": "Background is brief and quickly moves to technical actions."
+        },
+        {
+          "check": "relevance_to_role",
+          "status": "pass",
+          "evidence": "streaming architecture on Kafka with DBT models downstream, and I owned the ident resolution layer",
+          "note": "Highly relevant to data engineering and analytics roles."
+        },
+        {
+          "check": "clear_language",
+          "status": "fail",
+          "evidence": "We had a lot of issues with the late -arriving events and Scamodrift, so I implemented a dead -end letter, QI, and contract testing on our producers.",
+          "note": "Contains mumbled or unclarified terms like Scamodrift and QI without explaining their impact in plain business terms."
+        },
+        {
+          "check": "constructive_tone",
+          "status": "pass",
+          "evidence": "We had a lot of issues with the late -arriving events and Scamodrift",
+          "note": "Describes technical challenges objectively without blaming individuals."
+        },
+        {
+          "check": "genuine_reflection",
+          "status": "not_applicable",
+          "evidence": "",
+          "note": "Not a failure or weakness question."
+        }
+      ],
+      "top_fix": {
+        "check": "clear_language",
+        "title": "Clarify Technical Jargon",
+        "what_to_change": "Define or articulate technical acronyms and terms clearly so a non-specialist interviewer can follow.",
+        "why_it_matters": "Interviewers often include cross-functional partners or managers who need to understand the practical purpose of your technical choices.",
+        "drill": "Practice stating your technical challenges in one sentence of plain English before naming the tool.",
+        "rewrite": "We ran into issues with late-arriving events and schema drift breaking downstream models, so I set up a dead-letter queue and contract testing on our producers to catch data quality issues early.",
+        "rewrite_kind": "your_answer_improved",
+        "unsupported_claims": []
+      },
+      "strengths": [
+        {
+          "title": "Strong Quantitative Result",
+          "evidence": "the Data Flashness SLA event went from 24 hours to under 15 minutes"
+        },
+        {
+          "title": "Clear Personal Ownership",
+          "evidence": "I owned the ident resolution layer, so deterministic and probabilistic matching across device graphs."
+        }
+      ]
+    }
+  }
+}

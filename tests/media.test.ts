@@ -31,7 +31,7 @@ describe('real ffmpeg media processing (synthetic fixtures)', () => {
     expect(result.hasVideo).toBe(false);
     const log = await extractAudio(
       path.join(directory, 'tone.wav'),
-      path.join(directory, 'audio.mp3'),
+      path.join(directory, 'audio.wav'),
     );
     const metrics = parseAcoustics(log, result.duration);
     expect(metrics.lowEnergySeconds).toBeGreaterThan(1.8);

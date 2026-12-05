@@ -1,0 +1,187 @@
+{
+ "fillers_per_min": {
+  "good_median": 0.3,
+  "bad_median": 3.3,
+  "p": 0.048,
+  "auc_bad_higher": 0.77
+ },
+ "failed_checks": {
+  "good_median": 1.0,
+  "bad_median": 3.0,
+  "p": 0.01,
+  "auc_bad_higher": 0.82
+ },
+ "hesitations": {
+  "good_median": 1.0,
+  "bad_median": 2.5,
+  "p": 0.192,
+  "auc_bad_higher": 0.68
+ },
+ "pitch_sd": {
+  "good_median": 3.5,
+  "bad_median": 3.3,
+  "p": 0.273,
+  "auc_bad_higher": 0.35
+ },
+ "pauses_per_min": {
+  "good_median": 10.67,
+  "bad_median": 5.83,
+  "p": 0.096,
+  "auc_bad_higher": 0.28
+ },
+ "wpm": {
+  "good_median": 155.5,
+  "bad_median": 163.0,
+  "p": 0.623,
+  "auc_bad_higher": 0.57
+ },
+ "combined_issue_score_auc": 0.89,
+ "checklist_versions": {
+  "v1": {
+   "failed_good_mean": 1.5,
+   "failed_bad_mean": 2.5,
+   "p": 0.010321614693987432,
+   "auc_failed": 0.825,
+   "auc_combined": 0.8900000000000001,
+   "good_fail_counts": [
+    [
+     "clear_main_point",
+     7
+    ],
+    [
+     "follows_structure",
+     7
+    ],
+    [
+     "concise",
+     1
+    ]
+   ],
+   "bad_fail_counts": [
+    [
+     "follows_structure",
+     9
+    ],
+    [
+     "clear_main_point",
+     8
+    ],
+    [
+     "concise",
+     7
+    ],
+    [
+     "strong_close",
+     1
+    ]
+   ],
+   "good_focus": [
+    [
+     "clear_main_point",
+     7
+    ],
+    [
+     "follows_structure",
+     2
+    ],
+    [
+     "pausing",
+     1
+    ]
+   ],
+   "bad_focus": [
+    [
+     "clear_main_point",
+     8
+    ],
+    [
+     "pausing",
+     2
+    ]
+   ]
+  },
+  "v2": {
+   "failed_good_mean": 0.9,
+   "failed_bad_mean": 2.1,
+   "p": 0.0021938600870774704,
+   "auc_failed": 0.885,
+   "auc_combined": 0.9199999999999999,
+   "good_fail_counts": [
+    [
+     "follows_structure",
+     4
+    ],
+    [
+     "concise",
+     2
+    ],
+    [
+     "clear_main_point",
+     2
+    ],
+    [
+     "strong_close",
+     1
+    ]
+   ],
+   "bad_fail_counts": [
+    [
+     "clear_main_point",
+     8
+    ],
+    [
+     "concise",
+     8
+    ],
+    [
+     "follows_structure",
+     4
+    ],
+    [
+     "answers_prompt",
+     1
+    ]
+   ],
+   "good_focus": [
+    [
+     "follows_structure",
+     3
+    ],
+    [
+     "clear_main_point",
+     3
+    ],
+    [
+     "polish",
+     2
+    ],
+    [
+     "pausing",
+     1
+    ],
+    [
+     "concise",
+     1
+    ]
+   ],
+   "bad_focus": [
+    [
+     "clear_main_point",
+     7
+    ],
+    [
+     "answers_prompt",
+     1
+    ],
+    [
+     "follows_structure",
+     1
+    ],
+    [
+     "pausing",
+     1
+    ]
+   ]
+  }
+ }
+}

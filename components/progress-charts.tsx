@@ -1,8 +1,8 @@
 'use client';
 import { useState } from 'react';
 import {
-  Area,
-  AreaChart,
+  Bar,
+  BarChart,
   CartesianGrid,
   Line,
   LineChart,
@@ -12,21 +12,28 @@ import {
   YAxis,
 } from 'recharts';
 import { ChartNoAxesCombined } from 'lucide-react';
-import { exercises, getExercise } from '@/lib/exercises';
+import { listedExercises as exercises, getExercise } from '@/lib/exercises';
 import { EmptyState } from './ui';
 type Point = {
   id: string;
   exerciseId: string;
+  title: string;
+  href: string;
   date: string;
   pace: number;
   fillers: number;
-  structure: number | null;
+  pitch: number | null;
+  checks: number | null;
   version: string;
 };
 export function ProgressCharts({ points }: { points: Point[] }) {
-  const [exerciseId, setExerciseId] = useState(points.at(-1)?.exerciseId || exercises[0].id);
+  // only questions the user has actually practiced, most-practiced first (that one has a trend to show)
+  const practiced = [...new Set(points.map((p) => p.exerciseId))]
+    .map((id) => ({ id, title: points.find((p) => p.exerciseId === id)?.title ?? getExercise(id)?.title ?? id, count: points.filter((p) => p.exerciseId === id).length }))
+    .sort((a, b) => b.count - a.count);
+  const [exerciseId, setExerciseId] = useState(practiced[0]?.id || exercises[0].id);
   const [metric, setMetric] = useState('pace');
-  const filtered = points.filter((p) => p.exerciseId === exerciseId && p.version === '1.0');
+  const filtered = points.filter((p) => p.exerciseId === exerciseId && p.version === '2.0');
   const chartData = filtered.map((p, i) => ({
     ...p,
     attempt: 'Attempt ' + (i + 1),
@@ -36,31 +43,29 @@ export function ProgressCharts({ points }: { points: Point[] }) {
     <>
       <div className="progress-filters">
         <label>
-          Compare the same exercise
+          Question
           <select value={exerciseId} onChange={(e) => setExerciseId(e.target.value)}>
-            {exercises.map((e) => (
+            {(practiced.length ? practiced : [{ id: exercises[0].id, title: exercises[0].title, count: 0 }]).map((e) => (
               <option key={e.id} value={e.id}>
-                {e.title}
+                {e.title} ({e.count} {e.count === 1 ? 'attempt' : 'attempts'})
               </option>
             ))}
           </select>
         </label>
-        <p>
-          Version 1.0 · Each point is a completed analysis.
-          <br />
-          Activity and performance are measured separately.
-        </p>
       </div>
       <section className="panel trend-panel">
         <div className="panel-heading">
-          <h2>{getExercise(exerciseId)?.title}</h2>
-          <span className="tag">{filtered.length} ATTEMPTS</span>
+          <h2>{practiced.find((p) => p.id === exerciseId)?.title ?? getExercise(exerciseId)?.title}</h2>
+          <span className="quiet-note">
+            {filtered.length} {filtered.length === 1 ? 'attempt' : 'attempts'}
+          </span>
         </div>
         <div className="chart-tabs">
           {[
             { id: 'pace', label: 'Speaking pace' },
-            { id: 'fillers', label: 'Fillers per 100 words' },
-            { id: 'structure', label: 'Structure rubric' },
+            { id: 'fillers', label: 'Filler words per minute' },
+            { id: 'pitch', label: 'Voice variety' },
+            { id: 'checks', label: 'Content checks passed' },
           ].map((m) => (
             <button
               key={m.id}
@@ -90,8 +95,8 @@ export function ProgressCharts({ points }: { points: Point[] }) {
                     axisLine={false}
                     tickLine={false}
                     fontSize={11}
-                    domain={metric === 'structure' ? [1, 5] : ['auto', 'auto']}
-                    allowDecimals={metric !== 'structure'}
+                    domain={metric === 'checks' ? [0, 100] : ['auto', 'auto']}
+                    allowDecimals={metric !== 'checks'}
                     width={45}
                   />
                   <Tooltip
@@ -110,13 +115,16 @@ export function ProgressCharts({ points }: { points: Point[] }) {
                       metric === 'pace'
                         ? 'Words per minute'
                         : metric === 'fillers'
-                          ? 'Fillers per 100 words'
-                          : 'Structure (1–5)'
+                          ? 'Filler words per minute'
+                          : metric === 'pitch'
+                            ? 'Voice variety (semitones)'
+                            : 'Checks passed (%)'
                     }
                     stroke="#a4c3b2"
                     strokeWidth={2}
                     dot={{ r: 4, fill: '#a4c3b2', stroke: '#11151a', strokeWidth: 2 }}
                     connectNulls={false}
+                    isAnimationActive={false}
                   />
                 </LineChart>
               </ResponsiveContainer>
@@ -125,16 +133,18 @@ export function ProgressCharts({ points }: { points: Point[] }) {
               {metric === 'pace'
                 ? 'There is no universal ideal speaking rate. Consider your audience, context, and whether your ideas were easy to follow.'
                 : metric === 'fillers'
-                  ? 'Counts depend on speech recognition and may miss fillers. Fewer fillers do not automatically mean clearer communication.'
-                  : 'Rubric scores are subjective coaching indicators on a 1–5 ordinal scale. Missing evidence appears as a gap, not a zero.'}
+                  ? 'Counted from a verbatim transcript that keeps "um" and "uh". A few may still be missed or misheard.'
+                  : metric === 'pitch'
+                    ? 'How much your voice moves around its own middle, in semitones. Compare it with your own attempts, not with other people.'
+                    : 'Share of applicable content checks that passed. Checks are coaching indicators with quoted evidence, not scores of you.'}
             </p>
           </>
         ) : (
           <EmptyState
-            title="Give your progress a second point."
-            description="Complete at least two analyses of the same exercise to compare consistent measurements. Your practice activity is already counted above."
-            href={'/practice/' + exerciseId}
-            label="Practice this exercise"
+            title="Answer this question once more to see a trend."
+            description="Trends compare attempts at the same question, so you need at least two."
+            href={points.find((p) => p.exerciseId === exerciseId)?.href ?? '/practice/' + exerciseId}
+            label="Practice it again"
             icon={ChartNoAxesCombined}
           />
         )}
@@ -142,7 +152,7 @@ export function ProgressCharts({ points }: { points: Point[] }) {
       <section className="panel activity-chart">
         <div className="panel-heading">
           <h2>Practice activity</h2>
-          <span className="quiet-note">Completed analyses by day (UTC)</span>
+          <span className="quiet-note">Analyses per day, last 14 days</span>
         </div>
         {points.length ? (
           <Activity points={points} />
@@ -174,7 +184,7 @@ function Activity({ points }: { points: Point[] }) {
   return (
     <div className="chart-container">
       <ResponsiveContainer width="100%" height={220}>
-        <AreaChart data={data} margin={{ right: 24, top: 20 }}>
+        <BarChart data={data} margin={{ right: 24, top: 20 }}>
           <CartesianGrid stroke="#252c33" strokeDasharray="3 5" vertical={false} />
           <XAxis dataKey="date" stroke="#7e8894" fontSize={11} tickLine={false} axisLine={false} />
           <YAxis
@@ -186,6 +196,7 @@ function Activity({ points }: { points: Point[] }) {
             width={35}
           />
           <Tooltip
+            cursor={{ fill: '#ffffff08' }}
             contentStyle={{
               background: '#181d23',
               border: '1px solid #343d46',
@@ -193,15 +204,8 @@ function Activity({ points }: { points: Point[] }) {
               fontSize: 12,
             }}
           />
-          <Area
-            type="linear"
-            dataKey="sessions"
-            stroke="#a4c3b2"
-            fill="#a4c3b2"
-            fillOpacity={0.08}
-            strokeWidth={2}
-          />
-        </AreaChart>
+          <Bar dataKey="sessions" name="Analyses" fill="#a4c3b2" radius={[4, 4, 0, 0]} maxBarSize={28} isAnimationActive={false} />
+        </BarChart>
       </ResponsiveContainer>
     </div>
   );

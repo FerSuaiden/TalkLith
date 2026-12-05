@@ -1,70 +1,188 @@
 generator client {
   provider = "prisma-client-js"
 }
+
 datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
 model User {
-  id                 String   @id @default(cuid())
-  email              String   @unique
+  id                 String              @id @default(cuid())
+  email              String              @unique
   name               String
   passwordHash       String
-  weeklyGoal         Int      @default(3)
-  focus              String   @default("Job Interviews")
-  stripeCustomerId   String?  @unique
-  subscriptionId     String?  @unique
-  subscriptionStatus String   @default("free")
+  weeklyGoal         Int                 @default(3)
+  focus              String              @default("Job Interviews")
+  stripeCustomerId   String?             @unique
+  subscriptionId     String?             @unique
+  subscriptionStatus String              @default("free")
   periodStart        DateTime?
   periodEnd          DateTime?
-  cancelAtPeriodEnd  Boolean  @default(false)
-  createdAt          DateTime @default(now())
+  cancelAtPeriodEnd  Boolean             @default(false)
+  /// Consent to the Terms and Privacy Notice (recording storage, AI processing), given once at sign-up
+  termsAcceptedAt    DateTime?
+  termsVersion       String?
+  /// Incremented on password change/reset; sessions issued with an older value are signed out
+  sessionVersion     Int                 @default(0)
+  /// Set when the emailed confirmation link is opened; analyses require it once email delivery is configured
+  emailVerifiedAt    DateTime?
+  createdAt          DateTime            @default(now())
   sessions           Session[]
   usage              UsageBucket[]
+  passwordResets     PasswordReset[]
+  emailVerifications EmailVerification[]
+  events             Event[]
+  customQuestions    CustomQuestion[]
 }
+
+/// A question the user practices that isn't in the built-in list: typed in, suggested from a job posting, or the
+/// follow-up an interviewer might ask after one of their answers (Pro)
+model CustomQuestion {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  prompt    String
+  /// "own" | "job_posting" | "follow_up"
+  source    String
+  /// job posting: the role; follow-up: the original question
+  context   String?
+  createdAt DateTime  @default(now())
+  sessions  Session[]
+
+  @@index([userId, createdAt])
+}
+
+model EmailVerification {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// SHA-256 of the emailed token; the token itself is never stored
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
+/// First-party product events for the funnel (visit, sign-up, first analysis, retry, checkout). No third-party tracking.
+model Event {
+  id        String   @id @default(cuid())
+  name      String
+  /// null for anonymous page views; deleted with the account
+  userId    String?
+  user      User?    @relation(fields: [userId], references: [id], onDelete: Cascade)
+  props     Json?
+  createdAt DateTime @default(now())
+
+  @@index([name, createdAt])
+  @@index([userId])
+}
+
+/// Language-model calls and estimated cost per UTC day, for the daily spend cap
+model LlmUsage {
+  day          String @id
+  calls        Int    @default(0)
+  inputTokens  Int    @default(0)
+  outputTokens Int    @default(0)
+  /// estimated cost in millionths of a US dollar
+  costMicros   Int    @default(0)
+}
+
+/// Last check-in of a background service (the analysis worker), read by /api/health
+model Heartbeat {
+  name String   @id
+  at   DateTime
+}
+
+model PasswordReset {
+  id        String    @id @default(cuid())
+  userId    String
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  /// SHA-256 of the emailed token; the token itself is never stored
+  tokenHash String    @unique
+  expiresAt DateTime
+  usedAt    DateTime?
+  createdAt DateTime  @default(now())
+
+  @@index([userId])
+}
+
 model Session {
-  id              String    @id @default(cuid())
-  userId          String
-  user            User      @relation(fields: [userId], references: [id], onDelete: Cascade)
-  exerciseId      String
-  status          String    @default("uploading")
-  stage           String    @default("Waiting for upload")
-  storageKey      String?
-  mimeType        String
-  audioOnly       Boolean   @default(false)
-  duration        Float?
-  visual          Json?
-  report          Json?
-  error           String?
-  analysisVersion String    @default("1.0")
-  usageBucketId   String
-  usageBucket     UsageBucket @relation(fields: [usageBucketId], references: [id])
-  reserved        Boolean   @default(true)
-  consentAt       DateTime  @default(now())
-  expiresAt       DateTime
-  createdAt       DateTime  @default(now())
-  completedAt     DateTime?
-  leaseAt         DateTime?
+  id               String          @id @default(cuid())
+  userId           String
+  user             User            @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exerciseId       String
+  status           String          @default("uploading")
+  stage            String          @default("Waiting for upload")
+  storageKey       String?
+  mimeType         String
+  audioOnly        Boolean         @default(false)
+  duration         Float?
+  visual           Json?
+  /// Read & explain: { id, audience } of the reading the speaker explained
+  briefing         Json?
+  /// The user's own question (exerciseId "your-question"); kept null if the question is deleted later
+  customQuestionId String?
+  customQuestion   CustomQuestion? @relation(fields: [customQuestionId], references: [id], onDelete: SetNull)
+  report           Json?
+  error            String?
+  analysisVersion  String          @default("1.0")
+  usageBucketId    String
+  usageBucket      UsageBucket     @relation(fields: [usageBucketId], references: [id])
+  reserved         Boolean         @default(true)
+  consentAt        DateTime        @default(now())
+  expiresAt        DateTime
+  createdAt        DateTime        @default(now())
+  completedAt      DateTime?
+  leaseAt          DateTime?
+  votes            FeedbackVote[]
+
   @@index([userId, createdAt])
   @@index([status, createdAt])
   @@index([expiresAt])
 }
+
 model UsageBucket {
-  id        String @id @default(cuid())
-  userId    String
-  user      User @relation(fields: [userId], references: [id], onDelete: Cascade)
-  period    String
-  used      Int @default(0)
-  sessions  Session[]
+  id       String    @id @default(cuid())
+  userId   String
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  period   String
+  used     Int       @default(0)
+  sessions Session[]
+
   @@unique([userId, period])
 }
+
 model RateLimit {
-  key       String @id
-  count     Int @default(1)
-  resetAt   DateTime
+  key     String   @id
+  count   Int      @default(1)
+  resetAt DateTime
+
   @@index([resetAt])
 }
+
 model BillingEvent {
-  id        String @id
+  id        String   @id
   createdAt DateTime @default(now())
+}
+
+/// A user's thumbs up/down on one part of a report (focus, a moment, a checklist item...), to measure feedback quality
+model FeedbackVote {
+  id        String   @id @default(cuid())
+  sessionId String
+  session   Session  @relation(fields: [sessionId], references: [id], onDelete: Cascade)
+  userId    String
+  /// e.g. "focus", "moment:filler_cluster", "check:result_specific", "inaccuracy:0", "main_idea"
+  target    String
+  vote      Int
+  /// snapshot of what was rated (title, status, analysis version), so votes stay interpretable after changes
+  context   Json?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@unique([sessionId, target])
+  @@index([userId])
+  @@index([target])
 }

@@ -1,7 +1,8 @@
 import { NextResponse } from 'next/server';
 import type Stripe from 'stripe';
-import { stripe, syncSubscription } from '@/lib/billing';
+import { stripe, subscriptionIdFromEvent, syncSubscription } from '@/lib/billing';
 import { db } from '@/lib/db';
+import { alert } from '@/lib/alert';
 export const runtime = 'nodejs';
 export async function POST(request: Request) {
   if (!process.env.STRIPE_WEBHOOK_SECRET || !process.env.STRIPE_SECRET_KEY)
@@ -23,25 +24,15 @@ export async function POST(request: Request) {
       async (tx) => {
         await tx.$queryRaw`SELECT pg_advisory_xact_lock(hashtext('talklith-billing'))::text`;
         if (await tx.billingEvent.findUnique({ where: { id: event.id } })) return;
-        let id: string | undefined;
-        if (event.type.startsWith('customer.subscription.'))
-          id = (event.data.object as Stripe.Subscription).id;
-        if (event.type === 'checkout.session.completed') {
-          const checkout = event.data.object as Stripe.Checkout.Session;
-          if (checkout.subscription)
-            id =
-              typeof checkout.subscription === 'string'
-                ? checkout.subscription
-                : checkout.subscription.id;
-        }
+        const id = subscriptionIdFromEvent(event);
         if (id) await syncSubscription(id, tx);
         await tx.billingEvent.create({ data: { id: event.id } });
       },
       { timeout: 30000 },
     );
     return NextResponse.json({ received: true });
-  } catch {
-    console.error('Billing webhook processing failed');
+  } catch (error) {
+    await alert('billing_webhook', `Processing ${event.type} failed: ${error instanceof Error ? error.name + ' ' + error.message.slice(0, 200) : 'unknown'}`);
     return NextResponse.json({ error: 'Webhook processing failed' }, { status: 500 });
   }
 }

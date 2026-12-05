@@ -4,9 +4,9 @@ import '@fontsource-variable/geist';
 import '@fontsource/geist-mono/400.css';
 import './globals.css';
 export const metadata: Metadata = {
-  title: { default: 'Talklith — Speak with impact.', template: '%s | Talklith' },
+  title: { default: 'Talklith: practice interview answers out loud', template: '%s | Talklith' },
   description:
-    'Practice interviews, presentations, and everyday communication with personalized AI feedback.',
+    'Answer common interview questions out loud and get AI feedback in about a minute: the one thing to fix, the moments to replay and a stronger version of your answer.',
   applicationName: 'Talklith',
 };
 export default function RootLayout({ children }: { children: React.ReactNode }) {

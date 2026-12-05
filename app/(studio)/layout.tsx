@@ -6,6 +6,7 @@ import { ConsentGate } from '@/components/consent-gate';
 import { CONSENT_POINTS, TERMS_VERSION, hasAcceptedTerms } from '@/lib/legal';
 import { isEmailVerified } from '@/lib/email-verification';
 import { VerifyBanner } from '@/components/verify-banner';
+import { mockInterviewEnabled } from '@/lib/mock-interview';
 export const dynamic = 'force-dynamic';
 export default async function StudioLayout({ children }: { children: React.ReactNode }) {
   const user = await currentUser();
@@ -13,7 +14,7 @@ export default async function StudioLayout({ children }: { children: React.React
   const usage = await getUsage(user);
   return (
     <div className="studio-layout">
-      <Sidebar name={user.name} {...usage} />
+      <Sidebar name={user.name} {...usage} mockInterview={mockInterviewEnabled(user)} />
       <div className="studio-body">
         <main id="main" className="studio-main">
           {hasAcceptedTerms(user) && !isEmailVerified(user) && <VerifyBanner email={user.email} />}

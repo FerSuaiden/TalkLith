@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
-import { AudioLines, ChartNoAxesCombined, House, LogOut, Menu, Settings2, Sparkles, X } from 'lucide-react';
+import { AudioLines, ChartNoAxesCombined, House, LogOut, Menu, MessagesSquare, Settings2, Sparkles, X } from 'lucide-react';
 import { useState } from 'react';
 import { Brand } from './brand';
 
@@ -13,7 +13,23 @@ const links = [
   { href: '/history', label: 'Progress', icon: ChartNoAxesCombined, match: ['/history', '/progress', '/sessions'] },
 ];
 
-export function Sidebar({ name, pro, used, limit }: { name: string; pro: boolean; used: number; limit: number }) {
+export function Sidebar({
+  name,
+  pro,
+  used,
+  limit,
+  mockInterview = false,
+}: {
+  name: string;
+  pro: boolean;
+  used: number;
+  limit: number;
+  /** Feature-flagged test (MOCK_INTERVIEW_EMAILS); decided on the server. */
+  mockInterview?: boolean;
+}) {
+  const nav = mockInterview
+    ? [...links.slice(0, 2), { href: '/mock-interview', label: 'Mock interview', icon: MessagesSquare, match: ['/mock-interview'], beta: true }, ...links.slice(2)]
+    : links;
   const path = usePathname();
   const [open, setOpen] = useState(false);
   const left = Math.max(0, limit - used);
@@ -32,12 +48,13 @@ export function Sidebar({ name, pro, used, limit }: { name: string; pro: boolean
           <Brand />
         </div>
         <nav aria-label="Workspace navigation" className="sidebar-nav">
-          {links.map(({ href, label, icon: Icon, match }) => {
+          {nav.map(({ href, label, icon: Icon, match, ...rest }) => {
             const active = match.some((m) => path.startsWith(m));
             return (
               <Link key={href} href={href} onClick={close} className={active ? 'active' : ''} aria-current={active ? 'page' : undefined}>
                 <Icon size={19} strokeWidth={1.6} />
                 {label}
+                {'beta' in rest && <span className="nav-beta">Beta</span>}
               </Link>
             );
           })}

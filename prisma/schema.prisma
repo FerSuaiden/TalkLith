@@ -34,6 +34,7 @@ model User {
   emailVerifications EmailVerification[]
   events             Event[]
   customQuestions    CustomQuestion[]
+  mockInterviews     MockInterview[]
 }
 
 /// A question the user practices that isn't in the built-in list: typed in, suggested from a job posting, or the
@@ -185,4 +186,49 @@ model FeedbackVote {
   @@unique([sessionId, target])
   @@index([userId])
   @@index([target])
+}
+
+/// Mock interview (feature-flagged test, MOCK_INTERVIEW_EMAILS): one question, then follow-ups generated from each
+/// answer, then a debrief of the whole conversation. Kept apart from Session: no analysis credits, history or progress.
+model MockInterview {
+  id          String     @id @default(cuid())
+  userId      String
+  user        User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+  exerciseId  String
+  prompt      String
+  /// "active" (answering) | "completed" | "failed"
+  status      String     @default("active")
+  report      Json?
+  error       String?
+  createdAt   DateTime   @default(now())
+  completedAt DateTime?
+  expiresAt   DateTime
+  turns       MockTurn[]
+
+  @@index([userId, createdAt])
+}
+
+/// One question and the spoken answer to it. The worker transcribes the answer and adds the next turn (a follow-up).
+model MockTurn {
+  id          String        @id @default(cuid())
+  interviewId String
+  interview   MockInterview @relation(fields: [interviewId], references: [id], onDelete: Cascade)
+  index       Int
+  question    String
+  /// The words from the previous answer the follow-up digs into
+  basis       String?
+  /// "asked" (waiting for an answer) | "queued" | "processing" | "done" | "failed" (record again)
+  status      String        @default("asked")
+  storageKey  String?
+  mimeType    String?
+  transcript  String?
+  words       Json?
+  delivery    Json?
+  error       String?
+  createdAt   DateTime      @default(now())
+  answeredAt  DateTime?
+  leaseAt     DateTime?
+
+  @@unique([interviewId, index])
+  @@index([status, answeredAt])
 }

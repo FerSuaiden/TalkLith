@@ -12,7 +12,7 @@ jobs:
           POSTGRES_DB: talklith_test
         ports: ['54329:5432']
         options: >-
-          --health-cmd 'pg_isready -U talklith'
+          --health-cmd "pg_isready -U talklith"
           --health-interval 5s --health-timeout 3s --health-retries 10
     env:
       DATABASE_URL: postgresql://talklith:talklith_local@localhost:54329/talklith_test?schema=public

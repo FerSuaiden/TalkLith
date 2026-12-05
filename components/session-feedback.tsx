@@ -37,6 +37,14 @@ import {
 } from '@/lib/report';
 import { comparison, type AttemptComparison, type AttemptMetric } from '@/lib/progress';
 import { findRestarts, pauseContext, wordBeforePause } from '@/lib/disfluency';
+import { showWord, wording, type Wording } from '@/lib/wording';
+
+const EMPTY_WORDING: Wording = {
+  wordCount: 0,
+  weak: { count: 0, per100: 0, words: [], idx: new Set() },
+  extraPct: 0,
+  starts: { sentences: 0, word: null, count: 0, pct: 0, repetitive: false, idx: new Set() },
+};
 import { formatDuration } from './ui';
 import { Vote, VoteProvider } from './vote';
 
@@ -171,6 +179,7 @@ export function SessionFeedback({
   const legacy = !report && session.report ? (session.report as { transcript?: string }) : null;
   const delta = report ? comparison(report, previous) : null;
   const marks = transcriptMarks(report);
+  const words = report ? wording(report) : EMPTY_WORDING;
   const mediaAvailable = new Date(session.expiresAt) > new Date();
   // The content fix is the focus: the focus card carries its title, why and drill, so the content section doesn't repeat them.
   const contentIsFocus =
@@ -394,6 +403,15 @@ export function SessionFeedback({
                     <span className="swatch restart" /> a phrase you repeated or restarted
                   </li>
                   <li>
+                    <span className="swatch weak" /> a weak word (“just”, “kind of”)
+                  </li>
+                  {words.starts.repetitive && (
+                    <li>
+                      <span className="swatch starter" /> a repeated sentence start (“
+                      {showWord(words.starts.word!)}”)
+                    </li>
+                  )}
+                  <li>
                     <span className="pause-mark" aria-hidden>
                       <Pause size={10} />
                     </span>{' '}
@@ -408,6 +426,8 @@ export function SessionFeedback({
                           'word' +
                           (w.filler ? ' filler' : '') +
                           (marks.restart.has(i) ? ' restart' : '') +
+                          (words.weak.idx.has(i) ? ' weak' : '') +
+                          (words.starts.idx.has(i) ? ' starter' : '') +
                           (playing && playTime >= w.t0 && playTime < w.t1 + 0.15 ? ' now' : '')
                         }
                         onClick={() => seek(w.t0)}
@@ -1095,10 +1115,16 @@ function deliveryCards(report: ReportV2, previous: AttemptMetric[] | null): Deli
 type Row = {
   label: string;
   value: (r: ReportV2) => number | null;
-  format: (v: number) => string;
+  format: (v: number, r: ReportV2) => string;
+  /** Plain-language reading of the value; delivery rows take it from deliveryCards. */
+  meaning?: (v: number, r: ReportV2) => string;
   /** How a difference is written: "+0.6", "+8 pp", "+12 wpm". */
   diff: (d: number) => string;
   better: 'lower' | 'higher' | null;
+  /** Smallest difference worth coloring, next to the 10% rule (word counts in short answers jump around). */
+  minDiff?: number;
+  /** True when the two attempts read the same even if the numbers differ (both "Varied"). */
+  same?: (now: ReportV2, was: ReportV2) => boolean;
 };
 const signed = (d: number, digits = 0) => (d > 0 ? '+' : '−') + Math.abs(d).toFixed(digits);
 const eyeShare = (r: ReportV2) =>
@@ -1131,6 +1157,52 @@ const ROWS: Row[] = [
     format: (v) => String(v),
     diff: (d) => signed(d),
     better: 'lower',
+  },
+  {
+    label: 'Weak words',
+    value: (r) => wording(r).weak.per100,
+    format: (v) => `${v}/100 words`,
+    meaning: (v, r) =>
+      wording(r).weak.count === 0
+        ? 'None'
+        : v < 2
+          ? 'A few, that’s fine'
+          : v < 4
+            ? 'Noticeable'
+            : 'Frequent',
+    diff: (d) => signed(d, 1),
+    better: 'lower',
+    minDiff: 0.5,
+  },
+  {
+    label: 'Extra words',
+    value: (r) => wording(r).extraPct,
+    format: (v) => `${v}%`,
+    meaning: (v) =>
+      v < 5
+        ? 'Tight and direct'
+        : v < 10
+          ? 'Mostly to the point'
+          : v < 15
+            ? 'Some wordiness'
+            : 'Wordy',
+    diff: (d) => signed(d) + ' pp',
+    better: 'lower',
+    minDiff: 3,
+  },
+  {
+    label: 'Sentence starts',
+    value: (r) => (wording(r).starts.sentences >= 4 ? wording(r).starts.pct : null),
+    format: (v, r) =>
+      wording(r).starts.repetitive ? `${v}% “${showWord(wording(r).starts.word!)}”` : 'Varied',
+    meaning: (v, r) =>
+      wording(r).starts.repetitive
+        ? `${v}% of sentences start with “${showWord(wording(r).starts.word!)}”`
+        : 'No opening word repeats much',
+    diff: (d) => signed(d) + ' pp',
+    better: 'lower',
+    minDiff: 10,
+    same: (a, b) => !wording(a).starts.repetitive && !wording(b).starts.repetitive,
   },
   {
     label: 'Eye contact',
@@ -1172,6 +1244,26 @@ function explain(r: ReportV2): [string, string][] {
       `Pauses of half a second or longer inside a sentence. Pauses between sentences are fine and not counted here. ${d.pauses.length} pauses in total${d.pauses.length ? `, the longest ${d.longestPause.toFixed(1)} s` : ''}.`,
     ],
   ];
+  const w = wording(r);
+  out.push(
+    [
+      'Weak words',
+      `Words that soften what you say, like “just”, “actually”, “kind of” and “I think”. A few are natural; many make an answer sound unsure. ` +
+        (w.weak.words.length
+          ? `This time: ${w.weak.words.map((x) => `${showWord(x.word)} ${x.count}`).join(', ')}.`
+          : 'None this time.'),
+    ],
+    [
+      'Extra words',
+      'The share of words that add nothing: filler words, weak words and phrases you restarted. Lower is more concise.',
+    ],
+    [
+      'Sentence starts',
+      w.starts.sentences >= 4
+        ? `How often your sentences open with the same word. ${w.starts.count} of your ${w.starts.sentences} sentences start with “${showWord(w.starts.word ?? '')}”.${w.starts.repetitive ? ' Varying the openings makes an answer easier to listen to.' : ''}`
+        : 'How often your sentences open with the same word. Measured once an answer has four sentences or more.',
+    ],
+  );
   if (r.gaze && !r.gaze.reason)
     out.push([
       'Eye contact',
@@ -1217,14 +1309,19 @@ function DeliveryTable({
           {rows.map((r) => {
             const now = r.value(report);
             const was = previousReport ? r.value(previousReport) : null;
-            const meaning = cards.find((c) => c.label === r.label)?.meaning;
+            const meaning =
+              now != null && r.meaning
+                ? r.meaning(now, report)
+                : cards.find((c) => c.label === r.label)?.meaning;
             let change: { text: string; tone: string } | null = null;
             if (now != null && was != null) {
               const d = Math.round((now - was) * 10) / 10;
               // under 10% reads as no change: one recording to the next varies that much on its own
-              const small = Math.abs(d) < 0.1 * Math.max(Math.abs(now), Math.abs(was));
+              const small =
+                Math.abs(d) < 0.1 * Math.max(Math.abs(now), Math.abs(was)) ||
+                Math.abs(d) < (r.minDiff ?? 0);
               change =
-                d === 0
+                d === 0 || (previousReport && r.same?.(report, previousReport))
                   ? { text: '—', tone: '' }
                   : {
                       text: r.diff(d),
@@ -1240,10 +1337,14 @@ function DeliveryTable({
               <tr key={r.label}>
                 <th scope="row">{r.label}</th>
                 <td>
-                  <strong>{now == null ? '—' : r.format(now)}</strong>
+                  <strong>{now == null ? '—' : r.format(now, report)}</strong>
                   {meaning && now != null && <span>{meaning}</span>}
                 </td>
-                {previousReport && <td className="was">{was == null ? '—' : r.format(was)}</td>}
+                {previousReport && (
+                  <td className="was">
+                    {was == null || !previousReport ? '—' : r.format(was, previousReport)}
+                  </td>
+                )}
                 {previousReport && (
                   <td className={'chg ' + (change?.tone ?? '')}>{change?.text ?? '—'}</td>
                 )}

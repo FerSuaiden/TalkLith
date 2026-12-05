@@ -9952,3 +9952,24 @@ details.method-panel > summary:hover h2 {
   background: rgba(230, 176, 138, 0.14);
   color: #e6b08a;
 }
+/* weak words and repeated sentence starts in the verbatim transcript */
+.verbatim .word.weak {
+  text-decoration: underline dotted rgba(232, 195, 122, 0.9);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  color: #f0dca8;
+}
+.verbatim .word.starter {
+  box-shadow: inset 0 -2px 0 rgba(164, 195, 178, 0.85);
+  color: #d3e6da;
+}
+.swatch.weak {
+  height: 3px;
+  margin-top: 8px;
+  background: repeating-linear-gradient(90deg, rgba(232, 195, 122, 0.9) 0 3px, transparent 3px 6px);
+}
+.swatch.starter {
+  height: 3px;
+  margin-top: 8px;
+  background: rgba(164, 195, 178, 0.85);
+}

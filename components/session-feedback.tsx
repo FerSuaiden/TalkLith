@@ -8,6 +8,7 @@ import {
   ArrowUpRight,
   AudioLines,
   Check,
+  ChevronDown,
   Clock3,
   Eye,
   Focus,
@@ -87,13 +88,27 @@ export function SessionFeedback({
   votes?: Record<string, number>;
 }) {
   const [session, setSession] = useState(initial);
-  const [tab, setTab] = useState('Feedback');
   const [error, setError] = useState('');
   const [confirm, setConfirm] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const [waited, setWaited] = useState(0);
   const media = useRef<HTMLVideoElement & HTMLAudioElement>(null);
+  const playerBox = useRef<HTMLElement>(null);
+  const [playing, setPlaying] = useState(false);
+  const [playTime, setPlayTime] = useState(0);
+  const [playerVisible, setPlayerVisible] = useState(true);
   const router = useRouter();
+  const hasReport = isReportV2(session.report);
+  // Tracks whether the player is on screen, so a small play/pause bar can appear when it isn't (narrow screens).
+  useEffect(() => {
+    const el = playerBox.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const io = new IntersectionObserver(([e]) => setPlayerVisible(e.isIntersecting), {
+      threshold: 0.25,
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [hasReport]);
   const pending = ['queued', 'uploading', 'processing'].includes(session.status);
   useEffect(() => {
     if (!pending) return;
@@ -140,20 +155,30 @@ export function SessionFeedback({
       setDeleting(false);
     }
   }
+  // No scrolling: on wide screens the player is pinned beside the moments and the transcript, and on narrow
+  // screens the mini player bar appears instead of jumping away from what the user was reading.
   const seek = (t: number) => {
     const el = media.current;
     if (!el) return;
     el.currentTime = Math.max(0, t);
     void el.play().catch(() => {});
-    el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
   };
   const report = isReportV2(session.report) ? session.report : null;
   const legacy = !report && session.report ? (session.report as { transcript?: string }) : null;
   const delta = report ? comparison(report, previous) : null;
   const marks = transcriptMarks(report);
   const mediaAvailable = new Date(session.expiresAt) > new Date();
+  // The content fix is the focus: the focus card carries its title, why and drill, so the content section doesn't repeat them.
+  const contentIsFocus =
+    !!report?.content &&
+    !report.explain &&
+    report.focus.source === 'content' &&
+    report.focus.key === report.content.topFix.check;
   const again = report?.briefing
-    ? { href: `/explain?topic=${report.briefing.id}&audience=${report.briefing.audience}`, label: 'Explain it again' }
+    ? {
+        href: `/explain?topic=${report.briefing.id}&audience=${report.briefing.audience}`,
+        label: 'Explain it again',
+      }
     : { href: practiceHref ?? '/practice/' + exercise.id, label: 'Answer it again' };
   return (
     <VoteProvider sessionId={session.id} votes={votes}>
@@ -165,7 +190,11 @@ export function SessionFeedback({
         <h1 className="rec-title">{report?.briefing ? report.briefing.title : exercise.title}</h1>
         <p>
           {report?.briefing ? 'Read & explain' : exercise.category} ·{' '}
-          {new Date(session.createdAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+          {new Date(session.createdAt).toLocaleDateString('en-US', {
+            month: 'long',
+            day: 'numeric',
+            year: 'numeric',
+          })}
           {report && ' · ' + formatDuration(report.delivery.duration)}
         </p>
       </div>
@@ -222,7 +251,7 @@ export function SessionFeedback({
               <p>{report.contentError}</p>
             </div>
           )}
-          <FocusCard report={report} again={again} />
+          <FocusCard report={report} contentFix={contentIsFocus ? report.content!.topFix : null} />
           {delta && (
             <section className="panel attempt-compare">
               <div className="attempt-compare-head">
@@ -284,216 +313,318 @@ export function SessionFeedback({
               )}
             </section>
           )}
-          <div className="report-tabs" role="tablist">
-            {['Feedback', 'Transcript', 'Method & limitations'].map((t) => (
-              <button
-                role="tab"
-                aria-selected={tab === t}
-                className={tab === t ? 'active' : ''}
-                key={t}
-                onClick={() => setTab(t)}
-              >
-                {t}
-              </button>
-            ))}
-          </div>
-          <div className={'report-player-row' + (mediaAvailable ? '' : ' expired')}>
-            <section className="panel report-player">
-              {mediaAvailable ? (
-                session.audioOnly ? (
-                  <div className="report-audio-player">
-                    <AudioLines size={34} strokeWidth={1.2} />
-                    <audio
-                      ref={media}
-                      controls
-                      preload="metadata"
-                      src={'/api/sessions/' + session.id + '/media'}
-                    />
-                  </div>
-                ) : (
-                  <video
-                    ref={media}
-                    className="playback-video"
-                    controls
-                    playsInline
-                    preload="metadata"
-                    src={'/api/sessions/' + session.id + '/media'}
-                  />
-                )
-              ) : (
-                <p className="expired-note">
-                  <ShieldCheck size={17} />
-                  The recording was deleted after 24 hours, as promised. The transcript and feedback stay here.
+          <ReportNav hasContent={!!(report.content || report.explain)} />
+          <section
+            className="report-section"
+            id="report-content"
+            aria-labelledby="report-content-title"
+          >
+            <ReportSectionHead id="report-content-title" eyebrow="Content" title="What you said" />
+            {report.explain && report.briefing ? (
+              <ExplainSection feedback={report.explain} briefing={report.briefing} />
+            ) : report.content ? (
+              <ContentSection
+                sessionId={session.id}
+                coach={report.content}
+                isFocus={contentIsFocus}
+              />
+            ) : (
+              <section className="panel">
+                <p className="quiet-note report-unavailable">
+                  Content feedback was unavailable for this attempt. Your delivery and transcript
+                  are below.
                 </p>
-              )}
-            </section>
-            <section className="panel moments-panel">
-              <div className="panel-heading">
-                <h2>Moments to listen to</h2>
-                <Play size={16} />
-              </div>
-              {report.moments.length ? (
-                <ol className="moment-list">
-                  {report.moments.map((m) => {
-                    const Icon = MOMENT_ICON[m.kind];
-                    return (
-                      <li key={m.kind + m.start}>
-                        <button
-                          onClick={() => seek(m.start)}
-                          disabled={!mediaAvailable}
-                          aria-label={'Play from ' + clock(m.start)}
-                        >
-                          <span className="moment-time">{clock(m.start)}</span>
-                          <Icon size={15} />
-                          <span className="moment-text">
-                            <strong>{m.title}</strong>
-                            <span>{m.detail}</span>
-                          </span>
-                        </button>
-                        <Vote compact target={`moment:${m.kind}:${m.start.toFixed(1)}`} context={{ title: m.title }} label="Was this moment useful?" />
-                      </li>
-                    );
-                  })}
-                </ol>
-              ) : (
-                <p className="quiet-note">No moment stood out. Nice and steady.</p>
-              )}
-            </section>
-          </div>
-          {tab === 'Feedback' ? (
-            <>
-              {report.explain && report.briefing ? (
-                <ExplainSection feedback={report.explain} briefing={report.briefing} />
-              ) : report.content ? (
-                <ContentSection
-                  sessionId={session.id}
-                  coach={report.content}
-                  isFocus={report.focus.source === 'content' && report.focus.key === report.content.topFix.check}
-                />
-              ) : (
-                <section className="panel">
-                  <p className="quiet-note">Content feedback was unavailable for this attempt.</p>
-                </section>
-              )}
-              <DeliveryCards report={report} />
-              <div className="retry-banner">
-                <div>
-                  <h2>{report.briefing ? 'Explain it again with this focus' : 'Answer it again with this focus'}</h2>
-                  <p>Work only on “{report.focus.title}”. Your next report shows whether it changed.</p>
-                </div>
-                <div className="retry-actions">
-                  {report.briefing && (
-                    <Link className="text-link" href="/explain">
-                      Spin a new topic
-                    </Link>
+              </section>
+            )}
+          </section>
+          <section
+            className="report-section"
+            id="report-delivery"
+            aria-labelledby="report-delivery-title"
+          >
+            <ReportSectionHead
+              id="report-delivery-title"
+              eyebrow="Delivery"
+              title="How you said it"
+              hint={mediaAvailable ? 'Click a moment, a pause or any word to hear it.' : undefined}
+            />
+            <DeliveryCards report={report} />
+            <div className={'report-listen' + (mediaAvailable ? '' : ' no-media')}>
+              <div className="report-listen-player">
+                <section className="panel report-player" ref={playerBox}>
+                  {mediaAvailable ? (
+                    session.audioOnly ? (
+                      <div className="report-audio-player">
+                        <AudioLines size={34} strokeWidth={1.2} />
+                        <audio
+                          ref={media}
+                          controls
+                          preload="metadata"
+                          src={'/api/sessions/' + session.id + '/media'}
+                          onPlay={() => setPlaying(true)}
+                          onPause={() => setPlaying(false)}
+                          onTimeUpdate={(e) => setPlayTime(e.currentTarget.currentTime)}
+                        />
+                      </div>
+                    ) : (
+                      <video
+                        ref={media}
+                        className="playback-video"
+                        controls
+                        playsInline
+                        preload="metadata"
+                        src={'/api/sessions/' + session.id + '/media'}
+                        onPlay={() => setPlaying(true)}
+                        onPause={() => setPlaying(false)}
+                        onTimeUpdate={(e) => setPlayTime(e.currentTarget.currentTime)}
+                      />
+                    )
+                  ) : (
+                    <p className="expired-note">
+                      <ShieldCheck size={17} />
+                      The recording was deleted after 24 hours, as promised. The transcript and
+                      feedback stay here.
+                    </p>
                   )}
-                  <Link className="button primary" href={again.href}>
-                    {again.label}
-                    <ArrowRight size={16} />
-                  </Link>
-                </div>
+                </section>
               </div>
-              {report.content && !report.briefing && session.status === 'completed' && (
-                <FollowUpCard sessionId={session.id} initial={report.followUp ?? null} pro={pro} />
-              )}
-              {!pro && remaining <= 1 && (
-                <div className="upgrade-banner report-upgrade">
-                  <div>
-                    <strong>{remaining === 0 ? 'You’ve finished your free practice.' : 'You have one free try left: answer it again and see what changed.'}</strong>
-                    <span> Pro gives you every question, 30 analyses a month and your progress over time.</span>
+              <div className="report-listen-main">
+                <section className="panel moments-panel">
+                  <div className="panel-heading">
+                    <h3>Moments to listen to</h3>
+                    <Play size={16} />
                   </div>
-                  <Link className="button primary small" href="/settings#plan">
-                    Upgrade to Pro · $19.99/mo
-                  </Link>
-                </div>
-              )}
-            </>
-          ) : tab === 'Transcript' ? (
-            <section className="panel">
-              <div className="panel-heading">
-                <h2>Your words, exactly as spoken</h2>
-                <span className="tag">VERBATIM</span>
-              </div>
-              <div className="transcript-content">
-                <p className="verbatim">
-                  {report.words.map((w, i) => (
-                    <span key={i}>
-                      <button
-                        className={'word' + (w.filler ? ' filler' : '') + (marks.restart.has(i) ? ' restart' : '')}
-                        onClick={() => seek(w.t0)}
-                        disabled={!mediaAvailable}
-                        title={clock(w.t0)}
-                      >
-                        {w.w}
-                      </button>
-                      {marks.pauseAfter.has(i) && (
-                        <span className="pause-mark" title={`${marks.pauseAfter.get(i)!.toFixed(1)} s pause inside a sentence`}>
-                          <Pause size={10} aria-hidden />
-                          {marks.pauseAfter.get(i)!.toFixed(1)} s
-                        </span>
-                      )}{' '}
-                    </span>
-                  ))}
-                </p>
-                <ul className="transcript-legend" aria-label="What the colors mean">
-                  <li>
-                    <span className="swatch filler" /> “um” and “uh”
-                  </li>
-                  <li>
-                    <span className="swatch restart" /> a phrase you repeated or restarted
-                  </li>
-                  <li>
-                    <span className="pause-mark" aria-hidden>
-                      <Pause size={10} />
-                    </span>{' '}
-                    a pause inside a sentence
-                  </li>
-                </ul>
-                <div className="notice">
-                  <ShieldCheck size={16} />
-                  <span>
-                    Click any word to hear it. Speech recognition can still mishear a few words, and it
-                    sometimes drops a repeated word.
-                  </span>
-                </div>
-                {(!!report.delivery.fillerWords.length || marks.restartCount > 0) && (
-                  <p className="quiet-note">
-                    {!!report.delivery.fillerWords.length &&
-                      'Filler words: ' + report.delivery.fillerWords.map((f) => `${f.word} (${f.count})`).join(', ')}
-                    {!!report.delivery.fillerWords.length && marks.restartCount > 0 && ' · '}
-                    {marks.restartCount > 0 && `Restarts: ${marks.restartCount}`}
-                  </p>
-                )}
-              </div>
-            </section>
-          ) : (
-            <section className="panel method-panel">
-              <div className="panel-heading">
-                <h2>How these observations are made.</h2>
-                <ShieldCheck size={18} />
-              </div>
-              <div className="panel-body">
-                <h3>Voice and pace</h3>
-                <p>{report.delivery.method}</p>
+                  {report.moments.length ? (
+                    <ol className="moment-list">
+                      {report.moments.map((m) => {
+                        const Icon = MOMENT_ICON[m.kind];
+                        return (
+                          <li key={m.kind + m.start}>
+                            <button
+                              onClick={() => seek(m.start)}
+                              disabled={!mediaAvailable}
+                              aria-label={'Play from ' + clock(m.start)}
+                            >
+                              <span className="moment-time">{clock(m.start)}</span>
+                              <Icon size={15} />
+                              <span className="moment-text">
+                                <strong>{m.title}</strong>
+                                <span>{m.detail}</span>
+                              </span>
+                            </button>
+                            <Vote
+                              compact
+                              target={`moment:${m.kind}:${m.start.toFixed(1)}`}
+                              context={{ title: m.title }}
+                              label="Was this moment useful?"
+                            />
+                          </li>
+                        );
+                      })}
+                    </ol>
+                  ) : (
+                    <p className="quiet-note">No moment stood out. Nice and steady.</p>
+                  )}
+                </section>
                 <PauseList report={report} seek={seek} mediaAvailable={mediaAvailable} />
-                <h3>Eye contact</h3>
-                <p>
-                  {report.gaze
-                    ? report.gaze.reason ||
-                      `Estimated on your device from ${report.gaze.validSamples} video frames${report.gaze.calibrated ? ', calibrated while you looked at the camera before recording' : ''}. Only the summary leaves your device; no face measurements are stored.`
-                    : 'Not measured for this recording.'}
-                </p>
-                <h3>Interpretation and limitations</h3>
-                <ul>
-                  {report.limitations.map((l) => (
-                    <li key={l}>{l}</li>
-                  ))}
-                </ul>
-                <p>
-                  Analysis version {report.version}. No overall communication score is calculated.
-                </p>
+                <section
+                  className="report-section report-subsection"
+                  id="report-transcript"
+                  aria-labelledby="report-transcript-title"
+                >
+                  <ReportSectionHead
+                    id="report-transcript-title"
+                    eyebrow="Transcript"
+                    title="Your words"
+                  />
+                  <section className="panel">
+                    <div className="panel-heading">
+                      <h3>Exactly as spoken</h3>
+                      <span className="tag">VERBATIM</span>
+                    </div>
+                    <div className="transcript-content">
+                      <ul className="transcript-legend" aria-label="What the colors mean">
+                        <li>
+                          <span className="swatch filler" /> “um” and “uh”
+                        </li>
+                        <li>
+                          <span className="swatch restart" /> a phrase you repeated or restarted
+                        </li>
+                        <li>
+                          <span className="pause-mark" aria-hidden>
+                            <Pause size={10} />
+                          </span>{' '}
+                          a pause inside a sentence
+                        </li>
+                      </ul>
+                      <p className="verbatim">
+                        {report.words.map((w, i) => (
+                          <span key={i}>
+                            <button
+                              className={
+                                'word' +
+                                (w.filler ? ' filler' : '') +
+                                (marks.restart.has(i) ? ' restart' : '') +
+                                (playing && playTime >= w.t0 && playTime < w.t1 + 0.15
+                                  ? ' now'
+                                  : '')
+                              }
+                              onClick={() => seek(w.t0)}
+                              disabled={!mediaAvailable}
+                              title={clock(w.t0)}
+                            >
+                              {w.w}
+                            </button>
+                            {marks.pauseAfter.has(i) && (
+                              <span
+                                className="pause-mark"
+                                title={`${marks.pauseAfter.get(i)!.toFixed(1)} s pause inside a sentence`}
+                              >
+                                <Pause size={10} aria-hidden />
+                                {marks.pauseAfter.get(i)!.toFixed(1)} s
+                              </span>
+                            )}{' '}
+                          </span>
+                        ))}
+                      </p>
+                      {(!!report.delivery.fillerWords.length || marks.restartCount > 0) && (
+                        <p className="quiet-note">
+                          {!!report.delivery.fillerWords.length &&
+                            'Filler words: ' +
+                              report.delivery.fillerWords
+                                .map((f) => `${f.word} (${f.count})`)
+                                .join(', ')}
+                          {!!report.delivery.fillerWords.length && marks.restartCount > 0 && ' · '}
+                          {marks.restartCount > 0 && `Restarts: ${marks.restartCount}`}
+                        </p>
+                      )}
+                      <div className="notice">
+                        <ShieldCheck size={16} />
+                        <span>
+                          {mediaAvailable ? 'Click any word to hear it. ' : ''}Speech recognition
+                          can still mishear a few words, and it sometimes drops a repeated word.
+                        </span>
+                      </div>
+                    </div>
+                  </section>
+                </section>
               </div>
-            </section>
+            </div>
+          </section>
+          <div className="retry-banner">
+            <div>
+              <h2>
+                {report.briefing
+                  ? 'Explain it again with this focus'
+                  : 'Answer it again with this focus'}
+              </h2>
+              <p>Work only on “{report.focus.title}”. Your next report shows whether it changed.</p>
+            </div>
+            <div className="retry-actions">
+              {report.briefing && (
+                <Link className="text-link" href="/explain">
+                  Spin a new topic
+                </Link>
+              )}
+              <Link className="button primary" href={again.href}>
+                {again.label}
+                <ArrowRight size={16} />
+              </Link>
+            </div>
+          </div>
+          {report.content && !report.briefing && session.status === 'completed' && (
+            <FollowUpCard sessionId={session.id} initial={report.followUp ?? null} pro={pro} />
+          )}
+          {!pro && remaining <= 1 && (
+            <div className="upgrade-banner report-upgrade">
+              <div>
+                <strong>
+                  {remaining === 0
+                    ? 'You’ve finished your free practice.'
+                    : 'You have one free try left: answer it again and see what changed.'}
+                </strong>
+                <span>
+                  {' '}
+                  Pro gives you every question, 30 analyses a month and your progress over time.
+                </span>
+              </div>
+              <Link className="button primary small" href="/settings#plan">
+                Upgrade to Pro · $19.99/mo
+              </Link>
+            </div>
+          )}
+          <details className="panel method-panel report-section" id="report-method">
+            <summary className="panel-heading">
+              <h2>How it’s measured</h2>
+              <span className="panel-hint">
+                How each number is calculated and what it can’t tell you{' '}
+                <ChevronDown size={15} aria-hidden />
+              </span>
+            </summary>
+            <div className="panel-body">
+              <h3>Voice and pace</h3>
+              <p>{report.delivery.method}</p>
+              <h3>Pauses</h3>
+              <p>
+                A pause is half a second or longer without speech. Pauses between sentences are
+                fine; only the ones inside a sentence are listed under How you said it.
+              </p>
+              {!!report.delivery.pauses.length && (
+                <details className="pause-all">
+                  <summary>
+                    All pauses of half a second or longer ({report.delivery.pauses.length})
+                  </summary>
+                  <ul>
+                    {report.delivery.pauses.map((p) => (
+                      <li key={p.start}>
+                        {clock(p.start)} · {p.duration.toFixed(1)} s
+                        {p.hesitation ? ' · inside a sentence' : ''}
+                      </li>
+                    ))}
+                  </ul>
+                </details>
+              )}
+              <h3>Eye contact</h3>
+              <p>
+                {report.gaze
+                  ? report.gaze.reason ||
+                    `Estimated on your device from ${report.gaze.validSamples} video frames${report.gaze.calibrated ? ', calibrated while you looked at the camera before recording' : ''}. Only the summary leaves your device; no face measurements are stored.`
+                  : 'Not measured for this recording.'}
+              </p>
+              <h3>Interpretation and limitations</h3>
+              <ul>
+                {report.limitations.map((l) => (
+                  <li key={l}>{l}</li>
+                ))}
+              </ul>
+              <p>
+                Analysis version {report.version}. No overall communication score is calculated.
+              </p>
+            </div>
+          </details>
+          {mediaAvailable && (playing || playTime > 0) && !playerVisible && (
+            <div className="mini-player" role="group" aria-label="Recording playback">
+              <button
+                type="button"
+                className="mini-player-toggle"
+                onClick={() =>
+                  playing ? media.current?.pause() : void media.current?.play().catch(() => {})
+                }
+                aria-label={playing ? 'Pause recording' : 'Play recording'}
+              >
+                {playing ? <Pause size={16} /> : <Play size={16} />}
+              </button>
+              <span className="mini-player-time">{clock(playTime)}</span>
+              <button
+                type="button"
+                className="mini-player-jump"
+                onClick={() =>
+                  playerBox.current?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+                }
+              >
+                {session.audioOnly ? 'Show player' : 'Show video'}
+              </button>
+            </div>
           )}
         </>
       ) : legacy ? (
@@ -537,8 +668,100 @@ export function SessionFeedback({
   );
 }
 
+const SECTIONS = [
+  { id: 'report-content', label: 'Content' },
+  { id: 'report-delivery', label: 'Delivery' },
+  { id: 'report-transcript', label: 'Transcript' },
+  { id: 'report-method', label: 'How it’s measured' },
+] as const;
+
+/**
+ * One page instead of tabs: this bar stays at the top while scrolling, shows how much the report covers and
+ * highlights the section in view. "How it's measured" is closed by default and opens when picked here.
+ */
+function ReportNav({ hasContent }: { hasContent: boolean }) {
+  const [active, setActive] = useState<string>(SECTIONS[0].id);
+  useEffect(() => {
+    if (typeof IntersectionObserver === 'undefined') return;
+    const els = SECTIONS.map((s) => document.getElementById(s.id)).filter(
+      (e): e is HTMLElement => !!e,
+    );
+    const update = () => {
+      // The last section whose top has passed a line a little below the bar is the one being read.
+      const line = 150;
+      let current: string = SECTIONS[0].id;
+      for (const el of els) if (el.getBoundingClientRect().top <= line) current = el.id;
+      const atBottom = innerHeight + scrollY >= document.documentElement.scrollHeight - 4;
+      setActive(atBottom ? (els[els.length - 1]?.id ?? current) : current);
+    };
+    update();
+    addEventListener('scroll', update, { passive: true });
+    addEventListener('resize', update);
+    return () => {
+      removeEventListener('scroll', update);
+      removeEventListener('resize', update);
+    };
+  }, []);
+  return (
+    <nav className="report-nav" aria-label="Report sections">
+      <ol>
+        {SECTIONS.map((s) => (
+          <li key={s.id}>
+            <a
+              href={'#' + s.id}
+              aria-current={active === s.id ? 'true' : undefined}
+              className={active === s.id ? 'active' : ''}
+              onClick={(e) => {
+                const el = document.getElementById(s.id);
+                if (!el) return;
+                e.preventDefault();
+                if (el instanceof HTMLDetailsElement) el.open = true;
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                history.replaceState(null, '', '#' + s.id);
+              }}
+            >
+              {s.label}
+              {s.id === 'report-content' && !hasContent && (
+                <span className="report-nav-note"> (unavailable)</span>
+              )}
+            </a>
+          </li>
+        ))}
+      </ol>
+    </nav>
+  );
+}
+
+function ReportSectionHead({
+  id,
+  eyebrow,
+  title,
+  hint,
+}: {
+  id: string;
+  eyebrow: string;
+  title: string;
+  hint?: string;
+}) {
+  return (
+    <div className="report-section-head">
+      <span className="eyebrow">{eyebrow}</span>
+      <h2 id={id}>{title}</h2>
+      {hint && <p>{hint}</p>}
+    </div>
+  );
+}
+
 /** "What an interviewer might ask next": one follow-up grounded in a quote from the answer (Yoodli-style realism, offline). */
-function FollowUpCard({ sessionId, initial, pro }: { sessionId: string; initial: NonNullable<ReportV2['followUp']> | null; pro: boolean }) {
+function FollowUpCard({
+  sessionId,
+  initial,
+  pro,
+}: {
+  sessionId: string;
+  initial: NonNullable<ReportV2['followUp']> | null;
+  pro: boolean;
+}) {
   const [followUp, setFollowUp] = useState(initial);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
@@ -562,7 +785,10 @@ function FollowUpCard({ sessionId, initial, pro }: { sessionId: string; initial:
         <MessageCircleQuestion size={20} />
         <div>
           <h2>What an interviewer might ask next</h2>
-          <p>Real interviews don’t stop at your first answer. Practice the follow-up they’re most likely to ask.</p>
+          <p>
+            Real interviews don’t stop at your first answer. Practice the follow-up they’re most
+            likely to ask.
+          </p>
         </div>
       </div>
       {followUp ? (
@@ -582,7 +808,11 @@ function FollowUpCard({ sessionId, initial, pro }: { sessionId: string; initial:
                 Practice follow-ups with Pro <ArrowRight size={16} />
               </Link>
             ) : null}
-            <Vote target="follow_up" context={{ title: followUp.question.slice(0, 200) }} label="Is this a realistic follow-up?" />
+            <Vote
+              target="follow_up"
+              context={{ title: followUp.question.slice(0, 200) }}
+              label="Is this a realistic follow-up?"
+            />
           </div>
         </div>
       ) : (
@@ -603,7 +833,17 @@ function FollowUpCard({ sessionId, initial, pro }: { sessionId: string; initial:
   );
 }
 
-function FocusCard({ report, again }: { report: ReportV2; again: { href: string; label: string } }) {
+/**
+ * What to work on, why, and the exercise. No action button here: "Answer it again" sits at the end of the report,
+ * so the page doesn't look finished after the first block.
+ */
+function FocusCard({
+  report,
+  contentFix,
+}: {
+  report: ReportV2;
+  contentFix: Coach['topFix'] | null;
+}) {
   const f = report.focus;
   return (
     <section className="focus-card">
@@ -612,17 +852,17 @@ function FocusCard({ report, again }: { report: ReportV2; again: { href: string;
           <Target size={15} /> Your one thing to work on
         </span>
         <h2>{f.title}</h2>
-        <p>{f.why}</p>
+        {contentFix?.whatToChange && <p className="focus-what">{contentFix.whatToChange}</p>}
+        <p className="focus-why">{f.why}</p>
         <div className="focus-drill">
           <strong>Try this:</strong> {f.drill}
         </div>
-        {report.content?.summary && <p className="quiet-note">{report.content.summary}</p>}
         <div className="focus-actions">
-          <Link className="button primary" href={again.href}>
-            {again.label}
-            <ArrowRight size={16} />
-          </Link>
-          <Vote target={'focus:' + f.key} context={{ title: f.title, source: f.source }} label="Is this the right focus?" />
+          <Vote
+            target={'focus:' + f.key}
+            context={{ title: f.title, source: f.source }}
+            label="Is this the right focus?"
+          />
         </div>
       </div>
       {f.metric && (
@@ -649,11 +889,23 @@ function transcriptMarks(report: ReportV2 | null) {
     const i = wordBeforePause(report.words, p.start);
     if (i >= 0) pauseAfter.set(i, p.duration);
   }
-  return { restart, pauseAfter, restartCount: stored ? report.delivery.restartCount! : ranges.length };
+  return {
+    restart,
+    pauseAfter,
+    restartCount: stored ? report.delivery.restartCount! : ranges.length,
+  };
 }
 
 /** Mid-sentence pauses with the words around them; pauses between sentences are only counted (they are fine). */
-function PauseList({ report, seek, mediaAvailable }: { report: ReportV2; seek: (t: number) => void; mediaAvailable: boolean }) {
+function PauseList({
+  report,
+  seek,
+  mediaAvailable,
+}: {
+  report: ReportV2;
+  seek: (t: number) => void;
+  mediaAvailable: boolean;
+}) {
   const pauses = report.delivery.pauses;
   const inside = pauses.filter((p) => p.hesitation);
   const between = pauses.length - inside.length;
@@ -665,54 +917,56 @@ function PauseList({ report, seek, mediaAvailable }: { report: ReportV2; seek: (
       </span>
     ));
   return (
-    <>
-      <h3>Pauses inside a sentence</h3>
-      {inside.length ? (
-        <ul className="pause-list">
-          {inside.map((p) => {
-            const c = pauseContext(report.words, p);
-            return (
-              <li key={p.start}>
-                <button type="button" onClick={() => seek(Math.max(0, p.start - 2))} disabled={!mediaAvailable}>
-                  <span className="pause-time">
-                    {clock(p.start)} · {p.duration.toFixed(1)} s
-                  </span>
-                  <span className="pause-snippet">
-                    {c.cutBefore && '… '}
-                    {words(c.before)}
-                    <span className="pause-mark" aria-label={`${p.duration.toFixed(1)} second pause`}>
-                      <Pause size={10} aria-hidden />
-                      {p.duration.toFixed(1)} s
+    <section className="panel pause-panel">
+      <div className="panel-heading">
+        <h3>Pauses inside a sentence</h3>
+        <span className="panel-hint">
+          {inside.length} of {pauses.length} {pauses.length === 1 ? 'pause' : 'pauses'}
+        </span>
+      </div>
+      <div className="pause-panel-body">
+        {inside.length ? (
+          <ul className="pause-list">
+            {inside.map((p) => {
+              const c = pauseContext(report.words, p);
+              return (
+                <li key={p.start}>
+                  <button
+                    type="button"
+                    onClick={() => seek(Math.max(0, p.start - 2))}
+                    disabled={!mediaAvailable}
+                  >
+                    <span className="pause-time">
+                      {clock(p.start)} · {p.duration.toFixed(1)} s
                     </span>
-                    {words(c.after)}
-                    {c.cutAfter && ' …'}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-      ) : (
-        <p>No pauses inside a sentence.</p>
-      )}
-      <p>
-        {between
-          ? `${between} ${between === 1 ? 'pause' : 'pauses'} of half a second or longer between sentences. Pausing between sentences sounds confident, so ${between === 1 ? 'it is' : 'these are'} fine.`
-          : 'No pauses of half a second or longer between sentences.'}
-      </p>
-      {!!pauses.length && (
-        <details className="pause-all">
-          <summary>All pauses of half a second or longer ({pauses.length})</summary>
-          <ul>
-            {pauses.map((p) => (
-              <li key={p.start}>
-                {clock(p.start)} · {p.duration.toFixed(1)} s{p.hesitation ? ' · inside a sentence' : ''}
-              </li>
-            ))}
+                    <span className="pause-snippet">
+                      {c.cutBefore && '… '}
+                      {words(c.before)}
+                      <span
+                        className="pause-mark"
+                        aria-label={`${p.duration.toFixed(1)} second pause`}
+                      >
+                        <Pause size={10} aria-hidden />
+                        {p.duration.toFixed(1)} s
+                      </span>
+                      {words(c.after)}
+                      {c.cutAfter && ' …'}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
           </ul>
-        </details>
-      )}
-    </>
+        ) : (
+          <p className="quiet-note">No pauses inside a sentence.</p>
+        )}
+        <p className="quiet-note">
+          {between
+            ? `${between} ${between === 1 ? 'pause' : 'pauses'} of half a second or longer between sentences. Pausing between sentences sounds confident, so ${between === 1 ? 'it is' : 'these are'} fine.`
+            : 'No pauses of half a second or longer between sentences.'}
+        </p>
+      </div>
+    </section>
   );
 }
 
@@ -735,7 +989,9 @@ function DeliveryCards({ report }: { report: ReportV2 }) {
       unit: d.fillerCount === 1 ? 'filler' : 'fillers',
       note:
         `${d.fillersPerMin} per minute${b?.fillersPerMin != null ? ` · your usual ${b.fillersPerMin}` : ''}` +
-        (d.restartCount ? ` · ${d.restartCount} ${d.restartCount === 1 ? 'restart' : 'restarts'}` : ''),
+        (d.restartCount
+          ? ` · ${d.restartCount} ${d.restartCount === 1 ? 'restart' : 'restarts'}`
+          : ''),
     },
     {
       label: 'Voice variety',
@@ -760,21 +1016,20 @@ function DeliveryCards({ report }: { report: ReportV2 }) {
         },
   ];
   return (
-    <section className="report-numbers">
-      <h2 className="report-section-title">Delivery in numbers</h2>
+    <section className="report-numbers" aria-label="Delivery in numbers">
       <div className="report-metrics">
-      {cards.map((m) => (
-        <div className="stat-card" key={m.label}>
-          <div>
-            <span>{m.label}</span>
+        {cards.map((m) => (
+          <div className="stat-card" key={m.label}>
+            <div>
+              <span>{m.label}</span>
+            </div>
+            <strong>
+              {m.value}
+              <small>{m.unit}</small>
+            </strong>
+            <p>{m.note}</p>
           </div>
-          <strong>
-            {m.value}
-            <small>{m.unit}</small>
-          </strong>
-          <p>{m.note}</p>
-        </div>
-      ))}
+        ))}
       </div>
     </section>
   );
@@ -812,134 +1067,149 @@ function ContentSection({
       setBusy(false);
     }
   }
+  const fixHeading =
+    fix.check === 'polish' ? 'A content refinement' : 'The most important content fix';
+  // When the fix is the focus, its title, why and drill are already in the focus card: only the rewrite stays here.
+  const hasRewrite = !!personal || !!fix.rewrite || coach.factQuestions.length > 0;
   return (
-    <div className="report-columns">
-      <section className="panel recommendations">
-        <div className="panel-heading">
-          <h2>
-            {isFocus
-              ? 'Your focus, in detail'
-              : fix.check === 'polish'
-                ? 'A content refinement'
-                : 'The most important content fix'}
-          </h2>
-          <WandSparkles size={17} />
-        </div>
-        <div className="top-fix">
-          {!isFocus && <h3>{fix.title}</h3>}
-          <p>{fix.whatToChange}</p>
-          {!isFocus && (
-            <>
-              <p className="quiet-note">{fix.whyItMatters}</p>
-              <div className="focus-drill">
-                <strong>30-second drill:</strong> {fix.drill}
+    <>
+      {coach.summary && <p className="report-lead">{coach.summary}</p>}
+      <div className="report-columns">
+        <div className="report-main-col">
+          {(!isFocus || hasRewrite) && (
+            <section className="panel recommendations">
+              <div className="panel-heading">
+                <h3>{isFocus ? 'A stronger version of your answer' : fixHeading}</h3>
+                <WandSparkles size={17} />
               </div>
-            </>
-          )}
-          {personal ? (
-            <div className="rewrite-box personal">
-              <span className="rewrite-label">Your answer, improved with your facts</span>
-              <p>{personal.rewrite}</p>
-              <Vote target="rewrite:personal" label="Is this rewrite useful?" />
-            </div>
-          ) : (
-            fix.rewrite && (
-              <div
-                className={
-                  'rewrite-box ' +
-                  (fix.rewriteKind === 'your_answer_improved' ? 'personal' : 'example')
-                }
-              >
-                <span className="rewrite-label">
-                  {fix.rewriteKind === 'your_answer_improved' ? 'Your answer, improved' : 'Example structure: fill it with your real story'}
-                </span>
-                <p>{fix.rewrite}</p>
-                {fix.rewriteKind === 'example_structure' && (
-                  <p className="quiet-note">
-                    This version includes details you didn’t say, so treat it as a template. Never
-                    claim something you didn’t do.
-                  </p>
+              <div className="top-fix">
+                {!isFocus && (
+                  <>
+                    <h4>{fix.title}</h4>
+                    <p>{fix.whatToChange}</p>
+                    <p className="quiet-note">{fix.whyItMatters}</p>
+                    <div className="focus-drill">
+                      <strong>30-second drill:</strong> {fix.drill}
+                    </div>
+                  </>
                 )}
-                <Vote target={'rewrite:' + fix.rewriteKind} label="Is this rewrite useful?" />
+                {personal ? (
+                  <div className="rewrite-box personal">
+                    <span className="rewrite-label">Your answer, improved with your facts</span>
+                    <p>{personal.rewrite}</p>
+                    <Vote target="rewrite:personal" label="Is this rewrite useful?" />
+                  </div>
+                ) : (
+                  fix.rewrite && (
+                    <div
+                      className={
+                        'rewrite-box ' +
+                        (fix.rewriteKind === 'your_answer_improved' ? 'personal' : 'example')
+                      }
+                    >
+                      <span className="rewrite-label">
+                        {fix.rewriteKind === 'your_answer_improved'
+                          ? 'Your answer, improved'
+                          : 'Example structure: fill it with your real story'}
+                      </span>
+                      <p>{fix.rewrite}</p>
+                      {fix.rewriteKind === 'example_structure' && (
+                        <p className="quiet-note">
+                          This version includes details you didn’t say, so treat it as a template.
+                          Never claim something you didn’t do.
+                        </p>
+                      )}
+                      <Vote target={'rewrite:' + fix.rewriteKind} label="Is this rewrite useful?" />
+                    </div>
+                  )
+                )}
+                {!personal && coach.factQuestions.length > 0 && (
+                  <div className="fact-questions">
+                    <span className="rewrite-label">
+                      Add the missing facts and we’ll rewrite it with them
+                    </span>
+                    {coach.factQuestions.map((q, i) => (
+                      <label key={q}>
+                        {q}
+                        <input
+                          value={answers[i]}
+                          maxLength={400}
+                          onChange={(e) =>
+                            setAnswers((a) => a.map((v, k) => (k === i ? e.target.value : v)))
+                          }
+                        />
+                      </label>
+                    ))}
+                    <button
+                      className="button small"
+                      onClick={rewrite}
+                      disabled={busy || !answers.some((a) => a.trim())}
+                    >
+                      {busy ? 'Rewriting…' : 'Rewrite with my facts'}
+                    </button>
+                    {err && <p className="error-message">{err}</p>}
+                  </div>
+                )}
               </div>
-            )
+            </section>
           )}
-          {!personal && coach.factQuestions.length > 0 && (
-            <div className="fact-questions">
-              <span className="rewrite-label">Add the missing facts and we’ll rewrite it with them</span>
-              {coach.factQuestions.map((q, i) => (
-                <label key={q}>
-                  {q}
-                  <input
-                    value={answers[i]}
-                    maxLength={400}
-                    onChange={(e) =>
-                      setAnswers((a) => a.map((v, k) => (k === i ? e.target.value : v)))
-                    }
-                  />
-                </label>
+          {!!coach.strengths.length && (
+            <section className="panel">
+              <div className="panel-heading">
+                <h3>Keep doing this</h3>
+                <Check size={16} />
+              </div>
+              {coach.strengths.map((s) => (
+                <div className="strength" key={s.title}>
+                  <strong>{s.title}</strong>
+                  <blockquote>“{s.evidence}”</blockquote>
+                </div>
               ))}
-              <button
-                className="button small"
-                onClick={rewrite}
-                disabled={busy || !answers.some((a) => a.trim())}
-              >
-                {busy ? 'Rewriting…' : 'Rewrite with my facts'}
-              </button>
-              {err && <p className="error-message">{err}</p>}
-            </div>
+            </section>
           )}
         </div>
-      </section>
-      <div className="report-aside">
-        <section className="panel">
-          <div className="panel-heading">
-            <h2>Content checklist</h2>
-            <span className="panel-hint">Tap a line for details</span>
-          </div>
-          <ul className="check-list">
-            {coach.checks
-              .filter((c) => c.status !== 'not_applicable')
-              .map((c) => (
-                <li key={c.check} className={c.status}>
-                  {c.status === 'pass' ? (
-                    <Check size={14} aria-label="Passed" />
-                  ) : c.status === 'partial' ? (
-                    <Minus size={14} aria-label="Could be stronger" />
-                  ) : (
-                    <X size={14} aria-label="Missing" />
-                  )}
-                  <details>
-                    <summary>
-                      <span>
-                        {c.label}
-                        {c.status === 'partial' && <span className="check-level">could be stronger</span>}
-                      </span>
-                    </summary>
-                    <p>{c.note}</p>
-                    {c.evidence && <blockquote>“{c.evidence}”</blockquote>}
-                    <Vote target={'check:' + c.check} context={{ title: c.label, status: c.status }} label="Is this right?" />
-                  </details>
-                </li>
-              ))}
-          </ul>
-        </section>
-        {!!coach.strengths.length && (
+        <div className="report-aside">
           <section className="panel">
             <div className="panel-heading">
-              <h2>Keep doing this</h2>
-              <Check size={16} />
+              <h3>Content checklist</h3>
+              <span className="panel-hint">Tap a line for details</span>
             </div>
-            {coach.strengths.map((s) => (
-              <div className="strength" key={s.title}>
-                <strong>{s.title}</strong>
-                <blockquote>“{s.evidence}”</blockquote>
-              </div>
-            ))}
+            <ul className="check-list">
+              {coach.checks
+                .filter((c) => c.status !== 'not_applicable')
+                .map((c) => (
+                  <li key={c.check} className={c.status}>
+                    {c.status === 'pass' ? (
+                      <Check size={14} aria-label="Passed" />
+                    ) : c.status === 'partial' ? (
+                      <Minus size={14} aria-label="Could be stronger" />
+                    ) : (
+                      <X size={14} aria-label="Missing" />
+                    )}
+                    <details>
+                      <summary>
+                        <span>
+                          {c.label}
+                          {c.status === 'partial' && (
+                            <span className="check-level">could be stronger</span>
+                          )}
+                        </span>
+                      </summary>
+                      <p>{c.note}</p>
+                      {c.evidence && <blockquote>“{c.evidence}”</blockquote>}
+                      <Vote
+                        target={'check:' + c.check}
+                        context={{ title: c.label, status: c.status }}
+                        label="Is this right?"
+                      />
+                    </details>
+                  </li>
+                ))}
+            </ul>
           </section>
-        )}
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 
@@ -957,7 +1227,7 @@ function ExplainSection({
     <div className="report-columns">
       <section className="panel recommendations">
         <div className="panel-heading">
-          <h2>What you got from the reading</h2>
+          <h3>What you got from the reading</h3>
           <Sparkles size={17} />
         </div>
         <div className="top-fix">
@@ -965,11 +1235,15 @@ function ExplainSection({
             <span className="rewrite-label">Main idea: {f.mainIdea.status}</span>
             <p>{f.mainIdea.note}</p>
             {f.mainIdea.evidence && <blockquote>“{f.mainIdea.evidence}”</blockquote>}
-            <Vote target="main_idea" context={{ status: f.mainIdea.status }} label="Is this right?" />
+            <Vote
+              target="main_idea"
+              context={{ status: f.mainIdea.status }}
+              label="Is this right?"
+            />
           </div>
-          <h3>
+          <h4>
             Key ideas covered: {covered} of {f.keyPoints.length}
-          </h3>
+          </h4>
           <ul className="check-list key-points">
             {f.keyPoints.map((k) => {
               const Icon = KP_ICON[k.status];
@@ -995,7 +1269,7 @@ function ExplainSection({
           </ul>
           {f.inaccuracies.length > 0 ? (
             <div className="inaccuracies">
-              <h3>Check these against the article</h3>
+              <h4>Check these against the article</h4>
               {f.inaccuracies.map((i, n) => (
                 <div className="inaccuracy" key={i.said}>
                   <p>
@@ -1007,7 +1281,11 @@ function ExplainSection({
                       <strong>The article says:</strong> “{i.sourceQuote}”
                     </p>
                   )}
-                  <Vote target={'inaccuracy:' + n} context={{ title: i.said.slice(0, 200) }} label="Is this right?" />
+                  <Vote
+                    target={'inaccuracy:' + n}
+                    context={{ title: i.said.slice(0, 200) }}
+                    label="Is this right?"
+                  />
                 </div>
               ))}
             </div>
@@ -1024,7 +1302,7 @@ function ExplainSection({
       <div className="report-aside">
         <section className="panel">
           <div className="panel-heading">
-            <h2>Your explanation</h2>
+            <h3>Your explanation</h3>
             <span className="panel-hint">Tap a line for details</span>
           </div>
           <ul className="check-list">
@@ -1035,7 +1313,11 @@ function ExplainSection({
                   <summary>{c.label}</summary>
                   <p>{c.note}</p>
                   {c.evidence && <blockquote>“{c.evidence}”</blockquote>}
-                  <Vote target={'explain_check:' + c.check} context={{ title: c.label, status: c.status }} label="Is this right?" />
+                  <Vote
+                    target={'explain_check:' + c.check}
+                    context={{ title: c.label, status: c.status }}
+                    label="Is this right?"
+                  />
                 </details>
               </li>
             ))}
@@ -1044,7 +1326,7 @@ function ExplainSection({
         {!!f.strengths.length && (
           <section className="panel">
             <div className="panel-heading">
-              <h2>Keep doing this</h2>
+              <h3>Keep doing this</h3>
               <Check size={16} />
             </div>
             {f.strengths.map((s) => (

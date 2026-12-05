@@ -2975,22 +2975,6 @@ button {
   margin-top: 20px;
 }
 /* Session reports */
-.report-tabs {
-  display: flex;
-  gap: 25px;
-  border-bottom: 1px solid #2b3a30;
-  margin-bottom: 25px;
-}
-.report-tabs button {
-  font-size: 14px;
-  color: #7d9686;
-  padding: 0 0 13px;
-  border-bottom: 1px solid transparent;
-}
-.report-tabs button.active {
-  color: #c1d8c8;
-  border-color: #a4c3b2;
-}
 .summary-panel {
   display: flex;
   align-items: flex-start;
@@ -4233,12 +4217,6 @@ button {
   .report-metrics {
     grid-template-columns: repeat(2, 1fr);
   }
-  .report-tabs {
-    gap: 18px;
-  }
-  .report-tabs button {
-    font-size: 13px;
-  }
   .report-aside .panel-heading h2 {
     font-size: 13px;
   }
@@ -4600,12 +4578,6 @@ button {
   .report-aside {
     display: grid;
     grid-template-columns: 1fr 1fr;
-  }
-  .report-tabs {
-    gap: 17px;
-  }
-  .report-tabs button {
-    font-size: 13px;
   }
   .summary-panel {
     padding: 20px;
@@ -5956,17 +5928,6 @@ button {
   .report-metrics .stat-card > p {
     font-size: 12px;
   }
-  .report-tabs {
-    gap: 17px;
-    overflow-x: auto;
-    white-space: nowrap;
-    margin-bottom: 20px;
-  }
-  .report-tabs button {
-    font-size: 13px;
-    flex-shrink: 0;
-    padding-bottom: 12px;
-  }
   .report-columns {
     gap: 18px;
   }
@@ -6718,8 +6679,8 @@ button {
 .swatch.restart {
   background: rgba(150, 160, 235, 0.32);
 }
-/* the pause list in "How these observations are made" */
-.method-panel ul.pause-list {
+/* mid-sentence pauses with the words around them (How you said it) */
+.pause-list {
   list-style: none;
   padding-left: 0;
 }
@@ -8168,9 +8129,6 @@ button {
 .attempt-metrics em {
   font-size: 13px;
 }
-.report-tabs button {
-  font-size: 15px;
-}
 .moment-list li {
   position: relative;
 }
@@ -8322,9 +8280,6 @@ button {
   }
   .focus-card-body h2 {
     font-size: 23px;
-  }
-  .focus-actions .button {
-    width: 100%;
   }
 }
 
@@ -9379,5 +9334,269 @@ button {
   .your-q-teaser {
     flex-direction: column;
     align-items: flex-start;
+  }
+}
+
+/* Report as one page: a section bar that stays at the top, then content, delivery and transcript, and
+   "How it's measured" closed at the end. */
+.report-nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  margin: 4px -42px 28px;
+  padding: 0 42px;
+  background: rgba(9, 11, 14, 0.92);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid #243029;
+}
+.report-nav ol {
+  display: flex;
+  gap: 30px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.report-nav ol::-webkit-scrollbar {
+  display: none;
+}
+.report-nav a {
+  display: block;
+  padding: 15px 0 13px;
+  border-bottom: 2px solid transparent;
+  font-size: 15px;
+  color: #8da597;
+  white-space: nowrap;
+  text-decoration: none;
+}
+.report-nav a:hover {
+  color: #c1d8c8;
+}
+.report-nav a.active {
+  color: #eef4f0;
+  border-color: var(--accent);
+}
+.report-nav-note {
+  font-size: 13px;
+  color: #6f8777;
+}
+.report-section {
+  margin-bottom: 48px;
+}
+.report-section-head {
+  margin-bottom: 18px;
+}
+.report-section-head .eyebrow {
+  font-size: 12px;
+  color: #8aa393;
+}
+.report-section-head h2 {
+  margin: 6px 0 0;
+  font-size: 26px;
+  letter-spacing: -0.03em;
+  color: #eef4f0;
+}
+.report-section-head p {
+  margin-top: 6px;
+  font-size: 15px;
+  color: #8faa99;
+}
+.report-section.report-subsection {
+  margin: 14px 0 0;
+}
+.report-subsection .report-section-head h2 {
+  font-size: 22px;
+}
+.report-lead {
+  max-width: 920px;
+  margin: 0 0 20px;
+  font-size: 17px;
+  line-height: 1.65;
+  color: #c3cfc7;
+}
+.report-unavailable {
+  padding: 18px 22px;
+}
+.report-main-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.panel-heading h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.2px;
+}
+.top-fix h4 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  letter-spacing: -0.02em;
+}
+.focus-card-body > p.focus-what {
+  color: #dfe8e2;
+}
+.focus-card-body > p.focus-why {
+  margin-top: 8px;
+  font-size: 16px;
+  color: #a9b8af;
+}
+.report-numbers {
+  margin: 0 0 20px;
+}
+/* Player pinned beside the moments, pauses and transcript, so clicking a word keeps the video in view */
+.report-listen {
+  display: grid;
+  grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+  gap: 20px;
+  align-items: start;
+}
+.report-listen.no-media {
+  grid-template-columns: 1fr;
+}
+.report-listen-player {
+  position: sticky;
+  top: 72px;
+  align-self: start;
+}
+.report-listen.no-media .report-listen-player {
+  position: static;
+}
+.report-listen.no-media .report-player {
+  padding: 14px 18px;
+}
+.report-listen-main {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+.pause-panel-body {
+  padding: 16px 20px 18px;
+}
+.pause-panel-body .quiet-note {
+  margin: 10px 0 0;
+  font-size: 14px;
+}
+.pause-panel-body > .quiet-note:first-child {
+  margin-top: 0;
+}
+.report-listen-main .transcript-legend {
+  margin: 0 0 16px;
+}
+.verbatim .word.now {
+  border-radius: 3px;
+  background: rgba(164, 195, 178, 0.3);
+  color: #f2f7f4;
+}
+details.method-panel {
+  margin-top: 30px;
+}
+details.method-panel > summary {
+  list-style: none;
+  cursor: pointer;
+}
+details.method-panel > summary::-webkit-details-marker {
+  display: none;
+}
+details.method-panel:not([open]) > summary {
+  border-bottom: 0;
+}
+details.method-panel > summary .panel-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+details.method-panel > summary svg {
+  transition: transform 0.2s;
+}
+details.method-panel[open] > summary svg {
+  transform: rotate(180deg);
+}
+details.method-panel > summary:hover h2 {
+  color: #c1d8c8;
+}
+/* Shown while the recording plays and the player is off screen */
+.mini-player {
+  position: fixed;
+  left: 50%;
+  bottom: 18px;
+  z-index: 45;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 8px 6px 6px;
+  border: 1px solid #3b5042;
+  border-radius: 999px;
+  background: rgba(18, 26, 22, 0.96);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+.mini-player-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: #0d1411;
+}
+.mini-player-time {
+  font-family: var(--mono);
+  font-size: 13px;
+  color: #c1d8c8;
+}
+.mini-player-jump {
+  padding: 6px 10px;
+  font-size: 14px;
+  color: #a4c3b2;
+}
+@media (max-width: 1150px) {
+  .report-nav {
+    margin-inline: -22px;
+    padding-inline: 22px;
+  }
+}
+@media (max-width: 960px) {
+  .report-listen {
+    grid-template-columns: 1fr;
+  }
+  .report-listen-player {
+    position: static;
+  }
+}
+@media (max-width: 680px) {
+  .report-nav {
+    top: 64px;
+    margin: 0 -20px 24px;
+    padding: 0 20px;
+  }
+  .report-nav ol {
+    gap: 22px;
+  }
+  .report-nav a {
+    padding: 13px 0 11px;
+    font-size: 14px;
+  }
+  .report-section {
+    margin-bottom: 40px;
+    scroll-margin-top: 40px;
+  }
+  .report-section-head h2 {
+    font-size: 23px;
+  }
+  .report-lead {
+    font-size: 16px;
+  }
+  .pause-panel-body {
+    padding: 14px 16px 16px;
+  }
+  .pause-list button {
+    grid-template-columns: 1fr;
+    gap: 4px;
   }
 }

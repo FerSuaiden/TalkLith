@@ -25,14 +25,13 @@ import { MAX_BYTES, MAX_SECONDS } from '@/lib/config';
 import { faceFeatures, summarizeGaze, type FaceSample } from '@/analysis/gaze';
 import { formatDuration, Steps } from './ui';
 import { ResendVerification } from './verify-banner';
-type Stage = 'learn' | 'prepare' | 'ready' | 'countdown' | 'recording' | 'review' | 'uploading';
+type Stage = 'learn' | 'ready' | 'countdown' | 'recording' | 'review' | 'uploading';
 export function Recorder({
   exercise,
   analysisAvailable,
   remaining,
   focus = null,
   extraForm,
-  prepSeconds = 30,
   pro = false,
   emailVerified = true,
 }: {
@@ -43,8 +42,6 @@ export function Recorder({
   focus?: { title: string; drill: string } | null;
   /** Extra multipart fields sent with the upload (Read & explain: briefingId, audience). */
   extraForm?: Record<string, string>;
-  /** Preparation time before recording; 0 goes straight to "ready" (used after the reading step). */
-  prepSeconds?: number;
   /** Pro users who run out see "renews next month" instead of an upgrade offer. */
   pro?: boolean;
   /** False until the emailed confirmation link is opened (when confirmation is required). */
@@ -58,7 +55,6 @@ export function Recorder({
   const [error, setError] = useState('');
   const [busy, setBusy] = useState(false);
   const [seconds, setSeconds] = useState(0);
-  const [prep, setPrep] = useState(30);
   const [count, setCount] = useState(3);
   const [blob, setBlob] = useState<Blob | null>(null);
   const [url, setUrl] = useState('');
@@ -116,29 +112,14 @@ export function Recorder({
     if (
       preview.current &&
       stream.current &&
-      ['prepare', 'ready', 'countdown', 'recording'].includes(stage)
+      ['ready', 'countdown', 'recording'].includes(stage)
     ) {
       preview.current.srcObject = stream.current;
       preview.current.play().catch(() => {});
     }
   }, [stage]);
   useEffect(() => {
-    if (stage !== 'prepare') return;
-    const id = setInterval(
-      () =>
-        setPrep((p) => {
-          if (p <= 1) {
-            setStage('ready');
-            return 0;
-          }
-          return p - 1;
-        }),
-      1000,
-    );
-    return () => clearInterval(id);
-  }, [stage]);
-  useEffect(() => {
-    if (!stream.current || !['prepare', 'ready', 'recording', 'countdown'].includes(stage)) return;
+    if (!stream.current || !['ready', 'recording', 'countdown'].includes(stage)) return;
     let context: AudioContext | undefined;
     let raf = 0;
     try {
@@ -211,8 +192,9 @@ export function Recorder({
           );
         }
       }
-      setPrep(prepSeconds);
-      setStage(prepSeconds > 0 ? 'prepare' : 'ready');
+      // No preparation step: "Start recording" opens the camera and the 3-second countdown begins.
+      setCount(3);
+      setStage('countdown');
     } catch (e) {
       stream.current?.getTracks().forEach((t) => t.stop());
       stream.current = null;
@@ -379,7 +361,7 @@ export function Recorder({
     };
     request.send(form);
   }
-  const isLive = ['prepare', 'ready', 'countdown', 'recording'].includes(stage);
+  const isLive = ['ready', 'countdown', 'recording'].includes(stage);
   const isExplain = exercise.id === 'read-and-explain';
   const back = isExplain ? { href: '/explain', label: 'Read & explain' } : { href: '/practice', label: 'All questions' };
   const outOfAnalyses = analysisAvailable && remaining <= 0;
@@ -400,7 +382,6 @@ export function Recorder({
                 <span className="question-meta">
                   <Clock3 size={15} />
                   Aim for about {formatDuration(exercise.seconds)}
-                  {prepSeconds > 0 ? `, after ${prepSeconds} seconds to think` : ''}
                 </span>
               </div>
               {focus && (
@@ -461,8 +442,8 @@ export function Recorder({
                     <LoaderCircle className="spin" size={17} />
                   ) : (
                     <>
-                      {prepSeconds > 0 ? 'Start practice' : 'Continue to recording'}
-                      <ArrowRight size={17} />
+                      <span className="record-button-dot" />
+                      Start recording
                     </>
                   )}
                 </button>
@@ -501,8 +482,8 @@ export function Recorder({
                         <i />
                         {stage === 'recording'
                           ? 'RECORDING'
-                          : stage === 'prepare'
-                            ? 'PREPARATION'
+                          : stage === 'countdown'
+                            ? 'STARTING'
                             : 'READY WHEN YOU ARE'}
                       </span>
                       <span className="camera-pill">
@@ -518,8 +499,8 @@ export function Recorder({
                         </div>
                       </div>
                       <span className="mono">
-                        {stage === 'prepare' ? formatDuration(prep) : formatDuration(seconds)}
-                        <span> / {stage === 'prepare' ? formatDuration(prepSeconds) : formatDuration(MAX_SECONDS)}</span>
+                        {formatDuration(seconds)}
+                        <span> / {formatDuration(MAX_SECONDS)}</span>
                       </span>
                     </div>
                   </>
@@ -555,18 +536,7 @@ export function Recorder({
                 )}
               </div>
               <div className="recorder-controls">
-                {stage === 'prepare' ? (
-                  <>
-                    <span>
-                      <Clock3 size={15} />
-                      {prep}s to organize your thoughts
-                    </span>
-                    <button className="button secondary small" onClick={() => setStage('ready')}>
-                      I’m ready
-                      <ArrowRight size={15} />
-                    </button>
-                  </>
-                ) : stage === 'ready' ? (
+                {stage === 'ready' ? (
                   <>
                     <span>{pose.current ? 'Look at the camera, then start.' : 'Start when you’re ready.'}</span>
                     <button

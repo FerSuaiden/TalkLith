@@ -2,9 +2,8 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, BookOpenText, Clock3, ExternalLink, Shuffle, Users } from 'lucide-react';
+import { ArrowRight, BookOpenText, Clock3, ExternalLink, Shuffle } from 'lucide-react';
 import {
-  AUDIENCES,
   READING_SECONDS,
   TRACKS,
   audienceLabel,
@@ -19,14 +18,13 @@ import { formatDuration } from './ui';
 type Topic = { id: string; title: string; track: BriefingTrack; kicker: string; words: number };
 const RECENT_KEY = 'talklith.explain.recent';
 
-/** Step 1: spin a random real topic (and a random listener) from a chosen track. */
+/** Step 1: spin a random real topic from a chosen track. */
 export function ExplainSpinner({ topics }: { topics: Topic[] }) {
   const router = useRouter();
   const [track, setTrack] = useState<BriefingTrack | 'all'>('all');
   const [current, setCurrent] = useState<Topic | null>(null);
   const [display, setDisplay] = useState('Spin for a topic');
   const [spinning, setSpinning] = useState(false);
-  const [audience, setAudience] = useState<BriefingAudience>('friend');
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
   const pool = useMemo(
     () => topics.filter((t) => track === 'all' || t.track === track),
@@ -52,7 +50,6 @@ export function ExplainSpinner({ topics }: { topics: Topic[] }) {
         clearInterval(timer.current!);
         setDisplay(pick.title);
         setCurrent(pick);
-        setAudience(AUDIENCES[Math.floor(Math.random() * AUDIENCES.length)].id);
         setSpinning(false);
         localStorage.setItem(
           RECENT_KEY,
@@ -66,8 +63,8 @@ export function ExplainSpinner({ topics }: { topics: Topic[] }) {
       <span className="eyebrow">READ &amp; EXPLAIN</span>
       <h1 className="explain-heading">Five minutes to learn it. Two to explain it.</h1>
       <p className="explain-lede">
-        Spin a real topic, read a short article for five minutes, then explain it from memory to the
-        listener you get. Your feedback checks what you understood, what you got wrong, and how
+        Spin a real topic, read a short article for five minutes, then explain it from memory in
+        your own words. Your feedback checks what you understood, what you got wrong, and how
         clearly you said it.
       </p>
       <div className="explain-tracks" role="radiogroup" aria-label="Topic track">
@@ -93,23 +90,6 @@ export function ExplainSpinner({ topics }: { topics: Topic[] }) {
         <h2>{display}</h2>
         {current && !spinning && <p className="explain-kicker">{current.kicker}</p>}
       </div>
-      {current && !spinning && (
-        <div className="explain-audience">
-          <Users size={15} />
-          <span>Explain it to</span>
-          <select
-            value={audience}
-            onChange={(e) => setAudience(e.target.value as BriefingAudience)}
-            aria-label="Listener"
-          >
-            {AUDIENCES.map((a) => (
-              <option key={a.id} value={a.id}>
-                {a.short.toLowerCase()}
-              </option>
-            ))}
-          </select>
-        </div>
-      )}
       <div className="explain-actions">
         <button
           className={current && !spinning ? 'button ghost' : 'button primary'}
@@ -122,7 +102,7 @@ export function ExplainSpinner({ topics }: { topics: Topic[] }) {
         {current && !spinning && (
           <button
             className="button primary"
-            onClick={() => router.push(`/explain?topic=${current.id}&audience=${audience}`)}
+            onClick={() => router.push(`/explain?topic=${current.id}`)}
           >
             <Clock3 size={16} />
             Start reading · 5:00
@@ -173,7 +153,7 @@ export function ExplainSession({
     const explained: Exercise = {
       ...exercise,
       title: briefing.title,
-      prompt: `Explain “${briefing.title}” to ${listener}. No notes.`,
+      prompt: `Explain “${briefing.title}” in your own words, for ${listener}. No notes.`,
       intro: `The article is hidden now. Explain ${briefing.title} from memory to ${listener}, in one to two minutes.`,
     };
     return (
@@ -183,7 +163,6 @@ export function ExplainSession({
         remaining={remaining}
         pro={pro}
         emailVerified={emailVerified}
-        prepSeconds={0}
         extraForm={{ briefingId: briefing.id, audience }}
       />
     );
@@ -197,10 +176,7 @@ export function ExplainSession({
           <span>/</span>
           <span>Reading</span>
         </div>
-        <span className="eyebrow">
-          READ IT. YOU WILL EXPLAIN IT TO{' '}
-          {AUDIENCES.find((a) => a.id === audience)!.short.toUpperCase()}.
-        </span>
+        <span className="eyebrow">READ IT. THEN EXPLAIN IT FROM MEMORY.</span>
         <h1>{briefing.title}</h1>
         {briefing.sections.map((s, i) => (
           <section key={i}>
@@ -233,8 +209,8 @@ export function ExplainSession({
             <i style={{ width: `${Math.round(progress * 100)}%` }} />
           </div>
           <p>
-            When the time is up the article disappears and you explain it, without notes, to{' '}
-            {audienceLabel(audience)}.
+            When the time is up the article disappears and you explain it in your own words, without
+            notes.
           </p>
           <button className="button primary" onClick={() => setStage('explain')}>
             I’m ready to explain

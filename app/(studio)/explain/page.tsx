@@ -21,7 +21,7 @@ export default async function ExplainPage({ searchParams }: { searchParams: Prom
       await track('gate_view', user.id, { question: 'explain:' + briefing.id });
       return <FreeGate plan={usage} what="topic" />;
     }
-    const a: BriefingAudience = AUDIENCES.some((x) => x.id === audience) ? (audience as BriefingAudience) : 'friend';
+    const a: BriefingAudience = AUDIENCES.some((x) => x.id === audience) ? (audience as BriefingAudience) : 'general';
     return (
       <ExplainSession
         briefing={briefing}

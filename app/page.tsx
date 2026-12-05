@@ -108,7 +108,7 @@ export default function Home() {
             <li>
               <span>2</span>
               <h3>Answer out loud</h3>
-              <p>Take 30 seconds to think, then record one to two minutes. Camera or audio only, in your browser.</p>
+              <p>Press record and answer in one to two minutes. Camera or audio only, in your browser.</p>
             </li>
             <li>
               <span>3</span>

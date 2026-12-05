@@ -80,7 +80,7 @@ export async function processSession(id: string) {
     const ref = session.briefing as { id?: string; audience?: BriefingAudience } | null;
     const briefing = ref ? getBriefing(ref.id) : undefined;
     try {
-      if (briefing) explain = await coachExplanation(transcript, briefing, ref?.audience ?? 'friend');
+      if (briefing) explain = await coachExplanation(transcript, briefing, ref?.audience ?? 'general');
       else content = await coachResponse(transcript, exercise);
     } catch (e) {
       contentError =
@@ -94,7 +94,7 @@ export async function processSession(id: string) {
       version: REPORT_VERSION,
       kind: briefing ? 'explanation' : 'response',
       briefing: briefing
-        ? { id: briefing.id, title: briefing.title, audience: ref?.audience ?? 'friend', sourceUrl: briefing.source.url, license: briefing.source.license }
+        ? { id: briefing.id, title: briefing.title, audience: ref?.audience ?? 'general', sourceUrl: briefing.source.url, license: briefing.source.license }
         : null,
       explain,
       transcript,

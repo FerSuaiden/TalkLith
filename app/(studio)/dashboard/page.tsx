@@ -66,7 +66,7 @@ export default async function Dashboard() {
   const report = latest && isReportV2(latest.report) ? latest.report : null;
   const latestExercise = latest ? getExercise(latest.exerciseId) : null;
   const again = report?.briefing
-    ? `/explain?topic=${report.briefing.id}&audience=${report.briefing.audience}`
+    ? `/explain?topic=${report.briefing.id}`
     : latest?.customQuestion
       ? '/practice/q/' + latest.customQuestion.id
       : latestExercise

@@ -32,7 +32,7 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
       createdAt: { lt: session.createdAt },
     },
     orderBy: { createdAt: 'desc' },
-    select: { id: true, report: true },
+    select: { id: true, report: true, createdAt: true },
   });
   const votes = await db.feedbackVote.findMany({ where: { sessionId: session.id }, select: { target: true, vote: true } });
   return (
@@ -53,6 +53,7 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
       }}
       previous={previous?.report ?? null}
       previousId={previous?.id ?? null}
+      previousAt={previous?.createdAt.toISOString() ?? null}
       practiceHref={practiceHref}
     />
   );

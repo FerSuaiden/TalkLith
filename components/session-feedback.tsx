@@ -74,6 +74,7 @@ export function SessionFeedback({
   remaining,
   votes = {},
   previousId = null,
+  previousAt = null,
   practiceHref,
 }: {
   initial: SessionData;
@@ -81,6 +82,7 @@ export function SessionFeedback({
   previous: unknown;
   /** The previous attempt at the same question, for "open your last attempt". */
   previousId?: string | null;
+  previousAt?: string | null;
   /** Where "answer it again" goes (own questions live at /practice/q/:id). */
   practiceHref?: string;
   pro: boolean;
@@ -177,7 +179,7 @@ export function SessionFeedback({
     report.focus.key === report.content.topFix.check;
   const again = report?.briefing
     ? {
-        href: `/explain?topic=${report.briefing.id}&audience=${report.briefing.audience}`,
+        href: `/explain?topic=${report.briefing.id}`,
         label: 'Explain it again',
       }
     : { href: practiceHref ?? '/practice/' + exercise.id, label: 'Answer it again' };
@@ -253,7 +255,9 @@ export function SessionFeedback({
             </div>
           )}
           <FocusCard report={report} contentFix={contentIsFocus ? report.content!.topFix : null} />
-          {delta && <AttemptCompare delta={delta} previousId={previousId} />}
+          {delta && (
+            <AttemptCompare delta={delta} previousId={previousId} previousAt={previousAt} />
+          )}
           <ReportNav hasContent={!!(report.content || report.explain)} />
           <section
             className="report-section"
@@ -289,7 +293,11 @@ export function SessionFeedback({
               title="How you said it"
               hint={mediaAvailable ? 'Click a moment, a pause or any word to hear it.' : undefined}
             />
-            <DeliveryCards report={report} previous={delta?.metrics ?? null} />
+            <DeliveryTable
+              report={report}
+              previousReport={delta && isReportV2(previous) ? previous : null}
+              metrics={delta?.metrics ?? null}
+            />
             <div className={'report-listen' + (mediaAvailable ? '' : ' no-media')}>
               <div className="report-listen-player">
                 <section className="panel report-player" ref={playerBox}>
@@ -328,8 +336,6 @@ export function SessionFeedback({
                     </p>
                   )}
                 </section>
-              </div>
-              <div className="report-listen-main">
                 <section className="panel moments-panel">
                   <div className="panel-heading">
                     <h3>Moments to listen to</h3>
@@ -367,6 +373,8 @@ export function SessionFeedback({
                     <p className="quiet-note">No moment stood out. Nice and steady.</p>
                   )}
                 </section>
+              </div>
+              <div className="report-listen-main">
                 <PauseList report={report} seek={seek} mediaAvailable={mediaAvailable} />
                 <section
                   className="report-section report-subsection"
@@ -610,93 +618,97 @@ export function SessionFeedback({
 }
 
 /**
- * What changed since the last attempt, in a few lines of text. The delivery numbers themselves (with last time's
- * value) are in the Delivery cards, so they aren't repeated here.
+ * What changed since the last attempt at this same question, in plain sentences: did last time's one focus get
+ * fixed, and how the content checklist moved. Delivery is compared side by side in the How you said it table.
  */
 function AttemptCompare({
   delta,
   previousId,
+  previousAt,
 }: {
   delta: AttemptComparison;
   previousId: string | null;
+  previousAt: string | null;
 }) {
-  const moved = delta.metrics
-    .map((m) => ({ m, diff: Math.round((m.current - m.previous) * 10) / 10 }))
-    .filter(({ m, diff }) => m.better && diff !== 0)
-    .map(({ m, diff }) => ({
-      label: m.label.toLowerCase(),
-      good: m.better === 'lower' ? diff < 0 : diff > 0,
-    }));
-  const better = moved.filter((x) => x.good).map((x) => x.label);
-  const worse = moved.filter((x) => !x.good).map((x) => x.label);
   const passing = delta.changes.filter((c) => c.better).map((c) => c.label);
   const slipped = delta.changes.filter((c) => !c.better).map((c) => c.label);
+  const when = previousAt
+    ? new Date(previousAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
+    : null;
+  const cp = delta.checksPassed;
   return (
     <section className="attempt-compare">
       <div className="attempt-compare-head">
-        <h2>Compared with last time</h2>
-        {previousId && (
-          <Link className="text-link" href={'/sessions/' + previousId}>
-            Open your last attempt <ArrowUpRight size={14} />
-          </Link>
-        )}
+        <h2>Your progress since last time</h2>
+        <p>
+          You answered this question before{when ? `, on ${when}` : ''}. Here’s what changed.
+          {previousId && (
+            <>
+              {' '}
+              <Link className="text-link" href={'/sessions/' + previousId}>
+                See that report <ArrowUpRight size={14} />
+              </Link>
+            </>
+          )}
+        </p>
       </div>
       <ul className="attempt-lines">
         <li>
-          <span className="attempt-key">Last time’s focus</span>
+          {delta.resolved === true ? (
+            <Check size={16} className="attempt-icon better" aria-hidden />
+          ) : delta.resolved === false ? (
+            <X size={16} className="attempt-icon worse" aria-hidden />
+          ) : (
+            <Minus size={16} className="attempt-icon" aria-hidden />
+          )}
           <span>
-            <strong>{delta.previousFocus.title}</strong>
-            {delta.resolved === true && (
-              <span className="resolved yes">
-                <Check size={13} /> Improved
-              </span>
-            )}
-            {delta.resolved === false && <span className="resolved no">Not yet</span>}
+            Last time we asked you to work on <strong>{delta.previousFocus.title}</strong>.{' '}
+            {delta.resolved === true
+              ? 'You improved it this time.'
+              : delta.resolved === false
+                ? 'It hasn’t improved yet, so keep at it.'
+                : 'We can’t tell from this attempt whether it changed.'}
           </span>
         </li>
-        {(delta.checksPassed || passing.length > 0 || slipped.length > 0) && (
+        {(cp || passing.length > 0 || slipped.length > 0) && (
           <li>
-            <span className="attempt-key">Content</span>
+            {cp && cp.current < cp.previous ? (
+              <X size={16} className="attempt-icon worse" aria-hidden />
+            ) : cp && cp.current > cp.previous ? (
+              <Check size={16} className="attempt-icon better" aria-hidden />
+            ) : (
+              <Minus size={16} className="attempt-icon" aria-hidden />
+            )}
             <span>
-              {delta.checksPassed && (
-                <>
-                  {delta.checksPassed.previous} <ArrowRight size={13} className="inline-arrow" />{' '}
-                  {delta.checksPassed.current} of {delta.checksPassed.total} checks passed.{' '}
-                </>
-              )}
+              {cp &&
+                `Your answer passed ${cp.current} of ${cp.total} content checks${
+                  cp.current === cp.previous
+                    ? ', the same as last time. '
+                    : `, ${cp.current > cp.previous ? 'up' : 'down'} from ${cp.previous}. `
+                }`}
               {passing.length > 0 && (
                 <>
-                  <span className="better">Now passing:</span> {passing.join(', ')}.{' '}
+                  <span className="better">Now passing:</span> {listJoin(passing)}.{' '}
                 </>
               )}
               {slipped.length > 0 && (
                 <>
-                  <span className="worse">Slipped:</span> {slipped.join(', ')}.
+                  <span className="worse">No longer passing:</span> {listJoin(slipped)}.
                 </>
               )}
             </span>
           </li>
         )}
-        {moved.length > 0 && (
-          <li>
-            <span className="attempt-key">Delivery</span>
-            <span>
-              {better.length > 0 && (
-                <>
-                  <span className="better">Better</span> {listJoin(better)}.{' '}
-                </>
-              )}
-              {worse.length > 0 && (
-                <>
-                  <span className="worse">Worse</span> {listJoin(worse)}.{' '}
-                </>
-              )}
-              <a className="text-link" href="#report-delivery">
-                See the numbers
-              </a>
-            </span>
-          </li>
-        )}
+        <li>
+          <Minus size={16} className="attempt-icon" aria-hidden />
+          <span>
+            Your delivery is compared side by side with last time under{' '}
+            <a className="text-link" href="#report-delivery">
+              How you said it
+            </a>
+            .
+          </span>
+        </li>
       </ul>
     </section>
   );
@@ -1118,56 +1130,120 @@ function deliveryCards(report: ReportV2, previous: AttemptMetric[] | null): Deli
   return cards;
 }
 
-/** Comparison metric label -> the card it belongs to, and how last time's value reads in plain words. */
-const COMPARE_LABEL: Record<string, { card: string; unit: string }> = {
-  Pace: { card: 'Pace', unit: ' wpm' },
-  'Filler words': { card: 'Filler words', unit: ' a minute' },
-  'Voice variety': { card: 'Voice variety', unit: ' semitones' },
-  'Mid-sentence pauses': { card: 'Pauses', unit: ' inside a sentence' },
-  'Eye contact': { card: 'Eye contact', unit: '%' },
+/** Comparison metric label -> the row it belongs to (lib/progress.ts names the metrics). */
+const COMPARE_ROW: Record<string, string> = {
+  Pace: 'Pace',
+  'Filler words': 'Filler words',
+  'Voice variety': 'Voice variety',
+  'Mid-sentence pauses': 'Pauses',
+  'Eye contact': 'Eye contact',
 };
 
-function DeliveryCards({
+/**
+ * Delivery as a table: each row says what the measure means this time, with the number underneath, and, when the
+ * same question was answered before, last time's result right beside it and whether it got better or worse.
+ */
+function DeliveryTable({
   report,
-  previous,
+  previousReport,
+  metrics,
 }: {
   report: ReportV2;
-  previous: AttemptMetric[] | null;
+  previousReport: ReportV2 | null;
+  metrics: AttemptMetric[] | null;
 }) {
-  const cards = deliveryCards(report, previous);
-  const last = new Map(
-    (previous ?? [])
-      .filter((m) => COMPARE_LABEL[m.label])
-      .map((m) => [COMPARE_LABEL[m.label].card, m]),
+  const now = deliveryCards(report, metrics);
+  const before = previousReport ? deliveryCards(previousReport, null) : null;
+  const change = new Map(
+    (metrics ?? [])
+      .filter((m) => COMPARE_ROW[m.label])
+      .map((m) => {
+        // under a 10% change reads as the same: one recording to the next varies that much on its own
+        const raw = Math.round((m.current - m.previous) * 10) / 10;
+        const diff =
+          Math.abs(raw) < 0.1 * Math.max(Math.abs(m.current), Math.abs(m.previous)) ? 0 : raw;
+        const good = m.better && diff !== 0 ? (m.better === 'lower' ? diff < 0 : diff > 0) : null;
+        return [
+          COMPARE_ROW[m.label],
+          diff === 0
+            ? 'same'
+            : good === null
+              ? diff > 0
+                ? 'faster'
+                : 'slower'
+              : good
+                ? 'better'
+                : 'worse',
+        ];
+      }),
   );
+  const labels = [...new Set([...now.map((c) => c.label), ...(before ?? []).map((c) => c.label)])];
+  const cell = (c: DeliveryCard | undefined, when: string) =>
+    c ? (
+      <td data-label={when} className={'tone-' + c.tone}>
+        <strong>{c.meaning}</strong>
+        <span>{c.detail}</span>
+      </td>
+    ) : (
+      <td data-label={when} className="tone-none">
+        <span>Not measured</span>
+      </td>
+    );
   return (
-    <section className="report-numbers" aria-label="Delivery in numbers">
-      <div className="report-metrics">
-        {cards.map((c) => {
-          const m = last.get(c.label);
-          const diff = m ? Math.round((m.current - m.previous) * 10) / 10 : 0;
-          const good =
-            m?.better && diff !== 0 ? (m.better === 'lower' ? diff < 0 : diff > 0) : null;
-          return (
-            <div className={'stat-card meaning ' + c.tone} key={c.label}>
-              <span className="stat-label">{c.label}</span>
-              <strong className="stat-meaning">{c.meaning}</strong>
-              <p className="stat-detail">{c.detail}</p>
-              {m && (
-                <p className="stat-last">
-                  Last time {m.previous}
-                  {COMPARE_LABEL[m.label].unit}
-                  {good !== null && (
-                    <em className={good ? 'better' : 'worse'}>{good ? 'better' : 'worse'}</em>
+    <div className="delivery-table-wrap">
+      <table className={'delivery-table' + (before ? ' compare' : '')}>
+        <thead>
+          <tr>
+            <th scope="col">
+              <span className="sr-only">Measure</span>
+            </th>
+            <th scope="col">This time</th>
+            {before && <th scope="col">Last time</th>}
+            {before && (
+              <th scope="col">
+                <span className="sr-only">Change</span>
+              </th>
+            )}
+          </tr>
+        </thead>
+        <tbody>
+          {labels.map((label) => {
+            const ch = change.get(label);
+            return (
+              <tr key={label}>
+                <th scope="row">{label}</th>
+                {cell(
+                  now.find((c) => c.label === label),
+                  'This time',
+                )}
+                {before &&
+                  cell(
+                    before.find((c) => c.label === label),
+                    'Last time',
                   )}
-                  {good === null && diff === 0 && <em>same</em>}
-                </p>
-              )}
-            </div>
-          );
-        })}
-      </div>
-    </section>
+                {before && (
+                  <td className="delivery-change">
+                    {ch === 'better' ? (
+                      <span className="chg better">
+                        <Check size={13} aria-hidden /> Better
+                      </span>
+                    ) : ch === 'worse' ? (
+                      <span className="chg worse">
+                        <X size={13} aria-hidden /> Worse
+                      </span>
+                    ) : ch === 'same' ? (
+                      <span className="chg">Same</span>
+                    ) : ch === 'faster' || ch === 'slower' ? (
+                      <span className="chg">{ch === 'faster' ? 'Faster' : 'Slower'}</span>
+                    ) : null}
+                  </td>
+                )}
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </div>
   );
 }
 
@@ -1211,152 +1287,152 @@ function ContentSection({
   return (
     <>
       {coach.summary && <p className="report-lead">{coach.summary}</p>}
-      <div className="report-columns">
-        <div className="report-main-col">
-          {(!isFocus || hasRewrite) && (
-            <section className="panel recommendations">
-              <div className="panel-heading">
-                <h3>{isFocus ? 'A stronger version of your answer' : fixHeading}</h3>
-                <WandSparkles size={17} />
-              </div>
-              <div className="top-fix">
-                {!isFocus && (
-                  <>
-                    <h4>{fix.title}</h4>
-                    <p>{fix.whatToChange}</p>
-                    <p className="quiet-note">{fix.whyItMatters}</p>
-                    <div className="focus-drill">
-                      <strong>30-second drill:</strong> {fix.drill}
-                    </div>
-                  </>
-                )}
-                {personal ? (
-                  <div className="rewrite-box personal">
-                    <span className="rewrite-label">Your answer, improved with your facts</span>
-                    <p>{personal.rewrite}</p>
-                    <Vote target="rewrite:personal" label="Is this rewrite useful?" />
-                  </div>
-                ) : (
-                  fix.rewrite && (
-                    <div
-                      className={
-                        'rewrite-box ' +
-                        (fix.rewriteKind === 'your_answer_improved' ? 'personal' : 'example')
-                      }
-                    >
-                      <span className="rewrite-label">
-                        {fix.rewriteKind === 'your_answer_improved'
-                          ? 'Your answer, improved'
-                          : 'Example structure: fill it with your real story'}
+      <div className="checklist-wide">
+        <section className="panel">
+          <div className="panel-heading">
+            <h3>Content checklist</h3>
+            <span className="panel-hint">Tap a line for details</span>
+          </div>
+          <ul className="check-list">
+            {coach.checks
+              .filter((c) => c.status !== 'not_applicable')
+              .map((c) => (
+                <li key={c.check} className={c.status}>
+                  {c.status === 'pass' ? (
+                    <Check size={14} aria-label="Passed" />
+                  ) : c.status === 'partial' ? (
+                    <Minus size={14} aria-label="Could be stronger" />
+                  ) : (
+                    <X size={14} aria-label="Missing" />
+                  )}
+                  <details>
+                    <summary>
+                      <span>
+                        {c.label}
+                        {c.status === 'partial' && (
+                          <span className="check-level">could be stronger</span>
+                        )}
                       </span>
-                      <p>{fix.rewrite}</p>
-                      {fix.rewriteKind === 'example_structure' && (
-                        <p className="quiet-note">
-                          This version includes details you didn’t say, so treat it as a template.
-                          Never claim something you didn’t do.
-                        </p>
-                      )}
-                      <Vote target={'rewrite:' + fix.rewriteKind} label="Is this rewrite useful?" />
-                    </div>
-                  )
-                )}
-                {!personal && coach.factQuestions.length > 0 && !showFacts && (
-                  <div className="personalize">
-                    <button
-                      type="button"
-                      className="button secondary small"
-                      onClick={() => setShowFacts(true)}
-                    >
-                      <PenLine size={15} /> Personalize this answer
-                    </button>
-                    <span>Add a few real details and we’ll rewrite it with them.</span>
+                    </summary>
+                    <p>{c.note}</p>
+                    {c.evidence && <blockquote>“{c.evidence}”</blockquote>}
+                    <Vote
+                      target={'check:' + c.check}
+                      context={{ title: c.label, status: c.status }}
+                      label="Is this right?"
+                    />
+                  </details>
+                </li>
+              ))}
+          </ul>
+        </section>
+      </div>
+      <div className="content-stack">
+        {(!isFocus || hasRewrite) && (
+          <section className="panel recommendations">
+            <div className="panel-heading">
+              <h3>{isFocus ? 'A stronger version of your answer' : fixHeading}</h3>
+              <WandSparkles size={17} />
+            </div>
+            <div className="top-fix">
+              {!isFocus && (
+                <>
+                  <h4>{fix.title}</h4>
+                  <p>{fix.whatToChange}</p>
+                  <p className="quiet-note">{fix.whyItMatters}</p>
+                  <div className="focus-drill">
+                    <strong>30-second drill:</strong> {fix.drill}
                   </div>
-                )}
-                {!personal && coach.factQuestions.length > 0 && showFacts && (
-                  <div className="fact-questions">
+                </>
+              )}
+              {personal ? (
+                <div className="rewrite-box personal">
+                  <span className="rewrite-label">Your answer, improved with your facts</span>
+                  <p>{personal.rewrite}</p>
+                  <Vote target="rewrite:personal" label="Is this rewrite useful?" />
+                </div>
+              ) : (
+                fix.rewrite && (
+                  <div
+                    className={
+                      'rewrite-box ' +
+                      (fix.rewriteKind === 'your_answer_improved' ? 'personal' : 'example')
+                    }
+                  >
                     <span className="rewrite-label">
-                      Add the missing facts and we’ll rewrite it with them
+                      {fix.rewriteKind === 'your_answer_improved'
+                        ? 'Your answer, improved'
+                        : 'Example structure: fill it with your real story'}
                     </span>
-                    {coach.factQuestions.map((q, i) => (
-                      <label key={q}>
-                        {q}
-                        <input
-                          value={answers[i]}
-                          maxLength={400}
-                          onChange={(e) =>
-                            setAnswers((a) => a.map((v, k) => (k === i ? e.target.value : v)))
-                          }
-                        />
-                      </label>
-                    ))}
-                    <button
-                      className="button small"
-                      onClick={rewrite}
-                      disabled={busy || !answers.some((a) => a.trim())}
-                    >
-                      {busy ? 'Rewriting…' : 'Rewrite with my facts'}
-                    </button>
-                    {err && <p className="error-message">{err}</p>}
+                    <p>{fix.rewrite}</p>
+                    {fix.rewriteKind === 'example_structure' && (
+                      <p className="quiet-note">
+                        This version includes details you didn’t say, so treat it as a template.
+                        Never claim something you didn’t do.
+                      </p>
+                    )}
+                    <Vote target={'rewrite:' + fix.rewriteKind} label="Is this rewrite useful?" />
                   </div>
-                )}
-              </div>
-            </section>
-          )}
-          {!!coach.strengths.length && (
-            <section className="panel">
-              <div className="panel-heading">
-                <h3>Keep doing this</h3>
-                <Check size={16} />
-              </div>
+                )
+              )}
+              {!personal && coach.factQuestions.length > 0 && !showFacts && (
+                <div className="personalize">
+                  <button
+                    type="button"
+                    className="button secondary small"
+                    onClick={() => setShowFacts(true)}
+                  >
+                    <PenLine size={15} /> Personalize this answer
+                  </button>
+                  <span>Add a few real details and we’ll rewrite it with them.</span>
+                </div>
+              )}
+              {!personal && coach.factQuestions.length > 0 && showFacts && (
+                <div className="fact-questions">
+                  <span className="rewrite-label">
+                    Add the missing facts and we’ll rewrite it with them
+                  </span>
+                  {coach.factQuestions.map((q, i) => (
+                    <label key={q}>
+                      {q}
+                      <input
+                        value={answers[i]}
+                        maxLength={400}
+                        onChange={(e) =>
+                          setAnswers((a) => a.map((v, k) => (k === i ? e.target.value : v)))
+                        }
+                      />
+                    </label>
+                  ))}
+                  <button
+                    className="button small"
+                    onClick={rewrite}
+                    disabled={busy || !answers.some((a) => a.trim())}
+                  >
+                    {busy ? 'Rewriting…' : 'Rewrite with my facts'}
+                  </button>
+                  {err && <p className="error-message">{err}</p>}
+                </div>
+              )}
+            </div>
+          </section>
+        )}
+        {!!coach.strengths.length && (
+          <section className="panel">
+            <div className="panel-heading">
+              <h3>Keep doing this</h3>
+              <Check size={16} />
+            </div>
+            <div className="strength-grid">
               {coach.strengths.map((s) => (
                 <div className="strength" key={s.title}>
                   <strong>{s.title}</strong>
                   <blockquote>“{s.evidence}”</blockquote>
                 </div>
               ))}
-            </section>
-          )}
-        </div>
-        <div className="report-aside">
-          <section className="panel">
-            <div className="panel-heading">
-              <h3>Content checklist</h3>
-              <span className="panel-hint">Tap a line for details</span>
             </div>
-            <ul className="check-list">
-              {coach.checks
-                .filter((c) => c.status !== 'not_applicable')
-                .map((c) => (
-                  <li key={c.check} className={c.status}>
-                    {c.status === 'pass' ? (
-                      <Check size={14} aria-label="Passed" />
-                    ) : c.status === 'partial' ? (
-                      <Minus size={14} aria-label="Could be stronger" />
-                    ) : (
-                      <X size={14} aria-label="Missing" />
-                    )}
-                    <details>
-                      <summary>
-                        <span>
-                          {c.label}
-                          {c.status === 'partial' && (
-                            <span className="check-level">could be stronger</span>
-                          )}
-                        </span>
-                      </summary>
-                      <p>{c.note}</p>
-                      {c.evidence && <blockquote>“{c.evidence}”</blockquote>}
-                      <Vote
-                        target={'check:' + c.check}
-                        context={{ title: c.label, status: c.status }}
-                        label="Is this right?"
-                      />
-                    </details>
-                  </li>
-                ))}
-            </ul>
           </section>
-        </div>
+        )}
       </div>
     </>
   );

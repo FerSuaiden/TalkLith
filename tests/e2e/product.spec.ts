@@ -68,9 +68,7 @@ test('real account, first-run home, practice list, preferences and audio recordi
   await page.goto('/practice/tell-your-story');
   await page.getByRole('button', { name: 'Audio only', exact: true }).click();
   await expect(page.getByText('Tell me about yourself and what makes this next step the right one for you.', { exact: false }).first()).toBeVisible();
-  await page.getByRole('button', { name: 'Start practice' }).click();
-  await expect(page.getByText('Your microphone is ready.')).toBeVisible();
-  await page.getByRole('button', { name: 'I’m ready' }).click();
+  // one click: the microphone opens and a 3-second countdown starts, no preparation step
   await page.getByRole('button', { name: 'Start recording' }).click();
   await expect(page.getByRole('button', { name: 'Finish recording' })).toBeEnabled({
     timeout: 15000,
@@ -89,13 +87,11 @@ test('real account, first-run home, practice list, preferences and audio recordi
   await page.getByRole('button', { name: 'Try again', exact: true }).click();
   await page.getByRole('button', { name: 'Camera + audio' }).click();
   await page.getByLabel(/Measure eye contact/).check();
-  await page.getByRole('button', { name: 'Start practice' }).click();
+  await page.getByRole('button', { name: 'Start recording' }).click();
   await expect(page.getByText('Eye contact ready. Look at the camera during the countdown.', { exact: true })).toBeVisible({
     timeout: 20000,
   });
   await expect(page.locator('.camera-preview')).toHaveJSProperty('paused', false);
-  await page.getByRole('button', { name: 'I’m ready' }).click();
-  await page.getByRole('button', { name: 'Start recording' }).click();
   await expect(page.getByRole('button', { name: 'Finish recording' })).toBeEnabled({
     timeout: 15000,
   });

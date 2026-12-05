@@ -2,15 +2,14 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { signOut } from 'next-auth/react';
-import { AudioLines, ChartNoAxesCombined, House, LogOut, Menu, Settings2, Shuffle, Sparkles, X } from 'lucide-react';
+import { AudioLines, ChartNoAxesCombined, House, LogOut, Menu, Settings2, Sparkles, X } from 'lucide-react';
 import { useState } from 'react';
 import { Brand } from './brand';
 
-/** Four destinations, named for what the user does there. */
+/** Three destinations, named for what the user does there. Read & explain lives at the end of Practice. */
 const links = [
   { href: '/dashboard', label: 'Home', icon: House, match: ['/dashboard'] },
-  { href: '/practice', label: 'Practice', icon: AudioLines, match: ['/practice', '/programs'] },
-  { href: '/explain', label: 'Read & explain', icon: Shuffle, match: ['/explain'] },
+  { href: '/practice', label: 'Practice', icon: AudioLines, match: ['/practice', '/programs', '/explain'] },
   { href: '/history', label: 'Progress', icon: ChartNoAxesCombined, match: ['/history', '/progress', '/sessions'] },
 ];
 

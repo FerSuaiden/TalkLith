@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, BookOpenText, Clock3, ExternalLink, Shuffle } from 'lucide-react';
+import { ArrowLeft, ArrowRight, BookOpenText, Clock3, ExternalLink, Shuffle } from 'lucide-react';
 import {
   READING_SECONDS,
   TRACKS,
@@ -60,6 +60,10 @@ export function ExplainSpinner({ topics }: { topics: Topic[] }) {
   }
   return (
     <div className="explain-hero">
+      <Link className="rec-back explain-back" href="/practice">
+        <ArrowLeft size={15} />
+        Practice
+      </Link>
       <span className="eyebrow">READ &amp; EXPLAIN</span>
       <h1 className="explain-heading">Five minutes to learn it. Two to explain it.</h1>
       <p className="explain-lede">

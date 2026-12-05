@@ -255,10 +255,20 @@ export function SessionFeedback({
               <p>{report.contentError}</p>
             </div>
           )}
-          <FocusCard report={report} contentFix={contentIsFocus ? report.content!.topFix : null} />
-          {delta && (
-            <AttemptCompare delta={delta} previousId={previousId} previousAt={previousAt} />
-          )}
+          <FocusCard
+            report={report}
+            contentFix={contentIsFocus ? report.content!.topFix : null}
+            last={
+              delta
+                ? {
+                    title: delta.previousFocus.title,
+                    resolved: delta.resolved,
+                    id: previousId,
+                    at: previousAt,
+                  }
+                : null
+            }
+          />
           <ReportNav hasContent={!!(report.content || report.explain)} />
           <section
             className="report-section"
@@ -473,6 +483,8 @@ export function SessionFeedback({
                 sessionId={session.id}
                 coach={report.content}
                 isFocus={contentIsFocus}
+                passedBefore={delta?.checksPassed?.previous ?? null}
+                changed={delta?.changes ?? []}
               />
             ) : (
               <section className="panel">
@@ -639,106 +651,6 @@ export function SessionFeedback({
     </VoteProvider>
   );
 }
-
-/**
- * What changed since the last attempt at this same question, in plain sentences: did last time's one focus get
- * fixed, and how the content checklist moved. Delivery is compared side by side in the How you said it table.
- */
-function AttemptCompare({
-  delta,
-  previousId,
-  previousAt,
-}: {
-  delta: AttemptComparison;
-  previousId: string | null;
-  previousAt: string | null;
-}) {
-  const passing = delta.changes.filter((c) => c.better).map((c) => c.label);
-  const slipped = delta.changes.filter((c) => !c.better).map((c) => c.label);
-  const when = previousAt
-    ? new Date(previousAt).toLocaleDateString('en-US', { month: 'long', day: 'numeric' })
-    : null;
-  const cp = delta.checksPassed;
-  return (
-    <section className="attempt-compare">
-      <div className="attempt-compare-head">
-        <h2>Your progress since last time</h2>
-        <p>
-          You answered this question before{when ? `, on ${when}` : ''}. Here’s what changed.
-          {previousId && (
-            <>
-              {' '}
-              <Link className="text-link" href={'/sessions/' + previousId}>
-                See that report <ArrowUpRight size={14} />
-              </Link>
-            </>
-          )}
-        </p>
-      </div>
-      <ul className="attempt-lines">
-        <li>
-          {delta.resolved === true ? (
-            <Check size={16} className="attempt-icon better" aria-hidden />
-          ) : delta.resolved === false ? (
-            <X size={16} className="attempt-icon worse" aria-hidden />
-          ) : (
-            <Minus size={16} className="attempt-icon" aria-hidden />
-          )}
-          <span>
-            Last time we asked you to work on <strong>{delta.previousFocus.title}</strong>.{' '}
-            {delta.resolved === true
-              ? 'You improved it this time.'
-              : delta.resolved === false
-                ? 'It hasn’t improved yet, so keep at it.'
-                : 'We can’t tell from this attempt whether it changed.'}
-          </span>
-        </li>
-        {(cp || passing.length > 0 || slipped.length > 0) && (
-          <li>
-            {cp && cp.current < cp.previous ? (
-              <X size={16} className="attempt-icon worse" aria-hidden />
-            ) : cp && cp.current > cp.previous ? (
-              <Check size={16} className="attempt-icon better" aria-hidden />
-            ) : (
-              <Minus size={16} className="attempt-icon" aria-hidden />
-            )}
-            <span>
-              {cp &&
-                `Your answer passed ${cp.current} of ${cp.total} content checks${
-                  cp.current === cp.previous
-                    ? ', the same as last time. '
-                    : `, ${cp.current > cp.previous ? 'up' : 'down'} from ${cp.previous}. `
-                }`}
-              {passing.length > 0 && (
-                <>
-                  <span className="better">Now passing:</span> {listJoin(passing)}.{' '}
-                </>
-              )}
-              {slipped.length > 0 && (
-                <>
-                  <span className="worse">No longer passing:</span> {listJoin(slipped)}.
-                </>
-              )}
-            </span>
-          </li>
-        )}
-        <li>
-          <Minus size={16} className="attempt-icon" aria-hidden />
-          <span>
-            Your delivery this time and last time is side by side in{' '}
-            <a className="text-link" href="#report-numbers">
-              Delivery in numbers
-            </a>
-            .
-          </span>
-        </li>
-      </ul>
-    </section>
-  );
-}
-
-const listJoin = (xs: string[]) =>
-  xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
 
 const SECTIONS = [
   { id: 'report-delivery', label: 'Delivery' },
@@ -913,14 +825,40 @@ function FollowUpCard({
 function FocusCard({
   report,
   contentFix,
+  last,
 }: {
   report: ReportV2;
   contentFix: Coach['topFix'] | null;
+  /** Last attempt at the same question: its focus and whether this attempt fixed it. */
+  last: { title: string; resolved: boolean | null; id: string | null; at: string | null } | null;
 }) {
   const f = report.focus;
   return (
     <section className="focus-card">
       <div className="focus-card-body">
+        {last && (
+          <p className="focus-last">
+            <span>
+              Last time’s focus
+              {last.at
+                ? ` (${new Date(last.at).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })})`
+                : ''}
+              : <strong>{last.title}</strong>
+            </span>
+            {last.resolved === true ? (
+              <span className="resolved yes">
+                <Check size={13} /> Improved
+              </span>
+            ) : last.resolved === false ? (
+              <span className="resolved no">Not yet</span>
+            ) : null}
+            {last.id && (
+              <Link className="text-link" href={'/sessions/' + last.id}>
+                See that report <ArrowUpRight size={13} />
+              </Link>
+            )}
+          </p>
+        )}
         <span className="next-label">
           <Target size={15} /> Your one thing to work on
         </span>
@@ -1344,10 +1282,15 @@ function ContentSection({
   sessionId,
   coach,
   isFocus,
+  passedBefore = null,
+  changed = [],
 }: {
   sessionId: string;
   coach: Coach;
   isFocus: boolean;
+  /** Checks passed on the last attempt at this question, and the ones that moved into or out of "fail". */
+  passedBefore?: number | null;
+  changed?: AttemptComparison['changes'];
 }) {
   const fix = coach.topFix;
   const [answers, setAnswers] = useState<string[]>(coach.factQuestions.map(() => ''));
@@ -1373,6 +1316,9 @@ function ContentSection({
       setBusy(false);
     }
   }
+  const applicable = coach.checks.filter((c) => c.status !== 'not_applicable');
+  const passed = applicable.filter((c) => c.status === 'pass' || c.status === 'partial').length;
+  const flips = new Map(changed.map((c) => [c.label, c.better]));
   const fixHeading =
     fix.check === 'polish' ? 'A content refinement' : 'The most important content fix';
   // When the fix is the focus, its title, why and drill are already in the focus card: only the rewrite stays here.
@@ -1384,7 +1330,14 @@ function ContentSection({
         <section className="panel">
           <div className="panel-heading">
             <h3>Content checklist</h3>
-            <span className="panel-hint">Tap a line for details</span>
+            <span className="panel-hint">
+              {passed} of {applicable.length} passed
+              {passedBefore != null &&
+                (passedBefore === passed
+                  ? ' · same as last time'
+                  : ` · ${passed > passedBefore ? 'up' : 'down'} from ${passedBefore}`)}
+              {' · '}tap a line for details
+            </span>
           </div>
           <ul className="check-list">
             {coach.checks
@@ -1404,6 +1357,12 @@ function ContentSection({
                         {c.label}
                         {c.status === 'partial' && (
                           <span className="check-level">could be stronger</span>
+                        )}
+                        {flips.get(c.label) === true && (
+                          <span className="check-change better">new</span>
+                        )}
+                        {flips.get(c.label) === false && (
+                          <span className="check-change worse">slipped</span>
                         )}
                       </span>
                     </summary>

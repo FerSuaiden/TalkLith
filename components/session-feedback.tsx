@@ -9,6 +9,7 @@ import {
   AudioLines,
   Check,
   ChevronDown,
+  ChevronUp,
   Clock3,
   Eye,
   Focus,
@@ -261,29 +262,6 @@ export function SessionFeedback({
           <ReportNav hasContent={!!(report.content || report.explain)} />
           <section
             className="report-section"
-            id="report-content"
-            aria-labelledby="report-content-title"
-          >
-            <ReportSectionHead id="report-content-title" eyebrow="Content" title="What you said" />
-            {report.explain && report.briefing ? (
-              <ExplainSection feedback={report.explain} briefing={report.briefing} />
-            ) : report.content ? (
-              <ContentSection
-                sessionId={session.id}
-                coach={report.content}
-                isFocus={contentIsFocus}
-              />
-            ) : (
-              <section className="panel">
-                <p className="quiet-note report-unavailable">
-                  Content feedback was unavailable for this attempt. Your delivery and transcript
-                  are below.
-                </p>
-              </section>
-            )}
-          </section>
-          <section
-            className="report-section"
             id="report-delivery"
             aria-labelledby="report-delivery-title"
           >
@@ -291,14 +269,18 @@ export function SessionFeedback({
               id="report-delivery-title"
               eyebrow="Delivery"
               title="How you said it"
-              hint={mediaAvailable ? 'Click a moment, a pause or any word to hear it.' : undefined}
+              hint={
+                mediaAvailable
+                  ? 'Click a moment or any word in the transcript to hear it.'
+                  : undefined
+              }
             />
-            <DeliveryTable
-              report={report}
-              previousReport={delta && isReportV2(previous) ? previous : null}
-              metrics={delta?.metrics ?? null}
-            />
-            <div className={'report-listen' + (mediaAvailable ? '' : ' no-media')}>
+            <div
+              className={
+                'report-listen' +
+                (!mediaAvailable ? ' no-media' : session.audioOnly ? ' audio-only' : '')
+              }
+            >
               <div className="report-listen-player">
                 <section className="panel report-player" ref={playerBox}>
                   {mediaAvailable ? (
@@ -336,6 +318,8 @@ export function SessionFeedback({
                     </p>
                   )}
                 </section>
+              </div>
+              <div className="report-listen-moments">
                 <section className="panel moments-panel">
                   <div className="panel-heading">
                     <h3>Moments to listen to</h3>
@@ -374,91 +358,130 @@ export function SessionFeedback({
                   )}
                 </section>
               </div>
-              <div className="report-listen-main">
-                <PauseList report={report} seek={seek} mediaAvailable={mediaAvailable} />
-                <section
-                  className="report-section report-subsection"
-                  id="report-transcript"
-                  aria-labelledby="report-transcript-title"
-                >
-                  <ReportSectionHead
-                    id="report-transcript-title"
-                    eyebrow="Transcript"
-                    title="Your words"
-                  />
-                  <section className="panel">
-                    <div className="panel-heading">
-                      <h3>Exactly as spoken</h3>
-                      <span className="tag">VERBATIM</span>
-                    </div>
-                    <div className="transcript-content">
-                      <ul className="transcript-legend" aria-label="What the colors mean">
-                        <li>
-                          <span className="swatch filler" /> “um” and “uh”
-                        </li>
-                        <li>
-                          <span className="swatch restart" /> a phrase you repeated or restarted
-                        </li>
-                        <li>
-                          <span className="pause-mark" aria-hidden>
-                            <Pause size={10} />
-                          </span>{' '}
-                          a pause inside a sentence
-                        </li>
-                      </ul>
-                      <p className="verbatim">
-                        {report.words.map((w, i) => (
-                          <span key={i}>
-                            <button
-                              className={
-                                'word' +
-                                (w.filler ? ' filler' : '') +
-                                (marks.restart.has(i) ? ' restart' : '') +
-                                (playing && playTime >= w.t0 && playTime < w.t1 + 0.15
-                                  ? ' now'
-                                  : '')
-                              }
-                              onClick={() => seek(w.t0)}
-                              disabled={!mediaAvailable}
-                              title={clock(w.t0)}
-                            >
-                              {w.w}
-                            </button>
-                            {marks.pauseAfter.has(i) && (
-                              <span
-                                className="pause-mark"
-                                title={`${marks.pauseAfter.get(i)!.toFixed(1)} s pause inside a sentence`}
-                              >
-                                <Pause size={10} aria-hidden />
-                                {marks.pauseAfter.get(i)!.toFixed(1)} s
-                              </span>
-                            )}{' '}
-                          </span>
-                        ))}
-                      </p>
-                      {(!!report.delivery.fillerWords.length || marks.restartCount > 0) && (
-                        <p className="quiet-note">
-                          {!!report.delivery.fillerWords.length &&
-                            'Filler words: ' +
-                              report.delivery.fillerWords
-                                .map((f) => `${f.word} (${f.count})`)
-                                .join(', ')}
-                          {!!report.delivery.fillerWords.length && marks.restartCount > 0 && ' · '}
-                          {marks.restartCount > 0 && `Restarts: ${marks.restartCount}`}
-                        </p>
-                      )}
-                      <div className="notice">
-                        <ShieldCheck size={16} />
-                        <span>
-                          {mediaAvailable ? 'Click any word to hear it. ' : ''}Speech recognition
-                          can still mishear a few words, and it sometimes drops a repeated word.
-                        </span>
-                      </div>
-                    </div>
-                  </section>
-                </section>
-              </div>
             </div>
+          </section>
+          <section
+            className="report-section"
+            id="report-transcript"
+            aria-labelledby="report-transcript-title"
+          >
+            <ReportSectionHead
+              id="report-transcript-title"
+              eyebrow="Transcript"
+              title="Your words"
+            />
+            <section className="panel">
+              <div className="panel-heading">
+                <h3>Exactly as spoken</h3>
+                <span className="tag">VERBATIM</span>
+              </div>
+              <div className="transcript-content">
+                <ul className="transcript-legend" aria-label="What the colors mean">
+                  <li>
+                    <span className="swatch filler" /> “um” and “uh”
+                  </li>
+                  <li>
+                    <span className="swatch restart" /> a phrase you repeated or restarted
+                  </li>
+                  <li>
+                    <span className="pause-mark" aria-hidden>
+                      <Pause size={10} />
+                    </span>{' '}
+                    a pause inside a sentence
+                  </li>
+                </ul>
+                <p className="verbatim">
+                  {report.words.map((w, i) => (
+                    <span key={i}>
+                      <button
+                        className={
+                          'word' +
+                          (w.filler ? ' filler' : '') +
+                          (marks.restart.has(i) ? ' restart' : '') +
+                          (playing && playTime >= w.t0 && playTime < w.t1 + 0.15 ? ' now' : '')
+                        }
+                        onClick={() => seek(w.t0)}
+                        disabled={!mediaAvailable}
+                        title={clock(w.t0)}
+                      >
+                        {w.w}
+                      </button>
+                      {marks.pauseAfter.has(i) && (
+                        <span
+                          className="pause-mark"
+                          title={`${marks.pauseAfter.get(i)!.toFixed(1)} s pause inside a sentence`}
+                        >
+                          <Pause size={10} aria-hidden />
+                          {marks.pauseAfter.get(i)!.toFixed(1)} s
+                        </span>
+                      )}{' '}
+                    </span>
+                  ))}
+                </p>
+                {(!!report.delivery.fillerWords.length || marks.restartCount > 0) && (
+                  <p className="quiet-note">
+                    {!!report.delivery.fillerWords.length &&
+                      'Filler words: ' +
+                        report.delivery.fillerWords.map((f) => `${f.word} (${f.count})`).join(', ')}
+                    {!!report.delivery.fillerWords.length && marks.restartCount > 0 && ' · '}
+                    {marks.restartCount > 0 && `Restarts: ${marks.restartCount}`}
+                  </p>
+                )}
+                <div className="notice">
+                  <ShieldCheck size={16} />
+                  <span>
+                    {mediaAvailable ? 'Click any word to hear it. ' : ''}Speech recognition can
+                    still mishear a few words, and it sometimes drops a repeated word.
+                  </span>
+                </div>
+              </div>
+            </section>
+          </section>
+          <section
+            className="report-section"
+            id="report-numbers"
+            aria-labelledby="report-numbers-title"
+          >
+            <ReportSectionHead
+              id="report-numbers-title"
+              eyebrow="Delivery in numbers"
+              title={delta ? 'Compared with last time' : 'Your delivery'}
+              hint={
+                delta
+                  ? 'This attempt next to your last attempt at the same question.'
+                  : 'Your first attempt at this question. The next one is compared with it.'
+              }
+            />
+            <DeliveryTable
+              report={report}
+              previousReport={delta && isReportV2(previous) ? previous : null}
+              metrics={delta?.metrics ?? null}
+              seek={seek}
+              mediaAvailable={mediaAvailable}
+            />
+          </section>
+          <section
+            className="report-section"
+            id="report-content"
+            aria-labelledby="report-content-title"
+          >
+            <ReportSectionHead id="report-content-title" eyebrow="Content" title="What you said" />
+            {report.explain && report.briefing ? (
+              <ExplainSection feedback={report.explain} briefing={report.briefing} />
+            ) : report.content ? (
+              <ContentSection
+                sessionId={session.id}
+                coach={report.content}
+                isFocus={contentIsFocus}
+              />
+            ) : (
+              <section className="panel">
+                <p className="quiet-note report-unavailable">
+                  Content feedback was unavailable for this attempt. Your delivery and transcript
+                  are above.
+                </p>
+              </section>
+            )}
           </section>
           <div className="retry-banner">
             <div>
@@ -702,9 +725,9 @@ function AttemptCompare({
         <li>
           <Minus size={16} className="attempt-icon" aria-hidden />
           <span>
-            Your delivery is compared side by side with last time under{' '}
-            <a className="text-link" href="#report-delivery">
-              How you said it
+            Your delivery this time and last time is side by side in{' '}
+            <a className="text-link" href="#report-numbers">
+              Delivery in numbers
             </a>
             .
           </span>
@@ -718,9 +741,10 @@ const listJoin = (xs: string[]) =>
   xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
 
 const SECTIONS = [
-  { id: 'report-content', label: 'Content' },
   { id: 'report-delivery', label: 'Delivery' },
   { id: 'report-transcript', label: 'Transcript' },
+  { id: 'report-numbers', label: 'Numbers' },
+  { id: 'report-content', label: 'Content' },
   { id: 'report-method', label: 'How it’s measured' },
 ] as const;
 
@@ -1105,10 +1129,10 @@ function deliveryCards(report: ReportV2, previous: AttemptMetric[] | null): Deli
   const pauses: DeliveryCard = {
     label: 'Pauses',
     ...(d.hesitationCount === 0
-      ? { meaning: 'Your sentences flowed', tone: 'good' as const }
+      ? { meaning: 'No pauses mid-sentence', tone: 'good' as const }
       : d.hesitationCount < 3
         ? {
-            meaning: d.hesitationCount === 1 ? 'One pause mid-sentence' : 'Two pauses mid-sentence',
+            meaning: 'A few mid-sentence pauses',
             tone: 'neutral' as const,
           }
         : { meaning: 'Several pauses mid-sentence', tone: 'attention' as const }),
@@ -1130,119 +1154,188 @@ function deliveryCards(report: ReportV2, previous: AttemptMetric[] | null): Deli
   return cards;
 }
 
-/** Comparison metric label -> the row it belongs to (lib/progress.ts names the metrics). */
-const COMPARE_ROW: Record<string, string> = {
-  Pace: 'Pace',
-  'Filler words': 'Filler words',
-  'Voice variety': 'Voice variety',
-  'Mid-sentence pauses': 'Pauses',
-  'Eye contact': 'Eye contact',
+type Row = {
+  label: string;
+  value: (r: ReportV2) => number | null;
+  format: (v: number) => string;
+  /** How a difference is written: "+0.6", "+8 pp", "+12 wpm". */
+  diff: (d: number) => string;
+  better: 'lower' | 'higher' | null;
 };
+const signed = (d: number, digits = 0) => (d > 0 ? '+' : '−') + Math.abs(d).toFixed(digits);
+const eyeShare = (r: ReportV2) =>
+  r.gaze && !r.gaze.reason ? Math.round((1 - r.gaze.awayShare - r.gaze.downShare) * 100) : null;
+const ROWS: Row[] = [
+  {
+    label: 'Pace',
+    value: (r) => r.delivery.wpm,
+    format: (v) => `${v} wpm`,
+    diff: (d) => signed(d) + ' wpm',
+    better: null,
+  },
+  {
+    label: 'Filler words',
+    value: (r) => r.delivery.fillersPerMin,
+    format: (v) => `${v}/min`,
+    diff: (d) => signed(d, 1),
+    better: 'lower',
+  },
+  {
+    label: 'Voice variety',
+    value: (r) => r.delivery.pitchSd,
+    format: (v) => `${v.toFixed(1)} st`,
+    diff: (d) => signed(d, 1),
+    better: 'higher',
+  },
+  {
+    label: 'Pauses',
+    value: (r) => r.delivery.hesitationCount,
+    format: (v) => String(v),
+    diff: (d) => signed(d),
+    better: 'lower',
+  },
+  {
+    label: 'Eye contact',
+    value: eyeShare,
+    format: (v) => `${v}%`,
+    diff: (d) => signed(d) + ' pp',
+    better: 'higher',
+  },
+];
+
+/** What each delivery measure is, in plain words, with the details the table leaves out. */
+function explain(r: ReportV2): [string, string][] {
+  const d = r.delivery;
+  const b = d.baseline;
+  const out: [string, string][] = [
+    [
+      'Pace',
+      `Words per minute over the whole answer, pauses included${d.wpmSpeaking ? ` (${d.wpmSpeaking} while actually speaking)` : ''}.` +
+        (b?.wpm
+          ? ` Your usual is about ${Math.round(b.wpm)}.`
+          : ' There is no single right pace; easy to follow is the goal.'),
+    ],
+    [
+      'Filler words',
+      `“Um”, “uh” and similar sounds counted in the transcript: ${d.fillerCount} in total` +
+        (d.fillerWords.length
+          ? ` (${d.fillerWords.map((f) => `${f.word} ${f.count}`).join(', ')})`
+          : '') +
+        (d.restartCount
+          ? `, plus ${d.restartCount} restarted ${d.restartCount === 1 ? 'phrase' : 'phrases'}.`
+          : '.'),
+    ],
+    [
+      'Voice variety',
+      'How much your voice rises and falls, in semitones (st). A flatter voice is harder to listen to. It is only compared with your own recordings, never with other people.',
+    ],
+    [
+      'Pauses',
+      `Pauses of half a second or longer inside a sentence. Pauses between sentences are fine and not counted here. ${d.pauses.length} pauses in total${d.pauses.length ? `, the longest ${d.longestPause.toFixed(1)} s` : ''}.`,
+    ],
+  ];
+  if (r.gaze && !r.gaze.reason)
+    out.push([
+      'Eye contact',
+      `Share of the time you looked at the screen, estimated on your device. You looked down ${Math.round(r.gaze.downShare * 100)}% and away ${Math.round(r.gaze.awayShare * 100)}% of the time.`,
+    ]);
+  return out;
+}
 
 /**
- * Delivery as a table: each row says what the measure means this time, with the number underneath, and, when the
- * same question was answered before, last time's result right beside it and whether it got better or worse.
+ * Delivery in numbers: the value and what it means this time, last time's value and the change. Explanations of each
+ * measure and the list of mid-sentence pauses are under "Detailed analysis".
  */
 function DeliveryTable({
   report,
   previousReport,
   metrics,
+  seek,
+  mediaAvailable,
 }: {
   report: ReportV2;
   previousReport: ReportV2 | null;
   metrics: AttemptMetric[] | null;
+  seek: (t: number) => void;
+  mediaAvailable: boolean;
 }) {
-  const now = deliveryCards(report, metrics);
-  const before = previousReport ? deliveryCards(previousReport, null) : null;
-  const change = new Map(
-    (metrics ?? [])
-      .filter((m) => COMPARE_ROW[m.label])
-      .map((m) => {
-        // under a 10% change reads as the same: one recording to the next varies that much on its own
-        const raw = Math.round((m.current - m.previous) * 10) / 10;
-        const diff =
-          Math.abs(raw) < 0.1 * Math.max(Math.abs(m.current), Math.abs(m.previous)) ? 0 : raw;
-        const good = m.better && diff !== 0 ? (m.better === 'lower' ? diff < 0 : diff > 0) : null;
-        return [
-          COMPARE_ROW[m.label],
-          diff === 0
-            ? 'same'
-            : good === null
-              ? diff > 0
-                ? 'faster'
-                : 'slower'
-              : good
-                ? 'better'
-                : 'worse',
-        ];
-      }),
+  const [open, setOpen] = useState(false);
+  const cards = deliveryCards(report, metrics);
+  const rows = ROWS.filter(
+    (r) => r.value(report) != null || (previousReport && r.value(previousReport) != null),
   );
-  const labels = [...new Set([...now.map((c) => c.label), ...(before ?? []).map((c) => c.label)])];
-  const cell = (c: DeliveryCard | undefined, when: string) =>
-    c ? (
-      <td data-label={when} className={'tone-' + c.tone}>
-        <strong>{c.meaning}</strong>
-        <span>{c.detail}</span>
-      </td>
-    ) : (
-      <td data-label={when} className="tone-none">
-        <span>Not measured</span>
-      </td>
-    );
   return (
     <div className="delivery-table-wrap">
-      <table className={'delivery-table' + (before ? ' compare' : '')}>
+      <table className={'delivery-table' + (previousReport ? ' compare' : '')}>
         <thead>
           <tr>
-            <th scope="col">
-              <span className="sr-only">Measure</span>
-            </th>
+            <th scope="col">Metric</th>
             <th scope="col">This time</th>
-            {before && <th scope="col">Last time</th>}
-            {before && (
-              <th scope="col">
-                <span className="sr-only">Change</span>
-              </th>
-            )}
+            {previousReport && <th scope="col">Last time</th>}
+            {previousReport && <th scope="col">Change</th>}
           </tr>
         </thead>
         <tbody>
-          {labels.map((label) => {
-            const ch = change.get(label);
+          {rows.map((r) => {
+            const now = r.value(report);
+            const was = previousReport ? r.value(previousReport) : null;
+            const meaning = cards.find((c) => c.label === r.label)?.meaning;
+            let change: { text: string; tone: string } | null = null;
+            if (now != null && was != null) {
+              const d = Math.round((now - was) * 10) / 10;
+              // under 10% reads as no change: one recording to the next varies that much on its own
+              const small = Math.abs(d) < 0.1 * Math.max(Math.abs(now), Math.abs(was));
+              change =
+                d === 0
+                  ? { text: '—', tone: '' }
+                  : {
+                      text: r.diff(d),
+                      tone:
+                        small || !r.better
+                          ? ''
+                          : (r.better === 'lower' ? d < 0 : d > 0)
+                            ? 'better'
+                            : 'worse',
+                    };
+            }
             return (
-              <tr key={label}>
-                <th scope="row">{label}</th>
-                {cell(
-                  now.find((c) => c.label === label),
-                  'This time',
-                )}
-                {before &&
-                  cell(
-                    before.find((c) => c.label === label),
-                    'Last time',
-                  )}
-                {before && (
-                  <td className="delivery-change">
-                    {ch === 'better' ? (
-                      <span className="chg better">
-                        <Check size={13} aria-hidden /> Better
-                      </span>
-                    ) : ch === 'worse' ? (
-                      <span className="chg worse">
-                        <X size={13} aria-hidden /> Worse
-                      </span>
-                    ) : ch === 'same' ? (
-                      <span className="chg">Same</span>
-                    ) : ch === 'faster' || ch === 'slower' ? (
-                      <span className="chg">{ch === 'faster' ? 'Faster' : 'Slower'}</span>
-                    ) : null}
-                  </td>
+              <tr key={r.label}>
+                <th scope="row">{r.label}</th>
+                <td>
+                  <strong>{now == null ? '—' : r.format(now)}</strong>
+                  {meaning && now != null && <span>{meaning}</span>}
+                </td>
+                {previousReport && <td className="was">{was == null ? '—' : r.format(was)}</td>}
+                {previousReport && (
+                  <td className={'chg ' + (change?.tone ?? '')}>{change?.text ?? '—'}</td>
                 )}
               </tr>
             );
           })}
         </tbody>
       </table>
+      <button
+        type="button"
+        className="delivery-more"
+        aria-expanded={open}
+        onClick={() => setOpen(!open)}
+      >
+        Detailed analysis{' '}
+        {open ? <ChevronUp size={15} aria-hidden /> : <ChevronDown size={15} aria-hidden />}
+      </button>
+      {open && (
+        <div className="delivery-details">
+          <dl>
+            {explain(report).map(([label, text]) => (
+              <div key={label}>
+                <dt>{label}</dt>
+                <dd>{text}</dd>
+              </div>
+            ))}
+          </dl>
+          <PauseList report={report} seek={seek} mediaAvailable={mediaAvailable} />
+        </div>
+      )}
     </div>
   );
 }
@@ -1382,9 +1475,12 @@ function ContentSection({
                     className="button secondary small"
                     onClick={() => setShowFacts(true)}
                   >
-                    <PenLine size={15} /> Personalize this answer
+                    <PenLine size={15} /> Use my real details
                   </button>
-                  <span>Add a few real details and we’ll rewrite it with them.</span>
+                  <span>
+                    This version fills gaps with made-up details. Answer a few short questions and
+                    we’ll rewrite it with yours.
+                  </span>
                 </div>
               )}
               {!personal && coach.factQuestions.length > 0 && showFacts && (

@@ -9795,34 +9795,6 @@ details.method-panel > summary:hover h2 {
 .explain-promo.locked {
   background: none;
 }
-.your-q-teaser {
-  margin: 0 0 44px;
-  border-top: 0;
-}
-.your-q-head {
-  align-items: center;
-}
-.your-q-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-left: auto;
-}
-.your-q-actions button {
-  display: inline-flex;
-  align-items: center;
-  gap: 7px;
-  padding: 7px 13px;
-  border-radius: 999px;
-  background: #161d1a;
-  font-size: 14px;
-  color: #c1d0c7;
-}
-.your-q-actions button:hover,
-.your-q-actions button.active {
-  background: #202f25;
-  color: #e2ece6;
-}
 .your-q-form {
   border: 0;
   background: #12171c;
@@ -9849,9 +9821,6 @@ details.method-panel > summary:hover h2 {
   .up-next .button {
     width: 100%;
   }
-  .your-q-actions {
-    margin-left: 0;
-  }
   .explain-promo,
   .your-q-teaser {
     padding: 14px 0;
@@ -9859,14 +9828,61 @@ details.method-panel > summary:hover h2 {
     align-items: flex-start;
   }
 }
-.q-group + .your-q-teaser {
-  margin-top: -44px;
-  margin-bottom: 44px;
-}
 .attempt-lines .text-link {
   color: var(--accent);
 }
 .stat-last em::before {
   content: '· ';
   color: #6f7d76;
+}
+
+/* Practice: the extras (Questions for your job, Read & explain) after the question groups, below a thin line */
+.practice-extras {
+  margin-top: 8px;
+  padding-top: 36px;
+  border-top: 1px solid #20272d;
+}
+.practice-extras .q-group {
+  margin-bottom: 28px;
+}
+.practice-extras .explain-promo,
+.practice-extras .your-q-teaser {
+  margin: 0;
+  border-top: 0;
+}
+.practice-extras > .your-q-teaser:first-child {
+  border-top: 0;
+}
+.your-q-add {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin: -4px 0 18px;
+}
+.your-q-form {
+  margin-top: -4px;
+}
+.your-q-form .form-note {
+  margin-top: 2px;
+}
+.your-q-form .text-link {
+  font-size: 15px;
+}
+.your-q-form .text-link.inline {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 14px;
+}
+.q-expand {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 6px 0;
+  font-size: 15px;
+  color: var(--accent);
+}
+.q-expand:hover {
+  color: #c1d8c8;
 }

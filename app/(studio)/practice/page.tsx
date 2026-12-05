@@ -6,8 +6,14 @@ import { canAnswer, getPlan } from '@/lib/entitlement';
 import { listedExercises, type Exercise } from '@/lib/exercises';
 import { PageHeading } from '@/components/ui';
 import { CustomQuestions } from '@/components/custom-questions';
-import { Fragment } from 'react';
+import { ExpandableGrid } from '@/components/expandable-grid';
 export const metadata = { title: 'Practice' };
+
+const CUSTOM_SOURCE: Record<string, string> = {
+  own: 'Your question',
+  job_posting: 'Job posting',
+  follow_up: 'Follow-up',
+};
 
 /** Three groups instead of seven filters: interviews first (the core use), then work speaking, then everyday. */
 const GROUPS: { title: string; note: string; categories: string[] }[] = [
@@ -50,8 +56,10 @@ export default async function Practice() {
   const ordered = GROUPS.flatMap((g) =>
     listedExercises.filter((e) => g.categories.includes(e.category)),
   );
+  // Pro: a saved question for their own job that hasn't been practiced yet comes first; it's the most relevant one.
+  const nextCustom = pro ? custom.find((q) => !practicedCustom.has(q.id)) : undefined;
   const next =
-    !pro && plan.left === 0
+    nextCustom || (!pro && plan.left === 0)
       ? undefined
       : ((freeQuestion ? ordered.find((e) => plan.questions.includes(e.id)) : undefined) ??
         ordered.find((e) => (e.free || pro) && canAnswer(plan, e.id) && !practiced.has(e.id)));
@@ -106,70 +114,88 @@ export default async function Practice() {
             : 'Pick a question, answer it out loud and get feedback in about a minute.'
         }
       />
-      {next && (
+      {nextCustom ? (
         <section className="up-next" aria-labelledby="up-next-title">
           <div className="up-next-body">
             <span className="up-next-label">
-              {practiced.has(next.id)
-                ? 'Answer it again'
-                : freeQuestion
-                  ? 'Your free question'
-                  : 'Up next'}{' '}
-              · {next.category} · {Math.round(next.seconds / 30) / 2} min answer
+              Up next · {CUSTOM_SOURCE[nextCustom.source] ?? 'Your question'}
+              {nextCustom.context && nextCustom.source === 'job_posting'
+                ? ' · ' + nextCustom.context
+                : ''}
             </span>
-            <h2 id="up-next-title">{next.title}</h2>
-            <p>{next.prompt}</p>
+            <h2 id="up-next-title">{nextCustom.prompt}</h2>
           </div>
-          <Link className="button primary" href={'/practice/' + next.id}>
+          <Link className="button primary" href={'/practice/q/' + nextCustom.id}>
             Answer this question <ArrowRight size={17} />
           </Link>
         </section>
+      ) : (
+        next && (
+          <section className="up-next" aria-labelledby="up-next-title">
+            <div className="up-next-body">
+              <span className="up-next-label">
+                {practiced.has(next.id)
+                  ? 'Answer it again'
+                  : freeQuestion
+                    ? 'Your free question'
+                    : 'Up next'}{' '}
+                · {next.category} · {Math.round(next.seconds / 30) / 2} min answer
+              </span>
+              <h2 id="up-next-title">{next.title}</h2>
+              <p>{next.prompt}</p>
+            </div>
+            <Link className="button primary" href={'/practice/' + next.id}>
+              Answer this question <ArrowRight size={17} />
+            </Link>
+          </section>
+        )
       )}
-      {GROUPS.map((g, gi) => (
-        <Fragment key={g.title}>
-          <section className="q-group">
+      {GROUPS.map((g, gi) => {
+        const items = listedExercises.filter((e) => g.categories.includes(e.category));
+        // The free question must stay in the visible first row.
+        const pinned = items.findIndex((e) => freeQuestion && plan.questions.includes(e.id));
+        if (pinned >= 3) items.unshift(...items.splice(pinned, 1));
+        return (
+          <section className="q-group" key={g.title}>
             <div className="q-group-head">
               <h2>{g.title}</h2>
               <p>{g.note}</p>
             </div>
-            <div className="q-grid">
-              {listedExercises
-                .filter((e) => g.categories.includes(e.category))
-                .map((e, i) => card(e, gi === 0 ? i + 1 : undefined))}
-            </div>
-            {gi === 0 && (
-              <Link
-                href="/explain"
-                className={
-                  'explain-promo' +
-                  (!pro && freeQuestion && !plan.questions.some((q) => q.startsWith('explain:'))
-                    ? ' locked'
-                    : '')
-                }
-              >
-                <Shuffle size={18} />
-                <span>
-                  <strong>Read &amp; explain</strong> Spin a real topic, read it for five minutes,
-                  then explain it from memory.
-                </span>
-                <ArrowRight size={16} />
-              </Link>
-            )}
-          </section>
-          {gi === 0 && (
-            <CustomQuestions
-              pro={pro}
-              questions={custom.map((q) => ({
-                id: q.id,
-                prompt: q.prompt,
-                source: q.source,
-                context: q.context,
-                practiced: practicedCustom.has(q.id),
-              }))}
+            <ExpandableGrid
+              label="questions"
+              items={items.map((e, i) => card(e, gi === 0 ? i + 1 : undefined))}
             />
-          )}
-        </Fragment>
-      ))}
+          </section>
+        );
+      })}
+      <div className="practice-extras">
+        <CustomQuestions
+          pro={pro}
+          questions={custom.map((q) => ({
+            id: q.id,
+            prompt: q.prompt,
+            source: q.source,
+            context: q.context,
+            practiced: practicedCustom.has(q.id),
+          }))}
+        />
+        <Link
+          href="/explain"
+          className={
+            'explain-promo' +
+            (!pro && freeQuestion && !plan.questions.some((q) => q.startsWith('explain:'))
+              ? ' locked'
+              : '')
+          }
+        >
+          <Shuffle size={18} />
+          <span>
+            <strong>Read &amp; explain</strong> Spin a real topic, read it for five minutes, then
+            explain it from memory.
+          </span>
+          <ArrowRight size={16} />
+        </Link>
+      </div>
     </>
   );
 }

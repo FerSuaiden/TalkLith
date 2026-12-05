@@ -2,6 +2,7 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
+import { ExpandableGrid } from './expandable-grid';
 import {
   ArrowRight,
   BriefcaseBusiness,
@@ -10,6 +11,7 @@ import {
   LockKeyhole,
   MessageCircleQuestion,
   PenLine,
+  Plus,
   Trash2,
 } from 'lucide-react';
 
@@ -23,7 +25,7 @@ const SOURCE: Record<string, string> = {
 /** Practice page: questions for the user's own job (pasted posting, typed question, saved follow-ups). Pro. */
 export function CustomQuestions({ pro, questions }: { pro: boolean; questions: Q[] }) {
   const router = useRouter();
-  // The form stays closed until the user picks how to add a question.
+  // The form stays closed until "Add a question"; it opens on the job posting, with a link to type a question instead.
   const [mode, setMode] = useState<'posting' | 'own' | null>(null);
   const [posting, setPosting] = useState('');
   const [own, setOwn] = useState('');
@@ -66,32 +68,23 @@ export function CustomQuestions({ pro, questions }: { pro: boolean; questions: Q
 
   return (
     <section className="q-group">
-      <div className="q-group-head your-q-head">
+      <div className="q-group-head">
         <h2>Questions for your job</h2>
         <p>
           {questions.length
             ? 'Your saved questions and follow-ups.'
             : 'Paste a job posting or type a question you expect.'}
         </p>
-        <div className="your-q-actions" role="group" aria-label="Add questions">
-          <button
-            type="button"
-            aria-pressed={mode === 'posting'}
-            className={mode === 'posting' ? 'active' : ''}
-            onClick={() => setMode(mode === 'posting' ? null : 'posting')}
-          >
-            <BriefcaseBusiness size={15} /> From a job posting
-          </button>
-          <button
-            type="button"
-            aria-pressed={mode === 'own'}
-            className={mode === 'own' ? 'active' : ''}
-            onClick={() => setMode(mode === 'own' ? null : 'own')}
-          >
-            <PenLine size={15} /> Type a question
-          </button>
-        </div>
       </div>
+      {!mode && (
+        <button
+          type="button"
+          className="button secondary small your-q-add"
+          onClick={() => setMode('posting')}
+        >
+          <Plus size={15} /> Add a question
+        </button>
+      )}
       {(mode || msg) && (
         <div className="your-q-form">
           {mode === 'posting' ? (
@@ -133,10 +126,16 @@ export function CustomQuestions({ pro, questions }: { pro: boolean; questions: Q
                     'Suggest questions'
                   )}
                 </button>
-                <span className="form-note">
-                  The posting is sent to our AI provider to write the questions and is not stored.
-                </span>
+                <button type="button" className="text-link" onClick={() => setMode(null)}>
+                  Cancel
+                </button>
               </div>
+              <p className="form-note">
+                The posting is sent to our AI provider to write the questions and is not stored.{' '}
+                <button type="button" className="text-link inline" onClick={() => setMode('own')}>
+                  <PenLine size={13} /> Or type your own question
+                </button>
+              </p>
             </form>
           ) : mode === 'own' ? (
             <form
@@ -167,15 +166,28 @@ export function CustomQuestions({ pro, questions }: { pro: boolean; questions: Q
                 <button className="button primary" disabled={!!busy || own.trim().length < 10}>
                   {busy === 'own' ? 'Adding…' : 'Add question'}
                 </button>
+                <button type="button" className="text-link" onClick={() => setMode(null)}>
+                  Cancel
+                </button>
               </div>
+              <p className="form-note">
+                <button
+                  type="button"
+                  className="text-link inline"
+                  onClick={() => setMode('posting')}
+                >
+                  <BriefcaseBusiness size={13} /> Or paste a job posting instead
+                </button>
+              </p>
             </form>
           ) : null}
           {msg && <p className={msg.kind === 'ok' ? 'saved-note' : 'error-message'}>{msg.text}</p>}
         </div>
       )}
       {questions.length > 0 && (
-        <div className="q-grid">
-          {questions.map((q) => (
+        <ExpandableGrid
+          label="saved questions"
+          items={questions.map((q) => (
             <div className="q-card your-q" key={q.id}>
               <span className="q-top">
                 <span className="q-cat">
@@ -209,7 +221,7 @@ export function CustomQuestions({ pro, questions }: { pro: boolean; questions: Q
               </span>
             </div>
           ))}
-        </div>
+        />
       )}
     </section>
   );

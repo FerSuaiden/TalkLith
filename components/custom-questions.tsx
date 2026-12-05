@@ -2,15 +2,29 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useRouter } from 'next/navigation';
-import { ArrowRight, BriefcaseBusiness, Check, LoaderCircle, LockKeyhole, MessageCircleQuestion, PenLine, Trash2 } from 'lucide-react';
+import {
+  ArrowRight,
+  BriefcaseBusiness,
+  Check,
+  LoaderCircle,
+  LockKeyhole,
+  MessageCircleQuestion,
+  PenLine,
+  Trash2,
+} from 'lucide-react';
 
 type Q = { id: string; prompt: string; source: string; context: string | null; practiced: boolean };
-const SOURCE: Record<string, string> = { own: 'Your question', job_posting: 'Job posting', follow_up: 'Follow-up' };
+const SOURCE: Record<string, string> = {
+  own: 'Your question',
+  job_posting: 'Job posting',
+  follow_up: 'Follow-up',
+};
 
 /** Practice page: questions for the user's own job (pasted posting, typed question, saved follow-ups). Pro. */
 export function CustomQuestions({ pro, questions }: { pro: boolean; questions: Q[] }) {
   const router = useRouter();
-  const [mode, setMode] = useState<'posting' | 'own'>('posting');
+  // The form stays closed until the user picks how to add a question.
+  const [mode, setMode] = useState<'posting' | 'own' | null>(null);
   const [posting, setPosting] = useState('');
   const [own, setOwn] = useState('');
   const [busy, setBusy] = useState('');
@@ -26,7 +40,10 @@ export function CustomQuestions({ pro, questions }: { pro: boolean; questions: Q
       router.refresh();
       return data;
     } catch (e) {
-      setMsg({ kind: 'error', text: e instanceof Error && e.message ? e.message : 'Please try again.' });
+      setMsg({
+        kind: 'error',
+        text: e instanceof Error && e.message ? e.message : 'Please try again.',
+      });
       return null;
     } finally {
       setBusy('');
@@ -35,96 +52,127 @@ export function CustomQuestions({ pro, questions }: { pro: boolean; questions: Q
 
   if (!pro)
     return (
-      <section className="q-group">
-        <div className="q-group-head">
-          <h2>Questions for your job</h2>
-          <p>Paste a job posting and practice the questions it’s likely to bring up.</p>
-        </div>
-        <Link className="your-q-teaser" href="/settings?upgrade=question#plan">
-          <BriefcaseBusiness size={22} />
-          <span>
-            <strong>Practice for the interview you actually have</strong>
-            <span>
-              Paste the posting and get the 6 questions a hiring manager for that role would likely ask, each tied to a line in the
-              posting. Add your own questions and practice the follow-ups from your reports.
-            </span>
-          </span>
-          <span className="q-lock">
-            <LockKeyhole size={12} /> Pro
-          </span>
-        </Link>
-      </section>
+      <Link className="your-q-teaser" href="/settings?upgrade=question#plan">
+        <BriefcaseBusiness size={18} />
+        <span>
+          <strong>Questions for your job</strong> Paste a job posting and practice the questions
+          that role is likely to bring up.
+        </span>
+        <span className="q-lock">
+          <LockKeyhole size={12} /> Pro
+        </span>
+      </Link>
     );
 
   return (
     <section className="q-group">
-      <div className="q-group-head">
+      <div className="q-group-head your-q-head">
         <h2>Questions for your job</h2>
-        <p>Paste a job posting or type a question you expect.</p>
-      </div>
-      <div className="your-q-form">
-        <div className="mode-toggle" role="tablist" aria-label="Add questions">
-          <button role="tab" aria-selected={mode === 'posting'} className={mode === 'posting' ? 'active' : ''} onClick={() => setMode('posting')}>
+        <p>
+          {questions.length
+            ? 'Your saved questions and follow-ups.'
+            : 'Paste a job posting or type a question you expect.'}
+        </p>
+        <div className="your-q-actions" role="group" aria-label="Add questions">
+          <button
+            type="button"
+            aria-pressed={mode === 'posting'}
+            className={mode === 'posting' ? 'active' : ''}
+            onClick={() => setMode(mode === 'posting' ? null : 'posting')}
+          >
             <BriefcaseBusiness size={15} /> From a job posting
           </button>
-          <button role="tab" aria-selected={mode === 'own'} className={mode === 'own' ? 'active' : ''} onClick={() => setMode('own')}>
+          <button
+            type="button"
+            aria-pressed={mode === 'own'}
+            className={mode === 'own' ? 'active' : ''}
+            onClick={() => setMode(mode === 'own' ? null : 'own')}
+          >
             <PenLine size={15} /> Type a question
           </button>
         </div>
-        {mode === 'posting' ? (
-          <form
-            onSubmit={async (e) => {
-              e.preventDefault();
-              const data = await call('/api/questions/from-posting', { method: 'POST', body: JSON.stringify({ posting }) }, 'posting');
-              if (data) {
-                setPosting('');
-                setMsg({ kind: 'ok', text: `Added ${data.added} questions${data.role ? ' for ' + data.role : ''}. They’re below.` });
-              }
-            }}
-          >
-            <label>
-              Job posting
-              <textarea
-                value={posting}
-                onChange={(e) => setPosting(e.target.value)}
-                rows={6}
-                maxLength={15000}
-                placeholder="Paste the full posting: the role, responsibilities and requirements."
-              />
-            </label>
-            <div className="your-q-row">
-              <button className="button primary" disabled={!!busy || posting.trim().length < 200}>
-                {busy === 'posting' ? (
-                  <>
-                    <LoaderCircle className="spin" size={16} /> Reading the posting…
-                  </>
-                ) : (
-                  'Suggest questions'
-                )}
-              </button>
-              <span className="form-note">The posting is sent to our AI provider to write the questions and is not stored.</span>
-            </div>
-          </form>
-        ) : (
-          <form
-            onSubmit={async (e) => {
-              e.preventDefault();
-              if (await call('/api/questions', { method: 'POST', body: JSON.stringify({ prompt: own }) }, 'own')) setOwn('');
-            }}
-          >
-            <label>
-              Your question
-              <input value={own} onChange={(e) => setOwn(e.target.value)} maxLength={300} placeholder="Tell me about a time you had to learn something quickly." />
-            </label>
-            <div className="your-q-row">
-              <button className="button primary" disabled={!!busy || own.trim().length < 10}>
-                {busy === 'own' ? 'Adding…' : 'Add question'}
-              </button>
-            </div>
-          </form>
-        )}
-        {msg && <p className={msg.kind === 'ok' ? 'saved-note' : 'error-message'}>{msg.text}</p>}
       </div>
+      {(mode || msg) && (
+        <div className="your-q-form">
+          {mode === 'posting' ? (
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                const data = await call(
+                  '/api/questions/from-posting',
+                  { method: 'POST', body: JSON.stringify({ posting }) },
+                  'posting',
+                );
+                if (data) {
+                  setPosting('');
+                  setMode(null);
+                  setMsg({
+                    kind: 'ok',
+                    text: `Added ${data.added} questions${data.role ? ' for ' + data.role : ''}. They’re below.`,
+                  });
+                }
+              }}
+            >
+              <label>
+                Job posting
+                <textarea
+                  value={posting}
+                  onChange={(e) => setPosting(e.target.value)}
+                  rows={6}
+                  maxLength={15000}
+                  placeholder="Paste the full posting: the role, responsibilities and requirements."
+                />
+              </label>
+              <div className="your-q-row">
+                <button className="button primary" disabled={!!busy || posting.trim().length < 200}>
+                  {busy === 'posting' ? (
+                    <>
+                      <LoaderCircle className="spin" size={16} /> Reading the posting…
+                    </>
+                  ) : (
+                    'Suggest questions'
+                  )}
+                </button>
+                <span className="form-note">
+                  The posting is sent to our AI provider to write the questions and is not stored.
+                </span>
+              </div>
+            </form>
+          ) : mode === 'own' ? (
+            <form
+              onSubmit={async (e) => {
+                e.preventDefault();
+                if (
+                  await call(
+                    '/api/questions',
+                    { method: 'POST', body: JSON.stringify({ prompt: own }) },
+                    'own',
+                  )
+                ) {
+                  setOwn('');
+                  setMode(null);
+                }
+              }}
+            >
+              <label>
+                Your question
+                <input
+                  value={own}
+                  onChange={(e) => setOwn(e.target.value)}
+                  maxLength={300}
+                  placeholder="Tell me about a time you had to learn something quickly."
+                />
+              </label>
+              <div className="your-q-row">
+                <button className="button primary" disabled={!!busy || own.trim().length < 10}>
+                  {busy === 'own' ? 'Adding…' : 'Add question'}
+                </button>
+              </div>
+            </form>
+          ) : null}
+          {msg && <p className={msg.kind === 'ok' ? 'saved-note' : 'error-message'}>{msg.text}</p>}
+        </div>
+      )}
       {questions.length > 0 && (
         <div className="q-grid">
           {questions.map((q) => (

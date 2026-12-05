@@ -17,6 +17,7 @@ import {
   MessageCircleQuestion,
   Minus,
   Pause,
+  PenLine,
   Play,
   ShieldCheck,
   Sparkles,
@@ -33,7 +34,7 @@ import {
   type Moment,
   type ReportV2,
 } from '@/lib/report';
-import { comparison } from '@/lib/progress';
+import { comparison, type AttemptComparison, type AttemptMetric } from '@/lib/progress';
 import { findRestarts, pauseContext, wordBeforePause } from '@/lib/disfluency';
 import { formatDuration } from './ui';
 import { Vote, VoteProvider } from './vote';
@@ -252,67 +253,7 @@ export function SessionFeedback({
             </div>
           )}
           <FocusCard report={report} contentFix={contentIsFocus ? report.content!.topFix : null} />
-          {delta && (
-            <section className="panel attempt-compare">
-              <div className="attempt-compare-head">
-                <h2>Compared with last time</h2>
-                <p>
-                  Last time’s focus: <strong>{delta.previousFocus.title}</strong>
-                  {delta.resolved === true && (
-                    <span className="resolved yes">
-                      <Check size={13} /> Improved
-                    </span>
-                  )}
-                  {delta.resolved === false && <span className="resolved no">Not yet</span>}
-                </p>
-              </div>
-              <div className="attempt-metrics">
-                {delta.metrics.map((m) => {
-                  const diff = Math.round((m.current - m.previous) * 10) / 10;
-                  const good =
-                    m.better && diff !== 0 ? (m.better === 'lower' ? diff < 0 : diff > 0) : null;
-                  return (
-                    <div key={m.label}>
-                      <span>{m.label}</span>
-                      <strong>
-                        {m.previous} <ArrowRight size={13} className="inline-arrow" /> {m.current}
-                        <small> {m.unit}</small>
-                      </strong>
-                      {good !== null && (
-                        <em className={good ? 'better' : 'worse'}>{good ? 'better' : 'worse'}</em>
-                      )}
-                    </div>
-                  );
-                })}
-                {delta.checksPassed && (
-                  <div>
-                    <span>Content checks passed</span>
-                    <strong>
-                      {delta.checksPassed.previous}{' '}
-                      <ArrowRight size={13} className="inline-arrow" /> {delta.checksPassed.current}
-                      <small> of {delta.checksPassed.total}</small>
-                    </strong>
-                  </div>
-                )}
-              </div>
-              {(delta.changes.length > 0 || previousId) && (
-                <div className="attempt-changes">
-                  {delta.changes.map((c) => (
-                    <span key={c.label} className={'change-chip ' + (c.better ? 'pass' : 'fail')}>
-                      {c.better ? <Check size={13} /> : <X size={13} />}
-                      {c.better ? 'Now passing: ' : 'Slipped: '}
-                      {c.label}
-                    </span>
-                  ))}
-                  {previousId && (
-                    <Link className="text-link" href={'/sessions/' + previousId}>
-                      Open your last attempt <ArrowUpRight size={14} />
-                    </Link>
-                  )}
-                </div>
-              )}
-            </section>
-          )}
+          {delta && <AttemptCompare delta={delta} previousId={previousId} />}
           <ReportNav hasContent={!!(report.content || report.explain)} />
           <section
             className="report-section"
@@ -348,7 +289,7 @@ export function SessionFeedback({
               title="How you said it"
               hint={mediaAvailable ? 'Click a moment, a pause or any word to hear it.' : undefined}
             />
-            <DeliveryCards report={report} />
+            <DeliveryCards report={report} previous={delta?.metrics ?? null} />
             <div className={'report-listen' + (mediaAvailable ? '' : ' no-media')}>
               <div className="report-listen-player">
                 <section className="panel report-player" ref={playerBox}>
@@ -668,6 +609,102 @@ export function SessionFeedback({
   );
 }
 
+/**
+ * What changed since the last attempt, in a few lines of text. The delivery numbers themselves (with last time's
+ * value) are in the Delivery cards, so they aren't repeated here.
+ */
+function AttemptCompare({
+  delta,
+  previousId,
+}: {
+  delta: AttemptComparison;
+  previousId: string | null;
+}) {
+  const moved = delta.metrics
+    .map((m) => ({ m, diff: Math.round((m.current - m.previous) * 10) / 10 }))
+    .filter(({ m, diff }) => m.better && diff !== 0)
+    .map(({ m, diff }) => ({
+      label: m.label.toLowerCase(),
+      good: m.better === 'lower' ? diff < 0 : diff > 0,
+    }));
+  const better = moved.filter((x) => x.good).map((x) => x.label);
+  const worse = moved.filter((x) => !x.good).map((x) => x.label);
+  const passing = delta.changes.filter((c) => c.better).map((c) => c.label);
+  const slipped = delta.changes.filter((c) => !c.better).map((c) => c.label);
+  return (
+    <section className="attempt-compare">
+      <div className="attempt-compare-head">
+        <h2>Compared with last time</h2>
+        {previousId && (
+          <Link className="text-link" href={'/sessions/' + previousId}>
+            Open your last attempt <ArrowUpRight size={14} />
+          </Link>
+        )}
+      </div>
+      <ul className="attempt-lines">
+        <li>
+          <span className="attempt-key">Last time’s focus</span>
+          <span>
+            <strong>{delta.previousFocus.title}</strong>
+            {delta.resolved === true && (
+              <span className="resolved yes">
+                <Check size={13} /> Improved
+              </span>
+            )}
+            {delta.resolved === false && <span className="resolved no">Not yet</span>}
+          </span>
+        </li>
+        {(delta.checksPassed || passing.length > 0 || slipped.length > 0) && (
+          <li>
+            <span className="attempt-key">Content</span>
+            <span>
+              {delta.checksPassed && (
+                <>
+                  {delta.checksPassed.previous} <ArrowRight size={13} className="inline-arrow" />{' '}
+                  {delta.checksPassed.current} of {delta.checksPassed.total} checks passed.{' '}
+                </>
+              )}
+              {passing.length > 0 && (
+                <>
+                  <span className="better">Now passing:</span> {passing.join(', ')}.{' '}
+                </>
+              )}
+              {slipped.length > 0 && (
+                <>
+                  <span className="worse">Slipped:</span> {slipped.join(', ')}.
+                </>
+              )}
+            </span>
+          </li>
+        )}
+        {moved.length > 0 && (
+          <li>
+            <span className="attempt-key">Delivery</span>
+            <span>
+              {better.length > 0 && (
+                <>
+                  <span className="better">Better</span> {listJoin(better)}.{' '}
+                </>
+              )}
+              {worse.length > 0 && (
+                <>
+                  <span className="worse">Worse</span> {listJoin(worse)}.{' '}
+                </>
+              )}
+              <a className="text-link" href="#report-delivery">
+                See the numbers
+              </a>
+            </span>
+          </li>
+        )}
+      </ul>
+    </section>
+  );
+}
+
+const listJoin = (xs: string[]) =>
+  xs.length < 2 ? xs.join('') : xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
+
 const SECTIONS = [
   { id: 'report-content', label: 'Content' },
   { id: 'report-delivery', label: 'Delivery' },
@@ -970,66 +1007,165 @@ function PauseList({
   );
 }
 
-function DeliveryCards({ report }: { report: ReportV2 }) {
+type Tone = 'good' | 'neutral' | 'attention';
+type DeliveryCard = {
+  label: string;
+  meaning: string;
+  tone: Tone;
+  detail: string;
+  compare?: string;
+};
+
+/**
+ * Delivery numbers led by what they mean in practice ("About your usual"), with the technical value underneath.
+ * Thresholds are the ones the analysis uses to pick a focus (analysis/delivery.ts); voice variety is only ever judged
+ * against the speaker's own recordings.
+ */
+function deliveryCards(report: ReportV2, previous: AttemptMetric[] | null): DeliveryCard[] {
   const d = report.delivery;
   const b = d.baseline;
   const gaze = report.gaze && !report.gaze.reason ? report.gaze : null;
-  const cards = [
-    {
-      label: 'Pace',
-      value: d.wpm,
-      unit: 'wpm',
-      note: b?.wpm
-        ? `Your usual: about ${Math.round(b.wpm)} wpm`
-        : `${d.wpmSpeaking ?? '—'} wpm while speaking (pauses excluded)`,
-    },
-    {
-      label: 'Filler words',
-      value: d.fillerCount,
-      unit: d.fillerCount === 1 ? 'filler' : 'fillers',
-      note:
-        `${d.fillersPerMin} per minute${b?.fillersPerMin != null ? ` · your usual ${b.fillersPerMin}` : ''}` +
-        (d.restartCount
-          ? ` · ${d.restartCount} ${d.restartCount === 1 ? 'restart' : 'restarts'}`
-          : ''),
-    },
-    {
-      label: 'Voice variety',
-      value: d.pitchSd ?? '—',
-      unit: 'semitones',
-      note: b?.pitchSd
-        ? `Pitch range. Your usual: ${b.pitchSd.toFixed(1)}`
-        : 'Pitch range. Compared with your own voice from your next recordings on',
-    },
-    gaze
+  const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+  const pace: DeliveryCard = b?.wpm
+    ? d.wpm > 1.15 * b.wpm
+      ? { label: 'Pace', meaning: 'Faster than usual', tone: 'attention', detail: '' }
+      : d.wpm < 0.85 * b.wpm
+        ? { label: 'Pace', meaning: 'Slower than usual', tone: 'neutral', detail: '' }
+        : { label: 'Pace', meaning: 'Your usual pace', tone: 'good', detail: '' }
+    : d.wpm >= 185
+      ? { label: 'Pace', meaning: 'Fast', tone: 'attention', detail: '' }
+      : d.wpm >= 170
+        ? { label: 'Pace', meaning: 'On the quick side', tone: 'neutral', detail: '' }
+        : d.wpm >= 110
+          ? { label: 'Pace', meaning: 'Easy to follow', tone: 'good', detail: '' }
+          : { label: 'Pace', meaning: 'Slow and deliberate', tone: 'neutral', detail: '' };
+  pace.detail =
+    `${d.wpm} words per minute` + (b?.wpm ? ` · usually about ${Math.round(b.wpm)}` : '');
+  const fillers: DeliveryCard = {
+    label: 'Filler words',
+    ...(d.fillerCount === 0
+      ? { meaning: 'No “um” or “uh”', tone: 'good' as const }
+      : d.fillersPerMin < 3
+        ? { meaning: 'A few, barely noticeable', tone: 'good' as const }
+        : d.fillersPerMin < 6
+          ? { meaning: 'Noticeable', tone: 'neutral' as const }
+          : { meaning: 'Frequent', tone: 'attention' as const }),
+    detail:
+      `${plural(d.fillerCount, 'filler', 'fillers')} · ${d.fillersPerMin} a minute` +
+      (b?.fillersPerMin != null ? ` · usually ${b.fillersPerMin}` : '') +
+      (d.restartCount ? ` · ${plural(d.restartCount, 'restart', 'restarts')}` : ''),
+  };
+  // Voice variety is only judged against the speaker's own voice: the usual level once there is one, otherwise last time.
+  const lastPitch = previous?.find((m) => m.label === 'Voice variety')?.previous ?? null;
+  const ref = b?.pitchSd
+    ? { value: b.pitchSd, usual: true }
+    : lastPitch
+      ? { value: lastPitch, usual: false }
+      : null;
+  const than = ref?.usual ? 'usual' : 'last time';
+  const ratio = d.pitchSd != null && ref ? d.pitchSd / ref.value : null;
+  const voice: DeliveryCard =
+    d.pitchSd == null
       ? {
-          label: 'Eye contact',
-          value: Math.round((1 - gaze.awayShare - gaze.downShare) * 100),
-          unit: '%',
-          note: `Looking down ${Math.round(gaze.downShare * 100)}% · away ${Math.round(gaze.awayShare * 100)}%`,
+          label: 'Voice variety',
+          meaning: 'Not measured',
+          tone: 'neutral',
+          detail: 'Not enough voiced speech to measure.',
         }
       : {
-          label: 'Pauses',
-          value: d.pauses.length,
-          unit: d.pauses.length === 1 ? 'pause' : 'pauses',
-          note: `${d.hesitationCount} inside a sentence · longest ${d.longestPause.toFixed(1)} s`,
-        },
-  ];
+          label: 'Voice variety',
+          ...(ratio == null
+            ? { meaning: 'Your starting point', tone: 'neutral' as const }
+            : ratio < 0.78
+              ? { meaning: `Flatter than ${than}`, tone: 'attention' as const }
+              : ratio > 1.15
+                ? { meaning: `More expressive than ${than}`, tone: 'good' as const }
+                : {
+                    meaning: ref?.usual ? 'About your usual' : 'About the same as last time',
+                    tone: 'good' as const,
+                  }),
+          detail:
+            ratio == null
+              ? `How much your voice rises and falls (${d.pitchSd.toFixed(1)} semitones). Later recordings are compared with this.`
+              : `How much your voice rises and falls: ${d.pitchSd.toFixed(1)} semitones` +
+                (ref?.usual ? `, usually ${ref.value.toFixed(1)}.` : '.'),
+        };
+  const pauses: DeliveryCard = {
+    label: 'Pauses',
+    ...(d.hesitationCount === 0
+      ? { meaning: 'Your sentences flowed', tone: 'good' as const }
+      : d.hesitationCount < 3
+        ? {
+            meaning: d.hesitationCount === 1 ? 'One pause mid-sentence' : 'Two pauses mid-sentence',
+            tone: 'neutral' as const,
+          }
+        : { meaning: 'Several pauses mid-sentence', tone: 'attention' as const }),
+    detail: `${d.hesitationCount} inside a sentence · ${d.pauses.length} in total${d.pauses.length ? ` · longest ${d.longestPause.toFixed(1)} s` : ''}`,
+  };
+  const cards = [pace, fillers, voice, pauses];
+  if (gaze) {
+    const share = Math.round((1 - gaze.awayShare - gaze.downShare) * 100);
+    cards.push({
+      label: 'Eye contact',
+      ...(share >= 80
+        ? { meaning: 'Steady', tone: 'good' as const }
+        : share >= 60
+          ? { meaning: 'Mostly at the screen', tone: 'neutral' as const }
+          : { meaning: 'Often looking away', tone: 'attention' as const }),
+      detail: `${share}% looking at the screen · down ${Math.round(gaze.downShare * 100)}% · away ${Math.round(gaze.awayShare * 100)}%`,
+    });
+  }
+  return cards;
+}
+
+/** Comparison metric label -> the card it belongs to, and how last time's value reads in plain words. */
+const COMPARE_LABEL: Record<string, { card: string; unit: string }> = {
+  Pace: { card: 'Pace', unit: ' wpm' },
+  'Filler words': { card: 'Filler words', unit: ' a minute' },
+  'Voice variety': { card: 'Voice variety', unit: ' semitones' },
+  'Mid-sentence pauses': { card: 'Pauses', unit: ' inside a sentence' },
+  'Eye contact': { card: 'Eye contact', unit: '%' },
+};
+
+function DeliveryCards({
+  report,
+  previous,
+}: {
+  report: ReportV2;
+  previous: AttemptMetric[] | null;
+}) {
+  const cards = deliveryCards(report, previous);
+  const last = new Map(
+    (previous ?? [])
+      .filter((m) => COMPARE_LABEL[m.label])
+      .map((m) => [COMPARE_LABEL[m.label].card, m]),
+  );
   return (
     <section className="report-numbers" aria-label="Delivery in numbers">
       <div className="report-metrics">
-        {cards.map((m) => (
-          <div className="stat-card" key={m.label}>
-            <div>
-              <span>{m.label}</span>
+        {cards.map((c) => {
+          const m = last.get(c.label);
+          const diff = m ? Math.round((m.current - m.previous) * 10) / 10 : 0;
+          const good =
+            m?.better && diff !== 0 ? (m.better === 'lower' ? diff < 0 : diff > 0) : null;
+          return (
+            <div className={'stat-card meaning ' + c.tone} key={c.label}>
+              <span className="stat-label">{c.label}</span>
+              <strong className="stat-meaning">{c.meaning}</strong>
+              <p className="stat-detail">{c.detail}</p>
+              {m && (
+                <p className="stat-last">
+                  Last time {m.previous}
+                  {COMPARE_LABEL[m.label].unit}
+                  {good !== null && (
+                    <em className={good ? 'better' : 'worse'}>{good ? 'better' : 'worse'}</em>
+                  )}
+                  {good === null && diff === 0 && <em>same</em>}
+                </p>
+              )}
             </div>
-            <strong>
-              {m.value}
-              <small>{m.unit}</small>
-            </strong>
-            <p>{m.note}</p>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );
@@ -1047,6 +1183,7 @@ function ContentSection({
   const fix = coach.topFix;
   const [answers, setAnswers] = useState<string[]>(coach.factQuestions.map(() => ''));
   const [personal, setPersonal] = useState(coach.personalRewrite);
+  const [showFacts, setShowFacts] = useState(false);
   const [busy, setBusy] = useState(false);
   const [err, setErr] = useState('');
   async function rewrite() {
@@ -1123,7 +1260,19 @@ function ContentSection({
                     </div>
                   )
                 )}
-                {!personal && coach.factQuestions.length > 0 && (
+                {!personal && coach.factQuestions.length > 0 && !showFacts && (
+                  <div className="personalize">
+                    <button
+                      type="button"
+                      className="button secondary small"
+                      onClick={() => setShowFacts(true)}
+                    >
+                      <PenLine size={15} /> Personalize this answer
+                    </button>
+                    <span>Add a few real details and we’ll rewrite it with them.</span>
+                  </div>
+                )}
+                {!personal && coach.factQuestions.length > 0 && showFacts && (
                   <div className="fact-questions">
                     <span className="rewrite-label">
                       Add the missing facts and we’ll rewrite it with them

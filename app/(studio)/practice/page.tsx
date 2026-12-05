@@ -45,6 +45,16 @@ export default async function Practice() {
       })
     : [];
   const freeQuestion = !pro && plan.questions.length > 0;
+  // One clearly dominant action: the free question once it's chosen, otherwise the first question (interviews first)
+  // the user can answer and hasn't practiced yet.
+  const ordered = GROUPS.flatMap((g) =>
+    listedExercises.filter((e) => g.categories.includes(e.category)),
+  );
+  const next =
+    !pro && plan.left === 0
+      ? undefined
+      : ((freeQuestion ? ordered.find((e) => plan.questions.includes(e.id)) : undefined) ??
+        ordered.find((e) => (e.free || pro) && canAnswer(plan, e.id) && !practiced.has(e.id)));
   const card = (e: Exercise, step?: number) => {
     const proOnly = !e.free && !pro;
     // free plan: one question, so the others are shown as Pro once it's chosen
@@ -96,6 +106,25 @@ export default async function Practice() {
             : 'Pick a question, answer it out loud and get feedback in about a minute.'
         }
       />
+      {next && (
+        <section className="up-next" aria-labelledby="up-next-title">
+          <div className="up-next-body">
+            <span className="up-next-label">
+              {practiced.has(next.id)
+                ? 'Answer it again'
+                : freeQuestion
+                  ? 'Your free question'
+                  : 'Up next'}{' '}
+              · {next.category} · {Math.round(next.seconds / 30) / 2} min answer
+            </span>
+            <h2 id="up-next-title">{next.title}</h2>
+            <p>{next.prompt}</p>
+          </div>
+          <Link className="button primary" href={'/practice/' + next.id}>
+            Answer this question <ArrowRight size={17} />
+          </Link>
+        </section>
+      )}
       {GROUPS.map((g, gi) => (
         <Fragment key={g.title}>
           <section className="q-group">
@@ -118,14 +147,12 @@ export default async function Practice() {
                     : '')
                 }
               >
-                <Shuffle size={20} />
+                <Shuffle size={18} />
                 <span>
-                  <strong>Read &amp; explain</strong>
-                  <span>
-                    Spin a real topic, read it for five minutes, then explain it from memory.
-                  </span>
+                  <strong>Read &amp; explain</strong> Spin a real topic, read it for five minutes,
+                  then explain it from memory.
                 </span>
-                <ArrowRight size={17} />
+                <ArrowRight size={16} />
               </Link>
             )}
           </section>

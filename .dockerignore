@@ -7,3 +7,15 @@ test-results
 playwright-report
 .venv-analysis/
 __pycache__/
+
+.backups/
+*.zip
+research/.env
+research/.venv/
+research/.cache/
+reels/
+
+.agents/
+.codex/
+.aws/
+docker-compose.override.yml

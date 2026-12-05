@@ -183,10 +183,9 @@ describe('pipeline using real media and a test-only mocked provider', () => {
       .mockResolvedValueOnce({
         summary: 'A clear example.',
         checks: [
-          { check: 'personal_ownership', status: 'pass', could_be_stronger: false, note: 'Clear role.' },
-          { check: 'result_specific', status: 'fail', could_be_stronger: false, note: 'Vague result.' },
+          { check: 'personal_ownership', basis: 'I led a product project', status: 'pass', note: 'Clear role; add what you decided.', could_be_stronger: true },
+          { check: 'result_specific', basis: 'Our team delivered it on time.', status: 'fail', note: 'Vague result.', could_be_stronger: false },
         ],
-        // a quote not in the transcript is dropped
         quotes: [
           { check: 'personal_ownership', words: 'I led a product project' },
           { check: 'result_specific', words: 'This never happened' },
@@ -210,7 +209,9 @@ describe('pipeline using real media and a test-only mocked provider', () => {
     };
     expect(report.version).toBe('2.0');
     expect(report.delivery.wordCount).toBe(15);
-    expect(report.content.checks.find((c) => c.check === 'personal_ownership')?.evidence).toBe('I led a product project');
+    expect(report.content.checks.find((c) => c.check === 'personal_ownership')).toMatchObject({
+      status: 'partial', evidence: 'I led a product project',
+    });
     expect(report.content.checks.find((c) => c.check === 'result_specific')?.evidence).toBe('');
     expect(report.content.topFix.rewriteKind).toBe('your_answer_improved');
     expect(report.focus.key).toBe('result_specific');

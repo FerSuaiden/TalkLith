@@ -75,9 +75,14 @@ test('real account, first-run home, practice list, preferences and audio recordi
   });
   await page.getByRole('button', { name: 'Finish recording' }).click();
   await expect(page.getByRole('heading', { name: 'Get your feedback' })).toBeVisible();
-  await expect(
-    page.getByText('AI analysis is not available in this environment yet.'),
-  ).toBeVisible();
+  const availability = await (await page.request.get('/api/status')).json();
+  if (availability.analysis) {
+    await expect(page.getByRole('button', { name: 'Get my feedback' })).toBeEnabled();
+  } else {
+    await expect(
+      page.getByText('AI analysis is not available in this environment yet.'),
+    ).toBeVisible();
+  }
   await expect(page.locator('audio')).toHaveJSProperty('paused', true);
   await expect(page.getByRole('link', { name: 'Save recording' })).toHaveAttribute(
     'href',
@@ -104,6 +109,9 @@ test('real account, first-run home, practice list, preferences and audio recordi
   await page.getByRole('link', { name: 'Progress' }).click();
   await expect(page.getByRole('heading', { name: 'Progress', exact: true })).toBeVisible();
   await expect(page.getByRole('link', { name: 'Trends' })).toBeVisible();
+  await expect
+    .poll(() => page.locator('.sidebar').evaluate((sidebar) => sidebar.getBoundingClientRect().right))
+    .toBeLessThanOrEqual(0);
   expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
   await page.screenshot({ path: 'test-results/history-mobile.png', fullPage: true });
 });

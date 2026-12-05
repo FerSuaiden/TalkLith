@@ -1,4 +1,7 @@
 # Audio feature extractor used by the worker (analysis/python/talklith_audio.py). CPU only; no torch.
 faster-whisper==1.2.1
+# PyAV 19 removed metadata_errors, which faster-whisper 1.2.1 still passes to av.open.
+# https://github.com/SYSTRAN/faster-whisper/issues/1589
+av==18.1.1
 praat-parselmouth==0.4.7
 numpy==2.4.6

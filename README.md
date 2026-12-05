@@ -12,7 +12,7 @@ npm run setup
 # Creates a gitignored .env with a random session secret; downloads local MediaPipe assets.
 npm run analysis:setup
 # Python 3.11+ venv for the worker's audio analysis (faster-whisper, Silero VAD, Praat). CPU only, no GPU needed.
-docker compose up -d db
+docker compose up -d --wait db
 npm run db:migrate
 npm run dev
 ```
@@ -24,6 +24,8 @@ npm run worker
 ```
 
 The database uses port **54329**, bound to loopback, to avoid colliding with an existing PostgreSQL installation. `docker-compose.yml` uses disposable development database credentials; replace them for hosted infrastructure. The app must use the same exact origin as `NEXTAUTH_URL`; use `localhost`, not `127.0.0.1`, with the default configuration.
+
+The audio environment pins `av==18.1.1` for compatibility with faster-whisper 1.2.1; PyAV 19 breaks decoding. `npm run test:python` uses the analysis virtual environment and checks a real WAV decoder without downloading models.
 
 ### Analysis 2.0: how feedback is produced
 
@@ -143,7 +145,7 @@ DATABASE_URL='postgresql://talklith:talklith_local@localhost:54329/talklith_test
 TEST_DATABASE_URL='postgresql://talklith:talklith_local@localhost:54329/talklith_test?schema=public' npm run test:integration
 ```
 
-Browser tests create and remove a unique test account in the local application database and use synthetic camera/microphone devices. They expect analysis and billing to be unconfigured; use a separate local test environment if your app has live keys. To use an already installed Chromium, set `PLAYWRIGHT_EXECUTABLE_PATH`. Unit and integration tests use generated media and mock the two provider boundaries (the Python audio extractor and the language model); **these tests are not evidence of live AI accuracy**. Accuracy evidence is in the research report.
+Browser tests create and remove a unique test account in the local application database and use synthetic camera/microphone devices. They support configured or unconfigured analysis without submitting recordings to an AI provider. Billing must be unconfigured; use a separate local test environment for configured billing. To use an already installed Chromium, set `PLAYWRIGHT_EXECUTABLE_PATH`. Unit and integration tests use generated media and mock the two provider boundaries (the Python audio extractor and the language model); **these tests are not evidence of live AI accuracy**. Accuracy evidence is in the research report.
 
 ## Container deployment
 

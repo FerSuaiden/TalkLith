@@ -183,8 +183,13 @@ describe('pipeline using real media and a test-only mocked provider', () => {
       .mockResolvedValueOnce({
         summary: 'A clear example.',
         checks: [
-          { check: 'personal_ownership', status: 'pass', evidence: 'I led a product project', note: 'Clear role.' },
-          { check: 'result_specific', status: 'fail', evidence: 'This never happened', note: 'Vague result.' },
+          { check: 'personal_ownership', status: 'pass', could_be_stronger: false, note: 'Clear role.' },
+          { check: 'result_specific', status: 'fail', could_be_stronger: false, note: 'Vague result.' },
+        ],
+        // a quote not in the transcript is dropped
+        quotes: [
+          { check: 'personal_ownership', words: 'I led a product project' },
+          { check: 'result_specific', words: 'This never happened' },
         ],
         top_fix: { check: 'result_specific', title: 'Quantify the result', what_to_change: 'Add a number.', why_it_matters: 'Proof.', drill: 'Say it again with a number.', rewrite: 'We delivered it on time, [number] days early.' },
         fact_questions: ['How early did you deliver?'],
@@ -205,6 +210,7 @@ describe('pipeline using real media and a test-only mocked provider', () => {
     };
     expect(report.version).toBe('2.0');
     expect(report.delivery.wordCount).toBe(15);
+    expect(report.content.checks.find((c) => c.check === 'personal_ownership')?.evidence).toBe('I led a product project');
     expect(report.content.checks.find((c) => c.check === 'result_specific')?.evidence).toBe('');
     expect(report.content.topFix.rewriteKind).toBe('your_answer_improved');
     expect(report.focus.key).toBe('result_specific');
@@ -610,7 +616,7 @@ describe('own questions and follow-ups (Pro)', () => {
       provider.llm.mockImplementation(async ({ name, user }: { name: string; user: string }) => {
         if (name === 'communication_coaching') {
           expect(JSON.parse(user).prompt).toBe('Why should we hire you over other candidates?');
-          return { summary: 'Clear.', checks: [], top_fix: { check: 'polish', title: 'Polish', what_to_change: 'x', why_it_matters: 'y', drill: 'z', rewrite: '' }, fact_questions: [], strengths: [] };
+          return { summary: 'Clear.', checks: [], quotes: [], top_fix: { check: 'polish', title: 'Polish', what_to_change: 'x', why_it_matters: 'y', drill: 'z', rewrite: '' }, fact_questions: [], strengths: [] };
         }
         return { unsupported_claims: [] };
       });

@@ -15,7 +15,10 @@ export const dailyBudgetUsd = () => {
   return Number.isFinite(v) && v > 0 ? v : 10;
 };
 const price = (name: string, fallback: number) => {
-  const v = Number(process.env[name]);
+  // An empty value (as in .env.example) means "use the default", not a price of zero, which would disable the cap.
+  const raw = process.env[name]?.trim();
+  if (!raw) return fallback;
+  const v = Number(raw);
   return Number.isFinite(v) && v >= 0 ? v : fallback;
 };
 /** Estimated cost in millionths of a dollar (thinking tokens are billed as output). */

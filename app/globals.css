@@ -10437,3 +10437,30 @@ details.method-panel > summary:hover h2 {
 .mock-transcript-body .verbatim .word.filler:disabled {
   color: #f0c49c;
 }
+/* PDF download on the session report and mock interview debrief */
+.report-head {
+  position: relative;
+}
+.report-download {
+  position: absolute;
+  top: 6px;
+  right: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: #161d1a;
+  font-size: 14px;
+  color: #c1d0c7;
+}
+.report-download:hover {
+  background: #202f25;
+  color: #e2ece6;
+}
+@media (max-width: 680px) {
+  .report-download {
+    position: static;
+    margin-bottom: 12px;
+  }
+}

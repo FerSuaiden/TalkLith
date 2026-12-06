@@ -19,7 +19,7 @@ const CUSTOM_SOURCE: Record<string, string> = {
 const GROUPS: { title: string; note: string; categories: string[] }[] = [
   {
     title: 'Job interviews',
-    note: 'Start with these three, in order.',
+    note: 'Start with the first three, in order.',
     categories: ['Job Interviews'],
   },
   {
@@ -163,7 +163,7 @@ export default async function Practice() {
             </div>
             <ExpandableGrid
               label="questions"
-              items={items.map((e, i) => card(e, gi === 0 ? i + 1 : undefined))}
+              items={items.map((e, i) => card(e, gi === 0 && i < 3 ? i + 1 : undefined))}
             />
           </section>
         );

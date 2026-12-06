@@ -28,7 +28,19 @@ export class LlmError extends Error {
   }
 }
 
-type Options<T extends z.ZodType> = { schema: T; name: string; system: string; user: string; maxOutputTokens?: number };
+type Options<T extends z.ZodType> = {
+  schema: T;
+  name: string;
+  system: string;
+  user: string;
+  maxOutputTokens?: number;
+  /** Audio sent with the text (Gemini only; used by the mock interview's fast follow-up). */
+  audio?: { mimeType: string; data: Buffer };
+  /** Request timeout in milliseconds (default 90 s). */
+  timeoutMs?: number;
+  /** Retries on 429/5xx (default 2). */
+  retries?: number;
+};
 
 /** JSON schema for Gemini's responseJsonSchema (zod's draft output minus keys Gemini rejects). */
 export function geminiSchema(schema: z.ZodType) {
@@ -49,7 +61,15 @@ async function gemini<T extends z.ZodType>(o: Options<T>): Promise<z.infer<T>> {
   const model = coachModel('gemini');
   const body = {
     systemInstruction: { parts: [{ text: o.system }] },
-    contents: [{ role: 'user', parts: [{ text: o.user }] }],
+    contents: [
+      {
+        role: 'user',
+        parts: [
+          ...(o.audio ? [{ inlineData: { mimeType: o.audio.mimeType, data: o.audio.data.toString('base64') } }] : []),
+          { text: o.user },
+        ],
+      },
+    ],
     generationConfig: {
       temperature: 0,
       maxOutputTokens: o.maxOutputTokens ?? 4000,
@@ -63,7 +83,7 @@ async function gemini<T extends z.ZodType>(o: Options<T>): Promise<z.infer<T>> {
       method: 'POST',
       headers: { 'content-type': 'application/json', 'x-goog-api-key': process.env.GEMINI_API_KEY! },
       body: JSON.stringify(body),
-      signal: AbortSignal.timeout(90000),
+      signal: AbortSignal.timeout(o.timeoutMs ?? 90000),
     });
     if (res.ok) {
       const data = (await res.json()) as {
@@ -77,7 +97,7 @@ async function gemini<T extends z.ZodType>(o: Options<T>): Promise<z.infer<T>> {
       return o.schema.parse(JSON.parse(text));
     }
     const retryable = res.status === 429 || res.status >= 500;
-    if (retryable && attempt < 2) {
+    if (retryable && attempt < (o.retries ?? 2)) {
       await new Promise((r) => setTimeout(r, delay));
       delay *= 3;
       continue;
@@ -110,6 +130,7 @@ async function openai<T extends z.ZodType>(o: Options<T>): Promise<z.infer<T>> {
 export async function generateStructured<T extends z.ZodType>(o: Options<T>): Promise<z.infer<T>> {
   const provider = llmProvider();
   if (!provider) throw new LlmError('No language model is configured.');
+  if (o.audio && provider !== 'gemini') throw new LlmError('Audio input needs Gemini.');
   await assertBudget();
   return provider === 'gemini' ? gemini(o) : openai(o);
 }

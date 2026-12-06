@@ -62,7 +62,8 @@ export type MockReport = {
     basis: string | null;
     transcript: string;
     words: Word[];
-    numbers: TurnNumbers;
+    /** null when the answer couldn't be measured (fast path: transcribed by Gemini, measurement failed). */
+    numbers: TurnNumbers | null;
     /** For the annotated transcript; absent on interviews finished before it was stored. */
     pauses?: Pause[];
     restartCount?: number;
@@ -89,6 +90,7 @@ export function mockView(m: {
     error: string | null;
     storageKey: string | null;
     voiceKey: string | null;
+    voiceState?: string | null;
   }[];
 }) {
   return {
@@ -109,8 +111,12 @@ export function mockView(m: {
         status: t.status,
         error: t.error,
         hasAudio: !!t.storageKey,
-        // the opening is always available (generated on first request); follow-ups only if speech generation worked
-        hasVoice: t.index === 0 || !!t.voiceKey,
+        // the opening is always available (generated on first request); a follow-up's voice may still be on its way
+        voice: (t.index === 0 || t.voiceKey
+          ? 'ready'
+          : t.voiceState === 'pending'
+            ? 'pending'
+            : 'none') as 'ready' | 'pending' | 'none',
       })),
     interviewer: interviewerFor(m.id),
   };

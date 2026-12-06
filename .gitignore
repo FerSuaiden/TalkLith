@@ -12,3 +12,7 @@ test-results/
 public/mediapipe/
 .venv-analysis/
 __pycache__/
+
+/.backups/
+/talklith-completo*.zip
+/docker-compose.override.yml

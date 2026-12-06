@@ -56,6 +56,12 @@ describe('traffic sources', () => {
 });
 
 describe('language-model cost estimate', () => {
+  it('uses default prices when optional environment values are blank', () => {
+    process.env.LLM_PRICE_INPUT_PER_M = '';
+    process.env.LLM_PRICE_OUTPUT_PER_M = '   ';
+    expect(estimateCostMicros(4000, 1500)).toBe(4950);
+  });
+
   it('uses Gemini 3.5 Flash-Lite prices by default and env overrides', () => {
     delete process.env.LLM_PRICE_INPUT_PER_M;
     delete process.env.LLM_PRICE_OUTPUT_PER_M;

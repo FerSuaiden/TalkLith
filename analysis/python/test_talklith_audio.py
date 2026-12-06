@@ -1,7 +1,9 @@
-"""Unit tests for the pure helpers of talklith_audio.py (no models needed): python -m unittest discover analysis/python"""
+"""Audio helper and native decoder checks. Run npm run analysis:setup first; no model download needed."""
 import os
 import sys
+import tempfile
 import unittest
+import wave
 
 sys.path.insert(0, os.path.dirname(__file__))
 from talklith_audio import is_filler, loop_filter  # noqa: E402
@@ -12,6 +14,19 @@ def w(text, t0, t1):
 
 
 class Helpers(unittest.TestCase):
+    def test_installed_audio_decoder_accepts_a_real_wav(self):
+        from faster_whisper.audio import decode_audio
+
+        with tempfile.TemporaryDirectory() as directory:
+            source = os.path.join(directory, "sample.wav")
+            with wave.open(source, "wb") as wav:
+                wav.setnchannels(1)
+                wav.setsampwidth(2)
+                wav.setframerate(16000)
+                wav.writeframes(b"\x00\x00" * 1600)
+            audio = decode_audio(source, sampling_rate=16000)
+            self.assertEqual(len(audio), 1600)
+
     def test_fillers(self):
         for f in ["um", "Umm,", "uh.", "uhh", "erm", "hmm"]:
             self.assertTrue(is_filler(f), f)

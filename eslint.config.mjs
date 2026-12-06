@@ -6,6 +6,11 @@ export default defineConfig([
   ...nextTs,
   globalIgnores([
     '.next/**',
+    '.venv-analysis/**',
+    '.backups/**',
+    'reels/**',
+    'research/.venv/**',
+    'research/.cache/**',
     'node_modules/**',
     'public/mediapipe/**',
     'next-env.d.ts',

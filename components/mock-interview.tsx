@@ -14,7 +14,15 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import { MOCK_ANSWER_SECONDS, type MockReport, type MockView } from '@/lib/mock-interview';
+import {
+  MOCK_ANSWER_SECONDS,
+  MOCK_COUNTDOWN,
+  type Interviewer,
+  type MockReport,
+  type MockView,
+} from '@/lib/mock-interview';
+import { InterviewerAvatar, type AvatarState } from './interviewer-avatar';
+import { MockTranscript } from './mock-transcript';
 import { formatDuration } from './ui';
 
 /** Picks the opening question and starts a mock interview. */
@@ -83,59 +91,32 @@ export function MockStart({
 }
 
 const VOICE_KEY = 'talklith.mock.voice';
-
-/** Reads the question aloud with the browser's own voice (free; quality depends on the system). */
-function useInterviewerVoice() {
-  const [on, setOn] = useState(true);
-  const [speaking, setSpeaking] = useState(false);
-  // set after mount: the server render has no window, so this can't be decided during render
-  const [supported, setSupported] = useState(false);
-  useEffect(() => {
-    setSupported('speechSynthesis' in window);
-    setOn(localStorage.getItem(VOICE_KEY) !== 'off');
-    return () => {
-      if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-    };
-  }, []);
-  const speak = useCallback(
-    (text: string) => {
-      if (!supported || !on) return;
-      const synth = window.speechSynthesis;
-      synth.cancel();
-      const u = new SpeechSynthesisUtterance(text);
-      const voices = synth.getVoices().filter((v) => v.lang.startsWith('en'));
-      u.voice =
-        voices.find(
-          (v) => v.lang === 'en-US' && /natural|neural|google|samantha|aria|jenny/i.test(v.name),
-        ) ??
-        voices.find((v) => v.lang === 'en-US') ??
-        voices[0] ??
-        null;
-      u.lang = 'en-US';
-      u.rate = 0.98;
-      u.onstart = () => setSpeaking(true);
-      u.onend = () => setSpeaking(false);
-      u.onerror = () => setSpeaking(false);
-      synth.speak(u);
-    },
-    [on, supported],
-  );
-  const stop = useCallback(() => {
-    if (supported) window.speechSynthesis.cancel();
-    setSpeaking(false);
-  }, [supported]);
-  const toggle = () => {
-    const next = !on;
-    setOn(next);
-    localStorage.setItem(VOICE_KEY, next ? 'on' : 'off');
-    if (!next) stop();
-  };
-  return { on, speaking, supported, speak, stop, toggle };
+/** An empty WAV, played inside the first click so later questions may play without another click (blob: is allowed by the CSP). */
+function silence() {
+  const h = new DataView(new ArrayBuffer(44));
+  const text = (o: number, t: string) =>
+    [...t].forEach((c, i) => h.setUint8(o + i, c.charCodeAt(0)));
+  text(0, 'RIFF');
+  h.setUint32(4, 36, true);
+  text(8, 'WAVEfmt ');
+  h.setUint32(16, 16, true);
+  h.setUint16(20, 1, true);
+  h.setUint16(22, 1, true);
+  h.setUint32(24, 8000, true);
+  h.setUint32(28, 16000, true);
+  h.setUint16(32, 2, true);
+  h.setUint16(34, 16, true);
+  text(36, 'data');
+  h.setUint32(40, 0, true);
+  return URL.createObjectURL(new Blob([h.buffer], { type: 'audio/wav' }));
 }
 
-type Phase = 'ready' | 'recording' | 'uploading';
+type Phase = 'idle' | 'asking' | 'countdown' | 'recording' | 'uploading';
 
-/** The conversation: the interviewer asks, you answer out loud, the next question is written from your answer. */
+/**
+ * The conversation: the interviewer reads the question (Gemini voice, the browser's voice as a fallback), a 3-second
+ * countdown starts recording on its own, and the next question is written from your answer.
+ */
 export function MockRoom({
   initial,
   title,
@@ -146,24 +127,36 @@ export function MockRoom({
   total: number;
 }) {
   const [view, setView] = useState(initial);
-  const [phase, setPhase] = useState<Phase>('ready');
+  const [phase, setPhase] = useState<Phase>('idle');
+  const [engaged, setEngaged] = useState(false);
+  const [talking, setTalking] = useState<'audio' | 'synthetic' | null>(null);
+  const [count, setCount] = useState(MOCK_COUNTDOWN);
   const [error, setError] = useState('');
   const [seconds, setSeconds] = useState(0);
   const [level, setLevel] = useState(0);
-  const voice = useInterviewerVoice();
+  const [mouth, setMouth] = useState(0);
+  const [voiceOn, setVoiceOn] = useState(true);
   const stream = useRef<MediaStream | null>(null);
   const recorder = useRef<MediaRecorder | null>(null);
   const chunks = useRef<Blob[]>([]);
   const timer = useRef<ReturnType<typeof setInterval> | null>(null);
+  const countTimer = useRef<ReturnType<typeof setInterval> | null>(null);
   const started = useRef(0);
-  const spoken = useRef(-1);
+  const asked = useRef(-1);
+  const audio = useRef<HTMLAudioElement | null>(null);
+  const audioCtx = useRef<AudioContext | null>(null);
+  const voiceLevel = useRef<AnalyserNode | null>(null);
+  const askToken = useRef(0);
 
   const current = view.turns[view.turns.length - 1];
+  const who = view.interviewer;
   const waiting =
     view.status === 'active' &&
     (current.status === 'queued' || current.status === 'processing' || current.status === 'done');
-  const answering =
+  const answerable =
     view.status === 'active' && (current.status === 'asked' || current.status === 'failed');
+
+  useEffect(() => setVoiceOn(localStorage.getItem(VOICE_KEY) !== 'off'), []);
 
   // poll while the answer is being transcribed and the next question (or the debrief) is written
   useEffect(() => {
@@ -175,111 +168,248 @@ export function MockRoom({
         const r = await fetch('/api/mock/' + view.id, { cache: 'no-store' });
         if (r.ok && !stopped) setView(await r.json());
       } catch {}
-      if (!stopped) t = setTimeout(poll, 2000);
+      if (!stopped) t = setTimeout(poll, 1500);
     };
-    t = setTimeout(poll, 1500);
+    t = setTimeout(poll, 1200);
     return () => {
       stopped = true;
       clearTimeout(t);
     };
   }, [waiting, view.id]);
 
-  // the interviewer reads each new question once
-  const { speak } = voice;
+  const stopTalking = useCallback(() => {
+    askToken.current++;
+    audio.current?.pause();
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    setTalking(null);
+  }, []);
+
+  const clearCountdown = () => {
+    if (countTimer.current) clearInterval(countTimer.current);
+    countTimer.current = null;
+  };
+
+  const startCountdown = useCallback(() => {
+    clearCountdown();
+    setCount(MOCK_COUNTDOWN);
+    setPhase('countdown');
+    countTimer.current = setInterval(() => setCount((c) => c - 1), 1000);
+  }, []);
+
+  /** Browser voice: the fallback when there is no generated audio. */
+  const speakBrowser = useCallback((text: string, token: number, done: () => void) => {
+    let finished = false;
+    const finish = () => {
+      if (finished || token !== askToken.current) return;
+      finished = true;
+      done();
+    };
+    // some browsers never fire "end" (or have no voices): move on after about the time the question takes to say
+    setTimeout(finish, Math.max(3000, text.split(/\s+/).length * 420 + 1500));
+    if (!('speechSynthesis' in window)) return finish();
+    const synth = window.speechSynthesis;
+    synth.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    const voices = synth.getVoices().filter((v) => v.lang.startsWith('en'));
+    u.voice =
+      voices.find(
+        (v) => v.lang === 'en-US' && /natural|neural|google|samantha|aria|jenny/i.test(v.name),
+      ) ??
+      voices.find((v) => v.lang === 'en-US') ??
+      voices[0] ??
+      null;
+    u.lang = 'en-US';
+    u.onstart = () => token === askToken.current && setTalking('synthetic');
+    u.onend = u.onerror = finish;
+    synth.speak(u);
+  }, []);
+
+  /** The interviewer reads the question, then the countdown starts. */
+  const ask = useCallback(
+    (index: number, question: string, hasVoice: boolean) => {
+      stopTalking();
+      clearCountdown();
+      const token = askToken.current;
+      const done = () => {
+        if (token !== askToken.current) return;
+        setTalking(null);
+        startCountdown();
+      };
+      if (!voiceOn) {
+        setPhase('asking');
+        setTimeout(done, 700);
+        return;
+      }
+      setPhase('asking');
+      const el = audio.current;
+      if (!el || !hasVoice) return speakBrowser(question, token, done);
+      let fellBack = false;
+      const fallback = () => {
+        if (fellBack || token !== askToken.current) return;
+        fellBack = true;
+        speakBrowser(question, token, done);
+      };
+      el.onplaying = () => token === askToken.current && setTalking('audio');
+      el.onended = done;
+      el.onerror = fallback;
+      el.src = `/api/mock/${view.id}/voice/${index}`;
+      el.play().catch(fallback);
+      // the opening may be generated on first use; don't keep the candidate waiting forever
+      setTimeout(() => el.paused && el.currentTime === 0 && fallback(), 15000);
+    },
+    [view.id, voiceOn, speakBrowser, startCountdown, stopTalking],
+  );
+
+  // each new question is asked once, as soon as it arrives (after the first click)
   useEffect(() => {
-    if (answering && current.status === 'asked' && spoken.current !== current.index) {
-      spoken.current = current.index;
-      const id = setTimeout(() => speak(current.question), 400);
-      return () => clearTimeout(id);
+    if (engaged && answerable && current.status === 'asked' && asked.current !== current.index) {
+      asked.current = current.index;
+      ask(current.index, current.question, current.hasVoice);
     }
-  }, [answering, current.status, current.index, current.question, speak]);
+  }, [engaged, answerable, current.status, current.index, current.question, current.hasVoice, ask]);
+
+  // mouth follows the generated voice
+  useEffect(() => {
+    if (talking !== 'audio' || !voiceLevel.current) return;
+    const analyser = voiceLevel.current;
+    const data = new Uint8Array(analyser.fftSize);
+    let raf = 0;
+    const draw = () => {
+      analyser.getByteTimeDomainData(data);
+      const rms = Math.sqrt(data.reduce((n, v) => n + ((v - 128) / 128) ** 2, 0) / data.length);
+      setMouth(Math.min(1, rms * 6));
+      raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
+    return () => {
+      cancelAnimationFrame(raf);
+      setMouth(0);
+    };
+  }, [talking]);
 
   // microphone level while recording
   useEffect(() => {
-    if (phase !== 'recording' || !stream.current) return;
+    if (phase !== 'recording' || !stream.current || !audioCtx.current) return;
+    const ctx = audioCtx.current;
+    const analyser = ctx.createAnalyser();
+    analyser.fftSize = 256;
+    const source = ctx.createMediaStreamSource(stream.current);
+    source.connect(analyser);
+    const data = new Uint8Array(analyser.fftSize);
     let raf = 0;
-    let context: AudioContext | undefined;
-    try {
-      context = new AudioContext();
-      const analyser = context.createAnalyser();
-      analyser.fftSize = 256;
-      context.createMediaStreamSource(stream.current).connect(analyser);
-      const data = new Uint8Array(analyser.fftSize);
-      let last = 0;
-      const draw = (now: number) => {
-        analyser.getByteTimeDomainData(data);
-        if (now - last > 100) {
-          const rms = Math.sqrt(data.reduce((n, v) => n + ((v - 128) / 128) ** 2, 0) / data.length);
-          setLevel(Math.min(100, rms * 450));
-          last = now;
-        }
-        raf = requestAnimationFrame(draw);
-      };
+    let last = 0;
+    const draw = (now: number) => {
+      analyser.getByteTimeDomainData(data);
+      if (now - last > 100) {
+        const rms = Math.sqrt(data.reduce((n, v) => n + ((v - 128) / 128) ** 2, 0) / data.length);
+        setLevel(Math.min(100, rms * 450));
+        last = now;
+      }
       raf = requestAnimationFrame(draw);
-    } catch {}
+    };
+    raf = requestAnimationFrame(draw);
     return () => {
       cancelAnimationFrame(raf);
-      context?.close().catch(() => {});
+      source.disconnect();
       setLevel(0);
     };
   }, [phase]);
 
-  useEffect(
-    () => () => {
-      if (timer.current) clearInterval(timer.current);
-      if (recorder.current?.state === 'recording') recorder.current.stop();
-      stream.current?.getTracks().forEach((t) => t.stop());
-    },
-    [],
-  );
+  const release = useCallback(() => {
+    if (timer.current) clearInterval(timer.current);
+    clearCountdown();
+    if (recorder.current?.state === 'recording') recorder.current.stop();
+    stream.current?.getTracks().forEach((t) => t.stop());
+    stream.current = null;
+    if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+    audio.current?.pause();
+  }, []);
+  useEffect(() => release, [release]);
+  // the microphone is closed once the interview is over
+  useEffect(() => {
+    if (view.status !== 'active') release();
+  }, [view.status, release]);
 
-  async function startAnswer() {
+  /** The first click: microphone permission and audio unlocked, then the interview runs on its own. */
+  async function engage() {
     setError('');
-    voice.stop();
     try {
       if (!navigator.mediaDevices?.getUserMedia || !window.MediaRecorder)
         throw new Error(
           'Your browser can’t record here. Try a current Chrome, Edge, Firefox or Safari.',
         );
-      const media = await navigator.mediaDevices.getUserMedia({
+      const el = audio.current ?? new Audio();
+      audio.current = el;
+      el.preload = 'auto';
+      el.src = silence();
+      void el.play().catch(() => {});
+      if ('speechSynthesis' in window)
+        window.speechSynthesis.speak(new SpeechSynthesisUtterance(''));
+      if (!audioCtx.current) {
+        const ctx = new AudioContext();
+        audioCtx.current = ctx;
+        const analyser = ctx.createAnalyser();
+        analyser.fftSize = 512;
+        ctx.createMediaElementSource(el).connect(analyser);
+        analyser.connect(ctx.destination);
+        voiceLevel.current = analyser;
+      }
+      void audioCtx.current.resume();
+      stream.current = await navigator.mediaDevices.getUserMedia({
         audio: { echoCancellation: true, noiseSuppression: true },
       });
-      stream.current = media;
-      const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'].find((t) =>
-        MediaRecorder.isTypeSupported(t),
-      );
-      const rec = new MediaRecorder(media, {
-        ...(type ? { mimeType: type } : {}),
-        audioBitsPerSecond: 64000,
-      });
-      recorder.current = rec;
-      chunks.current = [];
-      rec.ondataavailable = (e) => e.data.size && chunks.current.push(e.data);
-      rec.onstop = () => {
-        media.getTracks().forEach((t) => t.stop());
-        stream.current = null;
-        void upload(new Blob(chunks.current, { type: rec.mimeType }));
-      };
-      rec.start(500);
-      started.current = Date.now();
-      setSeconds(0);
-      setPhase('recording');
-      timer.current = setInterval(() => {
-        const s = Math.floor((Date.now() - started.current) / 1000);
-        setSeconds(s);
-        if (s >= MOCK_ANSWER_SECONDS) finishAnswer();
-      }, 250);
+      setEngaged(true);
+      if (current.status === 'failed') {
+        asked.current = current.index;
+        setPhase('idle');
+      }
     } catch (e) {
-      stream.current?.getTracks().forEach((t) => t.stop());
       setError(
         e instanceof DOMException
           ? 'We couldn’t use your microphone. Check the browser permission and try again.'
           : e instanceof Error
             ? e.message
-            : 'Recording could not start.',
+            : 'The interview could not start.',
       );
     }
   }
+
+  const startRecording = useCallback(() => {
+    clearCountdown();
+    stopTalking();
+    const media = stream.current;
+    if (!media || !media.getAudioTracks().some((t) => t.readyState === 'live')) {
+      setEngaged(false);
+      setPhase('idle');
+      setError('Your microphone disconnected. Reconnect it and continue.');
+      return;
+    }
+    const type = ['audio/webm;codecs=opus', 'audio/mp4', 'audio/ogg;codecs=opus'].find((t) =>
+      MediaRecorder.isTypeSupported(t),
+    );
+    const rec = new MediaRecorder(media, {
+      ...(type ? { mimeType: type } : {}),
+      audioBitsPerSecond: 64000,
+    });
+    recorder.current = rec;
+    chunks.current = [];
+    rec.ondataavailable = (e) => e.data.size && chunks.current.push(e.data);
+    rec.onstop = () => void upload(new Blob(chunks.current, { type: rec.mimeType }));
+    rec.start(500);
+    started.current = Date.now();
+    setSeconds(0);
+    setPhase('recording');
+    timer.current = setInterval(() => {
+      const s = Math.floor((Date.now() - started.current) / 1000);
+      setSeconds(s);
+      if (s >= MOCK_ANSWER_SECONDS) finishAnswer();
+    }, 250);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [stopTalking]);
+
+  useEffect(() => {
+    if (phase === 'countdown' && count <= 0) startRecording();
+  }, [phase, count, startRecording]);
 
   function finishAnswer() {
     if (timer.current) clearInterval(timer.current);
@@ -310,7 +440,17 @@ export function MockRoom({
           : 'The answer could not be sent. Please try again.',
       );
     } finally {
-      setPhase('ready');
+      setPhase('idle');
+    }
+  }
+
+  function toggleVoice() {
+    const next = !voiceOn;
+    setVoiceOn(next);
+    localStorage.setItem(VOICE_KEY, next ? 'on' : 'off');
+    if (!next && phase === 'asking') {
+      stopTalking();
+      startCountdown();
     }
   }
 
@@ -320,19 +460,29 @@ export function MockRoom({
         id={view.id}
         title={title}
         report={view.report}
+        interviewer={who}
         withAudio={new Set(view.turns.filter((t) => t.hasAudio).map((t) => t.index))}
         expiresAt={view.expiresAt}
       />
     );
 
-  const tooShort = phase === 'recording' && seconds < 3;
-  const orbState = voice.speaking
+  const avatarState: AvatarState = talking
     ? 'speaking'
     : waiting
       ? 'thinking'
-      : phase === 'recording'
+      : phase === 'recording' || phase === 'countdown'
         ? 'listening'
         : 'idle';
+  const status = talking
+    ? `${who.name} is asking…`
+    : waiting
+      ? `${who.name} is thinking about your answer…`
+      : phase === 'asking'
+        ? `${who.name} is about to ask…`
+        : phase === 'recording'
+          ? 'Listening'
+          : `${who.name}, ${who.role.toLowerCase()}`;
+  const tooShort = phase === 'recording' && seconds < 3;
   return (
     <>
       <Link className="rec-back" href="/mock-interview">
@@ -354,22 +504,24 @@ export function MockRoom({
               {current.index > 0 ? ' · follow-up' : ''}
             </em>
           </div>
-          <div className={'mock-interviewer ' + orbState}>
+          <div className="mock-interviewer">
             <div
-              className="mock-orb"
-              style={phase === 'recording' ? { transform: `scale(${1 + level / 220})` } : undefined}
-              aria-hidden
+              className={'mock-face' + (phase === 'recording' ? ' rec' : '')}
+              style={
+                phase === 'recording'
+                  ? { boxShadow: `0 0 0 ${2 + level / 12}px #e2725b55` }
+                  : undefined
+              }
             >
-              <span />
+              <InterviewerAvatar
+                who={who.id}
+                state={avatarState}
+                mouth={mouth}
+                synthetic={talking === 'synthetic'}
+              />
             </div>
-            <span className="mock-who">
-              {orbState === 'speaking'
-                ? 'Interviewer is asking…'
-                : orbState === 'thinking'
-                  ? 'Interviewer is thinking about your answer…'
-                  : orbState === 'listening'
-                    ? 'Listening'
-                    : 'Interviewer'}
+            <span className="mock-who" aria-live="polite">
+              {status}
             </span>
           </div>
           {waiting ? (
@@ -379,21 +531,41 @@ export function MockRoom({
                 ? 'Writing your debrief…'
                 : 'Preparing the next question…'}
             </div>
+          ) : !engaged ? (
+            <div className="mock-engage">
+              <p>
+                {current.index === 0
+                  ? `${who.name} will ask the question out loud. Recording starts ${MOCK_COUNTDOWN} seconds after the question, like in a real interview.`
+                  : 'Your interview is still open. Continue where you left off.'}
+              </p>
+              <button type="button" className="button primary" onClick={engage}>
+                <Mic size={16} /> {current.index === 0 ? 'Start interview' : 'Continue interview'}
+              </button>
+            </div>
           ) : (
             <>
-              {current.basis && (
+              {current.basis && phase !== 'idle' && (
                 <p className="mock-basis">
                   You said: <q>{current.basis}</q>
                 </p>
               )}
               <p className="mock-question">“{current.question}”</p>
-              {current.status === 'failed' && current.error && (
+              {current.status === 'failed' && current.error && phase === 'idle' && (
                 <p className="notice warning" role="alert">
                   {current.error}
                 </p>
               )}
               <div className="mock-controls">
-                {phase === 'recording' ? (
+                {phase === 'countdown' ? (
+                  <>
+                    <span className="mock-countdown" role="timer" aria-live="assertive">
+                      Recording in <strong>{Math.max(1, count)}</strong>
+                    </span>
+                    <button type="button" className="button primary" onClick={startRecording}>
+                      <Mic size={16} /> Start now
+                    </button>
+                  </>
+                ) : phase === 'recording' ? (
                   <>
                     <span className="mock-timer">
                       <i className="record-dot" /> {formatDuration(seconds)}
@@ -412,23 +584,30 @@ export function MockRoom({
                   <span className="mock-wait">
                     <LoaderCircle className="spin" size={17} /> Sending your answer…
                   </span>
+                ) : phase === 'asking' ? (
+                  <button
+                    type="button"
+                    className="button ghost small"
+                    onClick={() => {
+                      stopTalking();
+                      startCountdown();
+                    }}
+                  >
+                    Skip to answer
+                  </button>
                 ) : (
-                  <>
-                    <button type="button" className="button primary" onClick={startAnswer}>
-                      <Mic size={16} />{' '}
-                      {current.status === 'failed' ? 'Answer again' : 'Start answering'}
-                    </button>
-                    {voice.supported && (
-                      <button
-                        type="button"
-                        className="button ghost small"
-                        onClick={() => speak(current.question)}
-                        disabled={!voice.on}
-                      >
-                        <RotateCcw size={14} /> Repeat question
-                      </button>
-                    )}
-                  </>
+                  <button type="button" className="button primary" onClick={startCountdown}>
+                    <Mic size={16} /> Answer again
+                  </button>
+                )}
+                {(phase === 'countdown' || (phase === 'idle' && current.status === 'failed')) && (
+                  <button
+                    type="button"
+                    className="button ghost small"
+                    onClick={() => ask(current.index, current.question, current.hasVoice)}
+                  >
+                    <RotateCcw size={14} /> Repeat question
+                  </button>
                 )}
               </div>
             </>
@@ -440,24 +619,17 @@ export function MockRoom({
           )}
         </div>
         <aside className="mock-aside">
-          {voice.supported && (
-            <button
-              type="button"
-              className="mock-voice"
-              onClick={voice.toggle}
-              aria-pressed={voice.on}
-            >
-              {voice.on ? <Volume2 size={15} /> : <VolumeX size={15} />}
-              {voice.on ? 'Interviewer voice on' : 'Interviewer voice off'}
-            </button>
-          )}
+          <button type="button" className="mock-voice" onClick={toggleVoice} aria-pressed={voiceOn}>
+            {voiceOn ? <Volume2 size={15} /> : <VolumeX size={15} />}
+            {voiceOn ? 'Interviewer voice on' : 'Interviewer voice off'}
+          </button>
           <h2>How it works</h2>
           <ol>
             <li>
-              Listen to the question, then press Start answering and speak as you would in the
-              interview.
+              {who.name} asks the question. Recording starts {MOCK_COUNTDOWN} seconds later; answer
+              as you would in the interview.
             </li>
-            <li>The interviewer asks a follow-up about what you just said.</li>
+            <li>Press Finish answer. {who.name} asks a follow-up about what you just said.</li>
             <li>After {total} questions you get a debrief of the whole conversation.</li>
           </ol>
           <p className="quiet-note">
@@ -473,18 +645,27 @@ function MockDebriefView({
   id,
   title,
   report,
+  interviewer,
   withAudio,
   expiresAt,
 }: {
   id: string;
   title: string;
   report: MockReport;
+  interviewer: Interviewer;
   /** Answers whose recording is still stored (deleted after the retention period). */
   withAudio: Set<number>;
   expiresAt: string;
 }) {
   const d = report.debrief;
   const audio = new Date(expiresAt) > new Date();
+  const players = useRef(new Map<number, HTMLAudioElement>());
+  const seek = (index: number, t: number) => {
+    const el = players.current.get(index);
+    if (!el) return;
+    el.currentTime = Math.max(0, t - 0.2);
+    void el.play().catch(() => {});
+  };
   return (
     <>
       <Link className="rec-back" href="/mock-interview">
@@ -494,7 +675,7 @@ function MockDebriefView({
       <div className="report-head">
         <h1 className="rec-title">{title}</h1>
         <p>
-          Mock interview · {report.turns.length}{' '}
+          Mock interview with {interviewer.name} · {report.turns.length}{' '}
           {report.turns.length === 1 ? 'question' : 'questions'}
         </p>
       </div>
@@ -540,7 +721,15 @@ function MockDebriefView({
                 )}
                 <p className="mock-turn-q">“{t.question}”</p>
                 {audio && withAudio.has(t.index) && (
-                  <audio controls preload="none" src={`/api/mock/${id}/media/${t.index}`} />
+                  <audio
+                    ref={(el) => {
+                      if (el) players.current.set(t.index, el);
+                      else players.current.delete(t.index);
+                    }}
+                    controls
+                    preload="none"
+                    src={`/api/mock/${id}/media/${t.index}`}
+                  />
                 )}
                 <ul className="mock-numbers">
                   <li>
@@ -565,15 +754,16 @@ function MockDebriefView({
                     {a.quote && <blockquote>“{a.quote}”</blockquote>}
                   </div>
                 )}
-                <details className="mock-transcript">
-                  <summary>Your words</summary>
-                  <p className="verbatim">
-                    {t.words.map((w, i) => (
-                      <span key={i} className={w.filler ? 'word filler' : 'word'}>
-                        {w.w}{' '}
-                      </span>
-                    ))}
-                  </p>
+                <details className="mock-transcript" open>
+                  <summary>Transcript</summary>
+                  <MockTranscript
+                    words={t.words}
+                    pauses={t.pauses}
+                    restartCount={t.restartCount}
+                    onSeek={
+                      audio && withAudio.has(t.index) ? (time) => seek(t.index, time) : undefined
+                    }
+                  />
                 </details>
               </div>
             </li>

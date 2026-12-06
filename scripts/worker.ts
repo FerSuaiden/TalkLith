@@ -57,13 +57,19 @@ async function cleanup() {
     where: { status: 'processing', leaseAt: { lt: new Date(Date.now() - 15 * 60000) } },
     data: { status: 'failed', error: 'Processing was interrupted. Please answer again.' },
   });
+  // the answer and the spoken follow-up (it can quote the answer) go together; the shared opening audio stays
   const expiredTurns = await db.mockTurn.findMany({
-    where: { storageKey: { not: null }, status: { not: 'processing' }, interview: { expiresAt: { lt: new Date() } } },
+    where: {
+      OR: [{ storageKey: { not: null } }, { voiceKey: { not: null } }],
+      status: { not: 'processing' },
+      interview: { expiresAt: { lt: new Date() } },
+    },
   });
   for (const t of expiredTurns) {
     try {
-      await deleteRecording(t.storageKey!);
-      await db.mockTurn.update({ where: { id: t.id }, data: { storageKey: null } });
+      if (t.storageKey) await deleteRecording(t.storageKey);
+      if (t.voiceKey) await deleteRecording(t.voiceKey);
+      await db.mockTurn.update({ where: { id: t.id }, data: { storageKey: null, voiceKey: null } });
     } catch {
       console.error('Mock recording retention cleanup failed:', t.id);
     }

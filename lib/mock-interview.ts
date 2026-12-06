@@ -1,4 +1,4 @@
-import type { Delivery, Word } from './report';
+import type { Delivery, Pause, Word } from './report';
 import { exercises } from './exercises';
 
 /**
@@ -25,6 +25,22 @@ export const MOCK_ANSWER_SECONDS = 150;
 /** The interview questions a mock interview can open with. */
 export const mockQuestions = exercises.filter((e) => e.category === 'Job Interviews' && !e.hidden);
 
+/** Seconds between the end of the question and the start of recording (no extra thinking time, like a real interview). */
+export const MOCK_COUNTDOWN = 3;
+
+/** Who asks the questions. Picked from the interview id, so a reload keeps the same face and voice. */
+export const INTERVIEWERS = [
+  { id: 'maya', name: 'Maya', voice: 'Kore', role: 'Hiring manager' },
+  { id: 'daniel', name: 'Daniel', voice: 'Charon', role: 'Hiring manager' },
+  { id: 'priya', name: 'Priya', voice: 'Leda', role: 'Team lead' },
+] as const;
+export type Interviewer = (typeof INTERVIEWERS)[number];
+export function interviewerFor(interviewId: string): Interviewer {
+  let h = 0;
+  for (const c of interviewId) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return INTERVIEWERS[h % INTERVIEWERS.length];
+}
+
 /** Delivery numbers kept per answer (the full Delivery is stored on the turn). */
 export type TurnNumbers = Pick<
   Delivery,
@@ -47,6 +63,9 @@ export type MockReport = {
     transcript: string;
     words: Word[];
     numbers: TurnNumbers;
+    /** For the annotated transcript; absent on interviews finished before it was stored. */
+    pauses?: Pause[];
+    restartCount?: number;
   }[];
   debrief: MockDebrief | null;
   debriefError: string | null;
@@ -69,6 +88,7 @@ export function mockView(m: {
     status: string;
     error: string | null;
     storageKey: string | null;
+    voiceKey: string | null;
   }[];
 }) {
   return {
@@ -89,7 +109,10 @@ export function mockView(m: {
         status: t.status,
         error: t.error,
         hasAudio: !!t.storageKey,
+        // the opening is always available (generated on first request); follow-ups only if speech generation worked
+        hasVoice: t.index === 0 || !!t.voiceKey,
       })),
+    interviewer: interviewerFor(m.id),
   };
 }
 export type MockView = ReturnType<typeof mockView>;

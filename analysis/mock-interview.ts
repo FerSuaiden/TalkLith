@@ -4,12 +4,15 @@ import path from 'node:path';
 import { z } from 'zod';
 import type { Prisma } from '@prisma/client';
 import { db } from '@/lib/db';
-import { readRecording } from '@/lib/storage';
+import { randomUUID } from 'node:crypto';
+import { readRecording, storeRecording } from '@/lib/storage';
+import { synthesizeSpeech } from '@/lib/tts';
 import { generateStructured } from '@/lib/llm';
 import { BudgetError } from '@/lib/llm-budget';
 import { alert } from '@/lib/alert';
 import {
   FOLLOW_UPS,
+  interviewerFor,
   type MockDebrief,
   type MockReport,
   type TurnNumbers,
@@ -160,6 +163,18 @@ export async function processMockTurn(turnId: string) {
   await advance(turn.interviewId);
 }
 
+async function speakFollowUp(question: string, voice: string) {
+  const wav = await synthesizeSpeech(question, voice);
+  if (!wav) return null;
+  const key = randomUUID() + '.wav';
+  try {
+    await storeRecording(key, wav, 'audio/wav');
+    return key;
+  } catch {
+    return null;
+  }
+}
+
 /** After an answer: add the next follow-up, or (after the last one, or if no follow-up can be written) the debrief. */
 async function advance(interviewId: string) {
   const interview = await db.mockInterview.findUniqueOrThrow({
@@ -178,8 +193,16 @@ async function advance(interviewId: string) {
       return null;
     });
     if (next) {
+      // speak it before the question appears, so the browser never waits for audio (null: browser voice instead)
+      const voiceKey = await speakFollowUp(next.question, interviewerFor(interviewId).voice);
       await db.mockTurn.create({
-        data: { interviewId, index: done.length, question: next.question, basis: next.basis },
+        data: {
+          interviewId,
+          index: done.length,
+          question: next.question,
+          basis: next.basis,
+          voiceKey,
+        },
       });
       return;
     }
@@ -206,6 +229,8 @@ async function advance(interviewId: string) {
       transcript: t.transcript!,
       words: t.words as unknown as Word[],
       numbers: numbers(t.delivery as unknown as Delivery),
+      pauses: (t.delivery as unknown as Delivery).pauses,
+      restartCount: (t.delivery as unknown as Delivery).restartCount,
     })),
     debrief,
     debriefError,

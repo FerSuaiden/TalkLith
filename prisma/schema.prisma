@@ -221,6 +221,8 @@ model MockTurn {
   status      String        @default("asked")
   storageKey  String?
   mimeType    String?
+  /// The interviewer's spoken follow-up (WAV); the opening question uses a shared cached file instead
+  voiceKey    String?
   transcript  String?
   words       Json?
   delivery    Json?

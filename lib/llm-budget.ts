@@ -42,9 +42,10 @@ export async function assertBudget() {
   }
 }
 
-export async function recordUsage(inputTokens: number, outputTokens: number) {
+/** `costMicros` overrides the text-model estimate (speech generation is priced per audio token). */
+export async function recordUsage(inputTokens: number, outputTokens: number, costMicros?: number) {
   try {
-    const cost = estimateCostMicros(inputTokens, outputTokens);
+    const cost = costMicros ?? estimateCostMicros(inputTokens, outputTokens);
     const row = await db.llmUsage.upsert({
       where: { day: utcDay() },
       create: { day: utcDay(), calls: 1, inputTokens, outputTokens, costMicros: cost },

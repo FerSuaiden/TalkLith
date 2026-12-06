@@ -23,6 +23,7 @@
     "stripe:setup": "tsx scripts/stripe-setup.ts",
     "feedback:report": "tsx scripts/feedback-report.mts",
     "funnel:report": "tsx scripts/funnel-report.mts",
+    "mock:timing": "tsx scripts/mock-timing.mts",
     "admin:grant-pro": "tsx scripts/grant-pro.mts"
   },
   "dependencies": {

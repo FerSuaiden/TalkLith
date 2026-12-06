@@ -226,7 +226,7 @@ export function MockRoom({
 
   /** The interviewer reads the question, then the countdown starts. */
   const ask = useCallback(
-    (index: number, question: string, hasVoice: boolean) => {
+    (index: number, question: string, voice: 'ready' | 'pending' | 'none') => {
       stopTalking();
       clearCountdown();
       const token = askToken.current;
@@ -242,20 +242,45 @@ export function MockRoom({
       }
       setPhase('asking');
       const el = audio.current;
-      if (!el || !hasVoice) return speakBrowser(question, token, done);
-      let fellBack = false;
-      const fallback = () => {
-        if (fellBack || token !== askToken.current) return;
-        fellBack = true;
-        speakBrowser(question, token, done);
-      };
-      el.onplaying = () => token === askToken.current && setTalking('audio');
-      el.onended = done;
-      el.onerror = fallback;
-      el.src = `/api/mock/${view.id}/voice/${index}`;
-      el.play().catch(fallback);
-      // the opening may be generated on first use; don't keep the candidate waiting forever
-      setTimeout(() => el.paused && el.currentTime === 0 && fallback(), 15000);
+      if (!el || voice === 'none') return speakBrowser(question, token, done);
+      if (voice === 'pending') {
+        // the text is already on screen; the voice is usually a second or two behind. Wait up to 6 s for it.
+        const until = Date.now() + 6000;
+        const check = async () => {
+          if (token !== askToken.current) return;
+          let state: string = 'pending';
+          try {
+            const r = await fetch('/api/mock/' + view.id, { cache: 'no-store' });
+            if (r.ok)
+              state =
+                ((await r.json()) as MockView).turns.find((t) => t.index === index)?.voice ??
+                'none';
+          } catch {}
+          if (token !== askToken.current) return;
+          if (state === 'ready') return play();
+          if (state === 'none' || Date.now() > until) return speakBrowser(question, token, done);
+          setTimeout(check, 500);
+        };
+        void check();
+        return;
+      }
+      play();
+      function play() {
+        if (!el) return;
+        let fellBack = false;
+        const fallback = () => {
+          if (fellBack || token !== askToken.current) return;
+          fellBack = true;
+          speakBrowser(question, token, done);
+        };
+        el.onplaying = () => token === askToken.current && setTalking('audio');
+        el.onended = done;
+        el.onerror = fallback;
+        el.src = `/api/mock/${view.id}/voice/${index}`;
+        el.play().catch(fallback);
+        // the opening may be generated on first use; don't keep the candidate waiting forever
+        setTimeout(() => el.paused && el.currentTime === 0 && fallback(), 15000);
+      }
     },
     [view.id, voiceOn, speakBrowser, startCountdown, stopTalking],
   );
@@ -264,9 +289,9 @@ export function MockRoom({
   useEffect(() => {
     if (engaged && answerable && current.status === 'asked' && asked.current !== current.index) {
       asked.current = current.index;
-      ask(current.index, current.question, current.hasVoice);
+      ask(current.index, current.question, current.voice);
     }
-  }, [engaged, answerable, current.status, current.index, current.question, current.hasVoice, ask]);
+  }, [engaged, answerable, current.status, current.index, current.question, current.voice, ask]);
 
   // mouth follows the generated voice
   useEffect(() => {
@@ -604,7 +629,7 @@ export function MockRoom({
                   <button
                     type="button"
                     className="button ghost small"
-                    onClick={() => ask(current.index, current.question, current.hasVoice)}
+                    onClick={() => ask(current.index, current.question, current.voice)}
                   >
                     <RotateCcw size={14} /> Repeat question
                   </button>
@@ -711,7 +736,7 @@ function MockDebriefView({
             <li key={t.index} className="panel mock-turn">
               <div className="panel-heading">
                 <h3>{t.index === 0 ? 'Opening question' : `Follow-up ${t.index}`}</h3>
-                <span className="panel-hint">{formatDuration(n.duration)}</span>
+                {n && <span className="panel-hint">{formatDuration(n.duration)}</span>}
               </div>
               <div className="mock-turn-body">
                 {t.basis && (
@@ -731,18 +756,20 @@ function MockDebriefView({
                     src={`/api/mock/${id}/media/${t.index}`}
                   />
                 )}
-                <ul className="mock-numbers">
-                  <li>
-                    <strong>{n.wpm}</strong> wpm
-                  </li>
-                  <li>
-                    <strong>{n.fillersPerMin}</strong> fillers/min
-                  </li>
-                  <li>
-                    <strong>{n.hesitationCount}</strong> mid-sentence{' '}
-                    {n.hesitationCount === 1 ? 'pause' : 'pauses'}
-                  </li>
-                </ul>
+                {n && (
+                  <ul className="mock-numbers">
+                    <li>
+                      <strong>{n.wpm}</strong> wpm
+                    </li>
+                    <li>
+                      <strong>{n.fillersPerMin}</strong> fillers/min
+                    </li>
+                    <li>
+                      <strong>{n.hesitationCount}</strong> mid-sentence{' '}
+                      {n.hesitationCount === 1 ? 'pause' : 'pauses'}
+                    </li>
+                  </ul>
+                )}
                 {a && (
                   <div className="mock-feedback">
                     <p>

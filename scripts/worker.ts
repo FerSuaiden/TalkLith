@@ -76,7 +76,7 @@ async function cleanup() {
   }
 }
 
-/** One queued mock interview answer, if any (runs only when no practice session is waiting). */
+/** One queued mock interview answer, if any. */
 async function runMockTurn() {
   const turn = await db.mockTurn.findFirst({ where: { status: 'queued' }, orderBy: { answeredAt: 'asc' } });
   if (!turn) return false;
@@ -117,15 +117,16 @@ async function main() {
         cleaned = Date.now();
       }
       connectionErrors = 0;
+      // a mock interview answer has someone waiting for the next question, so it goes before practice analyses
+      if (await runMockTurn()) {
+        if (once) break;
+        continue;
+      }
       const next = await db.session.findFirst({
         where: { status: 'queued' },
         orderBy: { createdAt: 'asc' },
       });
       if (!next) {
-        if (await runMockTurn()) {
-          if (once) break;
-          continue;
-        }
         if (once) break;
         await new Promise((r) => setTimeout(r, 1500));
         continue;

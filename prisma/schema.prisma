@@ -223,6 +223,10 @@ model MockTurn {
   mimeType    String?
   /// The interviewer's spoken follow-up (WAV); the opening question uses a shared cached file instead
   voiceKey    String?
+  /// "pending" while the spoken follow-up is being generated, "ready", or "none" (browser voice); null on older turns
+  voiceState  String?
+  /// Seconds spent in each step of processing this answer (queue, transcription, follow-up, voice), for npm run mock:timing
+  timing      Json?
   transcript  String?
   words       Json?
   delivery    Json?

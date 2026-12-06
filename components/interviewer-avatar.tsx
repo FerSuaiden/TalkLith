@@ -79,7 +79,7 @@ export function InterviewerAvatar({
                 fill={l.hair}
               />
             )}
-            {who === 'priya' && <circle cx="100" cy="36" r="17" fill={l.hair} />}
+            {who === 'priya' && <circle cx="100" cy="30" r="16" fill={l.hair} />}
             <ellipse cx="100" cy="90" rx="38" ry="44" fill={l.skin} />
             <ellipse cx="62" cy="94" rx="6" ry="9" fill={l.shade} />
             <ellipse cx="138" cy="94" rx="6" ry="9" fill={l.shade} />
@@ -92,19 +92,19 @@ export function InterviewerAvatar({
             {/* hair on top */}
             {who === 'maya' && (
               <path
-                d="M60 80 C62 46 138 44 142 82 C126 70 104 60 84 62 C74 66 66 72 60 80 Z"
+                d="M58 88 C56 20 144 18 143 88 C138 74 132 66 124 62 C108 58 88 62 78 68 C70 72 63 79 58 88 Z"
                 fill={l.hair}
               />
             )}
             {who === 'daniel' && (
               <path
-                d="M60 88 C54 40 146 40 140 88 C138 74 134 66 126 62 C112 66 88 66 72 62 C66 68 62 76 60 88 Z"
+                d="M61 84 C58 22 142 22 139 84 C137 72 132 64 124 61 C110 58 90 58 76 61 C68 64 63 72 61 84 Z"
                 fill={l.hair}
               />
             )}
             {who === 'priya' && (
               <path
-                d="M62 84 C60 46 140 46 138 84 C134 64 116 56 100 56 C84 56 66 64 62 84 Z"
+                d="M60 90 C57 22 143 22 140 90 C136 70 120 60 100 64 C80 60 64 70 60 90 Z"
                 fill={l.hair}
               />
             )}

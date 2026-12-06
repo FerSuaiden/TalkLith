@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { useRouter } from 'next/navigation';
 import {
   ArrowLeft,
+  Download,
   ArrowRight,
   Check,
   LoaderCircle,
@@ -23,6 +24,7 @@ import {
 } from '@/lib/mock-interview';
 import { InterviewerAvatar, type AvatarState } from './interviewer-avatar';
 import { MockTranscript } from './mock-transcript';
+import { ExpandableGrid } from './expandable-grid';
 import { formatDuration } from './ui';
 
 /** Picks the opening question and starts a mock interview. */
@@ -56,8 +58,9 @@ export function MockStart({
   return (
     <section className="mock-start">
       <h2>Choose the opening question</h2>
-      <div className="q-grid">
-        {questions.map((q) => (
+      <ExpandableGrid
+        label="questions"
+        items={questions.map((q) => (
           <button
             type="button"
             key={q.id}
@@ -77,7 +80,7 @@ export function MockStart({
             </span>
           </button>
         ))}
-      </div>
+      />
       {!ready && (
         <p className="error-message">AI analysis is not configured in this environment.</p>
       )}
@@ -698,6 +701,9 @@ function MockDebriefView({
         Mock interview
       </Link>
       <div className="report-head">
+        <a className="report-download" href={`/api/mock/${id}/pdf`} download>
+          <Download size={15} aria-hidden /> Download PDF
+        </a>
         <h1 className="rec-title">{title}</h1>
         <p>
           Mock interview with {interviewer.name} · {report.turns.length}{' '}

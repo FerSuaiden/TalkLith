@@ -6,6 +6,7 @@ import { getUsage } from '@/lib/entitlement';
 import { reportForPlan } from '@/lib/report-access';
 import { SessionFeedback } from '@/components/session-feedback';
 import { customExercise } from '@/lib/custom-questions';
+import { previousAttempt } from '@/lib/previous-attempt';
 export const metadata = { title: 'Your feedback' };
 export default async function SessionPage({ params }: { params: Promise<{ id: string }> }) {
   const user = await requirePageUser();
@@ -20,20 +21,7 @@ export default async function SessionPage({ params }: { params: Promise<{ id: st
   const usage = await getUsage(user);
   const pro = usage.pro;
   // the previous attempt at the same exercise drives the "did you fix last time's focus?" comparison (all plans)
-  const previous = await db.session.findFirst({
-    where: {
-      userId: user.id,
-      exerciseId: session.exerciseId,
-      customQuestionId: session.customQuestionId,
-      // Read & explain: compare with the last attempt at the same topic
-      ...(session.briefing ? { briefing: { path: ['id'], equals: (session.briefing as { id: string }).id } } : {}),
-      status: { in: ['completed', 'partial'] },
-      analysisVersion: session.analysisVersion,
-      createdAt: { lt: session.createdAt },
-    },
-    orderBy: { createdAt: 'desc' },
-    select: { id: true, report: true, createdAt: true },
-  });
+  const previous = await previousAttempt(session);
   const votes = await db.feedbackVote.findMany({ where: { sessionId: session.id }, select: { target: true, vote: true } });
   return (
     <SessionFeedback
